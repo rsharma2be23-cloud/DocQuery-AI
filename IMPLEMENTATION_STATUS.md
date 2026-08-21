@@ -1,8 +1,18 @@
 # Implementation Status
 
 **Project**: Document RAG Assistant (`Research_Reconstructor`)
-**Last updated**: 2026-08-20, following the Phase 1–4 fix/implementation pass described below.
-**Verification environment**: implementation and testing were done in an isolated cloud sandbox mirroring the project's dependencies. That sandbox has outbound network access to PyPI only — Hugging Face (embedding/reranker model downloads), the Groq API, OpenAI's API, and tiktoken's blob-storage encoding download are all blocked there. Every test that does not require one of those four network calls was run for real. The four network-bound integrations were verified by code review + import checks + wiring tests with deterministic fakes standing in for the network call itself (see "How verification was done" per phase below). **A live run on your machine (which already has working internet access, evidenced by the existing `data/chroma_db/` and `data/images/` from prior sessions) is still the final confirmation step** — see "Remaining Live Verification" at the end.
+**Last updated**: 2026-08-21, following a second pass focused on final verification, bug fixing, and integration polish (no new features, no Phase 5).
+**Verification environment**: this Claude session has no command-execution tool for your local machine (no `device_bash`-equivalent for this repo) — only file listing/staging/committing. All test execution and dependency installation was therefore done in an isolated cloud sandbox mirroring the project's dependencies, not literally "on your machine." That sandbox has outbound network access to PyPI only — Hugging Face (embedding/reranker model downloads), the Groq API, OpenAI's API, and tiktoken's blob-storage encoding download are all blocked there. Every test that does not require one of those four network calls was run for real, including a real end-to-end pipeline wiring test and a real Streamlit `AppTest` cold-start test. The four network-bound integrations were verified by code review + import checks + wiring tests with deterministic fakes standing in for the network call itself. **Running `python -m pytest -q`, `python test_extractor.py`, and `streamlit run frontend/app.py` yourself is still the final confirmation step** — see "Remaining Live Verification" at the end.
+
+## Changes in this pass (bug fixes, no new features)
+
+1. **Fixed**: `retrieval.py` had no call-site guard around `search_bm25()` or `search_vector_db()` — only the reranker had a documented fallback. Added symmetric try/except guards so a dense-retrieval failure degrades to BM25-only, and a BM25 failure degrades to dense-only, instead of an unguarded exception reaching the UI. Caught by a new adversarial test (`test_hybrid_search_falls_back_to_dense_only_when_bm25_raises`, `test_hybrid_search_falls_back_to_bm25_only_when_dense_raises`).
+2. **Fixed**: `generator.answer_document_question()` / `answer_comparison_question()` and `summarizer.summarize_document()` called `get_llm()` with no guard — a missing `GROQ_API_KEY` (or any other LLM-init failure) would have surfaced as a raw traceback in the Streamlit chat instead of the graceful degradation the project requires. Both now catch the failure and return a clear, non-crashing message (a specific one when the cause is a missing key, a generic one otherwise), verified by new tests in `test_generator.py`, `test_summarizer.py`, and `test_structured_extraction.py`.
+3. **Fixed**: two dead imports (`hashlib` in `parser.py`, `os` in `vector_store.py`) and three in test files, found by a `pyflakes` pass over `backend/`, `frontend/`, and `tests/` — now clean (`pyflakes` exits 0).
+4. Added a controlled-failure test for summarization when every batch call fails (proves no fabricated summary and nothing gets cached on failure).
+5. Confirmed no API keys are ever interpolated into a `print()`/log call anywhere in `backend/services/` (checked with a repo-wide grep).
+
+Test count after this pass: **77 passed, 1 skipped** (up from 70/1 — 7 new tests added to close the gaps above; 0 tests removed or weakened).
 
 ---
 
@@ -113,31 +123,35 @@ No live call to `gpt-4o-mini` or a live Groq summarization/extraction call was p
 
 ## Files Modified
 - `frontend/app.py` — session-state fix, BM25 build call, vision call, hybrid_search integration, intent/rewrite routing, comparison/summary/extract handling, Ask/Summarize/Compare/Extract mode selector, DEBUG_MODE diagnostics expander.
-- `backend/services/vector_store.py` — paths/model name sourced from `config.py` (no behavior change).
-- `backend/services/parser.py` — `IMAGES_DIR` sourced from `config.py` (no behavior change).
+- `backend/services/vector_store.py` — paths/model name sourced from `config.py`; dropped an unused `os` import.
+- `backend/services/parser.py` — `IMAGES_DIR` sourced from `config.py`; dropped an unused `hashlib` import.
 - `backend/services/bm25.py` — fixed missing `config` import, added in-memory caching, manifest file, graceful failure handling.
 - `backend/services/rrf.py` — hardened against missing `chunk_id` metadata (no formula change).
-- `backend/services/retrieval.py` — fixed `langchain.schema` import, completed the pipeline (reranker wiring + fallback), added `hybrid_search_with_diagnostics()` for the DEBUG_MODE panel.
+- `backend/services/retrieval.py` — fixed `langchain.schema` import, completed the pipeline (reranker wiring + fallback), added `hybrid_search_with_diagnostics()` for the DEBUG_MODE panel; **this pass** added symmetric try/except guards around the dense and BM25 calls so either one failing degrades to the other instead of an unguarded exception.
 - `backend/services/query_intent.py` — fixed missing `config` import, exposed `INVENTORY_PHRASES` for reuse by the frontend.
 - `backend/services/query_rewrite.py` — fixed missing `config` import and the `NameError`-prone fallback path.
-- `backend/services/generator.py` — added `answer_comparison_question()`, grouped-context building, extended citation labels (document name, figure id).
+- `backend/services/generator.py` — added `answer_comparison_question()`, grouped-context building, extended citation labels (document name, figure id); **this pass** added `_generation_error_message()` and wrapped both `get_llm()`/chain-invoke call sites so a missing `GROQ_API_KEY` or any other generation failure returns a clear message instead of a raw exception.
+- `backend/services/summarizer.py` — **this pass** wrapped the initial `get_llm()` call so a missing `GROQ_API_KEY` returns a clear message instead of a raw exception (per-batch failures were already handled).
 - `requirements.txt` — added `rank-bm25`, `sentence-transformers`, `pydantic`, `openai`.
 - `.gitignore` — added `data/bm25_index/`, `data/summaries/`, `data/vision/`, `data/extractions/`.
-- `context.md` — rewritten to describe the current, verified architecture.
+- `context.md`, `README.md` — rewritten to describe the current, verified architecture.
+- `tests/test_bm25.py`, `tests/test_integration_pipeline.py` — dropped 3 dead imports found by `pyflakes`.
 
 ## Dependencies Added
-`rank-bm25==0.2.2`, `sentence-transformers==6.0.0` (+ `torch` transitively), `pydantic==2.13.4`, `openai==3.3.1`.
+`rank-bm25==0.2.2`, `sentence-transformers==6.0.0` (+ `torch` transitively), `pydantic==2.13.4`, `openai==3.3.1`. No new dependencies were needed for this pass's bug fixes.
 
 ## Tests Actually Run + Results
 ```
 $ pytest tests/ -q
-70 passed, 1 skipped in ~9s
+77 passed, 1 skipped in ~9s   (78 tests collected)
 ```
 The 1 skip is `test_chunk_document_text_splits_long_text`, which requires downloading tiktoken's `cl100k_base` encoding from `openaipublic.blob.core.windows.net` — blocked in this sandbox. This is an environment limitation, not a code defect; the chunker code itself is unchanged from the already-verified Phase 1 implementation.
 
-Test breakdown: `test_metadata.py` (6), `test_chunker.py` (2, 1 skipped), `test_parser.py` (2), `test_rrf.py` (5), `test_bm25.py` (4), `test_reranker.py` (3), `test_retrieval.py` (3), `test_generator.py` (8), `test_prompt_injection_defense.py` (4), `test_query_intent.py` (12), `test_query_rewrite.py` (3), `test_vision.py` (4), `test_summarizer.py` (5), `test_structured_extraction.py` (7), `test_integration_pipeline.py` (1), `test_app_smoke.py` (3).
+`pyflakes backend/ frontend/ tests/` exits clean (0 findings) after this pass's dead-import cleanup.
 
-`test_extractor.py` was run in the sandbox and failed at the embedding-model-download step (`FastEmbedEmbeddings` → Hugging Face `model_info()` → `403 Forbidden`), confirming this sandbox's network restriction rather than a code issue — the same script reached that point successfully (PDF parsing and chunking logic executed) before hitting the network wall. **This needs to be re-run on your machine, where FastEmbed/tiktoken downloads have already worked before (evidenced by the existing `data/chroma_db/` and `data/images/`).**
+Test breakdown: `test_metadata.py` (6), `test_chunker.py` (2, 1 skipped), `test_parser.py` (2), `test_rrf.py` (5), `test_bm25.py` (4), `test_reranker.py` (3), `test_retrieval.py` (5, +2 this pass: dense/BM25 mutual fallback), `test_generator.py` (10, +2 this pass: graceful missing-key/generic-failure handling), `test_prompt_injection_defense.py` (4), `test_query_intent.py` (12), `test_query_rewrite.py` (3), `test_vision.py` (4), `test_summarizer.py` (7, +2 this pass: all-batches-fail, missing-key), `test_structured_extraction.py` (8, +1 this pass: missing-key), `test_integration_pipeline.py` (1), `test_app_smoke.py` (3).
+
+`test_extractor.py` was run again in the sandbox and failed at the same embedding-model-download step (`FastEmbedEmbeddings` → Hugging Face `model_info()` → `403 Forbidden`) as the previous pass — this is this sandbox's network restriction, not a code issue; the script reaches that point successfully (PDF parsing and chunking logic execute first). **This still needs to be run on your machine** — see "Remaining Live Verification" below for the exact commands.
 
 ## End-to-End Verification
 **Completed in-sandbox** (no live network to Hugging Face/Groq/OpenAI required):

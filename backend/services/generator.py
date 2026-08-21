@@ -3,7 +3,7 @@ from dotenv import load_dotenv
 from langchain_groq import ChatGroq
 from langchain_core.prompts import ChatPromptTemplate
 
-from .config import GROQ_MODEL_NAME, GROQ_TEMPERATURE
+from .config import GROQ_MODEL_NAME, GROQ_TEMPERATURE, debug_log
 
 load_dotenv()
 
@@ -127,6 +127,22 @@ Grounding rules:
   "the second one". Facts must still come from the document passages.
 """
 
+def _generation_error_message(e: Exception) -> str:
+    """Turn an LLM-call failure into a clear, non-crashing user-facing
+    message instead of letting a raw exception (e.g. a missing
+    GROQ_API_KEY) surface as a traceback in the Streamlit UI."""
+    debug_log("GENERATOR", f"LLM call failed: {e}")
+    if isinstance(e, ValueError) and "GROQ_API_KEY" in str(e):
+        return (
+            "The assistant is not configured correctly: GROQ_API_KEY is "
+            "missing. Please set it in your .env file and restart the app."
+        )
+    return (
+        "The assistant could not generate an answer right now due to a "
+        "generation service error. Please try again."
+    )
+
+
 RESPONSE_STYLE_RULES = """
 Response style:
 - Match the level of detail to the question; be complete without padding.
@@ -155,7 +171,6 @@ def answer_document_question(
     if not context_text:
         return "The provided document does not contain enough information to answer this question."
 
-    llm = get_llm()
     history_text = _build_history(conversation_history)
 
     system_prompt = """
@@ -183,12 +198,16 @@ def answer_document_question(
         ("human", "{query}")
     ])
 
-    chain = prompt | llm
-    response = chain.invoke({
-        "context": context_text,
-        "history": history_text,
-        "query": query,
-    }).content
+    try:
+        llm = get_llm()
+        chain = prompt | llm
+        response = chain.invoke({
+            "context": context_text,
+            "history": history_text,
+            "query": query,
+        }).content
+    except Exception as e:
+        return _generation_error_message(e)
 
     uniq = _build_sources(retrieved_context)
     if uniq:
@@ -217,7 +236,6 @@ def answer_comparison_question(
         # Nothing to compare — behave like a normal grounded question.
         return answer_document_question(query, retrieved_context, conversation_history)
 
-    llm = get_llm()
     history_text = _build_history(conversation_history)
     documents_involved = ", ".join(doc_names)
 
@@ -256,12 +274,16 @@ def answer_comparison_question(
         ("human", "{query}")
     ])
 
-    chain = prompt | llm
-    response = chain.invoke({
-        "context": grouped_context,
-        "history": history_text,
-        "query": query,
-    }).content
+    try:
+        llm = get_llm()
+        chain = prompt | llm
+        response = chain.invoke({
+            "context": grouped_context,
+            "history": history_text,
+            "query": query,
+        }).content
+    except Exception as e:
+        return _generation_error_message(e)
 
     uniq = _build_sources(retrieved_context)
     if uniq:

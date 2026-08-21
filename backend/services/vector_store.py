@@ -1,5 +1,4 @@
 from langchain_chroma import Chroma
-import os
 
 from .config import (
     DB_DIR as _DB_DIR,

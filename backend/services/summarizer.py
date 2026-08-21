@@ -113,7 +113,16 @@ def summarize_document(
     if not chunks:
         return "The provided document does not contain enough text to summarize."
 
-    llm = get_llm()
+    try:
+        llm = get_llm()
+    except Exception as e:
+        debug_log("SUMMARIZER", f"Could not initialize LLM: {e}")
+        if isinstance(e, ValueError) and "GROQ_API_KEY" in str(e):
+            return (
+                "The assistant is not configured correctly: GROQ_API_KEY is "
+                "missing. Please set it in your .env file and restart the app."
+            )
+        return "The document could not be summarized right now due to a generation service error. Please try again."
 
     partial_summaries = []
     for i in range(0, len(chunks), BATCH_SIZE):

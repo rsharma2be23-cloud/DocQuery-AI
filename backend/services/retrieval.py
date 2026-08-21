@@ -27,15 +27,31 @@ def _run_pipeline(query: str, k: int) -> Tuple[List[Document], dict]:
     diagnostics: dict = {"query": query}
 
     # 1. Dense retrieval (already ranked by Chroma; RRF only needs rank
-    #    order, so a constant placeholder score is fine here).
-    dense_docs = search_vector_db(query, k=DENSE_TOP_K)
-    dense_meta_scores = [(doc.metadata, 1.0, doc.page_content) for doc in dense_docs]
+    #    order, so a constant placeholder score is fine here). Guarded so a
+    #    transient Chroma/embedding failure degrades to BM25-only instead
+    #    of crashing the whole query.
+    try:
+        dense_docs = search_vector_db(query, k=DENSE_TOP_K)
+        dense_meta_scores = [(doc.metadata, 1.0, doc.page_content) for doc in dense_docs]
+    except Exception as e:
+        debug_log("DENSE", f"Failed with {e}. Falling back to BM25-only retrieval.")
+        dense_meta_scores = []
+        diagnostics["dense_error"] = str(e)
     diagnostics["dense_results"] = [
         {"chunk_id": m.get("chunk_id"), "page": m.get("page_number")} for m, _, _ in dense_meta_scores
     ]
 
-    # 2. BM25 retrieval (graceful fallback to [] if index missing/unavailable).
-    bm25_meta_scores = search_bm25(query, top_k=BM25_TOP_K)
+    # 2. BM25 retrieval. bm25.search_bm25() already guarantees it never
+    #    raises (returns [] on any internal failure), but this call site
+    #    is guarded too -- the same defense-in-depth pattern used for the
+    #    reranker below -- so a violation of that contract still degrades
+    #    to dense-only results instead of crashing the whole query.
+    try:
+        bm25_meta_scores = search_bm25(query, top_k=BM25_TOP_K)
+    except Exception as e:
+        debug_log("BM25", f"Failed with {e}. Falling back to dense-only retrieval.")
+        bm25_meta_scores = []
+        diagnostics["bm25_error"] = str(e)
     diagnostics["bm25_results"] = [
         {"chunk_id": m.get("chunk_id"), "page": m.get("page_number"), "score": round(s, 4)}
         for m, s, _ in bm25_meta_scores

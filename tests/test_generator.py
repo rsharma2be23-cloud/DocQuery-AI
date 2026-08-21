@@ -72,3 +72,31 @@ def test_build_history_formats_last_six_turns():
 def test_build_history_empty():
     assert _build_history(None) == "No previous conversation."
     assert _build_history([]) == "No previous conversation."
+
+
+def test_answer_document_question_handles_missing_groq_key_gracefully(monkeypatch):
+    import backend.services.generator as generator_module
+
+    def _no_key():
+        raise ValueError("GROQ_API_KEY is not set in the .env file")
+
+    monkeypatch.setattr(generator_module, "get_llm", _no_key)
+
+    docs = [_doc("some evidence", document_name="paper.pdf", page_number=1)]
+    result = generator_module.answer_document_question("Any question?", docs)
+    assert "GROQ_API_KEY" in result
+    assert "Traceback" not in result  # never a raw exception surfacing to the UI
+
+
+def test_answer_document_question_handles_generic_llm_failure_gracefully(monkeypatch):
+    import backend.services.generator as generator_module
+
+    def _boom():
+        raise RuntimeError("simulated network timeout")
+
+    monkeypatch.setattr(generator_module, "get_llm", _boom)
+
+    docs = [_doc("some evidence", document_name="paper.pdf", page_number=1)]
+    result = generator_module.answer_document_question("Any question?", docs)
+    assert "could not generate an answer" in result
+    assert "Traceback" not in result

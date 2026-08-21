@@ -7,6 +7,20 @@ def test_summarize_document_empty_chunks_returns_message(tmp_path, monkeypatch):
     assert "does not contain enough" in result
 
 
+def test_summarize_document_handles_missing_groq_key_gracefully(tmp_path, monkeypatch):
+    monkeypatch.setattr(summarizer_module, "SUMMARY_CACHE_DIR", str(tmp_path))
+    monkeypatch.setattr(summarizer_module, "_cache_path", lambda doc_id: str(tmp_path / f"{doc_id}.json"))
+
+    def _no_key():
+        raise ValueError("GROQ_API_KEY is not set in the .env file")
+
+    monkeypatch.setattr(summarizer_module, "get_llm", _no_key)
+
+    result = summarizer_module.summarize_document("doc_nokey", "paper.pdf", ["chunk a"])
+    assert "GROQ_API_KEY" in result
+    assert "Traceback" not in result
+
+
 def test_summarize_document_batches_and_combines(tmp_path, monkeypatch):
     monkeypatch.setattr(summarizer_module, "SUMMARY_CACHE_DIR", str(tmp_path))
     monkeypatch.setattr(summarizer_module, "_cache_path", lambda doc_id: str(tmp_path / f"{doc_id}.json"))
@@ -75,6 +89,36 @@ def test_summarize_document_uses_cache_on_second_call(tmp_path, monkeypatch):
     second = summarizer_module.summarize_document("doc4", "paper.pdf", chunks)
     assert second == "FINAL SUMMARY"
     assert calls["n"] == 1  # not recomputed — cache hit
+
+
+def test_summarize_document_returns_controlled_error_when_all_batches_fail(tmp_path, monkeypatch):
+    """If every batch call fails (e.g. Groq is unreachable), summarization
+    must return a controlled, honest message -- never crash, never
+    fabricate a summary from nothing."""
+    monkeypatch.setattr(summarizer_module, "SUMMARY_CACHE_DIR", str(tmp_path))
+    monkeypatch.setattr(summarizer_module, "_cache_path", lambda doc_id: str(tmp_path / f"{doc_id}.json"))
+    monkeypatch.setattr(summarizer_module, "get_llm", lambda: object())
+
+    def _always_fails(llm, batch_text):
+        raise RuntimeError("simulated Groq outage")
+
+    monkeypatch.setattr(summarizer_module, "_summarize_batch", _always_fails)
+
+    final_calls = {"n": 0}
+    monkeypatch.setattr(
+        summarizer_module,
+        "_final_summary",
+        lambda llm, name, partials: final_calls.__setitem__("n", final_calls["n"] + 1) or "should not be reached",
+    )
+
+    chunks = ["chunk a", "chunk b"]
+    result = summarizer_module.summarize_document("doc_outage", "paper.pdf", chunks)
+
+    assert "does not contain enough information" in result
+    assert final_calls["n"] == 0  # never fabricates a final summary from zero partials
+    # Nothing is cached on failure -- a retry later should try again, not
+    # replay the same failure message forever.
+    assert not (tmp_path / "doc_outage.json").exists()
 
 
 def test_summarize_document_force_refresh_bypasses_cache(tmp_path, monkeypatch):

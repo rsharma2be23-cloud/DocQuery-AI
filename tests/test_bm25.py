@@ -1,5 +1,3 @@
-import importlib
-
 import backend.services.bm25 as bm25_module
 
 

@@ -1,6 +1,5 @@
 import fitz
 import os
-import hashlib
 from .metadata import compute_document_hash, build_document_metadata
 from .config import IMAGES_DIR
 

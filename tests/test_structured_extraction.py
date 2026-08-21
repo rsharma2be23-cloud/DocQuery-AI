@@ -66,6 +66,20 @@ def test_extract_structured_data_strips_code_fences(tmp_path, monkeypatch):
     assert result["datasets"] == ["ImageNet"]
 
 
+def test_extract_structured_data_handles_missing_groq_key_gracefully(tmp_path, monkeypatch):
+    monkeypatch.setattr(extraction_module, "EXTRACTION_CACHE_DIR", str(tmp_path))
+    monkeypatch.setattr(extraction_module, "_cache_path", lambda doc_id: str(tmp_path / f"{doc_id}.json"))
+
+    def _no_key(context, correction=""):
+        raise ValueError("GROQ_API_KEY is not set in the .env file")
+
+    monkeypatch.setattr(extraction_module, "_call_llm", _no_key)
+
+    result = extraction_module.extract_structured_data("doc_nokey", _docs())
+    assert "error" in result
+    assert "Traceback" not in result["error"]
+
+
 def test_extract_structured_data_empty_context_returns_error(tmp_path, monkeypatch):
     monkeypatch.setattr(extraction_module, "EXTRACTION_CACHE_DIR", str(tmp_path))
     monkeypatch.setattr(extraction_module, "_cache_path", lambda doc_id: str(tmp_path / f"{doc_id}.json"))

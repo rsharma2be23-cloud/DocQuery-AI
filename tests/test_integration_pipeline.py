@@ -22,13 +22,12 @@ import hashlib
 import os
 
 import pytest
-from langchain_core.documents import Document
 
 import backend.services.bm25 as bm25_module
 import backend.services.vector_store as vector_store_module
 import backend.services.retrieval as retrieval_module
 import backend.services.generator as generator_module
-from backend.services.metadata import build_document_metadata, build_chunk_metadata
+from backend.services.metadata import build_chunk_metadata
 from backend.services.parser import extract_text_and_images
 
 SAMPLE_PDF = os.path.join(os.path.dirname(__file__), "..", "data", "sample_document.pdf")
