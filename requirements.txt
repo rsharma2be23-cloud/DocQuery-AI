@@ -8,3 +8,16 @@ PyMuPDF==1.28.0
 python-dotenv==1.2.2
 streamlit==1.61.1
 tiktoken==0.13.0
+
+# Phase 2 — hybrid retrieval (BM25 keyword search + cross-encoder reranking)
+rank-bm25==0.2.2
+sentence-transformers==6.0.0
+
+# Phase 4 — schema-validated structured extraction
+pydantic==2.13.4
+
+# Phase 4 — vision/figure understanding (gpt-4o-mini via OPENAI_API_KEY).
+# Optional at runtime: if OPENAI_API_KEY is not set, vision.py gracefully
+# falls back to text-only processing, but the package must be installed
+# for that code path to import cleanly.
+openai==3.3.1

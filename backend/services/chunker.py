@@ -18,5 +18,3 @@ def chunk_document_text(raw_text: str, chunk_size: int = 800, chunk_overlap: int
     except Exception as e:
         print(f"Error during chunking: {str(e)}")
         return []
-    
-    

@@ -3,3 +3,9 @@
 __pycache__/
 *.pyc
 data/chroma_db/
+data/bm25_index/
+data/summaries/
+data/vision/
+data/extractions/
+
+data/images/

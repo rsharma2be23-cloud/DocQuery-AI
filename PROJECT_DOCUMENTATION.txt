@@ -1,0 +1,462 @@
+DOCUMENT RAG ASSISTANT
+======================
+
+1. PROJECT OVERVIEW
+-------------------
+
+Document RAG Assistant is a Streamlit application that lets users upload PDF
+documents and ask questions about their contents. It uses Retrieval-Augmented
+Generation (RAG) to retrieve relevant document text before sending the
+question and context to a language model.
+
+The application is designed to answer questions from uploaded documents rather
+than relying only on the model's general knowledge.
+
+
+2. CORE FEATURES
+----------------
+
+- Upload one or more PDF documents.
+- Extract text from PDFs using PyMuPDF.
+- Extract embedded PDF images for local processing support.
+- Split extracted text into overlapping chunks.
+- Generate local vector embeddings using FastEmbed.
+- Store embeddings in a persistent ChromaDB database.
+- Search for the most relevant document chunks.
+- Generate answers with the Groq LLM provider.
+- Display the interaction in a Streamlit chat interface.
+- Keep user and assistant messages in the active Streamlit session.
+
+
+3. END-TO-END WORKFLOW
+----------------------
+
+The application follows this sequence:
+
+  PDF upload
+      |
+      v
+  Temporary PDF file creation
+      |
+      v
+  Text extraction with PyMuPDF
+      |
+      v
+  Text chunking with LangChain
+      |
+      v
+  Local embedding generation with FastEmbed
+      |
+      v
+  Vector storage in ChromaDB
+      |
+      v
+  User question
+      |
+      v
+  Similarity search for relevant chunks
+      |
+      v
+  Groq LLM receives the question and retrieved context
+      |
+      v
+  Context-aware answer displayed in Streamlit
+
+
+4. TECHNOLOGY STACK
+-------------------
+
+Frontend:
+- Streamlit
+
+Document processing:
+- PyMuPDF, imported in Python as fitz
+
+Text processing:
+- LangChain text splitters
+- tiktoken for token-aware chunk sizing
+
+Embeddings:
+- FastEmbed
+- sentence-transformers/all-MiniLM-L6-v2
+
+Vector database:
+- ChromaDB through langchain-chroma
+
+Language model:
+- Groq through langchain-groq
+- Configured model: llama-3.3-70b-versatile
+
+Backend support:
+- FastAPI entry point is included in backend/main.py
+- The current Streamlit interface calls the service modules directly.
+
+
+5. PROJECT STRUCTURE
+--------------------
+
+.
+|-- backend/
+|   |-- __init__.py
+|   |-- main.py
+|   |-- services/
+|       |-- __init__.py
+|       |-- chunker.py
+|       |-- generator.py
+|       |-- parser.py
+|       |-- vector_store.py
+|
+|-- data/
+|   |-- sample_document.pdf
+|   |-- chroma_db/
+|       |-- chroma.sqlite3
+|       |-- vector index files
+|
+|-- frontend/
+|   |-- app.py
+|
+|-- .env
+|-- .gitignore
+|-- README.md
+|-- PROJECT_DOCUMENTATION.txt
+|-- requirements.txt
+|-- test_extractor.py
+
+
+6. MODULE DOCUMENTATION
+-----------------------
+
+6.1 frontend/app.py
+
+This is the main application entry point.
+
+Responsibilities:
+- Configure the Streamlit page.
+- Render the sidebar and PDF uploader.
+- Save uploaded PDFs to temporary files.
+- Call the parser to extract document text.
+- Combine text from multiple uploaded files.
+- Call the chunker.
+- Build the vector database.
+- Render the question-and-answer chat interface.
+- Search the vector database for each question.
+- Call the answer generator.
+
+The application expects to be started from the project root so that the
+backend package can be imported correctly.
+
+
+6.2 backend/services/parser.py
+
+The parser opens PDFs with PyMuPDF and processes every page.
+
+Text processing behavior:
+- Reads text blocks from each page.
+- Keeps text blocks and sorts them approximately by page layout.
+- Removes line-break hyphenation such as "exam-\nple".
+- Adds page markers to the extracted text.
+
+Image processing behavior:
+- Finds embedded images in each page.
+- Ignores images smaller than the configured size threshold.
+- Saves larger extracted images under data/images when processing occurs.
+
+The frontend uses the extracted text for RAG. Image paths are returned by the
+parser for compatibility with the existing service interface.
+
+
+6.3 backend/services/chunker.py
+
+The chunker exposes chunk_document_text(). It uses LangChain's
+RecursiveCharacterTextSplitter configured through tiktoken.
+
+Current settings used by the Streamlit application:
+- chunk_size: 400
+- chunk_overlap: 50
+
+The default function settings are:
+- chunk_size: 800
+- chunk_overlap: 150
+
+The overlap helps preserve context between neighboring chunks.
+
+
+6.4 backend/services/vector_store.py
+
+This module manages embeddings and ChromaDB.
+
+Embedding model:
+- sentence-transformers/all-MiniLM-L6-v2
+- FastEmbed
+- Batch size: 8
+- Threads: 1
+
+ChromaDB settings:
+- Persistent directory: data/chroma_db
+- Collection name: document_rag
+
+Main functions:
+
+get_embedding_model()
+    Creates and caches the FastEmbed model in memory.
+
+create_vector_db(chunks)
+    Creates vector records from the provided text chunks and stores them in
+    the persistent ChromaDB collection.
+
+search_vector_db(query, k=2)
+    Performs similarity search and returns the most relevant document chunks.
+
+The frontend requests five results for chat questions.
+
+
+6.5 backend/services/generator.py
+
+This module creates the Groq chat model and generates answers.
+
+Environment variable:
+- GROQ_API_KEY
+
+LLM configuration:
+- Provider: Groq
+- Model: llama-3.3-70b-versatile
+- Temperature: 0.1
+
+Answering behavior:
+- Joins the retrieved document chunks into a context string.
+- Sends the context and user question to the model.
+- Instructs the model to answer only from the supplied document context.
+- Instructs the model to say when information is unavailable.
+- Discourages hallucination and outside knowledge.
+
+
+6.6 backend/main.py
+
+This file defines a minimal FastAPI application with a root health endpoint.
+The Streamlit application currently does not call this API. It remains part of
+the project as the existing backend entry point.
+
+
+7. INSTALLATION
+---------------
+
+Use Python 3.12 or another compatible Python 3 version.
+
+From the project root, create a virtual environment:
+
+  python -m venv .venv
+
+Activate it in Windows PowerShell:
+
+  .venv\Scripts\Activate.ps1
+
+Install all dependencies:
+
+  pip install -r requirements.txt
+
+The requirements file contains pinned direct dependencies for the application,
+including PyMuPDF, Streamlit, FastEmbed, LangChain packages, ChromaDB support,
+Groq support, python-dotenv, and tiktoken.
+
+
+8. ENVIRONMENT CONFIGURATION
+----------------------------
+
+Create a file named .env in the project root.
+
+Required variable:
+
+  GROQ_API_KEY=your_groq_api_key_here
+
+Replace the placeholder with a valid Groq API key.
+
+Security rules:
+- Do not commit the .env file.
+- Do not place the API key directly in Python source code.
+- Do not share the key in screenshots, logs, or support messages.
+- Rotate the key if it is accidentally exposed.
+
+
+9. RUNNING THE APPLICATION
+---------------------------
+
+From the project root, after activating the virtual environment:
+
+  streamlit run frontend/app.py
+
+If the Streamlit executable is not found or belongs to another Python
+installation, use the active interpreter explicitly:
+
+  python -m streamlit run frontend/app.py
+
+The application normally opens at:
+
+  http://localhost:8501
+
+
+10. USING THE APPLICATION
+-------------------------
+
+1. Open the Streamlit URL in a browser.
+2. Upload one or more PDF files from the sidebar.
+3. Click Process & Build Memory.
+4. Wait for parsing, chunking, embedding, and storage to finish.
+5. Enter a question in the chat input.
+6. Review the answer generated from the retrieved document context.
+
+For multiple files, the application combines their extracted text and adds a
+document filename marker before chunking.
+
+
+11. TESTING
+-----------
+
+The project includes test_extractor.py as a simple pipeline smoke test.
+
+Run it from the project root:
+
+  python test_extractor.py
+
+The smoke test performs these operations:
+- Reads data/sample_document.pdf.
+- Extracts its text.
+- Splits the text into chunks.
+- Creates or updates the ChromaDB collection.
+- Searches for relevant chunks.
+- Requests an answer from the configured LLM.
+
+The test requires a valid GROQ_API_KEY and network access to the configured
+embedding and language-model services.
+
+
+12. DATA AND PERSISTENCE
+------------------------
+
+ChromaDB data is stored in:
+
+  data/chroma_db
+
+This directory persists between application runs. Uploaded document chunks
+are added to the configured ChromaDB collection when memory is built.
+
+The application does not automatically clear the collection before adding new
+documents. If stale results appear, the existing ChromaDB data should be
+cleared intentionally and rebuilt from the desired documents.
+
+The parser may create:
+
+  data/images
+
+when it extracts sufficiently large embedded PDF images.
+
+
+13. IMPORTANT RUNTIME NOTES
+---------------------------
+
+Interpreter consistency:
+- The Python interpreter used to install packages must be the same interpreter
+  used to run Streamlit.
+- Activating .venv before both commands prevents fitz and other import errors.
+- Prefer python -m streamlit when diagnosing interpreter mismatches.
+
+First-use downloads:
+- FastEmbed may download its embedding model on first use.
+- tiktoken may download tokenizer data on first use.
+- These operations require internet access and valid HTTPS certificate support.
+
+API availability:
+- Answer generation requires a valid Groq API key.
+- PDF parsing and local vector creation are separate from the Groq answer call.
+
+
+14. TROUBLESHOOTING
+-------------------
+
+Problem: ModuleNotFoundError: No module named 'fitz'
+
+Solution:
+1. Activate the project environment:
+
+   .venv\Scripts\Activate.ps1
+
+2. Verify the import:
+
+   python -c "import fitz; print(fitz.__file__)"
+
+3. Start Streamlit through that interpreter:
+
+   python -m streamlit run frontend/app.py
+
+
+Problem: GROQ_API_KEY is not set
+
+Solution:
+- Confirm .env is in the project root.
+- Confirm the variable is named exactly GROQ_API_KEY.
+- Restart Streamlit after changing .env.
+
+
+Problem: pip cannot install packages
+
+Solution:
+- Confirm internet access.
+- Confirm the selected Python version is supported.
+- Upgrade pip inside the active environment if needed:
+
+  python -m pip install --upgrade pip
+
+
+Problem: tokenizer or embedding download fails
+
+Solution:
+- Confirm outbound HTTPS access.
+- Check the machine's certificate configuration.
+- Retry after network access is restored.
+
+
+Problem: answers contain information from an unexpected document
+
+Solution:
+- The vector database is persistent and can contain earlier chunks.
+- Rebuild the database from the intended documents after intentionally
+  clearing stale ChromaDB data.
+
+
+15. DEPENDENCY SUMMARY
+----------------------
+
+Direct dependencies are declared in requirements.txt:
+
+- fastapi
+- fastembed
+- langchain-chroma
+- langchain-community
+- langchain-groq
+- langchain-text-splitters
+- PyMuPDF
+- python-dotenv
+- streamlit
+- tiktoken
+
+Transitive dependencies are installed automatically by pip.
+
+
+16. DESIGN CONSTRAINTS
+----------------------
+
+The project intentionally keeps the existing architecture:
+- Streamlit remains the user interface.
+- PDF parsing remains local through PyMuPDF.
+- Chunking remains LangChain-based.
+- Embeddings remain FastEmbed-based.
+- ChromaDB remains the vector store.
+- Groq remains the language-model provider.
+- The application remains a context-retrieval question-answering system.
+
+
+17. LICENSE
+----------
+
+The repository does not currently declare a software license. Add an
+appropriate license before redistributing the project.
+
