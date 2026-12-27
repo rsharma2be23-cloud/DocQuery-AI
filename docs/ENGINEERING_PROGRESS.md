@@ -125,3 +125,7 @@ Verified push `0c38190f199d1884cd9c642a4a83c50c7fe12746`. GitHub returned zero p
 ### Phase 3 / freeze development partitions and audit NFCorpus regressions
 
 Verified Phase 2 tip 841cb5b. Three split/dataset tests passed. Full SciFact train and NFCorpus dev hashes match the Phase 1 ledger. Connected positive documents kept together. After normalized deduplication, SciFact has 439 fit, 186 validation and 182 held queries. All 323 distinct NFCorpus dev questions remain external. Largest prior nDCG@10 loss was .5143 on PLAIN-440 with unchanged reciprocal rank. Local experiment checkpoints live under .phase1/phase3.
+
+### Phase 3 / add offline evidence previews and verbatim claim checks
+
+While the expanded baseline indexes build, the Evidence mode now extracts source sentences, checks source identity and renders them as plain text. Seven UI and injection checks passed. The five-case synthetic probe answered both supported requests, abstained on three and rejected eight altered or unauthorized claims. The duplicate fixture fell from 33 to 7 content tokens. These are extractive checks, not semantic entailment or hosted generation measurements.

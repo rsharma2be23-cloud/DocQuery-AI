@@ -159,6 +159,13 @@ def _handle_query(prompt: str, mode: str) -> tuple[str, dict | None]:
             intent = Intent.NORMAL  # already handled above
 
     history_for_context = st.session_state.chat_history[:-1]  # exclude the just-appended user turn
+    if mode == "Evidence":
+        from backend.services.evidence import render, select
+
+        docs, info = hybrid_search_with_diagnostics(prompt)
+        allowed = _distinct_documents()
+        docs = [doc for doc in docs if doc.metadata.get("document_id") in allowed]
+        return render(select(prompt, docs)), info
 
     # 3. Summarization does not need retrieval — it works from the full
     #    stored document text directly.
@@ -220,7 +227,7 @@ if st.session_state.db_ready:
 
     mode = st.radio(
         "Mode",
-        ["Ask", "Summarize", "Compare", "Extract"],
+        ["Ask", "Evidence", "Summarize", "Compare", "Extract"],
         horizontal=True,
         index=0,
         help=(
@@ -232,7 +239,10 @@ if st.session_state.db_ready:
 
     for msg in st.session_state.chat_history:
         with st.chat_message(msg["role"]):
-            st.markdown(msg["content"])
+            if msg.get("verbatim"):
+                st.text(msg["content"])
+            else:
+                st.markdown(msg["content"])
 
     if prompt := st.chat_input("Ask questions about your document..."):
         st.session_state.chat_history.append({"role": "user", "content": prompt})
@@ -243,11 +253,14 @@ if st.session_state.db_ready:
             with st.spinner("Searching document context..."):
                 with generation(st.session_state.index_directory):
                     response, debug_info = _handle_query(prompt, mode)
-                st.markdown(response)
+                if mode == "Evidence":
+                    st.text(response)
+                else:
+                    st.markdown(response)
                 if DEBUG_MODE_ENABLED and debug_info:
                     with st.expander("🔍 Debug: Retrieval Diagnostics"):
                         st.json(debug_info)
 
-        st.session_state.chat_history.append({"role": "assistant", "content": response})
+        st.session_state.chat_history.append({"role": "assistant", "content": response, "verbatim": mode == "Evidence"})
 else:
     st.info("👈 Please upload one or more PDFs in the sidebar and click 'Process & Build Memory' to activate the assistant.")
