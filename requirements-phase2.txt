@@ -1,0 +1,7 @@
+-r requirements-dev.txt
+bm25s==0.3.17
+numba==0.68.1
+onnx==1.24.0
+onnxscript==0.7.2
+openvino==2026.5.1
+optuna==5.1.0

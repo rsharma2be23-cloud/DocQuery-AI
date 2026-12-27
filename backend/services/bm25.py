@@ -1,6 +1,8 @@
 """JSON-only BM25 persistence. Legacy pickle indexes must be rebuilt."""
 
 import json
+import os
+from . import sparse
 from pathlib import Path
 from contextvars import ContextVar
 from functools import lru_cache
@@ -26,9 +28,12 @@ def _tokenize(text):
     return text.lower().split()
 
 
-def build_bm25_index(chunks, metadatas):
+def build_bm25_index(chunks, metadatas, backend=None):
     if not chunks or len(chunks) != len(metadatas):
         raise ValueError("Inconsistent BM25 inputs")
+    backend = backend or os.getenv("RAG_LEXICAL", "bm25s")
+    if backend not in ("reference", "partial", "bm25s", "numba"):
+        raise ValueError(backend)
     corpus = [_tokenize(t) for t in chunks]
     manifest = dict(
         document_ids=sorted(
@@ -39,6 +44,17 @@ def build_bm25_index(chunks, metadatas):
     for path, data in zip(paths(), (corpus, chunks, metadatas, manifest)):
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(data, ensure_ascii=False), encoding="utf8")
+    folder = paths()[0].parent
+    assets = paths()[:3]
+    if backend in ("bm25s", "numba"):
+        sparse.build(corpus, folder)
+        assets += sparse.files(folder)
+    manifest.update(
+        version=2,
+        backend=backend,
+        checksums={p.name: sparse.checksum(p) for p in assets},
+    )
+    paths()[-1].write_text(json.dumps(manifest), encoding="utf8")
     _invalidate_cache()
 
 
@@ -47,7 +63,7 @@ def _cached_bm25(files, stamps):
     from rank_bm25 import BM25Okapi
 
     corpus, chunks, metadata, manifest = [
-        json.loads(p.read_text(encoding="utf8")) for p in files
+        json.loads(p.read_text(encoding="utf8")) for p in (*files[:3], files[-1])
     ]
     if not (
         len(corpus) == len(chunks) == len(metadata) == manifest["chunk_count"]
@@ -55,7 +71,20 @@ def _cached_bm25(files, stamps):
         and all(_tokenize(t) == tokens for t, tokens in zip(chunks, corpus))
     ):
         raise ValueError("Inconsistent BM25 records")
-    return BM25Okapi(corpus), metadata, chunks
+    kind = manifest.get("backend", "reference")
+    if manifest.get("version", 1) not in (1, 2):
+        raise ValueError("Unknown index version")
+    if manifest.get("version") == 2:
+        for f in (files[:-1] if kind in ("bm25s","numba") else files[:3]):
+            if sparse.checksum(f) != manifest["checksums"][f.name]:
+                raise ValueError("Checksum mismatch")
+    model = (
+        sparse.Sparse(files[0].parent, len(chunks), kind == "numba")
+        if kind in ("bm25s", "numba")
+        else BM25Okapi(corpus)
+    )
+    model.variant = kind
+    return model, metadata, chunks
 
 
 def _invalidate_cache():
@@ -64,6 +93,9 @@ def _invalidate_cache():
 
 def _load_index():
     files = tuple(paths())
+    folder = files[0].parent
+    if (folder / "data.npy").exists():
+        files = files[:-1] + tuple(sparse.files(folder)) + files[-1:]
     return _cached_bm25(files, tuple(p.stat().st_mtime_ns for p in files))
 
 
@@ -72,6 +104,11 @@ def search_bm25(query, top_k=10):
     try:
         model, meta, chunks = _load_index()
         scores = model.get_scores(_tokenize(query))
+        if model.variant != "reference":
+            return [
+                (meta[i], float(scores[i]), chunks[i])
+                for i in sparse.top(scores, top_k)
+            ]
         rows = zip(meta, scores, chunks)
         return sorted((row for row in rows if row[1] > 0), key=lambda row: -row[1])[
             :top_k

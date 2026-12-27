@@ -38,6 +38,8 @@ def scale(size, out):
                 raise ValueError("Scoring failed")
             hits += int(cached is bm25._load_index()[0])
         seconds = time.perf_counter() - start
+        del cached
+        bm25._invalidate_cache()
         save(
             out,
             dict(
@@ -54,6 +56,6 @@ def scale(size, out):
                 cache_hit_rate=hits / 20,
                 warm_ms=stats(timer.samples["warm"]),
                 qps=20 / seconds,
-                index_bytes=sum(p.stat().st_size for p in Path(path).rglob("*.json")),
+                index_bytes=sum(p.stat().st_size for p in Path(path).rglob("*") if p.is_file()),
             ),
         )

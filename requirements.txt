@@ -21,3 +21,4 @@ pydantic==2.13.4
 # falls back to text-only processing, but the package must be installed
 # for that code path to import cleanly.
 openai==3.3.1
+bm25s==0.3.17

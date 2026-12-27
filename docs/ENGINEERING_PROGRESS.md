@@ -71,3 +71,7 @@ See docs/PHASE_1_HANDOFF.md for the verification ledger and open work. GitHub Ac
 ## Phase 2.1 CPU profile
 
 9 tests passed. python -m evaluation.phase2.profile on 32 SciFact records reduced dense p95 from 13.58 to 8.72 ms over 24 lookups. Reused splitter p95 2.95 vs 3.07 ms. Explicit invalidation and generation paths protect index changes. Model factories serialize initialization. Existing original and corrected baselines remain unchanged.
+
+## Phase 2.2 lexical search
+
+14 tests passed after fixing the custom scorer nonoccurrence field and Windows mmap cleanup. Exact top-10 order matched reference on 24 SciFact train queries at all three sizes. 5,183-document p95 30.39 ms reference, 28.69 partial, 0.776 BM25S, 0.682 Numba. BM25S default avoids Numba cold start. Set RAG_LEXICAL=numba for warm throughput. Sparse arrays mmap at >=4096 records.
