@@ -2,12 +2,12 @@
 
 A Streamlit PDF assistant with local hybrid retrieval and cross-encoder reranking. Groq supplies text generation. Optional OpenAI vision sends extracted images to a hosted provider when enabled. Hosted calls may incur charges. Offline evaluation uses cached CPU models.
 
-See the [Phase 1 handoff](docs/PHASE_1_HANDOFF.md), [measured baseline](BASELINE_REPORT.md) and [engineering log](docs/ENGINEERING_PROGRESS.md). Earlier notes describe historical versions.
+See the [Phase 2 handoff](docs/PHASE_2_HANDOFF.md), [retrieval optimization report](docs/RETRIEVAL_OPTIMIZATION_REPORT.md), [measured Phase 1 baseline](BASELINE_REPORT.md) and [engineering log](docs/ENGINEERING_PROGRESS.md).
 
 ## Features
 
 - Upload one or more PDF documents; extract text and meaningful figures (PyMuPDF), with SHA-256 document IDs for identity and caching
-- **Hybrid retrieval**: dense vector search (FastEmbed + ChromaDB) combined with BM25 keyword search (`rank-bm25`, persisted under `data/sessions/<generation>/bm25_index/`) via Reciprocal Rank Fusion, then reranked by a cross-encoder (`cross-encoder/ms-marco-MiniLM-L-6-v2`)
+- **Hybrid retrieval**: dense vector search (FastEmbed + ChromaDB) and BM25S keyword search run in parallel, then use Reciprocal Rank Fusion and a local cross-encoder. The default uses MiniLM-L2 ONNX INT8 when the local export is available, with MiniLM-L6 PyTorch as a fallback.
 - **Query intelligence**: rule-based intent classification (normal / follow-up / comparison / summary / extract / inventory) and LLM-based follow-up query rewriting (retrieval-only — the user's original question always goes to the generator)
 - **Multi-document reasoning**: comparison questions group evidence by document and explicitly call out missing or conflicting evidence instead of blending sources
 - **Figure/chart understanding**: extracted figures are described by `gpt-4o-mini` (optional — the app runs text-only if unconfigured) and become retrievable alongside text chunks
@@ -60,7 +60,7 @@ Answer + Sources (document, page, figure id when applicable)
 | Capability | Implementation |
 | :--- | :--- |
 | Dense vector search | FastEmbed (`sentence-transformers/all-MiniLM-L6-v2`) + ChromaDB |
-| BM25 keyword search | `rank-bm25`, persisted under `data/sessions/<generation>/bm25_index/`, rebuilt once per ingestion (not per query) |
+| BM25 keyword search | BM25S by default, with a `rank-bm25` reference option. Stored under `data/sessions/<generation>/bm25_index/`. |
 | Reciprocal Rank Fusion | Hand-written rank-based fusion (`score = Σ 1/(k + rank)`), deduplicated by chunk id |
 | Cross-encoder reranking | `cross-encoder/ms-marco-MiniLM-L-6-v2` via `sentence-transformers`; falls back to RRF order on failure |
 | Query rewriting | Groq LLM rewrites follow-ups into standalone retrieval queries; falls back to the original query on failure |
