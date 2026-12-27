@@ -1,20 +1,21 @@
 # Document RAG Assistant
 
-A local-first Retrieval-Augmented Generation (RAG) application for asking questions about uploaded PDF documents. It combines dense vector search and BM25 keyword search (fused with Reciprocal Rank Fusion and cross-encoder reranking), query intent classification and rewriting, multi-document comparison, figure/chart understanding, hierarchical summarization, and schema-validated structured extraction — all answers are grounded strictly in retrieved evidence, with page and figure citations, and the app degrades gracefully rather than crashing whenever an optional dependency or external API is unavailable.
+A Streamlit PDF assistant with local hybrid retrieval and cross-encoder reranking. Groq supplies text generation. Optional OpenAI vision sends extracted images to a hosted provider when enabled. Hosted calls may incur charges. Offline evaluation uses cached CPU models.
+
+See the [Phase 1 handoff](docs/PHASE_1_HANDOFF.md), [measured baseline](BASELINE_REPORT.md) and [engineering log](docs/ENGINEERING_PROGRESS.md). Earlier notes describe historical versions.
 
 ## Features
 
 - Upload one or more PDF documents; extract text and meaningful figures (PyMuPDF), with SHA-256 document IDs for identity and caching
-- **Hybrid retrieval**: dense vector search (FastEmbed + ChromaDB) combined with BM25 keyword search (`rank-bm25`, persisted under `data/bm25_index/`) via Reciprocal Rank Fusion, then reranked by a cross-encoder (`cross-encoder/ms-marco-MiniLM-L-6-v2`)
+- **Hybrid retrieval**: dense vector search (FastEmbed + ChromaDB) combined with BM25 keyword search (`rank-bm25`, persisted under `data/sessions/<generation>/bm25_index/`) via Reciprocal Rank Fusion, then reranked by a cross-encoder (`cross-encoder/ms-marco-MiniLM-L-6-v2`)
 - **Query intelligence**: rule-based intent classification (normal / follow-up / comparison / summary / extract / inventory) and LLM-based follow-up query rewriting (retrieval-only — the user's original question always goes to the generator)
 - **Multi-document reasoning**: comparison questions group evidence by document and explicitly call out missing or conflicting evidence instead of blending sources
 - **Figure/chart understanding**: extracted figures are described by `gpt-4o-mini` (optional — the app runs text-only if unconfigured) and become retrievable alongside text chunks
 - **Hierarchical summarization**: chunk-level summaries aggregated into one structured final summary (Overview, Key Findings, Methodology, Results, Limitations, Beginner-Friendly Explanation), cached by document
 - **Structured extraction**: schema-validated JSON (experiments, datasets, models, metrics, key findings) via Pydantic, with a corrective retry and a safe controlled error if validation still fails
-- Grounded answers only — explicit "not enough information" responses instead of fabrication, with an inventory-query shortcut that never touches retrieval or the LLM
-- Prompt-injection defense: retrieved passages are treated as evidence, never as instructions
-- Every derived artifact (BM25 index, figure descriptions, summaries, extractions) is cached by the source PDF's SHA-256 hash, so unchanged documents are never reprocessed and changed documents never reuse stale data
-- Optional `DEBUG_MODE=1` developer diagnostics panel showing the full retrieval trace (never shown to normal users, never includes secrets)
+- QA prompts ask for evidence-based answers and instruct the model to ignore instructions in documents. Check source pages independently.
+- Every successful build activates a separate index generation. Identical PDFs within an upload are deduplicated. Summaries use document identity and extraction also keys on evidence and question. Existing pickle indexes require rebuilding.
+- Optional DEBUG_MODE=1 diagnostics can expose queries and exception text. Use only in a private development session.
 
 ## Architecture
 
@@ -32,7 +33,7 @@ Parser (PyMuPDF): per-page text + extracted figures, SHA-256 document_id
 Text chunks + figure-description chunks together
     │
     ├──▶ ChromaDB (dense vectors, FastEmbed)
-    └──▶ BM25 index (data/bm25_index/, persisted, rebuilt once per ingestion)
+    └──▶ BM25 index (data/sessions/<generation>/bm25_index/, persisted, rebuilt once per ingestion)
 
 User Query
     │
@@ -59,7 +60,7 @@ Answer + Sources (document, page, figure id when applicable)
 | Capability | Implementation |
 | :--- | :--- |
 | Dense vector search | FastEmbed (`sentence-transformers/all-MiniLM-L6-v2`) + ChromaDB |
-| BM25 keyword search | `rank-bm25`, persisted under `data/bm25_index/`, rebuilt once per ingestion (not per query) |
+| BM25 keyword search | `rank-bm25`, persisted under `data/sessions/<generation>/bm25_index/`, rebuilt once per ingestion (not per query) |
 | Reciprocal Rank Fusion | Hand-written rank-based fusion (`score = Σ 1/(k + rank)`), deduplicated by chunk id |
 | Cross-encoder reranking | `cross-encoder/ms-marco-MiniLM-L-6-v2` via `sentence-transformers`; falls back to RRF order on failure |
 | Query rewriting | Groq LLM rewrites follow-ups into standalone retrieval queries; falls back to the original query on failure |
@@ -70,7 +71,7 @@ Answer + Sources (document, page, figure id when applicable)
 | Caching | Keyed by SHA-256 document id: BM25 index, figure descriptions, summaries, extractions |
 | Prompt-injection defense | System prompts explicitly instruct the LLM to treat passages as evidence, not instructions |
 | Source citations | Document name + page number, or document + figure id + page for visual evidence |
-| Graceful fallbacks | BM25/dense/reranker/rewrite/vision/summary/extraction failures degrade gracefully — none crash the app |
+| Graceful fallbacks | Retrieval warnings, failed build rollback and partial summary notices |
 
 ## Tech Stack
 
@@ -171,10 +172,7 @@ Then open the local URL shown in the terminal (typically `http://localhost:8501`
 │       ├── summarizer.py               # hierarchical summarization
 │       └── structured_extraction.py    # schema-validated JSON extraction
 ├── data/
-│   ├── chroma_db/                      # dense vector index (gitignored)
-│   ├── bm25_index/                     # BM25 index (gitignored)
-│   ├── summaries/ vision/ extractions/ # SHA-256-keyed caches (gitignored)
-│   ├── images/                         # extracted figures
+│   ├── sessions/                      # per-build indexes, images and caches
 │   └── sample_document.pdf
 ├── frontend/
 │   └── app.py                          # Streamlit UI + query routing
@@ -187,13 +185,13 @@ See `context.md` for a full module-by-module reference and `IMPLEMENTATION_STATU
 
 ## Testing
 
-Run the automated test suite from the project root:
+Install the development dependencies from requirements-dev.in or use the Windows CPU freeze in requirements-dev.txt as described in the engineering log. Run the suite from the project root:
 
 ```powershell
 python -m pytest -q
 ```
 
-Run the original end-to-end pipeline smoke test:
+Use `python -m evaluation.runners.smoke` for the offline PDF smoke test after caching models and tokenizer. The legacy command below writes to the default vector store and can invoke hosted Groq inference:
 
 ```powershell
 python test_extractor.py

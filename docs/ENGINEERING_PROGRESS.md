@@ -63,3 +63,7 @@ Installed requirements-tracking.txt separately in .phase1/tracking. MLflow rejec
 ## M5 follow-up ? real PDF smoke
 
 python -m evaluation.runners.smoke passed with cached CPU models and no hosted credentials. Two in-memory PDFs, a duplicate upload, two isolated collections, real Chroma and BM25, actual cross-encoder, original filenames and page citations. This exercises service boundaries independently of browser events.
+
+## Handoff
+
+See docs/PHASE_1_HANDOFF.md for the verification ledger and open work. GitHub Actions listed no push runs for the first seven milestones. No workflow files were present. Local tests and measured summaries are the verification evidence.
