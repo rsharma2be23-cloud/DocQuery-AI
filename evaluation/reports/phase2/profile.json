@@ -1,0 +1,166 @@
+{
+  "fresh": {
+    "calls": 442588,
+    "top_cumulative_ms": [
+      [
+        "vector_store.py",
+        "search_vector_db",
+        198.47
+      ],
+      [
+        "vectorstores.py",
+        "similarity_search_with_score",
+        198.26
+      ],
+      [
+        "fastembed.py",
+        "embed_query",
+        186.7
+      ],
+      [
+        "vector_store.py",
+        "handle",
+        139.5
+      ],
+      [
+        "vectorstores.py",
+        "__init__",
+        139.41
+      ],
+      [
+        "main.py",
+        "__init__",
+        128.58
+      ],
+      [
+        "main.py",
+        "_settings_build_values",
+        114.96
+      ],
+      [
+        "base.py",
+        "__call__",
+        86.35
+      ],
+      [
+        "dotenv.py",
+        "__call__",
+        71.15
+      ],
+      [
+        "utils.py",
+        "_union_is_complex",
+        60.86
+      ],
+      [
+        "base.py",
+        "_extract_field_info",
+        59.64
+      ],
+      [
+        "utils.py",
+        "_annotation_is_complex",
+        56.17
+      ]
+    ]
+  },
+  "fresh_splitter": {
+    "mean": 0.62118,
+    "n": 32,
+    "p50": 0.2817,
+    "p95": 3.06665,
+    "p99": 3.36314,
+    "qps": 1609.8522960518371
+  },
+  "lookup": {
+    "calls": 2602,
+    "top_cumulative_ms": [
+      [
+        "vectorstores.py",
+        "similarity_search_with_score",
+        57.59
+      ],
+      [
+        "fastembed.py",
+        "embed_query",
+        46.4
+      ],
+      [
+        "~",
+        "<built-in method builtins.next>",
+        45.35
+      ],
+      [
+        "text_embedding.py",
+        "query_embed",
+        45.34
+      ],
+      [
+        "text_embedding_base.py",
+        "query_embed",
+        45.33
+      ],
+      [
+        "onnx_embedding.py",
+        "embed",
+        45.32
+      ],
+      [
+        "onnx_text_model.py",
+        "_embed_documents",
+        45.31
+      ],
+      [
+        "onnx_text_model.py",
+        "onnx_embed",
+        43.61
+      ],
+      [
+        "onnxruntime_inference_collection.py",
+        "run",
+        43.47
+      ],
+      [
+        "utils.py",
+        "wrapper",
+        10.36
+      ],
+      [
+        "vectorstores.py",
+        "__query_collection",
+        10.29
+      ],
+      [
+        "Collection.py",
+        "query",
+        10.23
+      ]
+    ]
+  },
+  "model_init_ms": 363.9933,
+  "new_handle": {
+    "mean": 11.71767,
+    "n": 24,
+    "p50": 11.42,
+    "p95": 13.58307,
+    "p99": 13.69014,
+    "qps": 85.34119230890951
+  },
+  "peak_bytes": 761458688,
+  "reuse": {
+    "mean": 6.95388,
+    "n": 24,
+    "p50": 6.7443,
+    "p95": 8.72128,
+    "p99": 8.97447,
+    "qps": 143.804627033712
+  },
+  "reuse_splitter": {
+    "mean": 0.59681,
+    "n": 32,
+    "p50": 0.25935,
+    "p95": 2.95175,
+    "p99": 3.19107,
+    "qps": 1675.5856695535613
+  }
+}

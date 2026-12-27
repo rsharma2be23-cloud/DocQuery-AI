@@ -67,3 +67,7 @@ python -m evaluation.runners.smoke passed with cached CPU models and no hosted c
 ## Handoff
 
 See docs/PHASE_1_HANDOFF.md for the verification ledger and open work. GitHub Actions listed no push runs for the first seven milestones. No workflow files were present. Local tests and measured summaries are the verification evidence.
+
+## Phase 2.1 CPU profile
+
+9 tests passed. python -m evaluation.phase2.profile on 32 SciFact records reduced dense p95 from 13.58 to 8.72 ms over 24 lookups. Reused splitter p95 2.95 vs 3.07 ms. Explicit invalidation and generation paths protect index changes. Model factories serialize initialization. Existing original and corrected baselines remain unchanged.

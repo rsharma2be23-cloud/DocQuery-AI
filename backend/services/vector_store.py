@@ -1,3 +1,6 @@
+from .resources import serialized
+from collections import OrderedDict
+from threading import RLock
 from langchain_chroma import Chroma
 
 from .scope import scoped
@@ -16,6 +19,7 @@ DB_DIR = _DB_DIR
 _global_embedding_model = None
 
 
+@serialized
 def get_embedding_model():
     """
     Uses FastEmbed with the lightest available model and keeps it cached in memory.
@@ -36,7 +40,11 @@ def get_embedding_model():
     return _global_embedding_model
 
 
-def create_vector_db(chunks: list[str], metadatas: list[dict] | None = None, collection_name: str = CHROMA_COLLECTION_NAME):
+def create_vector_db(
+    chunks: list[str],
+    metadatas: list[dict] | None = None,
+    collection_name: str = CHROMA_COLLECTION_NAME,
+):
     """
     Embeds the text chunks locally and stores them in ChromaDB.
     Optionally stores per‑chunk metadata.
@@ -49,9 +57,10 @@ def create_vector_db(chunks: list[str], metadatas: list[dict] | None = None, col
             metadatas=metadatas,
             embedding=embeddings,
             collection_name=collection_name,
-            persist_directory=scoped(DB_DIR)
+            persist_directory=scoped(DB_DIR),
         )
 
+        invalidate_handles()
         return vector_store
     except Exception as e:
         print(f"Error creating vector database: {str(e)}")
@@ -61,25 +70,49 @@ def create_vector_db(chunks: list[str], metadatas: list[dict] | None = None, col
 def reset_vector_db(collection_name: str = CHROMA_COLLECTION_NAME):
     """Clear the active collection before storing a new document set."""
     vector_store = Chroma(
-        collection_name=collection_name,
-        persist_directory=scoped(DB_DIR)
+        collection_name=collection_name, persist_directory=scoped(DB_DIR)
     )
     vector_store.reset_collection()
+    invalidate_handles()
 
 
-def search_vector_db(query: str, collection_name: str = CHROMA_COLLECTION_NAME, k: int = 2, document_id=None):
+def search_vector_db(
+    query: str,
+    collection_name: str = CHROMA_COLLECTION_NAME,
+    k: int = 2,
+    document_id=None,
+):
     """
     Searches the database for the most semantically relevant chunks.
     """
     embeddings = get_embedding_model()
-    vector_store = Chroma(
-        collection_name=collection_name,
-        embedding_function=embeddings,
-        persist_directory=scoped(DB_DIR)
-    )
-
+    vector_store = handle(scoped(DB_DIR), collection_name, embeddings)
     filters = {"document_id": document_id} if document_id else None
     pairs = vector_store.similarity_search_with_score(query, k=k, filter=filters)
     for doc, distance in pairs:
         doc.metadata["dense_distance"] = float(distance)
     return [doc for doc, _ in pairs]
+
+
+_handles = OrderedDict()
+_lock = RLock()
+
+
+def invalidate_handles():
+    with _lock:
+        _handles.clear()
+
+
+def handle(path, collection, model):
+    key = (path, collection, id(model))
+    with _lock:
+        if key not in _handles:
+            _handles[key] = Chroma(
+                collection_name=collection,
+                embedding_function=model,
+                persist_directory=path,
+            )
+            if len(_handles) > 4:
+                _handles.popitem(last=False)
+        _handles.move_to_end(key)
+        return _handles[key]

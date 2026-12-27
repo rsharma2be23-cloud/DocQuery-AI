@@ -13,6 +13,7 @@ still allowing a silent, graceful fallback in production per the retrieval
 pipeline's contract.
 """
 
+from .resources import serialized, THREADS
 from typing import List, Tuple
 
 from .config import RERANKER_MODEL_NAME, debug_log
@@ -20,15 +21,22 @@ from .config import RERANKER_MODEL_NAME, debug_log
 _cached_model = None
 
 
+@serialized
 def _get_model():
     global _cached_model
     if _cached_model is not None:
         return _cached_model
 
+    import torch
+
+    torch.set_num_threads(THREADS)
     from sentence_transformers import CrossEncoder
 
-    debug_log("RERANKER", f"Loading cross-encoder model '{RERANKER_MODEL_NAME}' (first use only)...")
-    _cached_model = CrossEncoder(RERANKER_MODEL_NAME)
+    debug_log(
+        "RERANKER",
+        f"Loading cross-encoder model '{RERANKER_MODEL_NAME}' (first use only)...",
+    )
+    _cached_model = CrossEncoder(RERANKER_MODEL_NAME, device="cpu")
     return _cached_model
 
 
@@ -55,5 +63,8 @@ def rerank_candidates(
     ]
     rescored.sort(key=lambda x: x[1], reverse=True)
     result = rescored[:top_k]
-    debug_log("RERANKER", f"Reranked {len(candidates)} candidates -> returning top {len(result)}.")
+    debug_log(
+        "RERANKER",
+        f"Reranked {len(candidates)} candidates -> returning top {len(result)}.",
+    )
     return result
