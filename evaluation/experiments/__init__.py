@@ -9,5 +9,5 @@ def track(metrics, fingerprint):
     with mlflow.start_run():
         mlflow.set_tag("input_sha256", fingerprint)
         mlflow.log_metrics(
-            {k: v for k, v in metrics.items() if isinstance(v, (float, int))}
+            {k.replace("@", "_at_"): v for k, v in metrics.items() if isinstance(v, (float, int))}
         )
