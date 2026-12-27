@@ -13,7 +13,16 @@ def main():
     cmd.add_argument("input")
     cmd.add_argument("--track", action="store_true")
     cmd.add_argument("--out")
+    prep = cmds.add_parser("prepare")
+    prep.add_argument("input")
+    prep.add_argument("folder")
+    prep.add_argument("--version", required=True)
     args = parser.parse_args()
+    if args.cmd == "prepare":
+        from evaluation.datasets import prepare
+
+        report = prepare(read_rows(args.input), args.folder, args.version)
+        print(report["sha256"], report["counts"])
     if args.cmd == "score":
         rows = read_rows(args.input)
         result = score(rows)

@@ -22,10 +22,11 @@ $env:OMP_NUM_THREADS="2"
 $env:OPENBLAS_NUM_THREADS="1"
 $env:MKL_NUM_THREADS="2"
 $env:TOKENIZERS_PARALLELISM="false"
-$env:PYTEST_ADDOPTS="--basetemp=.phase1/pytest-$([guid]::NewGuid())"
+$env:PYTEST_ADDOPTS="--basetemp=../pytest-$([guid]::NewGuid())"
 Push-Location .phase1/original
 & $p -m pytest -q tests
 Pop-Location
+Remove-Item Env:PYTEST_ADDOPTS
 & $p evaluation/baseline.py .phase1/original
 ```
 
@@ -44,3 +45,9 @@ Original tests on the isolated probe environment (reranker mocked, sentence-tran
 ## M3 ? metrics and CPU freeze
 
 Three metric tests passed including AP, nDCG, RR, precision and recall parity against ir_measures. CLI arithmetic fixture gave MAP@10 0.58333. Subjective scores require annotations. No judge or provider used. Full 150-package Windows CPU freeze in requirements-dev.txt passed uv pip check. Install that file instead of the .in input for exact reproduction. Local MLflow optional.
+
+## M4 ? adapters and release checks
+
+Five dataset/metric tests passed. Pinned full original suite rerun passed 78 in 11.71 s with a new sibling temp directory. BEIR archive input under ignored .phase1 from https://public.ukp.informatik.tu-darmstadt.de/thakur/BEIR/datasets/{name}.zip. SciFact train 809 positive-label queries / 5,183 docs (SHA256 536e14446a0ba56ed1398ab1055f39fe852686ecad24a6306c80c490fa8e0165). NFCorpus dev 324 / 3,633 (efe5be03f8c5b86a5870102d0599d227c8c6e2484328e68c6522560385671b0b). No test qrels opened. Keep original corpora local and follow upstream terms. These are separate external IR tasks, not project gold questions.
+
+Run python -m evaluation prepare evaluation/configs/fixture.jsonl .phase1/fixture --version 1. Nine synthetic validation examples with local evidence in fixture_docs.json, zero human-reviewed. Target distribution totals 1,000. Project release builder checks connected document splits, token-set Jaccard >=0.9, provenance and evidence references. Release files are exclusive-create with integrity checks, not tamper-proof storage. Checkpoints reuse existing validated row files. New reviews require a new folder/version. See evaluation/reports/REVIEW.md. QASPER, SQuAD v2, HotpotQA and FinQA adapters checked on miniature input only. Local PDFs require user-supplied page quotes. No rights to redistribute external data assumed.
