@@ -62,6 +62,7 @@ def build_dense(evidence, metadata, index_texts):
 
     from . import vector_store
     from .config import CHROMA_COLLECTION_NAME
+    from .hnsw import configuration
     from .scope import scoped
 
     if not (len(evidence) == len(metadata) == len(index_texts)):
@@ -70,7 +71,9 @@ def build_dense(evidence, metadata, index_texts):
     path = scoped(vector_store.DB_DIR)
     name = vector_store.version(CHROMA_COLLECTION_NAME, model)
     with chromadb.PersistentClient(path=path) as client:
-        collection = client.get_or_create_collection(name, embedding_function=None)
+        collection = client.get_or_create_collection(
+            name, embedding_function=None, configuration=configuration()
+        )
         size = min(256, client.get_max_batch_size())
         for start in range(0, len(evidence), size):
             stop = start + size

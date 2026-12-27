@@ -3,6 +3,7 @@ from collections import OrderedDict
 from threading import RLock
 from langchain_chroma import Chroma
 
+from .hnsw import configuration
 from .scope import scoped
 from .config import (
     DB_DIR as _DB_DIR,
@@ -57,6 +58,7 @@ def create_vector_db(
             embedding=embeddings,
             collection_name=version(collection_name, embeddings),
             persist_directory=scoped(DB_DIR),
+            collection_configuration=configuration(),
         )
 
         invalidate_handles()

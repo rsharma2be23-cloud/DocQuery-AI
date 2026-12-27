@@ -97,3 +97,9 @@ Verified push `a7de1bdda5645519bb355da7d59cedb77b103e1b`. GitHub returned zero p
 ## Phase 2.7 deterministic context
 
 Six paired configurations completed with zero failures on eight SciFact train queries. Contextual BM25 alone improved fused nDCG@10 from .9042 to .9167 at equal Recall@5 .875. Reranking reached nDCG@10 .9813 and Recall@5 1.0 with and without contextual indexes. Measured p95 rose from 493.45 to 653.35 ms with context and reranking, so the application retains plain search text as its default. Forty-three of 128 abstracts received a dense prefix. The 85 abstracts already over budget under the controlled one-abstract workload received no dense prefix. Every returned citation retained its original abstract. Sixteen focused tests passed.
+
+Verified push `ea4b402c683572d8318628e7daa19783ad5a6819`. GitHub returned zero push runs and zero commit status entries.
+
+## Phase 2.8 vector index
+
+The Chroma 1.5.9 collection configuration API round-tripped HNSW settings. Two focused tests passed. Staged probes covered 1,000 SciFact abstracts, 30 queries, three distances, six search breadth values, three construction breadths, three neighbor degrees and depths 5, 10 and 30 where specified. At depth 10 defaults achieved 1.000 exact ANN overlap, .850 evidence Recall@5, .8049 nDCG@10 and .798 ms native search p95. Lowering ef_search to 16 or 32 reduced exact overlap to .9567 or .9833, respectively. Ef_search 64 retained 1.000 overlap at .800 ms. The best lower-construction trial measured .772 ms with the same ranking metrics and slower insertion, so retained Chroma defaults. Pure ANN latency excludes query encoding. All 15 configurations and per-query outcomes are preserved.
