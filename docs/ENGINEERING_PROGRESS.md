@@ -79,3 +79,7 @@ See docs/PHASE_1_HANDOFF.md for the verification ledger and open work. GitHub Ac
 ## Phase 2.3 branch dispatch
 
 10 tests passed. Identical results for 48 paired queries per mode. p95 10.57 ms sequential, 10.14 ms threaded, 10.89 ms asyncio bridge. Selected thread by a small margin. Deadlines cancel queued work and discard late results. In-flight native calls finish on the bounded workers.
+
+## Phase 2.4 CPU inference
+
+5 tests passed. Exported local safetensors at opset 18 with dynamic axes and verified integer MatMuls. Fixed missing config revision and ragged candidate comparisons. On the eight-query development probe L2 INT8 p95 461 ms vs Torch L6 2530 ms with Recall@5 1 for both. Top-five overlap only 77.5%. Auto uses local L2 export if available, otherwise Torch. All backend and batch trials retained.

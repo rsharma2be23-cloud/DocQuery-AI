@@ -13,6 +13,7 @@ still allowing a silent, graceful fallback in production per the retrieval
 pipeline's contract.
 """
 
+import os
 from .resources import serialized, THREADS
 from typing import List, Tuple
 
@@ -27,6 +28,17 @@ def _get_model():
     if _cached_model is not None:
         return _cached_model
 
+    engine = os.getenv("RAG_RANKER", "auto")
+    if engine != "torch":
+        from .inference import PairScorer
+
+        try:
+            _cached_model = PairScorer("L2-int8" if engine == "auto" else engine)
+            return _cached_model
+        except Exception as exc:
+            if engine != "auto":
+                raise
+            debug_log("RERANKER", f"Falling back to torch ({type(exc).__name__})")
     import torch
 
     torch.set_num_threads(THREADS)

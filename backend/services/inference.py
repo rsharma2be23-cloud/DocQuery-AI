@@ -1,0 +1,90 @@
+"""CPU pair scorers, using trusted local artifacts only."""
+
+import os
+import json
+from pathlib import Path
+from threading import Lock
+import numpy as np
+from .resources import THREADS, bounded
+from .config import PROJECT_ROOT
+from .sparse import checksum
+
+ROOT = Path(os.getenv("RAG_ARTIFACTS", Path(PROJECT_ROOT) / ".phase1" / "phase2"))
+
+
+class PairScorer:
+    def __init__(self, backend):
+        from tokenizers import Tokenizer
+
+        depth, engine = backend.split("-")
+        if depth not in {"L6", "L4", "L2"} or engine not in {
+            "fp32",
+            "int8",
+            "openvino",
+        }:
+            raise ValueError(backend)
+        folder = ROOT / depth
+        config = json.loads((folder / "export.json").read_text())
+        path = folder / ("int8.onnx" if engine == "int8" else "fp32.onnx")
+        for p in (path, folder / "tokenizer.json"):
+            if checksum(p) != config["files"][p.name]:
+                raise ValueError("Model checksum mismatch")
+        self.size = path.stat().st_size
+        self.tokenizer = Tokenizer.from_file(str(folder / "tokenizer.json"))
+        self.tokenizer.no_padding()
+        self.limit = min(config["max_length"], bounded("RAG_PAIR_LIMIT", 512, 512))
+        if self.limit < 4:
+            raise ValueError("Pair limit must cover special tokens")
+        self.tokenizer.enable_truncation(max_length=self.limit)
+        self.batch = bounded("RAG_PAIR_BATCH", 4, 32)
+        self.lock = Lock()
+        if engine == "openvino":
+            import openvino as ov
+
+            core = ov.Core()
+            self.session = core.compile_model(
+                str(path),
+                "CPU",
+                {
+                    "INFERENCE_NUM_THREADS": THREADS,
+                    "NUM_STREAMS": 1,
+                    "INFERENCE_PRECISION_HINT": "f32",
+                },
+            )
+            self.run = lambda inputs: self.session(inputs)[0]
+        else:
+            import onnxruntime as ort
+
+            so = ort.SessionOptions()
+            so.intra_op_num_threads = THREADS
+            so.inter_op_num_threads = 1
+            so.add_session_config_entry("session.intra_op.allow_spinning", "0")
+            self.session = ort.InferenceSession(
+                str(path), so, providers=["CPUExecutionProvider"]
+            )
+            self.run = lambda inputs: self.session.run(None, inputs)[0]
+
+    def predict(self, pairs):
+        encoded = self.tokenizer.encode_batch(pairs)
+        order = sorted(range(len(pairs)), key=lambda i: len(encoded[i].ids))
+        scores = np.empty(len(pairs))
+        for pos in range(0, len(order), self.batch):
+            indices = order[pos : pos + self.batch]
+            width = max(len(encoded[i].ids) for i in indices)
+            if width > self.limit:
+                raise ValueError("Pair too long")
+            inputs = {
+                k: np.zeros((len(indices), width), dtype=np.int64)
+                for k in ("input_ids", "attention_mask", "token_type_ids")
+            }
+            for j, i in enumerate(indices):
+                e = encoded[i]
+                n = len(e.ids)
+                inputs["input_ids"][j, :n] = e.ids
+                inputs["token_type_ids"][j, :n] = e.type_ids
+                inputs["attention_mask"][j, :n] = 1
+            with self.lock:
+                scores[indices] = self.run(inputs).reshape(-1)
+        if not np.isfinite(scores).all():
+            raise ValueError("Non-finite score")
+        return scores
