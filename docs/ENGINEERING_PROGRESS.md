@@ -55,3 +55,7 @@ Run python -m evaluation prepare evaluation/configs/fixture.jsonl .phase1/fixtur
 ## M3 follow-up ? verified tracking
 
 Installed requirements-tracking.txt separately in .phase1/tracking. MLflow rejected @ characters. Mapped them to _at_ only during logging. SQLite readback of map_at_10 was 0.5833333333333333. Run with MLFLOW_ENABLE_TELEMETRY=false and --track.
+
+## M5 ? CPU benchmark
+
+91 tests passed in 12.12 s in the full isolated environment. Ruff E9/F63/F7/F82 passed. BASELINE_REPORT.md and evaluation/reports/baseline.{json,csv} record timings and limitations. Eight SciFact train queries over 128 abstracts with 16 measured requests per variant. B0/B1/B2 mean 11.56/2470.62/2439.08 ms, nDCG@5 .9375/.8924/.8924. Synthetic lexical scaling through 100k completed. B2 reranking used about 99.4% of warm retrieval. No paid generation. Remaining work includes reviewed gold data, wider evaluation, dense scaling and live generation evaluation.

@@ -1,0 +1,671 @@
+{
+  "scifact": {
+    "B0": {
+      "build_ms": {
+        "embedding": 9327.595,
+        "model_init": 1400.1976,
+        "vector_build_inclusive": 9525.3954,
+        "vector_index_residual": 197.80040000000008
+      },
+      "cache_hit_rate": null,
+      "cache_hits": null,
+      "chunks_per_second": 13.437762384121084,
+      "cold_ms": {
+        "citations": 0.0094,
+        "context": 0.0166,
+        "dense_inclusive": 14.9978,
+        "end_to_end_no_generation": 15.0509,
+        "query_embedding": 5.455,
+        "retrieval": 15.0089
+      },
+      "completed": 16,
+      "cpu_percent": 8.4,
+      "error_rate": 0.0,
+      "errors": 0,
+      "generation_ms": null,
+      "index_bytes": 2699428,
+      "manifest": {
+        "archive_sha256": "536e14446a0ba56ed1398ab1055f39fe852686ecad24a6306c80c490fa8e0165",
+        "commit": "93fb2f1d8ccb1c51b125a158ea3738015fbb94d9",
+        "dataset": "scifact",
+        "documents": 128,
+        "embedding": "sentence-transformers/all-MiniLM-L6-v2",
+        "logical_cpu": 16,
+        "profile": "light",
+        "python": "3.12.4",
+        "queries": 8,
+        "repeats": 2,
+        "reranker": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+        "seed": 412,
+        "system": "Windows",
+        "threads": "2",
+        "variant": "B0",
+        "versions": {
+          "chromadb": "1.5.9",
+          "fastembed": "0.8.0",
+          "psutil": "7.2.2",
+          "rank-bm25": "0.2.2",
+          "sentence-transformers": "6.0.0",
+          "torch": "2.16.0+cpu"
+        },
+        "workload": "c3f99d9a7b97fb05b4b44b4ba23c9f98bf01631d903b58e94c34b5bff9544f28"
+      },
+      "peak_working_set_bytes": 399446016,
+      "qps": 86.17407054503414,
+      "quality": {
+        "ann_recall": 1.0,
+        "candidate_recall": 1.0,
+        "hit@1": 0.875,
+        "hit@5": 1,
+        "ndcg@5": 0.9375,
+        "precision@5": 0.25,
+        "recall@1": 0.75,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "uplift_ndcg@5": 0.0
+      },
+      "timeouts": null,
+      "tokens": null,
+      "warm_ms": {
+        "citations": {
+          "mean": 0.00761875,
+          "mean_ci95": [
+            0.0073124999999999996,
+            0.0079625
+          ],
+          "n": 16,
+          "p50": 0.0074,
+          "p90": 0.0087,
+          "p95": 0.008725,
+          "p99": 0.008785000000000001
+        },
+        "context": {
+          "mean": 0.01483125,
+          "mean_ci95": [
+            0.01370625,
+            0.01610625
+          ],
+          "n": 16,
+          "p50": 0.0148,
+          "p90": 0.0174,
+          "p95": 0.01935,
+          "p99": 0.02067
+        },
+        "dense_excluding_embedding": {
+          "mean": 5.7832875,
+          "mean_ci95": [
+            5.6826625,
+            5.9116687500000005
+          ],
+          "n": 16,
+          "p50": 5.76975,
+          "p90": 5.96925,
+          "p95": 6.121174999999999,
+          "p99": 6.414875
+        },
+        "dense_inclusive": {
+          "mean": 11.5508375,
+          "mean_ci95": [
+            11.20626875,
+            11.9481375
+          ],
+          "n": 16,
+          "p50": 11.51395,
+          "p90": 12.5373,
+          "p95": 12.95205,
+          "p99": 13.27689
+        },
+        "end_to_end_no_generation": {
+          "mean": 11.59679375,
+          "mean_ci95": [
+            11.25125,
+            11.99288125
+          ],
+          "n": 16,
+          "p50": 11.56315,
+          "p90": 12.58065,
+          "p95": 12.99545,
+          "p99": 13.32149
+        },
+        "query_embedding": {
+          "mean": 5.76755,
+          "mean_ci95": [
+            5.44839375,
+            6.15195
+          ],
+          "n": 16,
+          "p50": 5.54715,
+          "p90": 6.8637,
+          "p95": 7.3237,
+          "p99": 7.49194
+        },
+        "retrieval": {
+          "mean": 11.5598875,
+          "mean_ci95": [
+            11.215125,
+            11.956624999999999
+          ],
+          "n": 16,
+          "p50": 11.52365,
+          "p90": 12.5452,
+          "p95": 12.9604,
+          "p99": 13.285359999999999
+        }
+      }
+    },
+    "B1": {
+      "build_ms": {
+        "bm25_build": 6.5012,
+        "embedding": 9554.278,
+        "model_init": 479.8436,
+        "vector_build_inclusive": 9780.062,
+        "vector_index_residual": 225.78399999999965
+      },
+      "cache_hit_rate": 1.0,
+      "cache_hits": 16,
+      "chunks_per_second": 13.087851590306892,
+      "cold_ms": {
+        "citations": 0.0118,
+        "context": 0.0338,
+        "dense_inclusive": 15.8954,
+        "end_to_end_no_generation": 10144.9241,
+        "fusion": 0.0402,
+        "lexical_load": 37.1542,
+        "query_embedding": 5.6293,
+        "rerank": 10091.0682,
+        "retrieval": 10144.8577,
+        "sparse": 37.5991
+      },
+      "completed": 16,
+      "cpu_percent": 178.6,
+      "error_rate": 0.0,
+      "errors": 0,
+      "generation_ms": null,
+      "index_bytes": 3181743,
+      "manifest": {
+        "archive_sha256": "536e14446a0ba56ed1398ab1055f39fe852686ecad24a6306c80c490fa8e0165",
+        "commit": "93fb2f1d8ccb1c51b125a158ea3738015fbb94d9",
+        "dataset": "scifact",
+        "documents": 128,
+        "embedding": "sentence-transformers/all-MiniLM-L6-v2",
+        "logical_cpu": 16,
+        "profile": "light",
+        "python": "3.12.4",
+        "queries": 8,
+        "repeats": 2,
+        "reranker": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+        "seed": 412,
+        "system": "Windows",
+        "threads": "2",
+        "variant": "B1",
+        "versions": {
+          "chromadb": "1.5.9",
+          "fastembed": "0.8.0",
+          "psutil": "7.2.2",
+          "rank-bm25": "0.2.2",
+          "sentence-transformers": "6.0.0",
+          "torch": "2.16.0+cpu"
+        },
+        "workload": "c3f99d9a7b97fb05b4b44b4ba23c9f98bf01631d903b58e94c34b5bff9544f28"
+      },
+      "peak_working_set_bytes": 1084137472,
+      "qps": 0.4047475757340366,
+      "quality": {
+        "ann_recall": 1.0,
+        "candidate_recall": 1.0,
+        "hit@1": 0.75,
+        "hit@5": 1,
+        "ndcg@5": 0.8923843528101205,
+        "precision@5": 0.25,
+        "recall@1": 0.625,
+        "recall@3": 0.9375,
+        "recall@5": 1.0,
+        "uplift_ndcg@5": 0.017384352810120546
+      },
+      "timeouts": null,
+      "tokens": null,
+      "warm_ms": {
+        "citations": {
+          "mean": 0.008418750000000001,
+          "mean_ci95": [
+            0.00743125,
+            0.01023125
+          ],
+          "n": 16,
+          "p50": 0.0076,
+          "p90": 0.0091,
+          "p95": 0.012525000000000001,
+          "p99": 0.018104999999999996
+        },
+        "context": {
+          "mean": 0.01640625,
+          "mean_ci95": [
+            0.01556875,
+            0.017275
+          ],
+          "n": 16,
+          "p50": 0.0162,
+          "p90": 0.018250000000000002,
+          "p95": 0.018875,
+          "p99": 0.020014999999999998
+        },
+        "dense_excluding_embedding": {
+          "mean": 6.5574375,
+          "mean_ci95": [
+            6.4277999999999995,
+            6.7253750000000005
+          ],
+          "n": 16,
+          "p50": 6.4072,
+          "p90": 7.099550000000001,
+          "p95": 7.20595,
+          "p99": 7.25359
+        },
+        "dense_inclusive": {
+          "mean": 12.54350625,
+          "mean_ci95": [
+            12.1930875,
+            12.92145
+          ],
+          "n": 16,
+          "p50": 12.34395,
+          "p90": 13.616499999999998,
+          "p95": 14.024474999999999,
+          "p99": 14.033055
+        },
+        "end_to_end_no_generation": {
+          "mean": 2470.65854375,
+          "mean_ci95": [
+            2377.8672875,
+            2556.4254625000003
+          ],
+          "n": 16,
+          "p50": 2512.26345,
+          "p90": 2575.6538499999997,
+          "p95": 2650.86165,
+          "p99": 2802.00441
+        },
+        "fusion": {
+          "mean": 0.032825,
+          "mean_ci95": [
+            0.030975,
+            0.03451875
+          ],
+          "n": 16,
+          "p50": 0.033600000000000005,
+          "p90": 0.0372,
+          "p95": 0.03825,
+          "p99": 0.03861
+        },
+        "lexical_load": {
+          "mean": 0.153975,
+          "mean_ci95": [
+            0.1460875,
+            0.16315
+          ],
+          "n": 16,
+          "p50": 0.15015,
+          "p90": 0.18375,
+          "p95": 0.187425,
+          "p99": 0.19084500000000001
+        },
+        "query_embedding": {
+          "mean": 5.98606875,
+          "mean_ci95": [
+            5.66163125,
+            6.3521875
+          ],
+          "n": 16,
+          "p50": 5.7284500000000005,
+          "p90": 7.1370000000000005,
+          "p95": 7.616225,
+          "p99": 7.627325
+        },
+        "rerank": {
+          "mean": 2457.164825,
+          "mean_ci95": [
+            2364.64385,
+            2542.96008125
+          ],
+          "n": 16,
+          "p50": 2498.9553,
+          "p90": 2561.4942499999997,
+          "p95": 2636.24925,
+          "p99": 2788.7636099999995
+        },
+        "retrieval": {
+          "mean": 2470.61765,
+          "mean_ci95": [
+            2377.8281375,
+            2556.385975
+          ],
+          "n": 16,
+          "p50": 2512.2243,
+          "p90": 2575.61285,
+          "p95": 2650.821,
+          "p99": 2801.9646000000002
+        },
+        "sparse": {
+          "mean": 0.665425,
+          "mean_ci95": [
+            0.604125,
+            0.7366125
+          ],
+          "n": 16,
+          "p50": 0.63305,
+          "p90": 0.8903000000000001,
+          "p95": 0.914,
+          "p99": 0.95792
+        }
+      }
+    },
+    "B2": {
+      "build_ms": {
+        "bm25_build": 7.1047,
+        "embedding": 9671.3509,
+        "model_init": 564.1051,
+        "vector_build_inclusive": 9893.6786,
+        "vector_index_residual": 222.32769999999982
+      },
+      "cache_hit_rate": 1.0,
+      "cache_hits": 16,
+      "chunks_per_second": 12.93755388415387,
+      "cold_ms": {
+        "citations": 0.0102,
+        "context": 0.0234,
+        "dense_inclusive": 15.9696,
+        "end_to_end_no_generation": 10013.4319,
+        "fusion": 0.0453,
+        "lexical_load": 39.4101,
+        "query_embedding": 5.5793,
+        "rerank": 9957.2913,
+        "retrieval": 10013.3771,
+        "sparse": 39.8072
+      },
+      "completed": 16,
+      "cpu_percent": 185.7,
+      "error_rate": 0.0,
+      "errors": 0,
+      "generation_ms": null,
+      "index_bytes": 3210731,
+      "manifest": {
+        "archive_sha256": "536e14446a0ba56ed1398ab1055f39fe852686ecad24a6306c80c490fa8e0165",
+        "commit": "cd6f27a750feda8ba220d787890276b15e4cfe3a",
+        "dataset": "scifact",
+        "documents": 128,
+        "embedding": "sentence-transformers/all-MiniLM-L6-v2",
+        "logical_cpu": 16,
+        "profile": "light",
+        "python": "3.12.4",
+        "queries": 8,
+        "repeats": 2,
+        "reranker": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+        "seed": 412,
+        "system": "Windows",
+        "threads": "2",
+        "variant": "B2",
+        "versions": {
+          "chromadb": "1.5.9",
+          "fastembed": "0.8.0",
+          "psutil": "7.2.2",
+          "rank-bm25": "0.2.2",
+          "sentence-transformers": "6.0.0",
+          "torch": "2.16.0+cpu"
+        },
+        "workload": "c3f99d9a7b97fb05b4b44b4ba23c9f98bf01631d903b58e94c34b5bff9544f28"
+      },
+      "peak_working_set_bytes": 1083396096,
+      "qps": 0.40998149243609616,
+      "quality": {
+        "ann_recall": 1.0,
+        "candidate_recall": 1.0,
+        "hit@1": 0.75,
+        "hit@5": 1,
+        "ndcg@5": 0.8923843528101205,
+        "precision@5": 0.25,
+        "recall@1": 0.625,
+        "recall@3": 0.9375,
+        "recall@5": 1.0,
+        "uplift_ndcg@5": 0.017384352810120546
+      },
+      "timeouts": null,
+      "tokens": null,
+      "warm_ms": {
+        "citations": {
+          "mean": 0.007425,
+          "mean_ci95": [
+            0.007225,
+            0.0077
+          ],
+          "n": 16,
+          "p50": 0.0074,
+          "p90": 0.007549999999999999,
+          "p95": 0.007975,
+          "p99": 0.008875
+        },
+        "context": {
+          "mean": 0.0167375,
+          "mean_ci95": [
+            0.01574375,
+            0.0176625
+          ],
+          "n": 16,
+          "p50": 0.0167,
+          "p90": 0.019549999999999998,
+          "p95": 0.020225,
+          "p99": 0.020284999999999997
+        },
+        "dense_excluding_embedding": {
+          "mean": 6.7626625,
+          "mean_ci95": [
+            6.539325,
+            7.12915
+          ],
+          "n": 16,
+          "p50": 6.626149999999999,
+          "p90": 7.169300000000001,
+          "p95": 7.6499500000000005,
+          "p99": 8.56975
+        },
+        "dense_inclusive": {
+          "mean": 12.95448125,
+          "mean_ci95": [
+            12.257156250000001,
+            13.89919375
+          ],
+          "n": 16,
+          "p50": 12.39165,
+          "p90": 15.293050000000001,
+          "p95": 16.917175,
+          "p99": 17.634715
+        },
+        "end_to_end_no_generation": {
+          "mean": 2439.11729375,
+          "mean_ci95": [
+            2334.54569375,
+            2525.617075
+          ],
+          "n": 16,
+          "p50": 2469.714,
+          "p90": 2659.16175,
+          "p95": 2699.642125,
+          "p99": 2707.257385
+        },
+        "fusion": {
+          "mean": 0.04005625,
+          "mean_ci95": [
+            0.0373375,
+            0.0432
+          ],
+          "n": 16,
+          "p50": 0.03855,
+          "p90": 0.048,
+          "p95": 0.052275,
+          "p99": 0.053895
+        },
+        "lexical_load": {
+          "mean": 0.33058125,
+          "mean_ci95": [
+            0.3169875,
+            0.3526375
+          ],
+          "n": 16,
+          "p50": 0.32435,
+          "p90": 0.34885,
+          "p95": 0.3765,
+          "p99": 0.44057999999999997
+        },
+        "query_embedding": {
+          "mean": 6.19181875,
+          "mean_ci95": [
+            5.62615,
+            6.99705625
+          ],
+          "n": 16,
+          "p50": 5.66575,
+          "p90": 7.7335,
+          "p95": 8.500725,
+          "p99": 10.138065
+        },
+        "rerank": {
+          "mean": 2425.02555625,
+          "mean_ci95": [
+            2320.0420375,
+            2511.5785625
+          ],
+          "n": 16,
+          "p50": 2455.6156,
+          "p90": 2645.8689,
+          "p95": 2684.662225,
+          "p99": 2689.810525
+        },
+        "retrieval": {
+          "mean": 2439.077175,
+          "mean_ci95": [
+            2334.50525625,
+            2525.5765687499998
+          ],
+          "n": 16,
+          "p50": 2469.67375,
+          "p90": 2659.1202,
+          "p95": 2699.5985,
+          "p99": 2707.21418
+        },
+        "sparse": {
+          "mean": 0.84035625,
+          "mean_ci95": [
+            0.76891875,
+            0.91424375
+          ],
+          "n": 16,
+          "p50": 0.81155,
+          "p90": 1.0506,
+          "p95": 1.1056,
+          "p99": 1.1168799999999999
+        }
+      }
+    }
+  },
+  "synthetic": [
+    {
+      "build_ms": 6.3427,
+      "cache_hit_rate": 1.0,
+      "chunks": 1000,
+      "chunks_per_second": 157661.56368738867,
+      "cpu_percent": 97.7,
+      "index_bytes": 380717,
+      "load_ms": 145.2565,
+      "peak_working_set_bytes": 41070592,
+      "qps": 1136.5961219338913,
+      "seed": 412,
+      "warm_ms": {
+        "mean": 0.57955,
+        "mean_ci95": [
+          0.570075,
+          0.58886
+        ],
+        "n": 20,
+        "p50": 0.5778000000000001,
+        "p90": 0.60746,
+        "p95": 0.611905,
+        "p99": 0.616541
+      },
+      "workload": "synthetic BM25 16 tokens"
+    },
+    {
+      "build_ms": 47.5899,
+      "cache_hit_rate": 1.0,
+      "chunks": 10000,
+      "chunks_per_second": 210128.61972813559,
+      "cpu_percent": 83.1,
+      "index_bytes": 3828054,
+      "load_ms": 270.1216,
+      "peak_working_set_bytes": 66043904,
+      "qps": 224.64539723952663,
+      "seed": 412,
+      "warm_ms": {
+        "mean": 4.009265,
+        "mean_ci95": [
+          3.46894,
+          4.6910099999999995
+        ],
+        "n": 20,
+        "p50": 3.41695,
+        "p90": 6.072890000000002,
+        "p95": 7.372995,
+        "p99": 7.587238999999999
+      },
+      "workload": "synthetic BM25 16 tokens"
+    },
+    {
+      "build_ms": 480.8771,
+      "cache_hit_rate": 1.0,
+      "chunks": 50000,
+      "chunks_per_second": 103976.67096228954,
+      "cpu_percent": 104.8,
+      "index_bytes": 19232426,
+      "load_ms": 553.5168,
+      "peak_working_set_bytes": 175460352,
+      "qps": 59.136955274814184,
+      "seed": 412,
+      "warm_ms": {
+        "mean": 16.464325,
+        "mean_ci95": [
+          16.03709,
+          16.999625
+        ],
+        "n": 20,
+        "p50": 16.0137,
+        "p90": 17.449530000000003,
+        "p95": 18.40361,
+        "p99": 19.317282
+      },
+      "workload": "synthetic BM25 16 tokens"
+    },
+    {
+      "build_ms": 469.0855,
+      "cache_hit_rate": 1.0,
+      "chunks": 100000,
+      "chunks_per_second": 213180.75276255608,
+      "cpu_percent": 88.7,
+      "index_bytes": 38487631,
+      "load_ms": 1000.2712,
+      "peak_working_set_bytes": 313065472,
+      "qps": 29.02944267677619,
+      "seed": 412,
+      "warm_ms": {
+        "mean": 34.018945,
+        "mean_ci95": [
+          33.183904999999996,
+          35.022065
+        ],
+        "n": 20,
+        "p50": 33.019850000000005,
+        "p90": 37.78103,
+        "p95": 37.851549999999996,
+        "p99": 38.35847
+      },
+      "workload": "synthetic BM25 16 tokens"
+    }
+  ]
+}
