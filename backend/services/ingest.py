@@ -7,7 +7,8 @@ from uuid import uuid4
 from . import config, vector_store, bm25, vision
 from .scope import generation
 from .parser import extract_text_and_images
-from .chunker import chunk_document_text
+from .windows import segments
+import json
 from .metadata import build_chunk_metadata
 
 
@@ -33,18 +34,28 @@ def prepare(files, progress=lambda _: None):
             start = len(chunks)
             for page in pages:
                 text = page["text"]
-                parts = chunk_document_text(text)
+                parts = list(segments(text))
                 if text.strip() and not parts:
                     raise ValueError(f"Chunking failed for {name}")
-                cursor = 0
-                for part in parts:
+                for part, offset, end, parent in parts:
                     m = build_chunk_metadata(
                         base, page["page_num"], len(chunks) - start
                     )
-                    offset = text.find(part, cursor)
-                    if offset >= 0:
-                        m.update(start=offset, end=offset + len(part))
-                        cursor = offset + 1
+                    m.update(start=offset, end=end)
+                    if parent:
+                        left, right = parent
+                        parent_id = f"{m['page_id']}_{left}_{right}"
+                        m["parent_id"] = parent_id
+                        folder = directory / "parents"
+                        folder.mkdir(exist_ok=True)
+                        path = folder / (parent_id + ".json")
+                        if not path.exists():
+                            path.write_text(
+                                json.dumps(
+                                    dict(start=left, end=right, text=text[left:right])
+                                ),
+                                encoding="utf8",
+                            )
                     if page.get("section"):
                         m["section"] = page["section"]
                     m["evidence_id"] = (

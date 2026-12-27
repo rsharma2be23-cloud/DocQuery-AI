@@ -20,7 +20,7 @@ def test_snapshot_order_cleanup_and_rollback(tmp_path, monkeypatch):
         )
 
     monkeypatch.setattr(ingest, "extract_text_and_images", parse)
-    monkeypatch.setattr(ingest, "chunk_document_text", lambda t: [t])
+    monkeypatch.setattr(ingest, "segments", lambda t: [(t,0,len(t),None)])
     monkeypatch.setattr(ingest.vision, "describe_document_images", lambda *_: [])
     monkeypatch.setattr(vector_store, "create_vector_db", lambda *_: object())
     a, b = [
@@ -36,7 +36,7 @@ def test_snapshot_order_cleanup_and_rollback(tmp_path, monkeypatch):
     monkeypatch.setattr(vector_store, "create_vector_db", lambda *_: None)
     with pytest.raises(RuntimeError):
         ingest.prepare([a])
-    monkeypatch.setattr(ingest, "chunk_document_text", lambda _: [])
+    monkeypatch.setattr(ingest, "segments", lambda _: [])
     with pytest.raises(ValueError):
         ingest.prepare([a])
     assert not any(p.exists() for p in seen)

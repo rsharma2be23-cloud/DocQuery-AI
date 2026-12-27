@@ -83,3 +83,7 @@ See docs/PHASE_1_HANDOFF.md for the verification ledger and open work. GitHub Ac
 ## Phase 2.4 CPU inference
 
 5 tests passed. Exported local safetensors at opset 18 with dynamic axes and verified integer MatMuls. Fixed missing config revision and ragged candidate comparisons. On the eight-query development probe L2 INT8 p95 461 ms vs Torch L6 2530 ms with Recall@5 1 for both. Top-five overlap only 77.5%. Auto uses local L2 export if available, otherwise Torch. All backend and batch trials retained.
+
+## Phase 2.5 chunking
+
+11 tests and offline neural smoke passed. FastEmbed truncates to 256 including two special tokens. 81 distinct settings screened (256/384/512 capped to 254 content). Recursive lost 9,859 tokens in 98 of 180 chunks. Sentence 224/10% lost zero, retained the synthetic tail fact and matched lexical recall@5 .875. No hosted generation. Hierarchy expands same-page parents within budget, cross-page neighbors deferred.

@@ -13,6 +13,7 @@ from .config import (
 from .vector_store import search_vector_db
 from .bm25 import search_bm25, failure
 from .rrf import rrf_merge
+from .windows import expand
 from .branches import dispatch
 from .reranker import rerank_candidates
 
@@ -98,7 +99,7 @@ def _run_pipeline(query: str, k: int) -> Tuple[List[Document], dict]:
         }
         for doc in documents
     ]
-    return documents, diagnostics
+    return expand(documents), diagnostics
 
 
 def hybrid_search(query: str, k: int = FINAL_TOP_K) -> List[Document]:
