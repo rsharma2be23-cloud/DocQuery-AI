@@ -52,7 +52,19 @@ Every new commit in the ledger was independently verified against GitHub's branc
 
 ## Reproduce or resume the measured experiments
 
-Each listed runner preserves a completed report. Use a different output path for comparisons with changed parameters. The retained Phase 1 profiles, original baseline reports and cached models are independent from the paths below.
+The resumed runners in the PowerShell block below preserve completed reports. Use a different output path for comparisons with changed parameters. The retained Phase 1 profiles, original baseline reports and cached models are independent from the paths below.
+
+To prepare the offline L2 INT8 artifact, run `& $p -m evaluation.phase2.export 2` with the trusted L2 checkpoint cached. The exporter returns immediately if the existing artifact manifest and checksums match. The application automatically prefers this artifact and falls back to the cached PyTorch L6 checkpoint when the export is unavailable.
+
+The early profiling, lexical, branch and chunk runners write fixed report names. Reproduce those figures in disposable checkouts at the corresponding ledger commits, with the approved SciFact archive under each checkout's `.phase1` directory and the model and tokenizer cache variables pointing at the existing absolute paths. Start each variant in a fresh process. These are the historical entry points.
+
+| Stage | Commands after the offline setup |
+|---|---|
+| CPU profile | `& $p -m evaluation.phase2.profile` |
+| Lexical | `& $p -m evaluation.phase2.lexical <variant>` with `reference` first, followed by `partial`, `bm25s` and `numba` |
+| Branch execution | `& $p -m evaluation.phase2.branches` |
+| Pair scoring | `& $p -m evaluation.phase2.export <depth>` for 2, 4 and 6, then `& $p -m evaluation.phase2.pairs`. Run `& $p -m evaluation.phase2.ranking <backend>` for `torch` first, followed by `L6-fp32`, `L6-int8`, `L6-openvino`, `L4-int8` and `L2-int8`. Set `RAG_PAIR_BATCH` and `RAG_THREADS` to the values in each report filename. |
+| Tokenization | `& $p -m evaluation.phase2.chunks` |
 
 ```powershell
 $env:RAG_EMBED_BATCH = "8"
