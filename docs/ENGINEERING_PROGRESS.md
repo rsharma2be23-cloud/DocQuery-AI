@@ -40,3 +40,7 @@ Original tests on the isolated probe environment (reranker mocked, sentence-tran
 ## M2b ? session snapshots and retrieval
 
 83 tests passed. Session state now switches only after a separate generation builds. The UI scopes vector, JSON lexical, image and derived caches per generation. Rebuild legacy pickle indexes from PDFs. Original names, content deduplication, per-document IDs, page spans, deterministic ties, Chroma distances, comparison backfill and failure notices covered. Offsets refer to normalized page text. No section inference when the parser lacks headings. Old generations remain on disk. No tenant authentication or retention service.
+
+## M3 ? metrics and CPU freeze
+
+Three metric tests passed including AP, nDCG, RR, precision and recall parity against ir_measures. CLI arithmetic fixture gave MAP@10 0.58333. Subjective scores require annotations. No judge or provider used. Full 150-package Windows CPU freeze in requirements-dev.txt passed uv pip check. Install that file instead of the .in input for exact reproduction. Local MLflow optional.
