@@ -59,3 +59,7 @@ Installed requirements-tracking.txt separately in .phase1/tracking. MLflow rejec
 ## M5 ? CPU benchmark
 
 91 tests passed in 12.12 s in the full isolated environment. Ruff E9/F63/F7/F82 passed. BASELINE_REPORT.md and evaluation/reports/baseline.{json,csv} record timings and limitations. Eight SciFact train queries over 128 abstracts with 16 measured requests per variant. B0/B1/B2 mean 11.56/2470.62/2439.08 ms, nDCG@5 .9375/.8924/.8924. Synthetic lexical scaling through 100k completed. B2 reranking used about 99.4% of warm retrieval. No paid generation. Remaining work includes reviewed gold data, wider evaluation, dense scaling and live generation evaluation.
+
+## M5 follow-up ? real PDF smoke
+
+python -m evaluation.runners.smoke passed with cached CPU models and no hosted credentials. Two in-memory PDFs, a duplicate upload, two isolated collections, real Chroma and BM25, actual cross-encoder, original filenames and page citations. This exercises service boundaries independently of browser events.
