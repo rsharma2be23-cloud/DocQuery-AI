@@ -1,0 +1,197 @@
+{
+  "build_ms": 6609.0656,
+  "degraded": 0,
+  "dense_context_rows": 0,
+  "documents": 128,
+  "empty": 0,
+  "indexed_over_budget": 85,
+  "per_query": [
+    {
+      "degraded": false,
+      "id": "2",
+      "metrics": {
+        "ap@10": 1.0,
+        "hit@1": 1,
+        "hit@10": 1,
+        "hit@5": 1,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "ndcg@5": 1.0,
+        "precision@10": 0.1,
+        "precision@5": 0.2,
+        "recall@1": 1.0,
+        "recall@10": 1.0,
+        "recall@20": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      }
+    },
+    {
+      "degraded": false,
+      "id": "88",
+      "metrics": {
+        "ap@10": 0.75,
+        "hit@1": 1,
+        "hit@10": 1,
+        "hit@5": 1,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.8772153153380493,
+        "ndcg@5": 0.8772153153380493,
+        "precision@10": 0.2,
+        "precision@5": 0.4,
+        "recall@1": 0.5,
+        "recall@10": 1.0,
+        "recall@20": 1.0,
+        "recall@3": 0.5,
+        "recall@5": 1.0
+      }
+    },
+    {
+      "degraded": false,
+      "id": "998",
+      "metrics": {
+        "ap@10": 1.0,
+        "hit@1": 1,
+        "hit@10": 1,
+        "hit@5": 1,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "ndcg@5": 1.0,
+        "precision@10": 0.1,
+        "precision@5": 0.2,
+        "recall@1": 1.0,
+        "recall@10": 1.0,
+        "recall@20": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      }
+    },
+    {
+      "degraded": false,
+      "id": "1085",
+      "metrics": {
+        "ap@10": 1.0,
+        "hit@1": 1,
+        "hit@10": 1,
+        "hit@5": 1,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "ndcg@5": 1.0,
+        "precision@10": 0.1,
+        "precision@5": 0.2,
+        "recall@1": 1.0,
+        "recall@10": 1.0,
+        "recall@20": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      }
+    },
+    {
+      "degraded": false,
+      "id": "1168",
+      "metrics": {
+        "ap@10": 1.0,
+        "hit@1": 1,
+        "hit@10": 1,
+        "hit@5": 1,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "ndcg@5": 1.0,
+        "precision@10": 0.1,
+        "precision@5": 0.2,
+        "recall@1": 1.0,
+        "recall@10": 1.0,
+        "recall@20": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      }
+    },
+    {
+      "degraded": false,
+      "id": "1327",
+      "metrics": {
+        "ap@10": 1.0,
+        "hit@1": 1,
+        "hit@10": 1,
+        "hit@5": 1,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "ndcg@5": 1.0,
+        "precision@10": 0.2,
+        "precision@5": 0.4,
+        "recall@1": 0.5,
+        "recall@10": 1.0,
+        "recall@20": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      }
+    },
+    {
+      "degraded": false,
+      "id": "1178",
+      "metrics": {
+        "ap@10": 0.16666666666666666,
+        "hit@1": 0,
+        "hit@10": 1,
+        "hit@5": 0,
+        "mrr@10": 0.16666666666666666,
+        "ndcg@10": 0.3562071871080222,
+        "ndcg@5": 0.0,
+        "precision@10": 0.1,
+        "precision@5": 0.0,
+        "recall@1": 0.0,
+        "recall@10": 1.0,
+        "recall@20": 1.0,
+        "recall@3": 0.0,
+        "recall@5": 0.0
+      }
+    },
+    {
+      "degraded": false,
+      "id": "214",
+      "metrics": {
+        "ap@10": 1.0,
+        "hit@1": 1,
+        "hit@10": 1,
+        "hit@5": 1,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "ndcg@5": 1.0,
+        "precision@10": 0.1,
+        "precision@5": 0.2,
+        "recall@1": 1.0,
+        "recall@10": 1.0,
+        "recall@20": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      }
+    }
+  ],
+  "perf": {
+    "mean": 5.99292,
+    "n": 16,
+    "p50": 6.0093,
+    "p95": 6.77522,
+    "p99": 6.87873,
+    "qps": 166.86342645703058
+  },
+  "quality": {
+    "hit@1": 0.875,
+    "hit@10": 1,
+    "hit@5": 0.875,
+    "map@10": 0.8645833333333334,
+    "mrr@10": 0.8958333333333334,
+    "ndcg@10": 0.9041778128057589,
+    "ndcg@5": 0.8596519144172562,
+    "precision@10": 0.125,
+    "precision@5": 0.225,
+    "recall@1": 0.75,
+    "recall@10": 1.0,
+    "recall@20": 1.0,
+    "recall@3": 0.8125,
+    "recall@5": 0.875
+  },
+  "queries": 8,
+  "raw_over_budget": 85,
+  "workload": "c3f99d9a7b97fb05b4b44b4ba23c9f98bf01631d903b58e94c34b5bff9544f28"
+}

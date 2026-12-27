@@ -4,7 +4,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from uuid import uuid4
 
-from . import config, vector_store, bm25, vision
+from . import config, contextual, vector_store, bm25, vision
 from .scope import generation
 from .parser import extract_text_and_images
 from .windows import segments
@@ -14,6 +14,8 @@ from .metadata import build_chunk_metadata
 
 def prepare(files, progress=lambda _: None):
     chunks, metadata, names, seen = [], [], [], set()
+    contexts = []
+    context_mode = contextual.mode()
     directory = Path(config.DATA_DIR) / "sessions" / uuid4().hex
     directory.mkdir(parents=True)
     with generation(directory), TemporaryDirectory() as tmp:
@@ -37,6 +39,9 @@ def prepare(files, progress=lambda _: None):
                 parts = list(segments(text))
                 if text.strip() and not parts:
                     raise ValueError(f"Chunking failed for {name}")
+                page_context = (
+                    dict(contextual.captions(text)) if context_mode != "off" else {}
+                )
                 for part, offset, end, parent in parts:
                     m = build_chunk_metadata(
                         base, page["page_num"], len(chunks) - start
@@ -56,8 +61,9 @@ def prepare(files, progress=lambda _: None):
                                 ),
                                 encoding="utf8",
                             )
-                    if page.get("section"):
-                        m["section"] = page["section"]
+                    for key in ("section", "subsection", "heading"):
+                        if page.get(key):
+                            m[key] = page[key]
                     m["evidence_id"] = (
                         m["page_id"]
                         + ":"
@@ -67,6 +73,15 @@ def prepare(files, progress=lambda _: None):
                     )
                     chunks.append(part)
                     metadata.append(m)
+                    if context_mode != "off":
+                        parent_excerpt = (
+                            text[parent[0] : min(parent[1], parent[0] + 240)]
+                            if parent
+                            else ""
+                        )
+                        contexts.append(
+                            contextual.prefix(m | page_context, parent_excerpt)
+                        )
             for caption, m in vision.describe_document_images(pages, base):
                 m.update(
                     page_id=f"{base['document_id']}_p{m['page_number']}",
@@ -74,14 +89,28 @@ def prepare(files, progress=lambda _: None):
                 )
                 chunks.append(caption)
                 metadata.append(m)
+                if context_mode != "off":
+                    contexts.append(contextual.prefix(m))
             if len(chunks) == start:
                 raise ValueError(f"No searchable content in {name}")
         if not chunks:
             raise ValueError("No searchable files")
         progress("Indexing vectors and keywords")
-        if vector_store.create_vector_db(chunks, metadata) is None:
+        if context_mode in {"dense", "both"}:
+            index_texts = [
+                contextual.indexed_text(t, c, dense=True)
+                for t, c in zip(chunks, contexts)
+            ]
+            contextual.build_dense(chunks, metadata, index_texts)
+        elif vector_store.create_vector_db(chunks, metadata) is None:
             raise RuntimeError("Vector indexing failed")
-        bm25.build_bm25_index(chunks, metadata)
+        lexical_options = {}
+        if context_mode in {"lexical", "both"}:
+            lexical_options["index_texts"] = [
+                contextual.indexed_text(t, c, dense=False)
+                for t, c in zip(chunks, contexts)
+            ]
+        bm25.build_bm25_index(chunks, metadata, **lexical_options)
     return dict(
         index_directory=str(directory),
         active_documents=names,

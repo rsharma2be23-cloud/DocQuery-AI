@@ -28,13 +28,15 @@ def _tokenize(text):
     return text.lower().split()
 
 
-def build_bm25_index(chunks, metadatas, backend=None):
+def build_bm25_index(chunks, metadatas, backend=None, *, index_texts=None):
     if not chunks or len(chunks) != len(metadatas):
         raise ValueError("Inconsistent BM25 inputs")
     backend = backend or os.getenv("RAG_LEXICAL", "bm25s")
     if backend not in ("reference", "partial", "bm25s", "numba"):
         raise ValueError(backend)
-    corpus = [_tokenize(t) for t in chunks]
+    if index_texts is not None and len(index_texts) != len(chunks):
+        raise ValueError("Misaligned contextual BM25 inputs")
+    corpus = [_tokenize(t) for t in (chunks if index_texts is None else index_texts)]
     manifest = dict(
         document_ids=sorted(
             {m["document_id"] for m in metadatas if m.get("document_id")}
@@ -50,7 +52,7 @@ def build_bm25_index(chunks, metadatas, backend=None):
         sparse.build(corpus, folder)
         assets += sparse.files(folder)
     manifest.update(
-        version=2,
+        version=3 if index_texts is not None else 2,
         backend=backend,
         checksums={p.name: sparse.checksum(p) for p in assets},
     )
@@ -68,14 +70,17 @@ def _cached_bm25(files, stamps):
     if not (
         len(corpus) == len(chunks) == len(metadata) == manifest["chunk_count"]
         and all(isinstance(m, dict) for m in metadata)
-        and all(_tokenize(t) == tokens for t, tokens in zip(chunks, corpus))
+        and (
+            manifest.get("version") == 3
+            or all(_tokenize(t) == tokens for t, tokens in zip(chunks, corpus))
+        )
     ):
         raise ValueError("Inconsistent BM25 records")
     kind = manifest.get("backend", "reference")
-    if manifest.get("version", 1) not in (1, 2):
+    if manifest.get("version", 1) not in (1, 2, 3):
         raise ValueError("Unknown index version")
-    if manifest.get("version") == 2:
-        for f in (files[:-1] if kind in ("bm25s","numba") else files[:3]):
+    if manifest.get("version", 1) >= 2:
+        for f in files[:-1] if kind in ("bm25s", "numba") else files[:3]:
             if sparse.checksum(f) != manifest["checksums"][f.name]:
                 raise ValueError("Checksum mismatch")
     model = (

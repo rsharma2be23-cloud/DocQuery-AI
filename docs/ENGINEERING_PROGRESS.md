@@ -91,3 +91,9 @@ See docs/PHASE_1_HANDOFF.md for the verification ledger and open work. GitHub Ac
 ## Phase 2.6 CPU embedding models
 
 Recovered the interrupted encoder and all five local model caches. Restored Python 3.12.4 and reused the installed packages. The 128-abstract SciFact train probe completed all five model trials and two additional MiniLM batch/thread trials. All seven kept Recall@5 and Recall@10 at 1.0 on original questions. MiniLM 4/2 reached 6.28 ms p95, 21.75 embeddings/s and a 312 MiB peak working set, versus 9.27 ms, 13.74/s and 387 MiB for MiniLM 8/1. MiniLM kept 1.0 paraphrase nDCG@10. BGE-base and E5-base reached 1.0 original nDCG@10 with lower paraphrase scores and higher latency. Selected MiniLM 4/2 as the efficient default. The original MiniLM Chroma collection remains readable. Other encoders use separate collections and model-specific prefixes. Reports are in evaluation/reports/phase2/embed-*.json and local vector checkpoints in .phase1/phase2.
+
+Verified push `a7de1bdda5645519bb355da7d59cedb77b103e1b`. GitHub returned zero push runs and zero commit status entries. Nine encoder, tokenizer and integration tests passed after selecting the default, followed by the offline PDF smoke.
+
+## Phase 2.7 deterministic context
+
+Six paired configurations completed with zero failures on eight SciFact train queries. Contextual BM25 alone improved fused nDCG@10 from .9042 to .9167 at equal Recall@5 .875. Reranking reached nDCG@10 .9813 and Recall@5 1.0 with and without contextual indexes. Measured p95 rose from 493.45 to 653.35 ms with context and reranking, so the application retains plain search text as its default. Forty-three of 128 abstracts received a dense prefix. The 85 abstracts already over budget under the controlled one-abstract workload received no dense prefix. Every returned citation retained its original abstract. Sixteen focused tests passed.

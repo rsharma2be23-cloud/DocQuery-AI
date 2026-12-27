@@ -18,7 +18,7 @@ from .branches import dispatch
 from .reranker import rerank_candidates
 
 
-def _run_pipeline(query: str, k: int) -> Tuple[List[Document], dict]:
+def _run_pipeline(query: str, k: int, *, rerank=True) -> Tuple[List[Document], dict]:
     """Run the full hybrid retrieval pipeline once, returning both the
     final documents and a diagnostics dict describing every stage.
 
@@ -80,14 +80,15 @@ def _run_pipeline(query: str, k: int) -> Tuple[List[Document], dict]:
     # 4. Cross-encoder reranking of the top-N fused candidates, with a
     #    graceful fallback to the RRF ordering on any failure.
     candidates = fused[:RERANKER_CANDIDATE_COUNT]
-    try:
-        final_candidates = rerank_candidates(query, candidates, top_k=k)
-        diagnostics["reranker_used"] = True
-    except Exception as e:
-        debug_log("RERANKER", f"Failed with {e}. Falling back to RRF results.")
-        diagnostics["reranker_used"] = False
-        diagnostics["reranker_error"] = str(e)
-        final_candidates = fused[:k]
+    final_candidates = fused[:k]
+    diagnostics["reranker_used"] = False
+    if rerank:
+        try:
+            final_candidates = rerank_candidates(query, candidates, top_k=k)
+            diagnostics["reranker_used"] = True
+        except Exception as e:
+            debug_log("RERANKER", f"Failed with {e}. Falling back to RRF results.")
+            diagnostics["reranker_error"] = str(e)
 
     documents: List[Document] = [
         Document(page_content=text, metadata=meta) for meta, _, text in final_candidates
@@ -115,14 +116,14 @@ def hybrid_search(query: str, k: int = FINAL_TOP_K) -> List[Document]:
 
 
 def hybrid_search_with_diagnostics(
-    query: str, k: int = FINAL_TOP_K
+    query: str, k: int = FINAL_TOP_K, *, rerank=True
 ) -> Tuple[List[Document], dict]:
     """Same as `hybrid_search`, but also returns a diagnostics dict
     describing every stage of the pipeline (dense results, BM25 results,
     RRF fusion, reranker outcome, final results). Intended for the
     DEBUG_MODE developer diagnostics panel — never shown to normal users.
     """
-    return _run_pipeline(query, k)
+    return _run_pipeline(query, k, rerank=rerank)
 
 
 def comparison_search(query, document_ids):

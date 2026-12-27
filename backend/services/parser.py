@@ -26,9 +26,21 @@ def extract_text_and_images(pdf_path: str):
 
     try:
         doc = fitz.open(pdf_path)
+        title = ((doc.metadata or {}).get("title") or "").strip()
+        if title:
+            doc_meta["title"] = title
+        outline = iter(doc.get_toc())
+        entry = next(outline, None)
+        headings = {}
     # Use document metadata from build_document_metadata (doc_meta already set)
         
         for page_num in range(len(doc)):
+            while entry and entry[2] <= page_num + 1:
+                level, heading, destination = entry
+                if destination > 0 and heading.strip():
+                    headings = {depth: value for depth, value in headings.items() if depth < level}
+                    headings[level] = heading
+                entry = next(outline, None)
             page = doc.load_page(page_num)
             
             # --- 1. EXTRACT TEXT ---
@@ -62,7 +74,13 @@ def extract_text_and_images(pdf_path: str):
                     saved_image_paths.append(img_filepath)
                     page_images.append(img_filepath)
             
-            pages.append({"page_num": page_num + 1, "text": page_content, "images": page_images})
+            record = {"page_num": page_num + 1, "text": page_content, "images": page_images}
+            if headings:
+                ordered = [headings[depth] for depth in sorted(headings)]
+                record.update(section=ordered[0], heading=ordered[-1])
+                if len(ordered) > 1:
+                    record["subsection"] = ordered[1]
+            pages.append(record)
                 
         doc.close()
         return pages, saved_image_paths, doc_meta
