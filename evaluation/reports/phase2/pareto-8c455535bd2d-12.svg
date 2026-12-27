@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="520" viewBox="0 0 900 520" role="img" aria-labelledby="title summary">
+<title id="title">Retrieval quality and latency in the Optuna tuning study</title>
+<desc id="summary">nDCG at 10 versus p95 retrieval milliseconds on a log scale. Teal points belong to the six-objective Pareto frontier. Hover over a point for detail.</desc>
+<rect width="900" height="520" fill="white"/>
+<g font-family="system-ui, sans-serif" fill="#172d3c">
+<text x="90" y="28" font-size="20" font-weight="700">Retrieval quality and latency</text>
+<text x="90" y="50" font-size="13" fill="#475b68">SciFact train tuning queries · teal indicates the six-objective Pareto frontier</text>
+<path d="M90 445.00H860" stroke="#dce4e8"/>
+<text x="78" y="449.00" text-anchor="end" font-size="12">0.607</text>
+<path d="M90 369.60H860" stroke="#dce4e8"/>
+<text x="78" y="373.60" text-anchor="end" font-size="12">0.639</text>
+<path d="M90 294.20H860" stroke="#dce4e8"/>
+<text x="78" y="298.20" text-anchor="end" font-size="12">0.672</text>
+<path d="M90 218.80H860" stroke="#dce4e8"/>
+<text x="78" y="222.80" text-anchor="end" font-size="12">0.705</text>
+<path d="M90 143.40H860" stroke="#dce4e8"/>
+<text x="78" y="147.40" text-anchor="end" font-size="12">0.738</text>
+<path d="M90 68.00H860" stroke="#dce4e8"/>
+<text x="78" y="72.00" text-anchor="end" font-size="12">0.770</text>
+<path d="M90.00 445V68" stroke="#edf1f3"/>
+<text x="90.00" y="467" text-anchor="middle" font-size="12">14</text>
+<path d="M244.00 445V68" stroke="#edf1f3"/>
+<text x="244.00" y="467" text-anchor="middle" font-size="12">32</text>
+<path d="M398.00 445V68" stroke="#edf1f3"/>
+<text x="398.00" y="467" text-anchor="middle" font-size="12">72</text>
+<path d="M552.00 445V68" stroke="#edf1f3"/>
+<text x="552.00" y="467" text-anchor="middle" font-size="12">165</text>
+<path d="M706.00 445V68" stroke="#edf1f3"/>
+<text x="706.00" y="467" text-anchor="middle" font-size="12">377</text>
+<path d="M860.00 445V68" stroke="#edf1f3"/>
+<text x="860.00" y="467" text-anchor="middle" font-size="12">859</text>
+<path d="M90 68V445H860" fill="none" stroke="#596c77"/>
+<text x="475" y="500" text-anchor="middle" font-size="14">p95 retrieval latency (ms, log scale)</text>
+<text x="23" y="256" text-anchor="middle" transform="rotate(-90 23 256)" font-size="14">nDCG@10</text>
+<circle cx="701.39" cy="311.31" r="5" fill="#8d9ba4" stroke="white"><title>Trial 1 · 367.43 ms · nDCG@10 0.6648</title></circle>
+<circle cx="816.78" cy="387.46" r="5" fill="#8d9ba4" stroke="white"><title>Trial 5 · 681.65 ms · nDCG@10 0.6317</title></circle>
+<circle cx="612.35" cy="283.41" r="5" fill="#8d9ba4" stroke="white"><title>Trial 7 · 228.07 ms · nDCG@10 0.6769</title></circle>
+<circle cx="596.06" cy="335.36" r="5" fill="#8d9ba4" stroke="white"><title>Trial 8 · 209.02 ms · nDCG@10 0.6543</title></circle>
+<circle cx="821.60" cy="323.35" r="5" fill="#8d9ba4" stroke="white"><title>Trial 9 · 699.49 ms · nDCG@10 0.6595</title></circle>
+<circle cx="594.11" cy="292.55" r="5" fill="#8d9ba4" stroke="white"><title>Trial 10 · 206.85 ms · nDCG@10 0.6729</title></circle>
+<circle cx="597.24" cy="283.41" r="5" fill="#8d9ba4" stroke="white"><title>Trial 11 · 210.34 ms · nDCG@10 0.6769</title></circle>
+<circle cx="594.92" cy="295.84" r="8" fill="#087d73" stroke="white"><title>Trial 0 · 207.74 ms · nDCG@10 0.6715 · low memory</title></circle>
+<circle cx="825.61" cy="339.75" r="5" fill="#087d73" stroke="white"><title>Trial 2 · 714.65 ms · nDCG@10 0.6524</title></circle>
+<circle cx="594.34" cy="262.56" r="5" fill="#087d73" stroke="white"><title>Trial 3 · 207.10 ms · nDCG@10 0.6860</title></circle>
+<circle cx="592.22" cy="283.41" r="8" fill="#087d73" stroke="white"><title>Trial 4 · 204.77 ms · nDCG@10 0.6769 · maximum quality</title></circle>
+<circle cx="124.39" cy="125.54" r="8" fill="#087d73" stroke="white"><title>Trial 6 · 16.72 ms · nDCG@10 0.7455 · balanced, low latency</title></circle>
+</g></svg>

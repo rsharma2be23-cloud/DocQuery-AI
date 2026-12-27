@@ -143,6 +143,12 @@ def run(args):
         reranker=config.RERANKER_MODEL_NAME,
         threads=os.getenv("OMP_NUM_THREADS"),
     )
+    if hasattr(r, "SearchOptions"):
+        from dataclasses import asdict
+
+        signature["search_options"] = asdict(r.SearchOptions.from_env())
+        signature["encoder_option"] = os.getenv("RAG_ENCODER", "mini")
+        signature["ranker_option"] = os.getenv("RAG_RANKER", "auto")
     output = Path(args.out)
     if output.exists():
         if json.loads(output.read_text())["manifest"] != signature:
@@ -184,7 +190,7 @@ def run(args):
             raise ValueError("Vector count mismatch")
         wrap(r, "search_vector_db", "dense_inclusive")
         wrap(r, "search_bm25", "sparse")
-        wrap(r, "rrf_merge", "fusion")
+        wrap(r, "fuse" if hasattr(r, "fuse") else "rrf_merge", "fusion")
         wrap(r, "rerank_candidates", "rerank")
         wrap(generator, "_build_context", "context")
         wrap(generator, "_build_sources", "citations")
@@ -200,7 +206,11 @@ def run(args):
                         before = dense
                     else:
                         docs, info = r.hybrid_search_with_diagnostics(row["question"])
-                        if not info["reranker_used"] or any(
+                        configured_rerank = (
+                            signature.get("search_options", {}).get("candidates", 20)
+                            > 0
+                        )
+                        if (configured_rerank and not info["reranker_used"]) or any(
                             k.endswith("_error") for k in info
                         ):
                             raise RuntimeError(
@@ -230,24 +240,34 @@ def run(args):
         hits = []
         for _ in range(reps):
             for row in rows:
-                hits.append((*query(row), query_vectors[-1]))
+                hits.append((*query(row), query_vectors[-1] if query_vectors else None))
         duration = time.perf_counter() - start
         cpu = proc.cpu_percent()
     scores = []
     for row, (rank, dense, before, vec) in zip(rows, hits):
-        exact = [
-            ids[i]
-            for i in np.argsort(np.sum((matrix - np.asarray(vec)) ** 2, axis=1))[
-                : len(dense)
+        exact = (
+            [
+                ids[i]
+                for i in np.argsort(np.sum((matrix - np.asarray(vec)) ** 2, axis=1))[
+                    : len(dense)
+                ]
             ]
-        ]
+            if dense and vec is not None
+            else []
+        )
         result = retrieval(rank, row["gold"], candidates=before, before=before)
-        result["ann_recall"] = len(set(dense) & set(exact)) / len(exact)
+        if exact:
+            result["ann_recall"] = len(set(dense) & set(exact)) / len(exact)
         scores.append(result)
     samples = timer.samples
-    samples["dense_excluding_embedding"] = [
-        a - b for a, b in zip(samples["dense_inclusive"], samples["query_embedding"])
+    dense_overhead = [
+        a - b
+        for a, b in zip(
+            samples.get("dense_inclusive", []), samples.get("query_embedding", [])
+        )
     ]
+    if dense_overhead:
+        samples["dense_excluding_embedding"] = dense_overhead
     files = sum(p.stat().st_size for p in folder.rglob("*") if p.is_file())
     quality = aggregate(scores)
     # Default final depth is five, so deeper-cutoff metrics are censored.
