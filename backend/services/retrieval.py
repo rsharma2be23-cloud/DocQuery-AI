@@ -13,6 +13,7 @@ from .config import (
 from .vector_store import search_vector_db
 from .bm25 import search_bm25, failure
 from .rrf import rrf_merge
+from .branches import dispatch
 from .reranker import rerank_candidates
 
 
@@ -26,44 +27,47 @@ def _run_pipeline(query: str, k: int) -> Tuple[List[Document], dict]:
     """
     diagnostics: dict = {"query": query}
 
-    # 1. Dense retrieval (already ranked by Chroma; RRF only needs rank
-    #    order, so a constant placeholder score is fine here). Guarded so a
-    #    transient Chroma/embedding failure degrades to BM25-only instead
-    #    of crashing the whole query.
-    try:
-        dense_docs = search_vector_db(query, k=DENSE_TOP_K)
-        dense_meta_scores = [(doc.metadata, doc.metadata.get("dense_distance"), doc.page_content) for doc in dense_docs]
-    except Exception as e:
-        debug_log("DENSE", f"Failed with {e}. Falling back to BM25-only retrieval.")
-        dense_meta_scores = []
-        diagnostics["dense_error"] = str(e)
+    def sparse():
+        failure.set(None)
+        hits = search_bm25(query, top_k=BM25_TOP_K)
+        if failure.get():
+            raise RuntimeError(failure.get())
+        return hits
+
+    dense_docs, bm25_meta_scores, info = dispatch(
+        lambda: search_vector_db(query, k=DENSE_TOP_K), sparse
+    )
+    diagnostics.update(info)
+    dense_meta_scores = [
+        (d.metadata, d.metadata.get("dense_distance"), d.page_content)
+        for d in dense_docs
+    ]
     diagnostics["dense_results"] = [
-        {"chunk_id": m.get("chunk_id"), "page": m.get("page_number"), "distance": distance} for m, distance, _ in dense_meta_scores
+        {
+            "chunk_id": m.get("chunk_id"),
+            "page": m.get("page_number"),
+            "distance": distance,
+        }
+        for m, distance, _ in dense_meta_scores
     ]
 
-    # 2. BM25 retrieval. bm25.search_bm25() already guarantees it never
-    #    raises (returns [] on any internal failure), but this call site
-    #    is guarded too -- the same defense-in-depth pattern used for the
-    #    reranker below -- so a violation of that contract still degrades
-    #    to dense-only results instead of crashing the whole query.
-    try:
-        failure.set(None)
-        bm25_meta_scores = search_bm25(query, top_k=BM25_TOP_K)
-        if failure.get():
-            diagnostics["bm25_error"] = failure.get()
-    except Exception as e:
-        debug_log("BM25", f"Failed with {e}. Falling back to dense-only retrieval.")
-        bm25_meta_scores = []
-        diagnostics["bm25_error"] = str(e)
     diagnostics["bm25_results"] = [
-        {"chunk_id": m.get("chunk_id"), "page": m.get("page_number"), "score": round(s, 4)}
+        {
+            "chunk_id": m.get("chunk_id"),
+            "page": m.get("page_number"),
+            "score": round(s, 4),
+        }
         for m, s, _ in bm25_meta_scores
     ]
 
     # 3. RRF fusion.
     fused = rrf_merge(dense_meta_scores, bm25_meta_scores, k=RRF_K)
     diagnostics["rrf_results"] = [
-        {"chunk_id": m.get("chunk_id"), "page": m.get("page_number"), "score": round(s, 5)}
+        {
+            "chunk_id": m.get("chunk_id"),
+            "page": m.get("page_number"),
+            "score": round(s, 5),
+        }
         for m, s, _ in fused
     ]
 
@@ -88,7 +92,10 @@ def _run_pipeline(query: str, k: int) -> Tuple[List[Document], dict]:
         Document(page_content=text, metadata=meta) for meta, _, text in final_candidates
     ]
     diagnostics["final_results"] = [
-        {"chunk_id": doc.metadata.get("chunk_id"), "page": doc.metadata.get("page_number")}
+        {
+            "chunk_id": doc.metadata.get("chunk_id"),
+            "page": doc.metadata.get("page_number"),
+        }
         for doc in documents
     ]
     return documents, diagnostics
@@ -106,7 +113,9 @@ def hybrid_search(query: str, k: int = FINAL_TOP_K) -> List[Document]:
     return documents
 
 
-def hybrid_search_with_diagnostics(query: str, k: int = FINAL_TOP_K) -> Tuple[List[Document], dict]:
+def hybrid_search_with_diagnostics(
+    query: str, k: int = FINAL_TOP_K
+) -> Tuple[List[Document], dict]:
     """Same as `hybrid_search`, but also returns a diagnostics dict
     describing every stage of the pipeline (dense results, BM25 results,
     RRF fusion, reranker outcome, final results). Intended for the
@@ -120,10 +129,12 @@ def comparison_search(query, document_ids):
     selected = []
     missing = []
     for doc_id in dict.fromkeys(document_ids):
-        match = next((d for d in docs if d.metadata.get("document_id")==doc_id), None)
+        match = next((d for d in docs if d.metadata.get("document_id") == doc_id), None)
         if match is None:
             try:
-                match = next(iter(search_vector_db(query,k=1,document_id=doc_id)),None)
+                match = next(
+                    iter(search_vector_db(query, k=1, document_id=doc_id)), None
+                )
             except Exception:
                 info["dense_error"] = "Document lookup failed"
         if match is None:
@@ -131,14 +142,18 @@ def comparison_search(query, document_ids):
         else:
             selected.append(match)
     info["missing_documents"] = missing
-    selected.extend(d for d in docs if d not in selected and len(selected)<FINAL_TOP_K)
+    selected.extend(
+        d for d in docs if d not in selected and len(selected) < FINAL_TOP_K
+    )
     info["comparison_chunks"] = [d.metadata.get("chunk_id") for d in selected]
-    return selected,info
+    return selected, info
 
 
 def retrieval_warning(info):
     if info.get("missing_documents"):
-        return "Comparison incomplete. Evidence is unavailable for one or more documents."
-    if any(key in info for key in ("dense_error","bm25_error","reranker_error")):
+        return (
+            "Comparison incomplete. Evidence is unavailable for one or more documents."
+        )
+    if any(key in info for key in ("dense_error", "bm25_error", "reranker_error")):
         return "Retrieval service degraded. Results may be incomplete."
     return ""

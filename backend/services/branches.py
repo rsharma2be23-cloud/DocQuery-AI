@@ -1,0 +1,101 @@
+"""Deadline-aware branch dispatch. Copy scope independently to each worker."""
+
+import asyncio
+import os
+from concurrent.futures import ThreadPoolExecutor, CancelledError, TimeoutError
+from threading import BoundedSemaphore
+from contextvars import copy_context
+from time import monotonic
+from .resources import WORKERS
+
+_pool = ThreadPoolExecutor(max_workers=WORKERS, thread_name_prefix="rag")
+_capacity = BoundedSemaphore(WORKERS * 2)
+
+
+def submit(fn):
+    if not _capacity.acquire(blocking=False):
+        raise RuntimeError("Branch capacity exhausted")
+    try:
+        f = _pool.submit(copy_context().run, fn)
+    except BaseException:
+        _capacity.release()
+        raise
+    f.add_done_callback(lambda _: _capacity.release())
+    return f
+
+
+def dispatch(dense, sparse, mode=None, timeout=None, cancel=None):
+    mode = mode or os.getenv("RAG_DISPATCH", "thread")
+    if mode not in ("serial", "thread", "async"):
+        raise ValueError(mode)
+    info = {"mode": mode}
+    outputs = [[], []]
+    start = monotonic()
+
+    def guarded(fn):
+        if cancel and cancel.is_set():
+            raise CancelledError()
+        t = monotonic()
+        val = fn()
+        return val, (monotonic() - t) * 1000, monotonic()
+
+    pending = []
+    for i, (name, fn) in enumerate([("dense", dense), ("bm25", sparse)]):
+        seconds = (
+            timeout
+            if timeout is not None
+            else float(os.getenv("RAG_" + name.upper() + "_TIMEOUT", "30"))
+        )
+        deadline = monotonic() + seconds
+        try:
+            if mode == "serial" and seconds <= 0:
+                outputs[i], info[name + "_ms"], _ = guarded(fn)
+                continue
+            future = submit(lambda f=fn: guarded(f))
+
+            def finish(f=future, index=i, label=name, limit=deadline):
+                try:
+                    while True:
+                        if cancel and cancel.is_set():
+                            raise CancelledError()
+                        remaining = limit - monotonic()
+                        try:
+                            val, ms, end = f.result(
+                                timeout=max(0, min(0.02, remaining))
+                                if cancel
+                                else max(0, remaining)
+                            )
+                            break
+                        except TimeoutError:
+                            if f.done() or monotonic() >= limit:
+                                raise
+                    if end > limit:
+                        raise TimeoutError()
+                    outputs[index] = val
+                    info[label + "_ms"] = ms
+                except Exception as exc:
+                    f.cancel()
+                    info[label + "_error"] = type(exc).__name__
+
+            if mode == "serial":
+                finish()
+            else:
+                pending.append((future, finish))
+        except Exception as exc:
+            info[name + "_error"] = type(exc).__name__
+    if mode == "async" and pending and not cancel:
+
+        async def wait():
+            await asyncio.wait(
+                [asyncio.wrap_future(f) for f, _ in pending],
+                timeout=max(0, deadline - monotonic()),
+            )
+
+        try:
+            asyncio.get_running_loop()
+        except RuntimeError:
+            asyncio.run(wait())
+    for _, finish in pending:
+        finish()
+    info["branch_total_ms"] = (monotonic() - start) * 1000
+    return outputs[0], outputs[1], info

@@ -75,3 +75,7 @@ See docs/PHASE_1_HANDOFF.md for the verification ledger and open work. GitHub Ac
 ## Phase 2.2 lexical search
 
 14 tests passed after fixing the custom scorer nonoccurrence field and Windows mmap cleanup. Exact top-10 order matched reference on 24 SciFact train queries at all three sizes. 5,183-document p95 30.39 ms reference, 28.69 partial, 0.776 BM25S, 0.682 Numba. BM25S default avoids Numba cold start. Set RAG_LEXICAL=numba for warm throughput. Sparse arrays mmap at >=4096 records.
+
+## Phase 2.3 branch dispatch
+
+10 tests passed. Identical results for 48 paired queries per mode. p95 10.57 ms sequential, 10.14 ms threaded, 10.89 ms asyncio bridge. Selected thread by a small margin. Deadlines cancel queued work and discard late results. In-flight native calls finish on the bounded workers.
