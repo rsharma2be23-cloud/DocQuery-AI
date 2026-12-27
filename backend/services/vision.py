@@ -21,6 +21,7 @@ import json
 import os
 from typing import Any, Dict, List, Tuple
 
+from .scope import scoped
 from .config import VISION_MODEL_NAME, VISION_ENV_VAR, VISION_CACHE_DIR, debug_log
 
 _EXT_TO_MIME = {
@@ -37,7 +38,7 @@ def vision_available() -> bool:
 
 
 def _cache_path(document_id: str) -> str:
-    return os.path.join(VISION_CACHE_DIR, f"{document_id}.json")
+    return os.path.join(scoped(VISION_CACHE_DIR), f"{document_id}.json")
 
 
 def _load_cache(document_id: str) -> Dict[str, Any]:
@@ -52,7 +53,7 @@ def _load_cache(document_id: str) -> Dict[str, Any]:
 
 
 def _save_cache(document_id: str, cache: Dict[str, Any]) -> None:
-    os.makedirs(VISION_CACHE_DIR, exist_ok=True)
+    os.makedirs(scoped(VISION_CACHE_DIR), exist_ok=True)
     with open(_cache_path(document_id), "w", encoding="utf-8") as f:
         json.dump(cache, f, ensure_ascii=False, indent=2)
 

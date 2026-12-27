@@ -16,6 +16,7 @@ from typing import List
 
 from langchain_core.prompts import ChatPromptTemplate
 
+from .scope import scoped
 from .config import SUMMARY_CACHE_DIR, debug_log
 from .generator import get_llm
 
@@ -23,7 +24,7 @@ BATCH_SIZE = 8  # chunks per intermediate summary call
 
 
 def _cache_path(document_id: str) -> str:
-    return os.path.join(SUMMARY_CACHE_DIR, f"{document_id}.json")
+    return os.path.join(scoped(SUMMARY_CACHE_DIR), f"{document_id}.json")
 
 
 def _load_cached_summary(document_id: str) -> str | None:
@@ -39,7 +40,7 @@ def _load_cached_summary(document_id: str) -> str | None:
 
 
 def _save_cached_summary(document_id: str, document_name: str, summary: str) -> None:
-    os.makedirs(SUMMARY_CACHE_DIR, exist_ok=True)
+    os.makedirs(scoped(SUMMARY_CACHE_DIR), exist_ok=True)
     with open(_cache_path(document_id), "w", encoding="utf-8") as f:
         json.dump(
             {"document_id": document_id, "document_name": document_name, "summary": summary},

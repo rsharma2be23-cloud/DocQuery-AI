@@ -7,7 +7,7 @@ Python and have no external dependencies beyond the standard library.
 
 import hashlib
 import os
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Dict, Any
 
 def compute_document_hash(pdf_path: str) -> str:
@@ -32,7 +32,7 @@ def build_document_metadata(pdf_path: str, document_name: str) -> Dict[str, Any]
     * ``ingest_timestamp`` – ISO‑8601 UTC timestamp of ingestion.
     """
     doc_hash = compute_document_hash(pdf_path)
-    timestamp = datetime.utcnow().replace(microsecond=0).isoformat() + "Z"
+    timestamp = datetime.now(timezone.utc).replace(tzinfo=None, microsecond=0).isoformat() + "Z"
     return {
         "document_id": doc_hash,
         "document_name": os.path.basename(document_name),
@@ -52,5 +52,6 @@ def build_chunk_metadata(base_meta: Dict[str, Any], page_number: int, chunk_idx:
         "page_number": page_number,
         "chunk_index": chunk_idx,
         "chunk_id": chunk_id,
+        "page_id": f"{base_meta['document_id']}_p{page_number}",
     })
     return meta

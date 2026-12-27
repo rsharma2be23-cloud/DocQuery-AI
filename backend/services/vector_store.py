@@ -1,5 +1,6 @@
 from langchain_chroma import Chroma
 
+from .scope import scoped
 from .config import (
     DB_DIR as _DB_DIR,
     CHROMA_COLLECTION_NAME,
@@ -48,7 +49,7 @@ def create_vector_db(chunks: list[str], metadatas: list[dict] | None = None, col
             metadatas=metadatas,
             embedding=embeddings,
             collection_name=collection_name,
-            persist_directory=DB_DIR
+            persist_directory=scoped(DB_DIR)
         )
 
         return vector_store
@@ -61,12 +62,12 @@ def reset_vector_db(collection_name: str = CHROMA_COLLECTION_NAME):
     """Clear the active collection before storing a new document set."""
     vector_store = Chroma(
         collection_name=collection_name,
-        persist_directory=DB_DIR
+        persist_directory=scoped(DB_DIR)
     )
     vector_store.reset_collection()
 
 
-def search_vector_db(query: str, collection_name: str = CHROMA_COLLECTION_NAME, k: int = 2):
+def search_vector_db(query: str, collection_name: str = CHROMA_COLLECTION_NAME, k: int = 2, document_id=None):
     """
     Searches the database for the most semantically relevant chunks.
     """
@@ -74,8 +75,11 @@ def search_vector_db(query: str, collection_name: str = CHROMA_COLLECTION_NAME, 
     vector_store = Chroma(
         collection_name=collection_name,
         embedding_function=embeddings,
-        persist_directory=DB_DIR
+        persist_directory=scoped(DB_DIR)
     )
 
-    results = vector_store.similarity_search(query, k=k)
-    return results
+    filters = {"document_id": document_id} if document_id else None
+    pairs = vector_store.similarity_search_with_score(query, k=k, filter=filters)
+    for doc, distance in pairs:
+        doc.metadata["dense_distance"] = float(distance)
+    return [doc for doc, _ in pairs]

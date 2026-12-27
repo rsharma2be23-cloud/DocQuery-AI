@@ -48,14 +48,17 @@ def _build_grouped_context(retrieved_context: list) -> tuple[str, list[str]]:
     seen = set()
     groups: dict[str, list[str]] = {}
     order: list[str] = []
-
+    identities = {}
     for doc in retrieved_context or []:
-        content = getattr(doc, "page_content", "").strip()
-        if not content or content in seen:
-            continue
-        seen.add(content)
         meta = getattr(doc, "metadata", {}) or {}
         doc_name = meta.get("document_name") or meta.get("document_id", "unknown document")
+        doc_id = meta.get("document_id", doc_name)
+        if identities.setdefault(doc_name, doc_id) != doc_id:
+            doc_name += f" [{doc_id[:8]}]"
+        content = getattr(doc, "page_content", "").strip()
+        if not content or (doc_id,content) in seen:
+            continue
+        seen.add((doc_id,content))
         page = meta.get("page_number")
         label = f"{content}\n(Page {page})" if page is not None else content
         if doc_name not in groups:

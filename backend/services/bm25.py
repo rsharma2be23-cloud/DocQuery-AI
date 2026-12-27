@@ -1,132 +1,81 @@
-"""BM25 keyword retrieval, persisted alongside the Chroma vector store.
+"""JSON-only BM25 persistence. Legacy pickle indexes must be rebuilt."""
 
-The index is built once per ingestion ("Process & Build Memory") and
-persisted under `data/bm25_index/` so it survives an application restart.
-It is never rebuilt on a per-query basis: `search_bm25` lazily loads the
-persisted index and keeps an in-memory `BM25Okapi` instance cached until
-the on-disk index changes.
-"""
-
-import os
-import pickle
 import json
-from typing import List, Tuple
+from pathlib import Path
+from contextvars import ContextVar
+from functools import lru_cache
 
-from .config import BM25_INDEX_DIR, debug_log
+from .config import BM25_INDEX_DIR
+from .scope import scoped
 
-CORPUS_PATH = os.path.join(BM25_INDEX_DIR, "corpus.pkl")
-CHUNKS_PATH = os.path.join(BM25_INDEX_DIR, "chunks.pkl")
-METADATA_PATH = os.path.join(BM25_INDEX_DIR, "metadata.json")
-MANIFEST_PATH = os.path.join(BM25_INDEX_DIR, "manifest.json")
+CORPUS_PATH, CHUNKS_PATH, METADATA_PATH, MANIFEST_PATH = [
+    str(Path(BM25_INDEX_DIR) / f"{name}.json")
+    for name in ("corpus", "chunks", "metadata", "manifest")
+]
+failure = ContextVar("bm25_error", default=None)
 
 
-def _tokenize(text: str) -> List[str]:
-    """Simple, dependency-free whitespace/lowercase tokenizer."""
+def paths():
+    return [
+        Path(scoped(BM25_INDEX_DIR)) / Path(p).name
+        for p in (CORPUS_PATH, CHUNKS_PATH, METADATA_PATH, MANIFEST_PATH)
+    ]
+
+
+def _tokenize(text):
     return text.lower().split()
 
 
-def build_bm25_index(chunks: List[str], metadatas: List[dict]) -> None:
-    """Build and persist a BM25 index for the given chunks.
-
-    Called once per ingestion batch (not per query). Overwrites any
-    previously persisted index, matching the existing "reset before
-    rebuild" behavior of the Chroma collection.
-
-    Args:
-        chunks: List of raw text chunks (same chunks indexed into Chroma).
-        metadatas: Corresponding list of metadata dicts for each chunk
-            (expected to carry document_id, document_name, document_version,
-            page_number, chunk_id, chunk_index per the existing metadata
-            schema from `backend/services/metadata.py`).
-    """
-    os.makedirs(BM25_INDEX_DIR, exist_ok=True)
-    tokenized_corpus = [_tokenize(c) for c in chunks]
-
-    with open(CORPUS_PATH, "wb") as f:
-        pickle.dump(tokenized_corpus, f)
-    with open(CHUNKS_PATH, "wb") as f:
-        pickle.dump(chunks, f)
-    with open(METADATA_PATH, "w", encoding="utf-8") as f:
-        json.dump(metadatas, f, ensure_ascii=False, indent=2)
-
-    document_ids = sorted({m.get("document_id") for m in metadatas if m.get("document_id")})
-    manifest = {"document_ids": document_ids, "chunk_count": len(chunks)}
-    with open(MANIFEST_PATH, "w", encoding="utf-8") as f:
-        json.dump(manifest, f, ensure_ascii=False, indent=2)
-
-    # Invalidate the in-memory cache so the next search reloads fresh data.
+def build_bm25_index(chunks, metadatas):
+    if not chunks or len(chunks) != len(metadatas):
+        raise ValueError("Inconsistent BM25 inputs")
+    corpus = [_tokenize(t) for t in chunks]
+    manifest = dict(
+        document_ids=sorted(
+            {m["document_id"] for m in metadatas if m.get("document_id")}
+        ),
+        chunk_count=len(chunks),
+    )
+    for path, data in zip(paths(), (corpus, chunks, metadatas, manifest)):
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(data, ensure_ascii=False), encoding="utf8")
     _invalidate_cache()
-    debug_log("BM25", f"Index built with {len(chunks)} chunks across {len(document_ids)} document(s).")
 
 
-# --- In-memory cache: avoid rebuilding the BM25Okapi model on every query ---
-_cached_bm25 = None
-_cached_metadatas: List[dict] | None = None
-_cached_chunks: List[str] | None = None
-_cached_mtime: float | None = None
+@lru_cache(maxsize=2)
+def _cached_bm25(files, stamps):
+    from rank_bm25 import BM25Okapi
+
+    corpus, chunks, metadata, manifest = [
+        json.loads(p.read_text(encoding="utf8")) for p in files
+    ]
+    if not (
+        len(corpus) == len(chunks) == len(metadata) == manifest["chunk_count"]
+        and all(isinstance(m, dict) for m in metadata)
+        and all(_tokenize(t) == tokens for t, tokens in zip(chunks, corpus))
+    ):
+        raise ValueError("Inconsistent BM25 records")
+    return BM25Okapi(corpus), metadata, chunks
 
 
-def _invalidate_cache() -> None:
-    global _cached_bm25, _cached_metadatas, _cached_chunks, _cached_mtime
-    _cached_bm25, _cached_metadatas, _cached_chunks, _cached_mtime = None, None, None, None
+def _invalidate_cache():
+    _cached_bm25.cache_clear()
 
 
 def _load_index():
-    """Load (and cache) the persisted BM25 index.
-
-    Returns (bm25_model, metadatas, chunks). Raises FileNotFoundError if
-    no index has been built yet.
-    """
-    global _cached_bm25, _cached_metadatas, _cached_chunks, _cached_mtime
-
-    if not (os.path.exists(CORPUS_PATH) and os.path.exists(METADATA_PATH) and os.path.exists(CHUNKS_PATH)):
-        raise FileNotFoundError("BM25 index files not found.")
-
-    mtime = os.path.getmtime(CORPUS_PATH)
-    if _cached_bm25 is not None and _cached_mtime == mtime:
-        return _cached_bm25, _cached_metadatas, _cached_chunks
-
-    with open(CORPUS_PATH, "rb") as f:
-        tokenized_corpus = pickle.load(f)
-    with open(METADATA_PATH, "r", encoding="utf-8") as f:
-        metadatas = json.load(f)
-    with open(CHUNKS_PATH, "rb") as f:
-        chunks = pickle.load(f)
-
-    from rank_bm25 import BM25Okapi
-    bm25 = BM25Okapi(tokenized_corpus)
-
-    _cached_bm25, _cached_metadatas, _cached_chunks, _cached_mtime = bm25, metadatas, chunks, mtime
-    debug_log("BM25", f"Loaded and cached index ({len(chunks)} chunks) from disk.")
-    return bm25, metadatas, chunks
+    files = tuple(paths())
+    return _cached_bm25(files, tuple(p.stat().st_mtime_ns for p in files))
 
 
-def search_bm25(query: str, top_k: int = 10) -> List[Tuple[dict, float, str]]:
-    """Search the persisted BM25 index.
-
-    Returns a list of (metadata, score, chunk_text) tuples sorted by
-    descending score. Gracefully returns an empty list (never raises) if
-    no index has been built yet or if BM25 dependencies are unavailable,
-    so callers (hybrid retrieval) can fall back to dense-only results.
-    """
+def search_bm25(query, top_k=10):
+    failure.set(None)
     try:
-        bm25, metadatas, chunks = _load_index()
-    except FileNotFoundError:
-        debug_log("BM25", "Index not found. Returning empty results (dense-only fallback).")
+        model, meta, chunks = _load_index()
+        scores = model.get_scores(_tokenize(query))
+        rows = zip(meta, scores, chunks)
+        return sorted((row for row in rows if row[1] > 0), key=lambda row: -row[1])[
+            :top_k
+        ]
+    except Exception as exc:
+        failure.set(type(exc).__name__)
         return []
-    except Exception as e:
-        debug_log("BM25", f"Failed to load index: {e}. Returning empty results.")
-        return []
-
-    try:
-        query_tokens = _tokenize(query)
-        scores = bm25.get_scores(query_tokens)
-    except Exception as e:
-        debug_log("BM25", f"Scoring failed: {e}. Returning empty results.")
-        return []
-
-    results = list(zip(metadatas, scores, chunks))
-    results.sort(key=lambda x: x[1], reverse=True)
-    top = [r for r in results[:top_k] if r[1] > 0]
-    debug_log("BM25", f"Retrieved {len(top)} results for query: '{query}'")
-    return top

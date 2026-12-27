@@ -18,6 +18,7 @@ from typing import List, Optional
 from pydantic import BaseModel, Field, ValidationError
 from langchain_core.prompts import ChatPromptTemplate
 
+from .scope import scoped
 from .config import GROQ_MODEL_NAME, EXTRACTION_CACHE_DIR, debug_log, is_debug
 from .generator import get_llm, _build_context
 
@@ -46,7 +47,7 @@ def _strip_code_fences(text: str) -> str:
 
 
 def _cache_path(document_id: str) -> str:
-    return os.path.join(EXTRACTION_CACHE_DIR, f"{document_id}.json")
+    return os.path.join(scoped(EXTRACTION_CACHE_DIR), f"{document_id}.json")
 
 
 def _load_cached(document_id: str) -> Optional[dict]:
@@ -61,7 +62,7 @@ def _load_cached(document_id: str) -> Optional[dict]:
 
 
 def _save_cached(document_id: str, data: dict) -> None:
-    os.makedirs(EXTRACTION_CACHE_DIR, exist_ok=True)
+    os.makedirs(scoped(EXTRACTION_CACHE_DIR), exist_ok=True)
     with open(_cache_path(document_id), "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=2)
 

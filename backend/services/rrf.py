@@ -61,5 +61,5 @@ def rrf_merge(
         meta, text = lookup[chunk_id]
         fused.append((meta, score, text))
 
-    fused.sort(key=lambda x: x[1], reverse=True)
+    fused.sort(key=lambda x: (-x[1], _chunk_key(x[0], x[2])))
     return fused

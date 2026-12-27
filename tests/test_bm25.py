@@ -5,8 +5,8 @@ def _reload_bm25_with_dir(monkeypatch, index_dir):
     """Point the BM25 module at an isolated tmp directory and reset its
     module-level file paths + in-memory cache."""
     monkeypatch.setattr(bm25_module, "BM25_INDEX_DIR", str(index_dir))
-    monkeypatch.setattr(bm25_module, "CORPUS_PATH", str(index_dir / "corpus.pkl"))
-    monkeypatch.setattr(bm25_module, "CHUNKS_PATH", str(index_dir / "chunks.pkl"))
+    monkeypatch.setattr(bm25_module, "CORPUS_PATH", str(index_dir / "corpus.json"))
+    monkeypatch.setattr(bm25_module, "CHUNKS_PATH", str(index_dir / "chunks.json"))
     monkeypatch.setattr(bm25_module, "METADATA_PATH", str(index_dir / "metadata.json"))
     monkeypatch.setattr(bm25_module, "MANIFEST_PATH", str(index_dir / "manifest.json"))
     bm25_module._invalidate_cache()
@@ -36,8 +36,8 @@ def test_build_and_search_bm25_roundtrip_and_persistence(tmp_path, monkeypatch):
     mod.build_bm25_index(chunks, metadatas)
 
     # Index files must exist on disk (survives restart).
-    assert (index_dir / "corpus.pkl").exists()
-    assert (index_dir / "chunks.pkl").exists()
+    assert (index_dir / "corpus.json").exists()
+    assert (index_dir / "chunks.json").exists()
     assert (index_dir / "metadata.json").exists()
     assert (index_dir / "manifest.json").exists()
 
@@ -71,7 +71,7 @@ def test_bm25_in_memory_cache_reused_across_queries(tmp_path, monkeypatch):
     mod.build_bm25_index(["one two three"], [{"chunk_id": "c0"}])
 
     mod.search_bm25("one")
-    first_cached_obj = mod._cached_bm25
+    first_cached_obj = mod._load_index()[0]
     mod.search_bm25("two")
     # Same in-memory BM25Okapi instance reused -> not rebuilt per query.
-    assert mod._cached_bm25 is first_cached_obj
+    assert mod._load_index()[0] is first_cached_obj

@@ -22,7 +22,7 @@ $env:OMP_NUM_THREADS="2"
 $env:OPENBLAS_NUM_THREADS="1"
 $env:MKL_NUM_THREADS="2"
 $env:TOKENIZERS_PARALLELISM="false"
-$env:PYTEST_ADDOPTS="--basetemp=$PWD\.phase1\pytest-$([guid]::NewGuid())"
+$env:PYTEST_ADDOPTS="--basetemp=.phase1/pytest-$([guid]::NewGuid())"
 Push-Location .phase1/original
 & $p -m pytest -q tests
 Pop-Location
@@ -36,3 +36,7 @@ Original tests on the isolated probe environment (reranker mocked, sentence-tran
 ## M2a ? generation correctness
 
 31 targeted tests passed. Bound schema, correction and comparison names as prompt data. Extraction keys include question and evidence, multi-document writes are disabled, partial summaries warn without caching and final generation failures return a controlled message.
+
+## M2b ? session snapshots and retrieval
+
+83 tests passed. Session state now switches only after a separate generation builds. The UI scopes vector, JSON lexical, image and derived caches per generation. Rebuild legacy pickle indexes from PDFs. Original names, content deduplication, per-document IDs, page spans, deterministic ties, Chroma distances, comparison backfill and failure notices covered. Offsets refer to normalized page text. No section inference when the parser lacks headings. Old generations remain on disk. No tenant authentication or retention service.

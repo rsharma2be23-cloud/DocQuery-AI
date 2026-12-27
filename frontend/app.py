@@ -1,22 +1,18 @@
 import os
 import sys
-import tempfile
+
 
 import streamlit as st
 
 # Force Python to find the backend
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 
-from backend.services.parser import extract_text_and_images
-from backend.services.chunker import chunk_document_text
-from backend.services.vector_store import create_vector_db, reset_vector_db
+from backend.services.ingest import prepare
+from backend.services.scope import generation
 from backend.services.generator import answer_document_question, answer_comparison_question
-from backend.services.metadata import build_chunk_metadata
-from backend.services.bm25 import build_bm25_index
-from backend.services.retrieval import hybrid_search_with_diagnostics
+from backend.services.retrieval import hybrid_search_with_diagnostics, comparison_search, retrieval_warning
 from backend.services.query_intent import detect_intent, Intent, INVENTORY_PHRASES
 from backend.services.query_rewrite import rewrite_query
-from backend.services.vision import describe_document_images
 from backend.services.summarizer import summarize_document
 from backend.services.structured_extraction import extract_structured_data
 from backend.services.config import is_debug
@@ -176,7 +172,13 @@ def _handle_query(prompt: str, mode: str) -> tuple[str, dict | None]:
         retrieval_query = rewrite_query(prompt, history_for_context)
 
     # 5. Hybrid retrieval: dense + BM25 -> RRF -> cross-encoder rerank.
-    relevant_chunks, debug_info = hybrid_search_with_diagnostics(retrieval_query)
+    if intent == Intent.COMPARISON:
+        relevant_chunks, debug_info = comparison_search(retrieval_query, _distinct_documents())
+    else:
+        relevant_chunks, debug_info = hybrid_search_with_diagnostics(retrieval_query)
+    warning = retrieval_warning(debug_info)
+    if warning and (not relevant_chunks or debug_info.get("missing_documents")):
+        return warning, debug_info
     debug_info["intent"] = intent.value
     debug_info["original_query"] = prompt
     debug_info["retrieval_query"] = retrieval_query
@@ -189,7 +191,7 @@ def _handle_query(prompt: str, mode: str) -> tuple[str, dict | None]:
     else:
         response = answer_document_question(prompt, relevant_chunks, history_for_context)
 
-    return response, debug_info
+    return (warning + "\n\n" if warning else "") + response, debug_info
 
 
 # --- 3. SIDEBAR & DOCUMENT UPLOAD ---
@@ -201,64 +203,15 @@ with st.sidebar:
         if not uploaded_files:
             st.error("Please upload at least one PDF.")
         else:
-            st.session_state.db_ready = False
-            st.session_state.chat_history = []
-            st.session_state.active_documents = []
-            st.session_state.all_chunks = []
-            st.session_state.all_metadatas = []
-
             with st.status("Building document memory...", expanded=True) as status:
-                for idx, file in enumerate(uploaded_files):
-                    st.write(f"Parsing Document {idx+1}/{len(uploaded_files)}: {file.name}...")
-                    with tempfile.NamedTemporaryFile(delete=False, suffix=".pdf") as tmp_file:
-                        tmp_file.write(file.getvalue())
-                        temp_pdf_path = tmp_file.name
-
-                    # Extract pages with metadata and document-level metadata
-                    pages, _, doc_meta = extract_text_and_images(temp_pdf_path)
-                    st.session_state.active_documents.append(file.name)
-
-                    # Generate chunks and corresponding metadata per page
-                    for page in pages:
-                        page_num = page["page_num"]
-                        page_text = page["text"]
-                        page_chunks = chunk_document_text(page_text, chunk_size=400, chunk_overlap=50)
-                        for chunk in page_chunks:
-                            chunk_idx = len(st.session_state.all_chunks)
-                            metadata = build_chunk_metadata(doc_meta, page_number=page_num, chunk_idx=chunk_idx)
-                            st.session_state.all_chunks.append(chunk)
-                            st.session_state.all_metadatas.append(metadata)
-
-                    # Phase 4: figure/chart understanding. Gracefully skips
-                    # (returns []) when vision isn't configured, never
-                    # blocks or breaks ingestion.
-                    st.write(f"Analyzing figures in {file.name}...")
-                    for fig_text, fig_meta in describe_document_images(pages, doc_meta):
-                        st.session_state.all_chunks.append(fig_text)
-                        st.session_state.all_metadatas.append(fig_meta)
-
-                    try:
-                        os.unlink(temp_pdf_path)
-                    except OSError:
-                        pass
-
-                st.write("Embedding vectors into FastEmbed/ChromaDB...")
-                reset_vector_db()
-                vector_store = create_vector_db(
-                    st.session_state.all_chunks,
-                    metadatas=st.session_state.all_metadatas
-                )
-
-                st.write("Building BM25 keyword index...")
-                build_bm25_index(st.session_state.all_chunks, st.session_state.all_metadatas)
-
-                if vector_store is not None:
-                    st.session_state.db_ready = True
-                    st.session_state.active_documents = [file.name for file in uploaded_files]
-                    status.update(label="Document memory built successfully!", state="complete", expanded=False)
+                try:
+                    snapshot = prepare(uploaded_files, st.text)
+                except Exception as exc:
+                    status.update(label="Build failed. Previous collection retained.", state="error")
+                    st.error(str(exc) if isinstance(exc, ValueError) else "Check file, model and storage availability.")
                 else:
-                    st.error("Unable to build the document memory.")
-                    status.update(label="Document memory could not be built.", state="error", expanded=True)
+                    st.session_state.update(snapshot)
+                    status.update(label="Document memory built successfully!", state="complete", expanded=False)
 
 # --- 4. MAIN CHAT EXPERIENCE ---
 if st.session_state.db_ready:
@@ -287,7 +240,8 @@ if st.session_state.db_ready:
 
         with st.chat_message("assistant"):
             with st.spinner("Searching document context..."):
-                response, debug_info = _handle_query(prompt, mode)
+                with generation(st.session_state.index_directory):
+                    response, debug_info = _handle_query(prompt, mode)
                 st.markdown(response)
                 if DEBUG_MODE_ENABLED and debug_info:
                     with st.expander("🔍 Debug: Retrieval Diagnostics"):

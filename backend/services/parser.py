@@ -1,6 +1,7 @@
 import fitz
 import os
 from .metadata import compute_document_hash, build_document_metadata
+from .scope import scoped
 from .config import IMAGES_DIR
 
 def extract_text_and_images(pdf_path: str):
@@ -12,7 +13,7 @@ def extract_text_and_images(pdf_path: str):
         raise FileNotFoundError(f"Could not find the PDF at: {pdf_path}")
 
     # Create an images directory
-    img_dir = IMAGES_DIR
+    img_dir = scoped(IMAGES_DIR)
     os.makedirs(img_dir, exist_ok=True)
     
     # Compute deterministic document hash (SHA-256)

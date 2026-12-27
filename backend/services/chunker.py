@@ -1,6 +1,7 @@
+from .config import DEFAULT_CHUNK_SIZE, DEFAULT_CHUNK_OVERLAP
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 
-def chunk_document_text(raw_text: str, chunk_size: int = 800, chunk_overlap: int=150)-> list[str]:
+def chunk_document_text(raw_text: str, chunk_size: int = DEFAULT_CHUNK_SIZE, chunk_overlap: int = DEFAULT_CHUNK_OVERLAP)-> list[str]:
     """
     chunk_size = maximum number of tokens per chunk
     chunk_overlap = how many tokens between chunks to preserve content"""

@@ -63,8 +63,8 @@ def wired_pipeline(tmp_path, monkeypatch):
 
     bm25_dir = tmp_path / "bm25_index"
     monkeypatch.setattr(bm25_module, "BM25_INDEX_DIR", str(bm25_dir))
-    monkeypatch.setattr(bm25_module, "CORPUS_PATH", str(bm25_dir / "corpus.pkl"))
-    monkeypatch.setattr(bm25_module, "CHUNKS_PATH", str(bm25_dir / "chunks.pkl"))
+    monkeypatch.setattr(bm25_module, "CORPUS_PATH", str(bm25_dir / "corpus.json"))
+    monkeypatch.setattr(bm25_module, "CHUNKS_PATH", str(bm25_dir / "chunks.json"))
     monkeypatch.setattr(bm25_module, "METADATA_PATH", str(bm25_dir / "metadata.json"))
     monkeypatch.setattr(bm25_module, "MANIFEST_PATH", str(bm25_dir / "manifest.json"))
     bm25_module._invalidate_cache()
