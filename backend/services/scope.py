@@ -19,3 +19,7 @@ def generation(directory):
 def scoped(path):
     root = _active.get()
     return str(root / Path(path).name) if root else path
+
+
+def active_generation():
+    return _active.get()

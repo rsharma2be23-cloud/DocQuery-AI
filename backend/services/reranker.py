@@ -14,7 +14,9 @@ pipeline's contract.
 """
 
 import os
+from . import cache
 from .resources import serialized, THREADS
+from .scope import active_generation
 from typing import List, Tuple
 
 from .config import RERANKER_MODEL_NAME, debug_log
@@ -67,7 +69,24 @@ def rerank_candidates(
 
     model = _get_model()
     pairs = [(query, text) for _, _, text in candidates]
-    raw_scores = model.predict(pairs)
+    scope = active_generation()
+    if scope and cache.enabled():
+        keys = [(scope, id(model), q, t) for q, t in pairs]
+        raw_scores = [cache.pair_cache.get(key) for key in keys]
+        missing = [i for i, score in enumerate(raw_scores) if score is None]
+        if missing:
+            predicted = model.predict([pairs[i] for i in missing])
+            if len(predicted) != len(missing):
+                raise ValueError("Reranker returned an unexpected number of scores")
+            for i, score in zip(missing, predicted):
+                raw_scores[i] = float(score)
+                cache.pair_cache.put(
+                    keys[i],
+                    raw_scores[i],
+                    64 + len(query.encode("utf8")) + len(pairs[i][1].encode("utf8")),
+                )
+    else:
+        raw_scores = model.predict(pairs)
 
     rescored = [
         (meta, float(score), text)

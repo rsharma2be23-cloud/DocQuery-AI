@@ -1,6 +1,7 @@
 """Paired SciFact development probe of contextual indexing on raw abstracts."""
 
 import argparse
+import os
 from uuid import uuid4
 
 from backend.services import bm25, contextual, retrieval as pipeline, vector_store
@@ -13,6 +14,7 @@ from . import REPORT, ROOT, measure, report, sample, timed
 
 
 def main(mode):
+    os.environ["RAG_CACHE"] = "off"
     use_dense = mode in {"dense", "both", "rerank"}
     use_lexical = mode in {"lexical", "both", "rerank"}
     label = f"context-{mode}"

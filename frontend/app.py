@@ -205,7 +205,8 @@ with st.sidebar:
         else:
             with st.status("Building document memory...", expanded=True) as status:
                 try:
-                    snapshot = prepare(uploaded_files, st.text)
+                    previous = st.session_state if st.session_state.db_ready else None
+                    snapshot = prepare(uploaded_files, st.text, previous=previous)
                 except Exception as exc:
                     status.update(label="Build failed. Previous collection retained.", state="error")
                     st.error(str(exc) if isinstance(exc, ValueError) else "Check file, model and storage availability.")

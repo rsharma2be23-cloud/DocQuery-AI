@@ -1,24 +1,24 @@
+from copy import deepcopy
+import os
 from typing import List, Tuple
 
 from langchain_core.documents import Document
 
-from .config import (
-    DENSE_TOP_K,
-    BM25_TOP_K,
-    RRF_K,
-    FINAL_TOP_K,
-    RERANKER_CANDIDATE_COUNT,
-    debug_log,
-)
+from . import cache, semantic_cache
+from .config import FINAL_TOP_K, debug_log
 from .vector_store import search_vector_db
 from .bm25 import search_bm25, failure
-from .rrf import rrf_merge
+from .rrf import diversify, fuse
+from .scope import active_generation
+from .search_options import SearchOptions
 from .windows import expand
 from .branches import dispatch
 from .reranker import rerank_candidates
 
 
-def _run_pipeline(query: str, k: int, *, rerank=True) -> Tuple[List[Document], dict]:
+def _run_pipeline(
+    query: str, k: int, *, rerank=True, options=None
+) -> Tuple[List[Document], dict]:
     """Run the full hybrid retrieval pipeline once, returning both the
     final documents and a diagnostics dict describing every stage.
 
@@ -26,17 +26,21 @@ def _run_pipeline(query: str, k: int, *, rerank=True) -> Tuple[List[Document], d
     already produced by the pipeline) and are only rendered to the user
     when DEBUG_MODE is enabled — see frontend/app.py.
     """
-    diagnostics: dict = {"query": query}
+    options = options or SearchOptions.from_env()
+    diagnostics: dict = {"query": query, "fusion": options.fusion}
 
     def sparse():
+        if not options.sparse_k:
+            return []
         failure.set(None)
-        hits = search_bm25(query, top_k=BM25_TOP_K)
+        hits = search_bm25(query, top_k=options.sparse_k)
         if failure.get():
             raise RuntimeError(failure.get())
         return hits
 
     dense_docs, bm25_meta_scores, info = dispatch(
-        lambda: search_vector_db(query, k=DENSE_TOP_K), sparse
+        lambda: search_vector_db(query, k=options.dense_k) if options.dense_k else [],
+        sparse,
     )
     diagnostics.update(info)
     dense_meta_scores = [
@@ -62,7 +66,15 @@ def _run_pipeline(query: str, k: int, *, rerank=True) -> Tuple[List[Document], d
     ]
 
     # 3. RRF fusion.
-    fused = rrf_merge(dense_meta_scores, bm25_meta_scores, k=RRF_K)
+    fused = fuse(
+        query,
+        dense_meta_scores,
+        bm25_meta_scores,
+        options.fusion,
+        options.damping,
+        options.weight,
+    )
+    fused = diversify(fused, 1, len(fused))
     diagnostics["rrf_results"] = [
         {
             "chunk_id": m.get("chunk_id"),
@@ -79,20 +91,29 @@ def _run_pipeline(query: str, k: int, *, rerank=True) -> Tuple[List[Document], d
 
     # 4. Cross-encoder reranking of the top-N fused candidates, with a
     #    graceful fallback to the RRF ordering on any failure.
-    candidates = fused[:RERANKER_CANDIDATE_COUNT]
-    final_candidates = fused[:k]
+    candidates = fused[: options.candidates]
+    final_candidates = diversify(fused, options.diversity, k)
     diagnostics["reranker_used"] = False
-    if rerank:
+    if rerank and candidates:
         try:
-            final_candidates = rerank_candidates(query, candidates, top_k=k)
+            ranked = rerank_candidates(
+                query, candidates, top_k=len(candidates) if options.diversity < 1 else k
+            )
+            final_candidates = diversify(ranked, options.diversity, k)
+            final_candidates.extend(
+                fused[len(candidates) : len(candidates) + k - len(final_candidates)]
+            )
             diagnostics["reranker_used"] = True
         except Exception as e:
             debug_log("RERANKER", f"Failed with {e}. Falling back to RRF results.")
             diagnostics["reranker_error"] = str(e)
 
-    documents: List[Document] = [
-        Document(page_content=text, metadata=meta) for meta, _, text in final_candidates
-    ]
+    documents: List[Document] = expand(
+        [
+            Document(page_content=text, metadata=meta)
+            for meta, _, text in final_candidates
+        ]
+    )
     diagnostics["final_results"] = [
         {
             "chunk_id": doc.metadata.get("chunk_id"),
@@ -100,7 +121,7 @@ def _run_pipeline(query: str, k: int, *, rerank=True) -> Tuple[List[Document], d
         }
         for doc in documents
     ]
-    return expand(documents), diagnostics
+    return documents, diagnostics
 
 
 def hybrid_search(query: str, k: int = FINAL_TOP_K) -> List[Document]:
@@ -111,19 +132,61 @@ def hybrid_search(query: str, k: int = FINAL_TOP_K) -> List[Document]:
     Document objects with full metadata, ready for
     `generator.answer_document_question` / citation building.
     """
-    documents, _ = _run_pipeline(query, k)
+    documents, _ = hybrid_search_with_diagnostics(query, k)
     return documents
 
 
 def hybrid_search_with_diagnostics(
-    query: str, k: int = FINAL_TOP_K, *, rerank=True
+    query: str, k: int = FINAL_TOP_K, *, rerank=True, options=None
 ) -> Tuple[List[Document], dict]:
     """Same as `hybrid_search`, but also returns a diagnostics dict
     describing every stage of the pipeline (dense results, BM25 results,
     RRF fusion, reranker outcome, final results). Intended for the
     DEBUG_MODE developer diagnostics panel — never shown to normal users.
     """
-    return _run_pipeline(query, k, rerank=rerank)
+    options = options or SearchOptions.from_env()
+    scope = active_generation()
+    if not scope or not cache.enabled():
+        return _run_pipeline(query, k, rerank=rerank, options=options)
+    identity = (
+        scope,
+        k,
+        rerank,
+        options,
+        tuple(
+            os.getenv(name)
+            for name in (
+                "RAG_ENCODER",
+                "RAG_RANKER",
+                "RAG_CONTEXT_BUDGET",
+                "RAG_PAIR_LIMIT",
+                "RAG_DISPATCH",
+                "RAG_DENSE_TIMEOUT",
+                "RAG_BM25_TIMEOUT",
+            )
+        ),
+    )
+    key = (identity, query)
+    cached = cache.retrieval_cache.get(key)
+    source = "exact"
+    if cached is None and semantic_cache.enabled():
+        try:
+            cached = semantic_cache.lookup(identity, query)
+        except (RuntimeError, ValueError):
+            cached = None
+        source = "semantic"
+    if cached is not None:
+        docs, info = deepcopy(cached)
+        info.update(query=query, cache=source)
+        return docs, info
+    docs, info = _run_pipeline(query, k, rerank=rerank, options=options)
+    if docs and not retrieval_warning(info):
+        value = deepcopy((docs, info))
+        size = len(repr(value).encode("utf8"))
+        cache.retrieval_cache.put(key, value, size)
+        if semantic_cache.enabled():
+            semantic_cache.store(identity, query, value, size)
+    return docs, info
 
 
 def comparison_search(query, document_ids):

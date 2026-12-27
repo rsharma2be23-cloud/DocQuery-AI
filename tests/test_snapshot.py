@@ -20,9 +20,9 @@ def test_snapshot_order_cleanup_and_rollback(tmp_path, monkeypatch):
         )
 
     monkeypatch.setattr(ingest, "extract_text_and_images", parse)
-    monkeypatch.setattr(ingest, "segments", lambda t: [(t,0,len(t),None)])
+    monkeypatch.setattr(ingest, "segments", lambda t: [(t, 0, len(t), None)])
     monkeypatch.setattr(ingest.vision, "describe_document_images", lambda *_: [])
-    monkeypatch.setattr(vector_store, "create_vector_db", lambda *_: object())
+    monkeypatch.setattr(ingest.dense_build, "build", lambda *_: {})
     a, b = [
         SimpleNamespace(name=n + ".pdf", getvalue=lambda n=n: n.encode()) for n in "ab"
     ]
@@ -33,7 +33,11 @@ def test_snapshot_order_cleanup_and_rollback(tmp_path, monkeypatch):
     assert m == other["all_metadatas"][1]
     assert m["document_name"] == "a.pdf" and m["start"] == 0 and m["end"] == 7
     assert m["page_id"] == "a_p1" and m["section"] == "heading"
-    monkeypatch.setattr(vector_store, "create_vector_db", lambda *_: None)
+
+    def failed_build(*_):
+        raise RuntimeError("simulated vector build failure")
+
+    monkeypatch.setattr(ingest.dense_build, "build", failed_build)
     with pytest.raises(RuntimeError):
         ingest.prepare([a])
     monkeypatch.setattr(ingest, "segments", lambda _: [])

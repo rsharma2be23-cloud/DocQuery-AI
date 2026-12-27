@@ -28,8 +28,14 @@ def main():
     a = upload("Canal.pdf", "The canal survey counted sixteen otters in April.")
     b = upload("Lake.pdf", "The lake survey counted eleven otters in May.")
     first = ingest.prepare([a, b, a])
-    other = ingest.prepare([b])
+    other = ingest.prepare([b], previous=first)
     assert first["active_documents"] == ["Canal.pdf", "Lake.pdf"]
+    assert other["indexing_stats"] == {
+        "reused_vectors": 1,
+        "embedded_texts": 0,
+        "chunks": 1,
+        "reused_documents": 1,
+    }
     with generation(other["index_directory"]):
         docs, info = retrieval.hybrid_search_with_diagnostics("otter survey")
         assert [d.metadata["document_name"] for d in docs] == ["Lake.pdf"]
@@ -44,7 +50,8 @@ def main():
         ]
         assert all(d.metadata["evidence_id"] for d in docs)
     print(
-        "Verified two isolated PDF snapshots, deduplication, neural reranking and page citations."
+        "Verified two isolated PDF snapshots, incremental reuse and removal, "
+        "deduplication, neural reranking and page citations."
     )
 
 

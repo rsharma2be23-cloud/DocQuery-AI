@@ -4,7 +4,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from uuid import uuid4
 
-from . import config, contextual, vector_store, bm25, vision
+from . import config, contextual, dense_build, incremental, bm25, vision
 from .scope import generation
 from .parser import extract_text_and_images
 from .windows import segments
@@ -12,25 +12,44 @@ import json
 from .metadata import build_chunk_metadata
 
 
-def prepare(files, progress=lambda _: None):
+def prepare(files, progress=lambda _: None, *, previous=None):
     chunks, metadata, names, seen = [], [], [], set()
     contexts = []
     context_mode = contextual.mode()
+    ingest_profile = incremental.profile(context_mode)
+    reusable = incremental.previous_records(previous, ingest_profile)
+    reused_documents = 0
     directory = Path(config.DATA_DIR) / "sessions" / uuid4().hex
     directory.mkdir(parents=True)
     with generation(directory), TemporaryDirectory() as tmp:
         for file in files:
             name = Path(file.name.replace("\\", "/")).name
+            data = file.getvalue()
+            fingerprint = incremental.document_id(data)
+            if fingerprint in seen:
+                progress(f"Skipping duplicate {name}")
+                continue
+            seen.add(fingerprint)
+            records = reusable.get((fingerprint, name))
+            if records:
+                progress(f"Reusing parsed evidence for {name}")
+                incremental.copy_parents(
+                    records, previous["index_directory"], directory
+                )
+                names.append(name)
+                reused_documents += 1
+                for text, meta, context in records:
+                    chunks.append(text)
+                    metadata.append(meta.copy())
+                    if context_mode != "off":
+                        contexts.append(context)
+                continue
             progress(f"Parsing {name}")
             path = Path(tmp) / "input.pdf"
-            path.write_bytes(file.getvalue())
+            path.write_bytes(data)
             pages, _, base = extract_text_and_images(str(path))
             if not pages:
                 raise ValueError(f"Unable to read {name}")
-            if base["document_id"] in seen:
-                progress(f"Skipping duplicate {name}")
-                continue
-            seen.add(base["document_id"])
             base["document_name"] = name
             names.append(name)
             start = len(chunks)
@@ -96,14 +115,15 @@ def prepare(files, progress=lambda _: None):
         if not chunks:
             raise ValueError("No searchable files")
         progress("Indexing vectors and keywords")
+        index_texts = chunks
         if context_mode in {"dense", "both"}:
             index_texts = [
                 contextual.indexed_text(t, c, dense=True)
                 for t, c in zip(chunks, contexts)
             ]
-            contextual.build_dense(chunks, metadata, index_texts)
-        elif vector_store.create_vector_db(chunks, metadata) is None:
-            raise RuntimeError("Vector indexing failed")
+        build_stats = dense_build.build(
+            chunks, metadata, index_texts, incremental.prior_vector_path(previous)
+        )
         lexical_options = {}
         if context_mode in {"lexical", "both"}:
             lexical_options["index_texts"] = [
@@ -116,6 +136,9 @@ def prepare(files, progress=lambda _: None):
         active_documents=names,
         all_chunks=chunks,
         all_metadatas=metadata,
+        all_contexts=contexts,
+        ingest_profile=ingest_profile,
+        indexing_stats=build_stats | {"reused_documents": reused_documents},
         chat_history=[],
         db_ready=True,
     )

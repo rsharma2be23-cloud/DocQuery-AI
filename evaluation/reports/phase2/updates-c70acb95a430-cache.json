@@ -1,0 +1,30 @@
+{
+  "pair_cache": {
+    "entries": 156,
+    "estimated_bytes": 284814,
+    "hits": 0,
+    "misses": 156
+  },
+  "retrieval_cache": {
+    "entries": 8,
+    "estimated_bytes": 110126,
+    "hits": 17,
+    "misses": 8
+  },
+  "uncached": {
+    "mean": 514.25342,
+    "n": 16,
+    "p50": 509.1792,
+    "p95": 663.53358,
+    "p99": 668.52504,
+    "qps": 1.9445665571474626
+  },
+  "warm_exact_cache": {
+    "mean": 0.16576,
+    "n": 16,
+    "p50": 0.1628,
+    "p95": 0.19282,
+    "p99": 0.23824,
+    "qps": 6032.727546942161
+  }
+}

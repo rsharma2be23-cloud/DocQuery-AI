@@ -1,0 +1,21 @@
+{
+  "documents": 128,
+  "full": {
+    "chunks": 128,
+    "dense_ms": 6205.0469,
+    "embedded_texts": 128,
+    "lexical_ms": 80.1855,
+    "reused_vectors": 0
+  },
+  "full_ms": 6285.3144,
+  "incremental": {
+    "chunks": 128,
+    "dense_ms": 473.9126,
+    "embedded_texts": 6,
+    "lexical_ms": 69.1798,
+    "reused_vectors": 122
+  },
+  "incremental_ms": 543.1528,
+  "replaced": 6,
+  "speedup": 11.571908310147716
+}

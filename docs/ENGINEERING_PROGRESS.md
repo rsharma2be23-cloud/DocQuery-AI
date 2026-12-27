@@ -103,3 +103,11 @@ Verified push `ea4b402c683572d8318628e7daa19783ad5a6819`. GitHub returned zero p
 ## Phase 2.8 vector index
 
 The Chroma 1.5.9 collection configuration API round-tripped HNSW settings. Two focused tests passed. Staged probes covered 1,000 SciFact abstracts, 30 queries, three distances, six search breadth values, three construction breadths, three neighbor degrees and depths 5, 10 and 30 where specified. At depth 10 defaults achieved 1.000 exact ANN overlap, .850 evidence Recall@5, .8049 nDCG@10 and .798 ms native search p95. Lowering ef_search to 16 or 32 reduced exact overlap to .9567 or .9833, respectively. Ef_search 64 retained 1.000 overlap at .800 ms. The best lower-construction trial measured .772 ms with the same ranking metrics and slower insertion, so retained Chroma defaults. Pure ANN latency excludes query encoding. All 15 configurations and per-query outcomes are preserved.
+
+Verified push `e8acc90b44a587511e38bb9d418da6359e225cc6`. GitHub returned zero push runs and zero commit status entries.
+
+## Phase 2.9 fusion, caches and incremental indexing
+
+Weighted RRF, min-max normalized score fusion, query-dependent weighting, damping, within-document deduplication and token-Jaccard MMR are available on the application path. Streamlit sends its previous completed snapshot to ingestion. Rebuilds reuse matching parsed evidence and model-revision/input-aligned vectors, publish a new private Chroma and BM25 generation only after both builds complete, and exclude removed chunks. Exact retrieval and pair caches are bounded and scoped by generation, with a 15-minute TTL. Exact caching is on by default for immutable generations. Semantic reuse remains opt-in. Existing scoped summary and extraction caches remain in place.
+
+On 128 abstracts, 1%, 5%, 10% and 25% replacements reused 127, 122, 115 and 96 vectors, reducing build time by factors of 18.35, 11.57, 6.63 and 3.63. BM25 is rebuilt to maintain corpus-wide score statistics. The exact repeat workload measured 663.53 ms uncached and .193 ms warm p95 with identical returned IDs. There were 17 exact hits and eight compulsory misses. The real PDF smoke verified cross-generation reuse, document removal, old index isolation and citations.
