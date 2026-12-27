@@ -87,3 +87,7 @@ See docs/PHASE_1_HANDOFF.md for the verification ledger and open work. GitHub Ac
 ## Phase 2.5 chunking
 
 11 tests and offline neural smoke passed. FastEmbed truncates to 256 including two special tokens. 81 distinct settings screened (256/384/512 capped to 254 content). Recursive lost 9,859 tokens in 98 of 180 chunks. Sentence 224/10% lost zero, retained the synthetic tail fact and matched lexical recall@5 .875. No hosted generation. Hierarchy expands same-page parents within budget, cross-page neighbors deferred.
+
+## Phase 2.6 CPU embedding models
+
+Recovered the interrupted encoder and all five local model caches. Restored Python 3.12.4 and reused the installed packages. The 128-abstract SciFact train probe completed all five model trials and two additional MiniLM batch/thread trials. All seven kept Recall@5 and Recall@10 at 1.0 on original questions. MiniLM 4/2 reached 6.28 ms p95, 21.75 embeddings/s and a 312 MiB peak working set, versus 9.27 ms, 13.74/s and 387 MiB for MiniLM 8/1. MiniLM kept 1.0 paraphrase nDCG@10. BGE-base and E5-base reached 1.0 original nDCG@10 with lower paraphrase scores and higher latency. Selected MiniLM 4/2 as the efficient default. The original MiniLM Chroma collection remains readable. Other encoders use separate collections and model-specific prefixes. Reports are in evaluation/reports/phase2/embed-*.json and local vector checkpoints in .phase1/phase2.

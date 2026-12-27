@@ -20,7 +20,9 @@ def tokenizer():
         model.tokenizer if hasattr(model, "tokenizer") else model.model.model.tokenizer
     )
     copy = Tokenizer.from_str(native.to_str())
-    limit = (copy.truncation or {}).get("max_length", 512)
+    limit = getattr(model, "max_input_tokens", None) or (copy.truncation or {}).get(
+        "max_length", 512
+    )
     copy.no_truncation()
     copy.no_padding()
     budget = limit - copy.num_special_tokens_to_add(False)

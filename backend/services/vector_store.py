@@ -7,9 +7,6 @@ from .scope import scoped
 from .config import (
     DB_DIR as _DB_DIR,
     CHROMA_COLLECTION_NAME,
-    EMBEDDING_MODEL_NAME,
-    EMBEDDING_BATCH_SIZE,
-    EMBEDDING_THREADS,
 )
 
 # Kept as a module-level name for backward compatibility with any code
@@ -22,22 +19,24 @@ _global_embedding_model = None
 @serialized
 def get_embedding_model():
     """
-    Uses FastEmbed with the lightest available model and keeps it cached in memory.
+    Load the configured CPU encoder once per process.
     """
     global _global_embedding_model
 
     if _global_embedding_model is not None:
         return _global_embedding_model
 
-    from langchain_community.embeddings.fastembed import FastEmbedEmbeddings
+    from .encoder import Encoder
 
-    _global_embedding_model = FastEmbedEmbeddings(
-        model_name=EMBEDDING_MODEL_NAME,
-        batch_size=EMBEDDING_BATCH_SIZE,
-        threads=EMBEDDING_THREADS,
-    )
+    _global_embedding_model = Encoder()
 
     return _global_embedding_model
+
+
+def version(name, model):
+    key = getattr(model, "key", None)
+    # MiniLM uses the same FastEmbed checkpoint and embedding space as old indexes.
+    return f"{name}_v2_{key}" if key and key != "mini" else name
 
 
 def create_vector_db(
@@ -56,7 +55,7 @@ def create_vector_db(
             texts=chunks,
             metadatas=metadatas,
             embedding=embeddings,
-            collection_name=collection_name,
+            collection_name=version(collection_name, embeddings),
             persist_directory=scoped(DB_DIR),
         )
 
@@ -70,7 +69,8 @@ def create_vector_db(
 def reset_vector_db(collection_name: str = CHROMA_COLLECTION_NAME):
     """Clear the active collection before storing a new document set."""
     vector_store = Chroma(
-        collection_name=collection_name, persist_directory=scoped(DB_DIR)
+        collection_name=version(collection_name, get_embedding_model()),
+        persist_directory=scoped(DB_DIR),
     )
     vector_store.reset_collection()
     invalidate_handles()
@@ -86,7 +86,9 @@ def search_vector_db(
     Searches the database for the most semantically relevant chunks.
     """
     embeddings = get_embedding_model()
-    vector_store = handle(scoped(DB_DIR), collection_name, embeddings)
+    vector_store = handle(
+        scoped(DB_DIR), version(collection_name, embeddings), embeddings
+    )
     filters = {"document_id": document_id} if document_id else None
     pairs = vector_store.similarity_search_with_score(query, k=k, filter=filters)
     for doc, distance in pairs:

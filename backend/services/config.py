@@ -25,8 +25,8 @@ EXTRACTION_CACHE_DIR = os.path.join(DATA_DIR, "extractions")
 # --- Vector store / embeddings -----------------------------------------
 CHROMA_COLLECTION_NAME = "document_rag"
 EMBEDDING_MODEL_NAME = "sentence-transformers/all-MiniLM-L6-v2"
-EMBEDDING_BATCH_SIZE = 8
-EMBEDDING_THREADS = 1
+EMBEDDING_BATCH_SIZE = 4
+EMBEDDING_THREADS = 2
 
 # --- Chunking ------------------------------------------------------------
 DEFAULT_CHUNK_SIZE = 400

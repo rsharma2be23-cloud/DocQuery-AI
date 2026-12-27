@@ -1,0 +1,52 @@
+{
+  "bytes": 2951332,
+  "dimensions": 768,
+  "documents": 128,
+  "embedding_docs_s": 0.895093257640667,
+  "index_docs_s": 0.908402973196686,
+  "ingest_ms": 140906.6282,
+  "init_ms": 1092.1983,
+  "model": "BAAI/bge-base-en-v1.5",
+  "original": {
+    "hit@1": 1,
+    "hit@10": 1,
+    "hit@5": 1,
+    "map@10": 1.0,
+    "mrr@10": 1.0,
+    "ndcg@10": 1.0,
+    "ndcg@5": 1.0,
+    "precision@10": 0.125,
+    "precision@5": 0.25,
+    "recall@1": 0.875,
+    "recall@10": 1.0,
+    "recall@20": 1.0,
+    "recall@3": 1.0,
+    "recall@5": 1.0
+  },
+  "paraphrases": {
+    "hit@1": 0.875,
+    "hit@10": 0.875,
+    "hit@5": 0.875,
+    "map@10": 0.875,
+    "mrr@10": 0.875,
+    "ndcg@10": 0.875,
+    "ndcg@5": 0.875,
+    "precision@10": 0.1125,
+    "precision@5": 0.225,
+    "recall@1": 0.75,
+    "recall@10": 0.875,
+    "recall@20": 0.875,
+    "recall@3": 0.875,
+    "recall@5": 0.875
+  },
+  "peak": 1025822720,
+  "perf": {
+    "mean": 56.46117,
+    "n": 16,
+    "p50": 54.9852,
+    "p95": 70.04115,
+    "p99": 72.28839,
+    "qps": 17.71128763607112
+  },
+  "query_count": 8
+}

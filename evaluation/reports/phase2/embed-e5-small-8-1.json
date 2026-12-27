@@ -1,0 +1,52 @@
+{
+  "bytes": 2674852,
+  "dimensions": 384,
+  "documents": 128,
+  "embedding_docs_s": 2.3266622787754976,
+  "index_docs_s": 2.3146516389066334,
+  "ingest_ms": 55299.8982,
+  "init_ms": 6670.9339,
+  "model": "intfloat/e5-small-v2",
+  "original": {
+    "hit@1": 0.875,
+    "hit@10": 1,
+    "hit@5": 1,
+    "map@10": 0.9375,
+    "mrr@10": 0.9375,
+    "ndcg@10": 0.9538662191964322,
+    "ndcg@5": 0.9538662191964322,
+    "precision@10": 0.125,
+    "precision@5": 0.25,
+    "recall@1": 0.75,
+    "recall@10": 1.0,
+    "recall@20": 1.0,
+    "recall@3": 1.0,
+    "recall@5": 1.0
+  },
+  "paraphrases": {
+    "hit@1": 1,
+    "hit@10": 1,
+    "hit@5": 1,
+    "map@10": 1.0,
+    "mrr@10": 1.0,
+    "ndcg@10": 1.0,
+    "ndcg@5": 1.0,
+    "precision@10": 0.125,
+    "precision@5": 0.25,
+    "recall@1": 0.875,
+    "recall@10": 1.0,
+    "recall@20": 1.0,
+    "recall@3": 1.0,
+    "recall@5": 1.0
+  },
+  "peak": 696041472,
+  "perf": {
+    "mean": 25.91986,
+    "n": 16,
+    "p50": 25.19335,
+    "p95": 31.07992,
+    "p99": 31.36558,
+    "qps": 38.58046087736309
+  },
+  "query_count": 8
+}

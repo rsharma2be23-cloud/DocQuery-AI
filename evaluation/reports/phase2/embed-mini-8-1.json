@@ -1,0 +1,52 @@
+{
+  "bytes": 2670756,
+  "dimensions": 384,
+  "documents": 128,
+  "embedding_docs_s": 13.744444412350212,
+  "index_docs_s": 12.905831301244657,
+  "ingest_ms": 9917.9973,
+  "init_ms": 619.8409,
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "original": {
+    "hit@1": 0.875,
+    "hit@10": 1,
+    "hit@5": 1,
+    "map@10": 0.9166666666666666,
+    "mrr@10": 0.9166666666666666,
+    "ndcg@10": 0.9375,
+    "ndcg@5": 0.9375,
+    "precision@10": 0.125,
+    "precision@5": 0.25,
+    "recall@1": 0.75,
+    "recall@10": 1.0,
+    "recall@20": 1.0,
+    "recall@3": 1.0,
+    "recall@5": 1.0
+  },
+  "paraphrases": {
+    "hit@1": 1,
+    "hit@10": 1,
+    "hit@5": 1,
+    "map@10": 1.0,
+    "mrr@10": 1.0,
+    "ndcg@10": 1.0,
+    "ndcg@5": 1.0,
+    "precision@10": 0.125,
+    "precision@5": 0.25,
+    "recall@1": 0.875,
+    "recall@10": 1.0,
+    "recall@20": 1.0,
+    "recall@3": 1.0,
+    "recall@5": 1.0
+  },
+  "peak": 405331968,
+  "perf": {
+    "mean": 7.58404,
+    "n": 16,
+    "p50": 7.34285,
+    "p95": 9.26522,
+    "p99": 9.41073,
+    "qps": 131.8557794448377
+  },
+  "query_count": 8
+}
