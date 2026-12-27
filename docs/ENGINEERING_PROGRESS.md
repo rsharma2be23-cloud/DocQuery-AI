@@ -121,3 +121,7 @@ Four screening trials and 12 Optuna trials completed, with five Pareto points. T
 Paired against Phase 1 B2 on the original 128-abstract light workload, uncached application p95 fell from 2,699.64 to 782.27 ms, throughput rose from .410 to 1.602 requests/s, and peak process working set fell from about 1,033 to 652 MiB. Recall@5 stayed 1.0000 and nDCG@5 rose from .8924 to .9352. There were zero reported failures in 16 measured requests. All 117 tests passed with one Chroma legacy embedding configuration deprecation warning. Ruff's E9/F63/F7/F82 checks, the offline PDF smoke and SVG parsing passed. The original baseline reports and frozen datasets remain intact.
 
 Verified push `0c38190f199d1884cd9c642a4a83c50c7fe12746`. GitHub returned zero push runs and zero commit status entries. See the Phase 2 handoff and retrieval optimization report for reproduction, promotion criteria and unresolved evaluation limits.
+
+### Phase 3 / freeze development partitions and audit NFCorpus regressions
+
+Verified Phase 2 tip 841cb5b. Three split/dataset tests passed. Full SciFact train and NFCorpus dev hashes match the Phase 1 ledger. Connected positive documents kept together. After normalized deduplication, SciFact has 439 fit, 186 validation and 182 held queries. All 323 distinct NFCorpus dev questions remain external. Largest prior nDCG@10 loss was .5143 on PLAIN-440 with unchanged reciprocal rank. Local experiment checkpoints live under .phase1/phase3.
