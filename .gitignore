@@ -9,3 +9,10 @@ data/vision/
 data/extractions/
 
 data/images/
+
+.phase1/
+.pytest_cache/
+.ruff_cache/
+mlruns/
+mlflow.db
+data/sessions/

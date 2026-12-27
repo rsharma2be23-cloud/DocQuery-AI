@@ -1,0 +1,34 @@
+# Phase 1 engineering log
+
+## M1 — preserved baseline
+
+Fetched origin/main at 93fb2f1d8ccb1c51b125a158ea3738015fbb94d9 with zero divergence. Detached worktree under .phase1/original. Retained the original .venv and untracked editor settings and project handoff. Audit covered Streamlit dispatch, FastAPI status scaffold, all Python services, tests and project notes. Key hazards were shared indexes, destructive rebuilds, unsafe pickle reads, positional IDs, lost scores, temporary names and underspecified cache keys.
+
+B0 is the original Chroma similarity search alone. B1 is original dense 15 + BM25 15, RRF 60, cross-encoder on 20, final 5. B2 designates corrected and future optimized runs only. Original page splitting uses 400/50 tokens. FastEmbed all-MiniLM-L6-v2 uses batch 8, one thread. Reranker is ms-marco-MiniLM-L-6-v2. Generation and vision disabled for experiments. No paid inference authorized.
+
+Windows, Ryzen 7 5800HS (16 logical processors), integrated Radeon and RTX 3050 Laptop detected. CPU-only, 15.4 GiB installed RAM, 4.9 GiB initially free, 149 GiB free on E. Python 3.12.4. Use PowerShell from a fresh checkout with uv and Python 3.12.
+
+```powershell
+git worktree add --detach .phase1/original 93fb2f1
+$env:UV_CACHE_DIR="$PWD\.phase1\uv"
+uv venv .phase1/env --python 3.12
+$p="$PWD\.phase1\env\Scripts\python.exe"
+uv pip install --python $p -r requirements-dev.in --torch-backend cpu
+$env:HF_HOME="$PWD\.phase1\hf"
+$env:FASTEMBED_CACHE_PATH="$PWD\.phase1\fastembed"
+$env:TIKTOKEN_CACHE_DIR="$PWD\.phase1\tokens"
+$env:PYTHON_DOTENV_DISABLED="1"
+$env:OMP_NUM_THREADS="2"
+$env:OPENBLAS_NUM_THREADS="1"
+$env:MKL_NUM_THREADS="2"
+$env:TOKENIZERS_PARALLELISM="false"
+$env:PYTEST_ADDOPTS="--basetemp=$PWD\.phase1\pytest-$([guid]::NewGuid())"
+Push-Location .phase1/original
+& $p -m pytest -q tests
+Pop-Location
+& $p evaluation/baseline.py .phase1/original
+```
+
+The original requirements remain in the worktree. The development input pins test tools. The baseline script is a one-process operational probe of parsing, splitting and lexical retrieval, separate from ranked B0/B1 experiments.
+
+Original tests on the isolated probe environment (reranker mocked, sentence-transformers omitted during Torch download) passed 78/78 in 4.38 s with three UTC deprecation warnings. Initial 26 setup errors came from Windows denying the default pytest temp root. Use a fresh basetemp per invocation. One original sample run measured 28 pages, 111 chunks, parse 217.25 ms, split 213.32 ms, BM25 build 6.54 ms and first search 171.87 ms. Tokenizer cached. FastEmbed query produced 384 dimensions on CPU. Next work covers correctness, evaluation, datasets and profiling.

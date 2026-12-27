@@ -1,0 +1,5 @@
+-r requirements.txt
+pytest==9.2.0
+psutil==7.2.2
+ruff==0.17.8
+ir-measures==0.4.3
