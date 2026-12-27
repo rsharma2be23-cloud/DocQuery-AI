@@ -99,7 +99,7 @@ def _handle_summary() -> str:
     return "\n\n---\n\n".join(sections)
 
 
-def _handle_extraction(relevant_chunks: list) -> str:
+def _handle_extraction(relevant_chunks: list, question: str) -> str:
     if not relevant_chunks:
         return "The provided document does not contain enough information to extract structured data for this request."
 
@@ -111,6 +111,7 @@ def _handle_extraction(relevant_chunks: list) -> str:
         single_doc_id or "multi_document_query",
         relevant_chunks,
         force_refresh=(single_doc_id is None),
+        question=question,
     )
 
     if "error" in result:
@@ -182,7 +183,7 @@ def _handle_query(prompt: str, mode: str) -> tuple[str, dict | None]:
 
     # 6. Generation.
     if intent == Intent.EXTRACT:
-        response = _handle_extraction(relevant_chunks)
+        response = _handle_extraction(relevant_chunks, prompt)
     elif intent == Intent.COMPARISON:
         response = answer_comparison_question(prompt, relevant_chunks, history_for_context)
     else:

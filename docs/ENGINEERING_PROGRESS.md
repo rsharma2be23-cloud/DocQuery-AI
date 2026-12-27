@@ -32,3 +32,7 @@ Pop-Location
 The original requirements remain in the worktree. The development input pins test tools. The baseline script is a one-process operational probe of parsing, splitting and lexical retrieval, separate from ranked B0/B1 experiments.
 
 Original tests on the isolated probe environment (reranker mocked, sentence-transformers omitted during Torch download) passed 78/78 in 4.38 s with three UTC deprecation warnings. Initial 26 setup errors came from Windows denying the default pytest temp root. Use a fresh basetemp per invocation. One original sample run measured 28 pages, 111 chunks, parse 217.25 ms, split 213.32 ms, BM25 build 6.54 ms and first search 171.87 ms. Tokenizer cached. FastEmbed query produced 384 dimensions on CPU. Next work covers correctness, evaluation, datasets and profiling.
+
+## M2a ? generation correctness
+
+31 targeted tests passed. Bound schema, correction and comparison names as prompt data. Extraction keys include question and evidence, multi-document writes are disabled, partial summaries warn without caching and final generation failures return a controlled message.

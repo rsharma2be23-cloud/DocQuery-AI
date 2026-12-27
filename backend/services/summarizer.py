@@ -129,14 +129,24 @@ def summarize_document(
         batch = chunks[i : i + BATCH_SIZE]
         batch_text = "\n\n".join(batch)
         try:
-            partial_summaries.append(_summarize_batch(llm, batch_text))
+            partial = _summarize_batch(llm, batch_text)
+            if partial:
+                partial_summaries.append(partial)
         except Exception as e:
             debug_log("SUMMARIZER", f"Batch {i // BATCH_SIZE} failed: {e}. Skipping batch.")
 
     if not partial_summaries:
         return "The provided document does not contain enough information to summarize."
 
-    final = _final_summary(llm, document_name, partial_summaries)
-    _save_cached_summary(document_id, document_name, final)
+    try:
+        final = _final_summary(llm, document_name, partial_summaries)
+    except Exception:
+        return "Final summary generation failed. Please retry."
+    if len(partial_summaries) != len(range(0, len(chunks), BATCH_SIZE)):
+        return "Partial summary (some sections failed, retry recommended)\n\n" + final
+    try:
+        _save_cached_summary(document_id, document_name, final)
+    except OSError:
+        debug_log("SUMMARIZER", "Cache unavailable")
     debug_log("SUMMARIZER", f"Built and cached summary for document {document_id[:8]} ({len(partial_summaries)} batches).")
     return final

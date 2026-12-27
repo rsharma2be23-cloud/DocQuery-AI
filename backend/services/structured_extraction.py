@@ -6,10 +6,10 @@ Missing information is left missing (empty lists) — the model is
 instructed never to invent fields, and output is schema-validated with
 one corrective retry before failing safely.
 
-Cached under `data/extractions/<document_id>.json`, keyed by the SHA-256
-document id, same invalidation contract as the BM25 index and summaries.
+Cache identity includes document, question, ordered evidence, model and schema.
 """
 
+import hashlib
 import json
 import os
 import re
@@ -18,7 +18,7 @@ from typing import List, Optional
 from pydantic import BaseModel, Field, ValidationError
 from langchain_core.prompts import ChatPromptTemplate
 
-from .config import EXTRACTION_CACHE_DIR, debug_log, is_debug
+from .config import GROQ_MODEL_NAME, EXTRACTION_CACHE_DIR, debug_log, is_debug
 from .generator import get_llm, _build_context
 
 
@@ -77,8 +77,8 @@ def _call_llm(context_text: str, correction: str = "") -> str:
         "fill a field.\n\n"
         "Respond with ONLY a single JSON object matching this schema "
         "(no markdown code fences, no commentary, no extra keys):\n"
-        f"{_SCHEMA_HINT}\n\n"
-        f"{correction}\n\n"
+        "{schema}\n\n"
+        "{correction}\n\n"
         "DOCUMENT PASSAGES:\n{context}"
     )
     prompt = ChatPromptTemplate.from_messages([
@@ -86,13 +86,14 @@ def _call_llm(context_text: str, correction: str = "") -> str:
         ("human", "Extract the structured data now."),
     ])
     chain = prompt | llm
-    return chain.invoke({"context": context_text}).content.strip()
+    return chain.invoke({"context": context_text, "schema": _SCHEMA_HINT, "correction": correction}).content.strip()
 
 
 def extract_structured_data(
     document_id: str,
     retrieved_context: list,
     force_refresh: bool = False,
+    question: str = "",
 ) -> dict:
     """Run schema-validated structured extraction over retrieved evidence.
 
@@ -101,8 +102,14 @@ def extract_structured_data(
     model's output could not be validated even after one corrective retry.
     Never raises.
     """
-    if not force_refresh:
-        cached = _load_cached(document_id)
+    evidence = [(getattr(d, "metadata", {}), d.page_content) for d in retrieved_context or []]
+    identity = [document_id, question, GROQ_MODEL_NAME, _SCHEMA_HINT,
+                [(m.get("chunk_id"), m.get("document_id"), text) for m, text in evidence]]
+    key = hashlib.sha256(json.dumps(identity, sort_keys=True).encode()).hexdigest()
+    cacheable = document_id != "multi_document_query" and len({
+        m.get("document_id") for m, _ in evidence}) <= 1
+    if cacheable and not force_refresh:
+        cached = _load_cached(key)
         if cached and "error" not in cached:
             debug_log("EXTRACT", f"Cache hit for document {document_id[:8]}.")
             return cached
@@ -134,5 +141,9 @@ def extract_structured_data(
         return result
 
     result = data.model_dump()
-    _save_cached(document_id, result)
+    if cacheable:
+        try:
+            _save_cached(key, result)
+        except OSError:
+            debug_log("EXTRACT", "Cache unavailable")
     return result

@@ -259,14 +259,14 @@ def answer_comparison_question(
     - Never fabricate evidence for a document just because another document
       in the set discusses that topic.
 
-    """ + GROUNDING_RULES + RESPONSE_STYLE_RULES + f"""
+    """ + GROUNDING_RULES + RESPONSE_STYLE_RULES + """
     DOCUMENTS INVOLVED: {documents_involved}
 
     RECENT CONVERSATION:
-    {{history}}
+    {history}
 
     RETRIEVED DOCUMENT PASSAGES (grouped by document):
-    {{context}}
+    {context}
     """
 
     prompt = ChatPromptTemplate.from_messages([
@@ -279,6 +279,7 @@ def answer_comparison_question(
         chain = prompt | llm
         response = chain.invoke({
             "context": grouped_context,
+            "documents_involved": documents_involved,
             "history": history_text,
             "query": query,
         }).content

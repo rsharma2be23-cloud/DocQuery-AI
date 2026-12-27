@@ -64,7 +64,9 @@ def test_summarize_document_skips_failed_batches(tmp_path, monkeypatch):
 
     chunks = [f"chunk {i}" for i in range(16)]  # 2 batches, first one fails
     result = summarizer_module.summarize_document("doc3", "paper.pdf", chunks)
-    assert result == "FINAL:ok partial"
+    assert result.startswith("Partial summary")
+    assert result.endswith("FINAL:ok partial")
+    assert not list(tmp_path.glob("*.json"))
 
 
 def test_summarize_document_uses_cache_on_second_call(tmp_path, monkeypatch):
