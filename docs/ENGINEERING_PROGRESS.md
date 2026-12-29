@@ -129,3 +129,7 @@ Verified Phase 2 tip 841cb5b. Three split/dataset tests passed. Full SciFact tra
 ### Phase 3 / add offline evidence previews and verbatim claim checks
 
 While the expanded baseline indexes build, the Evidence mode now extracts source sentences, checks source identity and renders them as plain text. Seven UI and injection checks passed. The five-case synthetic probe answered both supported requests, abstained on three and rejected eight altered or unauthorized claims. The duplicate fixture fell from 33 to 7 content tokens. These are extractive checks, not semantic entailment or hosted generation measurements.
+
+### Phase 3A / expanded baselines
+
+Recovered both complete generations and 2,260 deployed/balanced records at verified bc6efe9. Split signatures verified. Six split and retrieval tests passed. With Phase 2 offline settings, RAG_CACHE=off and RAG_RANKER=L2-int8, run evaluation.phase3.baseline for missing historical records only, then evaluation.phase3.measure for held and external single branches, RRF and the validation depth probe. Empty responses count as failures. SciFact held 175 recorded 31,215,640 ms in the original deployed run. Preserve it and show sensitivity separately.
