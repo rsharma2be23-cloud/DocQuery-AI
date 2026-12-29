@@ -1,6 +1,7 @@
 """Cross-encoder reranking for hybrid retrieval candidates.
 
-Uses `cross-encoder/ms-marco-MiniLM-L-6-v2` via `sentence-transformers`.
+Prefers a local L2 INT8 export. Explicit DirectML profiles fall back to
+that export if initialization fails. Auto mode also supports PyTorch L6.
 The model is loaded lazily and cached in memory (module-level singleton,
 matching the existing FastEmbed caching pattern in vector_store.py) so it
 is only downloaded/initialized once per process.
@@ -38,6 +39,12 @@ def _get_model():
             _cached_model = PairScorer("L2-int8" if engine == "auto" else engine)
             return _cached_model
         except Exception as exc:
+            if engine in {"L2-dml", "L4-dml", "L6-dml"}:
+                from .telemetry import observe
+
+                observe("directml_fallback", items=1)
+                _cached_model = PairScorer("L2-int8")
+                return _cached_model
             if engine != "auto":
                 raise
             debug_log("RERANKER", f"Falling back to torch ({type(exc).__name__})")

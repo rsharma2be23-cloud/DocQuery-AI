@@ -1,4 +1,4 @@
-"""CPU pair scorers, using trusted local artifacts only."""
+"""Local CPU and optional Windows DirectML pair scorers."""
 
 import os
 import json
@@ -22,6 +22,7 @@ class PairScorer:
             "fp32",
             "int8",
             "openvino",
+            "dml",
         }:
             raise ValueError(backend)
         folder = ROOT / depth
@@ -58,11 +59,32 @@ class PairScorer:
 
             so = ort.SessionOptions()
             so.intra_op_num_threads = THREADS
+            if backend == "L2-int8" and "RAG_THREADS" not in os.environ:
+                # Measured desktop profile. Keep the two-thread container budget.
+                if os.name == "nt" and (os.cpu_count() or 0) >= 16:
+                    so.intra_op_num_threads = 4
             so.inter_op_num_threads = 1
             so.add_session_config_entry("session.intra_op.allow_spinning", "0")
-            self.session = ort.InferenceSession(
-                str(path), so, providers=["CPUExecutionProvider"]
-            )
+            providers = ["CPUExecutionProvider"]
+            if engine == "dml":
+                # DirectML requires sequential execution and one Run at a time.
+                so.enable_mem_pattern = False
+                so.execution_mode = ort.ExecutionMode.ORT_SEQUENTIAL
+                devices = [
+                    d
+                    for d in ort.get_ep_devices()
+                    if d.ep_name == "DmlExecutionProvider"
+                ]
+                index = int(os.getenv("RAG_DML_DEVICE", "0"))
+                if not 0 <= index < len(devices):
+                    raise ValueError("DirectML adapter unavailable")
+                providers.insert(0, ("DmlExecutionProvider", {"device_id": index}))
+            self.session = ort.InferenceSession(str(path), so, providers=providers)
+            if (
+                engine == "dml"
+                and self.session.get_providers()[0] != "DmlExecutionProvider"
+            ):
+                raise RuntimeError("DirectML initialization failed")
             self.run = lambda inputs: self.session.run(None, inputs)[0]
 
     def predict(self, pairs):
