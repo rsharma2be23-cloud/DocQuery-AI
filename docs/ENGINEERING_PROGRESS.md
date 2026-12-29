@@ -169,3 +169,7 @@ Verified abfb443506169af1b69022f4dc8aa1117c5a4b9a. First generated-PDF smoke exp
 ### Phase 3B and 3C / handoff
 
 Verified 1133f3aa78b9c032498f37a3f81db7e1e8761900. [Phase 3B](PHASE_3B_HANDOFF.md) and [Phase 3C](PHASE_3C_HANDOFF.md) contain results, limitations, recovery commands and verified history. Preserve Phase 2 retrieval defaults. Use verified Evidence previews. Keep the calibrated gate opt-in and both local neural probes offline. No Phase 3D work started.
+
+### Phase 3D / corrective evidence
+
+HotpotQA validation sample (24) gained .0208 supporting document recall, with no gains in full two-hop coverage or exact-span correctness. The explicit bridge fixture recovered both facts in two supplemental searches. Keep RAG_CORRECTIVE opt-in. Twenty-two focused tests passed. The 3C tip before this milestone was ab7d79bdf63b33ed54ff0aefa940ee7c1666be3d.

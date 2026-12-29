@@ -108,6 +108,39 @@ def render(claims):
 
 
 def preview(query, docs, allowed, info, *, compare=False):
+    """Keep the initial preview path for simple supported questions."""
+    import os
+
+    initial = _preview(query, docs, allowed, info, compare=compare)
+    if os.getenv("RAG_CORRECTIVE") != "on":
+        return initial
+    from .corrective import correct, steps
+
+    action = info.get("sufficiency", {}).get("action")
+    if len(steps(query)) < 2 and initial != render([]) and action != "qualify":
+        return initial
+    if re.match(r"^(?:sum|mean) ", query, re.I) or INSTRUCTION.search(query):
+        return initial
+    claims, trace = correct(
+        query,
+        docs,
+        allowed,
+        tuple(allowed) if compare else (),
+        compare=compare,
+        decision=action,
+    )
+    info["correction"] = trace
+    if action == "abstain" or not claims:
+        return initial if len(steps(query)) == 1 else render([])
+    prefix = (
+        "Evidence is uncertain. Check these passages before relying on them.\n\n"
+        if action == "qualify"
+        else ""
+    )
+    return prefix + render(claims)
+
+
+def _preview(query, docs, allowed, info, *, compare=False):
     """Return plain-text source passages. A confidence score cannot waive checks."""
     from .verification import sources, calculate
 

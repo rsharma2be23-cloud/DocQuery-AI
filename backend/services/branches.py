@@ -10,6 +10,23 @@ from .resources import WORKERS
 
 _pool = ThreadPoolExecutor(max_workers=WORKERS, thread_name_prefix="rag")
 _capacity = BoundedSemaphore(WORKERS * 2)
+_correction_pool = ThreadPoolExecutor(
+    max_workers=1, thread_name_prefix="rag-correction"
+)
+_correction_slot = BoundedSemaphore(1)
+
+
+def submit_isolated(fn):
+    """Run a bounded outer request while its retrieval branches use the main pool."""
+    if not _correction_slot.acquire(blocking=False):
+        raise RuntimeError("Correction capacity exhausted")
+    try:
+        future = _correction_pool.submit(copy_context().run, fn)
+    except BaseException:
+        _correction_slot.release()
+        raise
+    future.add_done_callback(lambda _: _correction_slot.release())
+    return future
 
 
 def submit(fn):
