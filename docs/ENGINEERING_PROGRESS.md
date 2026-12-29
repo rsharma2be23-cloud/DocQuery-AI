@@ -145,3 +145,7 @@ Verified routing push 54bc8393f6908d9f03d8f0794ce2f3dc9a9228b8. [Full benchmark 
 ### Phase 3B / grouped ranking
 
 Verified 7a943151b69dc07a54c9ffb81f6c376698b97b78. Mined 1,618 unjudged hard negatives and matched random controls for 439 fit queries. LightGBM trained 48 trees on 391 groups. Selective top-six reranking achieved 11.01 external QPS but lost .0512 nDCG against deployed INT8. Keep it offline. Three targeted tests passed. Models and request checkpoints remain under .phase1/phase3.
+
+### Phase 3B / fit projection
+
+Verified d5ec04b7f0dac6751bcabefb3aa075cc7cc6708b. Two resume and version tests passed. [Training and generalization](PHASE_3B_HANDOFF.md) document the negative result. Keep the original encoder. Private checkpoints include the optimizer and epoch histories.
