@@ -99,7 +99,13 @@ def search_vector_db(
 
         if not (Path(path) / "chroma.sqlite3").is_file():
             raise FileNotFoundError("Dense index unavailable")
-        with chromadb.PersistentClient(path=path) as client:
+        from .snapshots import active
+
+        lease = active.get()
+        pool = lease[1] if lease else None
+        with (
+            pool.acquire(path) if pool else chromadb.PersistentClient(path=path)
+        ) as client:
             store = Chroma(
                 client=client,
                 collection_name=name,
@@ -108,9 +114,10 @@ def search_vector_db(
             )
             with stage("query_embedding"):
                 vector = embeddings.embed_query(query)
-            pairs = store.similarity_search_by_vector_with_relevance_scores(
-                vector, k=k, filter=filters
-            )
+            with stage("vector_lookup"):
+                pairs = store.similarity_search_by_vector_with_relevance_scores(
+                    vector, k=k, filter=filters
+                )
     else:
         pairs = handle(path, name, embeddings).similarity_search_with_score(
             query, k=k, filter=filters

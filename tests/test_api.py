@@ -41,7 +41,7 @@ def wait(client, job, side="alpha"):
     raise AssertionError("job did not finish")
 
 
-def build(files, progress, *, directory, allow_vision):
+def build(files, progress, *, directory, allow_vision, previous=None):
     directory.mkdir(parents=True)
     metas = []
     for file in files:

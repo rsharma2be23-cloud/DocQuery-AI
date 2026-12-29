@@ -4,13 +4,12 @@ import asyncio
 import os
 from concurrent.futures import ThreadPoolExecutor, CancelledError, TimeoutError
 from threading import BoundedSemaphore
-from contextvars import copy_context
 from time import perf_counter
 from .resources import WORKERS
-from . import telemetry
+from . import telemetry, snapshots
 
 _pool = ThreadPoolExecutor(max_workers=WORKERS, thread_name_prefix="rag")
-_capacity = BoundedSemaphore(WORKERS * 2)
+_capacity = BoundedSemaphore(max(16, WORKERS * 2))  # Two branches per API worker.
 _correction_pool = ThreadPoolExecutor(
     max_workers=1, thread_name_prefix="rag-correction"
 )
@@ -22,7 +21,7 @@ def submit_isolated(fn):
     if not _correction_slot.acquire(blocking=False):
         raise RuntimeError("Correction capacity exhausted")
     try:
-        future = _correction_pool.submit(copy_context().run, fn)
+        future = snapshots.submit(_correction_pool, fn)
     except BaseException:
         _correction_slot.release()
         raise
@@ -34,7 +33,7 @@ def submit(fn):
     if not _capacity.acquire(blocking=False):
         raise RuntimeError("Branch capacity exhausted")
     try:
-        f = _pool.submit(copy_context().run, fn)
+        f = snapshots.submit(_pool, fn)
     except BaseException:
         _capacity.release()
         raise

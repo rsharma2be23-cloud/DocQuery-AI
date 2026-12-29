@@ -4,6 +4,7 @@ from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
 from io import BytesIO
 import json
+import os
 from pathlib import Path
 import re
 from shutil import rmtree
@@ -14,7 +15,7 @@ from uuid import uuid4
 
 from filelock import FileLock
 
-from .services import ingest, config, telemetry
+from .services import ingest, config, telemetry, snapshots
 from contextvars import copy_context
 
 
@@ -36,6 +37,8 @@ class Workspaces:
         self.max_documents = max_documents
         self.lock = RLock()
         self.workspace_locks = {}
+        self.shared = os.getenv("DOCQUERY_READERS", "shared") != "serial"
+        self.clients = snapshots.Clients() if self.shared else None
         self.stop = Event()
         self.slots = BoundedSemaphore(workers + 2)
         self.pool = ThreadPoolExecutor(workers, thread_name_prefix="pdf-index")
@@ -87,6 +90,11 @@ class Workspaces:
     def close(self):
         self.stop.set()
         self.pool.shutdown(wait=True)
+        for gate in self.workspace_locks.values():
+            with gate.publish():
+                pass  # Drain requests whose native branches outlived a deadline.
+        if self.clients:
+            self.clients.close()
         self.owner.release()
 
     def location(self, workspace, index):
@@ -98,13 +106,13 @@ class Workspaces:
 
     def guard(self, workspace):
         with self.lock:
-            return self.workspace_locks.setdefault(workspace, RLock())
+            return self.workspace_locks.setdefault(workspace, snapshots.Readers())
 
     def document(self, workspace, name, payload):
         from hashlib import sha256
 
         doc_id = sha256(payload).hexdigest()
-        with self.guard(workspace), self.db() as db:
+        with self.guard(workspace).publish(), self.db() as db:
             db.execute("BEGIN IMMEDIATE")
             if db.execute(
                 "SELECT 1 FROM documents WHERE workspace=? AND id=?",
@@ -154,7 +162,8 @@ class Workspaces:
     @contextmanager
     def snapshot(self, workspace):
         started = perf_counter()
-        with self.guard(workspace):
+        gate = self.guard(workspace)
+        with gate.read(self.clients):
             telemetry.observe("snapshot_wait", perf_counter() - started)
             with self.db() as db:
                 index = self.live_id(workspace, db)
@@ -234,6 +243,8 @@ class Workspaces:
             from .services import bm25, cache
 
             cache.evict_generation(path)
+            if self.clients:
+                self.clients.close(str(path / Path(config.DB_DIR).name))
             bm25._invalidate_cache()
             try:
                 rmtree(path)
@@ -298,16 +309,27 @@ class Workspaces:
 
             has_docs = any(r["id"] != target for r in rows)
             if has_docs:
-                # A delete rebuild uses only retained source PDFs.
+                # At most one job can run per workspace. Reuse only that workspace's
+                # live generation. Build fresh lexical statistics in every case.
+                options = {}
+                if previous and os.getenv("DOCQUERY_INCREMENTAL", "on") != "off":
+                    try:
+                        options["previous"] = self.state(workspace, previous)
+                    except ServiceError:
+                        pass  # A rebuild must be able to repair a lost snapshot.
                 with telemetry.stage("index_build"):
                     snapshot = ingest.prepare(
-                        files(), progress, directory=directory, allow_vision=False
+                        files(),
+                        progress,
+                        directory=directory,
+                        allow_vision=False,
+                        **options,
                     )
                 snapshot.pop("index_directory")
                 (directory / "snapshot.json").write_text(
                     json.dumps(snapshot, allow_nan=False), encoding="utf8"
                 )
-            with self.guard(workspace), self.db() as db:
+            with self.guard(workspace).publish(), self.db() as db:
                 db.execute("BEGIN IMMEDIATE")
                 current = db.execute(
                     "SELECT state FROM jobs WHERE id=?", (job_id,)

@@ -2,6 +2,7 @@
 
 from collections import defaultdict
 from hashlib import sha256
+import json
 import os
 from pathlib import Path
 from shutil import copyfile
@@ -37,7 +38,8 @@ def previous_records(previous, selected_profile):
     if (
         not previous
         or selected_profile[2]
-        or previous.get("ingest_profile") != selected_profile
+        or previous.get("ingest_profile")
+        not in (selected_profile, json.loads(json.dumps(selected_profile)))
     ):
         return records
     chunks = previous.get("all_chunks", [])
