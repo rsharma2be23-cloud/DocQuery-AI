@@ -8,6 +8,7 @@ import numpy as np
 from .resources import THREADS, bounded
 from .config import PROJECT_ROOT
 from .sparse import checksum
+from .telemetry import stage
 
 ROOT = Path(os.getenv("RAG_ARTIFACTS", Path(PROJECT_ROOT) / ".phase1" / "phase2"))
 
@@ -65,7 +66,8 @@ class PairScorer:
             self.run = lambda inputs: self.session.run(None, inputs)[0]
 
     def predict(self, pairs):
-        encoded = self.tokenizer.encode_batch(pairs)
+        with stage("pair_tokenize"):
+            encoded = self.tokenizer.encode_batch(pairs)
         order = sorted(range(len(pairs)), key=lambda i: len(encoded[i].ids))
         scores = np.empty(len(pairs))
         for pos in range(0, len(order), self.batch):
@@ -83,7 +85,7 @@ class PairScorer:
                 inputs["input_ids"][j, :n] = e.ids
                 inputs["token_type_ids"][j, :n] = e.type_ids
                 inputs["attention_mask"][j, :n] = 1
-            with self.lock:
+            with stage("pair_batch"), self.lock, stage("pair_compute"):
                 scores[indices] = self.run(inputs).reshape(-1)
         if not np.isfinite(scores).all():
             raise ValueError("Non-finite score")

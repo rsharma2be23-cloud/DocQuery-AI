@@ -9,7 +9,7 @@ import re
 from shutil import rmtree
 import sqlite3
 from threading import BoundedSemaphore, Event, RLock
-from time import monotonic, time
+from time import perf_counter, time
 from uuid import uuid4
 
 from filelock import FileLock
@@ -153,12 +153,16 @@ class Workspaces:
 
     @contextmanager
     def snapshot(self, workspace):
+        started = perf_counter()
         with self.guard(workspace):
+            telemetry.observe("snapshot_wait", perf_counter() - started)
             with self.db() as db:
                 index = self.live_id(workspace, db)
             if index is None:
                 raise ServiceError(409, "index_required")
-            yield index, self.state(workspace, index)
+            with telemetry.stage("snapshot_load"):
+                snapshot = self.state(workspace, index)
+            yield index, snapshot
 
     def job(self, workspace, job_id):
         with self.db() as db:
@@ -246,7 +250,7 @@ class Workspaces:
 
     def _run(self, workspace, job_id, target):
         directory = self.location(workspace, job_id)
-        started = monotonic()
+        started = perf_counter()
         published = False
 
         def progress(message):
@@ -254,7 +258,7 @@ class Workspaces:
             state = self.job(workspace, job_id)["state"]
             if state == "cancelling" or self.stop.is_set():
                 raise ServiceError(409, "cancelled")
-            if monotonic() - started > self.index_seconds:
+            if perf_counter() - started > self.index_seconds:
                 raise ServiceError(504, "index_deadline")
             stage = (
                 "building_index" if message.startswith("Indexing") else "processing_pdf"
@@ -310,7 +314,7 @@ class Workspaces:
                 ).fetchone()[0]
                 if current == "cancelling" or self.stop.is_set():
                     raise ServiceError(409, "cancelled")
-                if monotonic() - started > self.index_seconds:
+                if perf_counter() - started > self.index_seconds:
                     raise ServiceError(504, "index_deadline")
                 if target:
                     db.execute(

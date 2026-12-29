@@ -2,7 +2,7 @@
 
 from contextvars import ContextVar
 from contextlib import contextmanager
-from time import monotonic
+from time import perf_counter
 
 sink = ContextVar("docquery_metrics", default=None)
 
@@ -18,8 +18,8 @@ def stage(name):
     if sink.get() is None:
         yield
         return
-    start = monotonic()
+    start = perf_counter()
     try:
         yield
     finally:
-        observe(name, monotonic() - start)
+        observe(name, perf_counter() - start)

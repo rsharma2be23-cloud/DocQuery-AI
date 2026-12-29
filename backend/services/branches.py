@@ -5,8 +5,9 @@ import os
 from concurrent.futures import ThreadPoolExecutor, CancelledError, TimeoutError
 from threading import BoundedSemaphore
 from contextvars import copy_context
-from time import monotonic
+from time import perf_counter
 from .resources import WORKERS
+from . import telemetry
 
 _pool = ThreadPoolExecutor(max_workers=WORKERS, thread_name_prefix="rag")
 _capacity = BoundedSemaphore(WORKERS * 2)
@@ -47,14 +48,14 @@ def dispatch(dense, sparse, mode=None, timeout=None, cancel=None):
         raise ValueError(mode)
     info = {"mode": mode}
     outputs = [[], []]
-    start = monotonic()
+    start = perf_counter()
 
     def guarded(fn):
         if cancel and cancel.is_set():
             raise CancelledError()
-        t = monotonic()
+        t = perf_counter()
         val = fn()
-        return val, (monotonic() - t) * 1000, monotonic()
+        return val, (perf_counter() - t) * 1000, perf_counter()
 
     pending = []
     for i, (name, fn) in enumerate([("dense", dense), ("bm25", sparse)]):
@@ -63,7 +64,7 @@ def dispatch(dense, sparse, mode=None, timeout=None, cancel=None):
             if timeout is not None
             else float(os.getenv("RAG_" + name.upper() + "_TIMEOUT", "30"))
         )
-        deadline = monotonic() + seconds
+        deadline = perf_counter() + seconds
         try:
             if mode == "serial" and seconds <= 0:
                 outputs[i], info[name + "_ms"], _ = guarded(fn)
@@ -75,7 +76,7 @@ def dispatch(dense, sparse, mode=None, timeout=None, cancel=None):
                     while True:
                         if cancel and cancel.is_set():
                             raise CancelledError()
-                        remaining = limit - monotonic()
+                        remaining = limit - perf_counter()
                         try:
                             val, ms, end = f.result(
                                 timeout=max(0, min(0.02, remaining))
@@ -84,12 +85,13 @@ def dispatch(dense, sparse, mode=None, timeout=None, cancel=None):
                             )
                             break
                         except TimeoutError:
-                            if f.done() or monotonic() >= limit:
+                            if f.done() or perf_counter() >= limit:
                                 raise
                     if end > limit:
                         raise TimeoutError()
                     outputs[index] = val
                     info[label + "_ms"] = ms
+                    telemetry.observe(label + "_wall", ms / 1000)
                 except Exception as exc:
                     f.cancel()
                     info[label + "_error"] = type(exc).__name__
@@ -105,7 +107,7 @@ def dispatch(dense, sparse, mode=None, timeout=None, cancel=None):
         async def wait():
             await asyncio.wait(
                 [asyncio.wrap_future(f) for f, _ in pending],
-                timeout=max(0, deadline - monotonic()),
+                timeout=max(0, deadline - perf_counter()),
             )
 
         try:
@@ -114,5 +116,5 @@ def dispatch(dense, sparse, mode=None, timeout=None, cancel=None):
             asyncio.run(wait())
     for _, finish in pending:
         finish()
-    info["branch_total_ms"] = (monotonic() - start) * 1000
+    info["branch_total_ms"] = (perf_counter() - start) * 1000
     return outputs[0], outputs[1], info
