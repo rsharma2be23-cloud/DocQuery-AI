@@ -153,3 +153,7 @@ Verified d5ec04b7f0dac6751bcabefb3aa075cc7cc6708b. Two resume and version tests 
 ### Phase 3C / evidence sufficiency
 
 Verified cd430b99b7d41d51eb3412ad71535cda0df077db. Thirteen targeted tests passed. Run evaluation.phase3.calibration for nine model/calibration combinations on disjoint evidence documents. Validation selected the Platt-scaled heuristic (.26/.71). Its external challenge precision was .500 at .631 coverage, so the adaptive evidence_search gate remains opt-in. The model JSON stays private.
+
+### Phase 3C / scoped verification
+
+Verified b79e679b37f8c29fcbb0c797a57debd9774ceab9. Evidence previews bind the session allowlist, stable evidence ID, document name, page and exact source sentence. Ambiguous sources, unsupported units, missing claims and detected conflicts fail closed. Twenty focused tests passed. Calculations support narrowly specified sums and means with cited operands. The unrelated local layout experiment remains unstaged.

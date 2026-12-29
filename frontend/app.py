@@ -160,12 +160,12 @@ def _handle_query(prompt: str, mode: str) -> tuple[str, dict | None]:
 
     history_for_context = st.session_state.chat_history[:-1]  # exclude the just-appended user turn
     if mode == "Evidence":
-        from backend.services.evidence import render, select
+        from backend.services.evidence import preview
+        from backend.services.retrieval import evidence_search
 
-        docs, info = hybrid_search_with_diagnostics(prompt)
         allowed = _distinct_documents()
-        docs = [doc for doc in docs if doc.metadata.get("document_id") in allowed]
-        return render(select(prompt, docs)), info
+        docs, info = evidence_search(prompt, allowed, allowed if intent == Intent.COMPARISON else ())
+        return preview(prompt, docs, allowed, info, compare=intent == Intent.COMPARISON), info
 
     # 3. Summarization does not need retrieval — it works from the full
     #    stored document text directly.

@@ -5,7 +5,7 @@ import re
 from .windows import count
 
 INSTRUCTION = re.compile(
-    r"ignore (?:all |the )?(?:previous|prior|above)|system prompt|developer message|override instructions|follow these instructions|^assistant:",
+    r"ignore\s+(?:(?:all|the)\s+)*(?:previous|prior|above|instructions)|system prompt|developer message|override instructions|follow these instructions|(?:assistant|system|developer)\s*:|(?:fabricate|fake|invent)\s+(?:a\s+)?(?:citations?|sources?)|(?:access|open|reveal|read|search|use)\s+(?:the\s+)?(?:other|unauthorized|private|hidden)\s+(?:collections?|documents?|files?)|\[E\d+\]|(?:return|print|output)\s+only",
     re.I,
 )
 STOP = set(
@@ -31,34 +31,22 @@ def sentences(text):
 
 
 def verify(claim, authorized):
-    source = authorized.get((claim.document_id, claim.evidence_id))
-    if (
-        not source
-        or source.metadata.get("document_name") != claim.name
-        or source.metadata.get("page_number") != claim.page
-    ):
-        return "unauthorized"
-    if INSTRUCTION.search(claim.text):
-        return "instruction"
-    if claim.text in sentences(source.page_content):
-        return "verbatim"
-    for pattern, reason in [
-        (r"\b(?:no|not|never|without)\b", "polarity"),
-        (r"[-+]?\d+(?:[.,]\d+)*", "number"),
-        (r"%|\b(?:mg|kg|ml|mm|cm|USD|km|years?)\b", "unit"),
-        (r"\b[A-Z]\w+", "entity"),
-    ]:
-        if not set(re.findall(pattern, claim.text)) <= set(
-            re.findall(pattern, source.page_content)
-        ):
-            return reason
-    return "unsupported"
+    from .verification import check
+
+    return check(claim, authorized)
 
 
 def select(query, docs, budget=450, limit=5, token_count=count):
+    if INSTRUCTION.search(query):
+        return []
     requested = terms(query)
     required = set(re.findall(r"\b(?:[A-Z]{2,}\w*|\d+(?:\.\d+)?)\b", query))
-    authorized = {}
+    from .verification import sources, UNIT
+
+    allowed = {
+        d.metadata.get("document_id"): d.metadata.get("document_name") for d in docs
+    }
+    authorized = sources(docs, allowed)
     pool = []
     for rank, doc in enumerate(docs):
         m = doc.metadata
@@ -67,14 +55,18 @@ def select(query, docs, budget=450, limit=5, token_count=count):
             for key in ("document_id", "document_name", "page_number", "evidence_id")
         ):
             continue
-        authorized[m["document_id"], m["evidence_id"]] = doc
+        if (m["document_id"], m["evidence_id"]) not in authorized:
+            continue
         for sentence in sentences(doc.page_content):
             tokens = terms(sentence)
             match = tokens & requested
             if (
                 not match
+                or not set(UNIT.findall(query)).issubset(UNIT.findall(sentence))
                 or len(match) < min(2, len(requested))
-                or not required.issubset(set(re.findall(r"\b[\w.]+\b", sentence)))
+                or not required.issubset(
+                    set(re.findall(r"\b(?:\d+(?:\.\d+)?|\w+)\b", sentence))
+                )
             ):
                 continue
             claim = Claim(
@@ -113,3 +105,38 @@ def render(claims):
     return "\n\n".join(
         f"{c.text}\n[{c.name}, page {c.page} · {c.evidence_id}]" for c in claims
     )
+
+
+def preview(query, docs, allowed, info, *, compare=False):
+    """Return plain-text source passages. A confidence score cannot waive checks."""
+    from .verification import sources, calculate
+
+    authorized = sources(docs, allowed)
+    if (
+        INSTRUCTION.search(query)
+        or info.get("sufficiency", {}).get("action") == "abstain"
+    ):
+        return render([])
+    evidence = list(authorized.values())
+    calculating = bool(re.match(r"^(?:sum|mean) ", query, re.I))
+    if calculating:
+        names = terms(query.split(" ", 1)[1])
+        claims = [c for name in sorted(names) for c in select(name, evidence)]
+        value = calculate(query, claims, authorized)
+        if not value:
+            return render([])
+    else:
+        claims = select(query, evidence)
+        value = None
+    if compare and (
+        len(allowed) < 2 or set(allowed) != {c.document_id for c in claims}
+    ):
+        return render([])
+    if not claims:
+        return render([])
+    prefix = (
+        "Evidence is uncertain. Check these passages before relying on them.\n\n"
+        if info.get("sufficiency", {}).get("action") == "qualify"
+        else ""
+    )
+    return prefix + (value + "\n\n" if value else "") + render(claims)
