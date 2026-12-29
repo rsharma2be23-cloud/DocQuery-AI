@@ -157,3 +157,7 @@ Verified cd430b99b7d41d51eb3412ad71535cda0df077db. Thirteen targeted tests passe
 ### Phase 3C / scoped verification
 
 Verified b79e679b37f8c29fcbb0c797a57debd9774ceab9. Evidence previews bind the session allowlist, stable evidence ID, document name, page and exact source sentence. Ambiguous sources, unsupported units, missing claims and detected conflicts fail closed. Twenty focused tests passed. Calculations support narrowly specified sums and means with cited operands. The unrelated local layout experiment remains unstaged.
+
+### Phase 3C / local generation and entailment
+
+Verified c711958fe176f9734d5177850efe7f755024d869. CPU-only FLAN-T5-small answered 21/24, with no output accepted verbatim. Strict correctness 2/24, supplementary short-answer correctness 10/24. All 16 guarded answers came from extraction, with two irrelevant answers. MobileBERT MNLI got 8/12. Neither neural model was promoted. Two accounting tests and Ruff E9/F63/F7/F82 passed after binding the timed generator explicitly.

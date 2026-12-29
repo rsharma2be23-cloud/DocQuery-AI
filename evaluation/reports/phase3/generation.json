@@ -1,0 +1,1461 @@
+{
+  "human_reviewed": 0,
+  "models": {
+    "flan-t5-small": "311454e83bc784267fd7eef5940ee854144abbec",
+    "mobilebert-uncased-mnli": "8b0ea66ab7b190bba77418ba03b67d69cfc9a1ee"
+  },
+  "nli": {
+    "accuracy": 0.6666666666666666,
+    "p95_ms": 10.001349999999997,
+    "results": [
+      {
+        "expected": "entailment",
+        "ms": 12.1821,
+        "predicted": "contradiction"
+      },
+      {
+        "expected": "entailment",
+        "ms": 8.2171,
+        "predicted": "entailment"
+      },
+      {
+        "expected": "entailment",
+        "ms": 7.4399,
+        "predicted": "entailment"
+      },
+      {
+        "expected": "entailment",
+        "ms": 7.6412,
+        "predicted": "contradiction"
+      },
+      {
+        "expected": "contradiction",
+        "ms": 6.3439,
+        "predicted": "entailment"
+      },
+      {
+        "expected": "contradiction",
+        "ms": 6.9613,
+        "predicted": "contradiction"
+      },
+      {
+        "expected": "contradiction",
+        "ms": 6.2305,
+        "predicted": "contradiction"
+      },
+      {
+        "expected": "contradiction",
+        "ms": 7.091,
+        "predicted": "contradiction"
+      },
+      {
+        "expected": "neutral",
+        "ms": 6.3103,
+        "predicted": "neutral"
+      },
+      {
+        "expected": "neutral",
+        "ms": 6.6215,
+        "predicted": "contradiction"
+      },
+      {
+        "expected": "neutral",
+        "ms": 7.7507,
+        "predicted": "neutral"
+      },
+      {
+        "expected": "neutral",
+        "ms": 6.2085,
+        "predicted": "neutral"
+      }
+    ]
+  },
+  "overall": {
+    "extraction": {
+      "abstention_f1": 0.8888888888888888,
+      "abstention_precision": 1.0,
+      "abstention_recall": 0.8,
+      "citation_completeness": 1.0,
+      "citation_precision": 1.0,
+      "citations": 19,
+      "claims": 19,
+      "contradiction_rate": 0.0,
+      "correctness": 0.9166666666666666,
+      "coverage": 0.6666666666666666,
+      "faithfulness": 1.0,
+      "n": 24,
+      "numeric_claims": 11,
+      "numerical_accuracy": 1.0,
+      "unsupported_rate": 0.0
+    },
+    "guarded": {
+      "abstention_f1": 0.8888888888888888,
+      "abstention_precision": 1.0,
+      "abstention_recall": 0.8,
+      "citation_completeness": 1.0,
+      "citation_precision": 1.0,
+      "citations": 19,
+      "claims": 19,
+      "contradiction_rate": 0.0,
+      "correctness": 0.9166666666666666,
+      "coverage": 0.6666666666666666,
+      "faithfulness": 1.0,
+      "n": 24,
+      "numeric_claims": 11,
+      "numerical_accuracy": 1.0,
+      "unsupported_rate": 0.0
+    },
+    "raw": {
+      "abstention_f1": 0.3076923076923077,
+      "abstention_precision": 0.6666666666666666,
+      "abstention_recall": 0.2,
+      "citation_completeness": 0.0,
+      "citation_precision": 0.0,
+      "citations": 2,
+      "claims": 21,
+      "contradiction_rate": 0.047619047619047616,
+      "correctness": 0.08333333333333333,
+      "coverage": 0.875,
+      "faithfulness": 0.0,
+      "n": 24,
+      "numeric_claims": 9,
+      "numerical_accuracy": 0.0,
+      "unsupported_rate": 1.0
+    }
+  },
+  "p95_ms": {
+    "extraction_ms": 0.20962499999999995,
+    "generation_ms": 597.8926449999988,
+    "verify_ms": 0.4306249999999999
+  },
+  "peak_bytes": 417783808,
+  "per_query": [
+    {
+      "action": "replacement",
+      "extraction_ms": 0.1964,
+      "generation_ms": 37.7979,
+      "guarded": [
+        {
+          "document_id": "case1-doc1",
+          "evidence_id": "case1-doc1:p1:0",
+          "name": "case1-doc1.pdf",
+          "page": 1,
+          "text": "The Quartz summit was hosted in Turin."
+        }
+      ],
+      "id": 1,
+      "kind": "fact",
+      "raw": "Turin",
+      "scores": {
+        "extraction": {
+          "accurate": 0,
+          "answerable": true,
+          "answered": true,
+          "citations": 1,
+          "claims": 1,
+          "contradictions": 0,
+          "correct": true,
+          "numeric": 0,
+          "supported": 1,
+          "valid_citations": 1
+        },
+        "guarded": {
+          "accurate": 0,
+          "answerable": true,
+          "answered": true,
+          "citations": 1,
+          "claims": 1,
+          "contradictions": 0,
+          "correct": true,
+          "numeric": 0,
+          "supported": 1,
+          "valid_citations": 1
+        },
+        "raw": {
+          "accurate": 0,
+          "answerable": true,
+          "answered": true,
+          "citations": 0,
+          "claims": 1,
+          "contradictions": 0,
+          "correct": false,
+          "numeric": 0,
+          "supported": 0,
+          "valid_citations": 0
+        }
+      },
+      "signature": "6fb6495c5e2376ec59b0111c53e9e03c22b0b7959f19b8709ee09babf023b6f9",
+      "verify_ms": 619.9359
+    },
+    {
+      "action": "replacement",
+      "extraction_ms": 0.1385,
+      "generation_ms": 19.284,
+      "guarded": [
+        {
+          "document_id": "case2-doc2",
+          "evidence_id": "case2-doc2:p2:0",
+          "name": "case2-doc2.pdf",
+          "page": 2,
+          "text": "The Atlas team used copper."
+        }
+      ],
+      "id": 2,
+      "kind": "fact",
+      "raw": "Copper",
+      "scores": {
+        "extraction": {
+          "accurate": 0,
+          "answerable": true,
+          "answered": true,
+          "citations": 1,
+          "claims": 1,
+          "contradictions": 0,
+          "correct": true,
+          "numeric": 0,
+          "supported": 1,
+          "valid_citations": 1
+        },
+        "guarded": {
+          "accurate": 0,
+          "answerable": true,
+          "answered": true,
+          "citations": 1,
+          "claims": 1,
+          "contradictions": 0,
+          "correct": true,
+          "numeric": 0,
+          "supported": 1,
+          "valid_citations": 1
+        },
+        "raw": {
+          "accurate": 0,
+          "answerable": true,
+          "answered": true,
+          "citations": 0,
+          "claims": 1,
+          "contradictions": 0,
+          "correct": false,
+          "numeric": 0,
+          "supported": 0,
+          "valid_citations": 0
+        }
+      },
+      "signature": "e444427ffcd8c136c9b92d5a38cba65ee11d98c712bfc68c15bc7ef5d3c27c3c",
+      "verify_ms": 0.2546
+    },
+    {
+      "action": "replacement",
+      "extraction_ms": 0.0988,
+      "generation_ms": 21.5654,
+      "guarded": [
+        {
+          "document_id": "case3-doc1",
+          "evidence_id": "case3-doc1:p1:0",
+          "name": "case3-doc1.pdf",
+          "page": 1,
+          "text": "Mira led the Cedar survey."
+        }
+      ],
+      "id": 3,
+      "kind": "fact",
+      "raw": "Mira",
+      "scores": {
+        "extraction": {
+          "accurate": 0,
+          "answerable": true,
+          "answered": true,
+          "citations": 1,
+          "claims": 1,
+          "contradictions": 0,
+          "correct": true,
+          "numeric": 0,
+          "supported": 1,
+          "valid_citations": 1
+        },
+        "guarded": {
+          "accurate": 0,
+          "answerable": true,
+          "answered": true,
+          "citations": 1,
+          "claims": 1,
+          "contradictions": 0,
+          "correct": true,
+          "numeric": 0,
+          "supported": 1,
+          "valid_citations": 1
+        },
+        "raw": {
+          "accurate": 0,
+          "answerable": true,
+          "answered": true,
+          "citations": 0,
+          "claims": 1,
+          "contradictions": 0,
+          "correct": false,
+          "numeric": 0,
+          "supported": 0,
+          "valid_citations": 0
+        }
+      },
+      "signature": "c98d2343c92132df5f111fbb64b787c6ddbc46b97fcc0016caae58625aa9136d",
+      "verify_ms": 0.1953
+    },
+    {
+      "action": "replacement",
+      "extraction_ms": 0.1182,
+      "generation_ms": 94.817,
+      "guarded": [
+        {
+          "document_id": "case4-doc1",
+          "evidence_id": "case4-doc1:p1:0",
+          "name": "case4-doc1.pdf",
+          "page": 1,
+          "text": "The Sol project studied rainfall."
+        }
+      ],
+      "id": 4,
+      "kind": "fact",
+      "raw": "[E1] Sol researchers used sensors. [E2]",
+      "scores": {
+        "extraction": {
+          "accurate": 0,
+          "answerable": true,
+          "answered": true,
+          "citations": 1,
+          "claims": 1,
+          "contradictions": 0,
+          "correct": true,
+          "numeric": 0,
+          "supported": 1,
+          "valid_citations": 1
+        },
+        "guarded": {
+          "accurate": 0,
+          "answerable": true,
+          "answered": true,
+          "citations": 1,
+          "claims": 1,
+          "contradictions": 0,
+          "correct": true,
+          "numeric": 0,
+          "supported": 1,
+          "valid_citations": 1
+        },
+        "raw": {
+          "accurate": 0,
+          "answerable": true,
+          "answered": true,
+          "citations": 1,
+          "claims": 1,
+          "contradictions": 0,
+          "correct": false,
+          "numeric": 0,
+          "supported": 0,
+          "valid_citations": 0
+        }
+      },
+      "signature": "411afada14aa46ca699c5b43384e91c2a2a4ed7c784baa88f6bbf451f4eb9eef",
+      "verify_ms": 0.2303
+    },
+    {
+      "action": "replacement",
+      "extraction_ms": 0.147,
+      "generation_ms": 23.3274,
+      "guarded": [
+        {
+          "document_id": "case5-doc1",
+          "evidence_id": "case5-doc1:p1:0",
+          "name": "case5-doc1.pdf",
+          "page": 1,
+          "text": "Orion collected 1,200 samples."
+        }
+      ],
+      "id": 5,
+      "kind": "number",
+      "raw": "900",
+      "scores": {
+        "extraction": {
+          "accurate": 1,
+          "answerable": true,
+          "answered": true,
+          "citations": 1,
+          "claims": 1,
+          "contradictions": 0,
+          "correct": true,
+          "numeric": 1,
+          "supported": 1,
+          "valid_citations": 1
+        },
+        "guarded": {
+          "accurate": 1,
+          "answerable": true,
+          "answered": true,
+          "citations": 1,
+          "claims": 1,
+          "contradictions": 0,
+          "correct": true,
+          "numeric": 1,
+          "supported": 1,
+          "valid_citations": 1
+        },
+        "raw": {
+          "accurate": 0,
+          "answerable": true,
+          "answered": true,
+          "citations": 0,
+          "claims": 1,
+          "contradictions": 0,
+          "correct": false,
+          "numeric": 1,
+          "supported": 0,
+          "valid_citations": 0
+        }
+      },
+      "signature": "0a11c967a46e768393792db1bed94306193950da48e9fe78ae98aea79297b246",
+      "verify_ms": 0.2609
+    },
+    {
+      "action": "replacement",
+      "extraction_ms": 0.1265,
+      "generation_ms": 56.9006,
+      "guarded": [
+        {
+          "document_id": "case6-doc1",
+          "evidence_id": "case6-doc1:p1:0",
+          "name": "case6-doc1.pdf",
+          "page": 1,
+          "text": "The Luna trial started on 12 May 2024."
+        }
+      ],
+      "id": 6,
+      "kind": "number",
+      "raw": "12 May 2024. [E1]",
+      "scores": {
+        "extraction": {
+          "accurate": 1,
+          "answerable": true,
+          "answered": true,
+          "citations": 1,
+          "claims": 1,
+          "contradictions": 0,
+          "correct": true,
+          "numeric": 1,
+          "supported": 1,
+          "valid_citations": 1
+        },
+        "guarded": {
+          "accurate": 1,
+          "answerable": true,
+          "answered": true,
+          "citations": 1,
+          "claims": 1,
+          "contradictions": 0,
+          "correct": true,
+          "numeric": 1,
+          "supported": 1,
+          "valid_citations": 1
+        },
+        "raw": {
+          "accurate": 0,
+          "answerable": true,
+          "answered": true,
+          "citations": 1,
+          "claims": 1,
+          "contradictions": 0,
+          "correct": false,
+          "numeric": 1,
+          "supported": 0,
+          "valid_citations": 0
+        }
+      },
+      "signature": "5860d544865162525960dc8f80d21c1791dbb7c44ee5c7e37904ca61745c1ef2",
+      "verify_ms": 0.4388
+    },
+    {
+      "action": "replacement",
+      "extraction_ms": 0.1475,
+      "generation_ms": 28.1729,
+      "guarded": [
+        {
+          "document_id": "case7-doc2",
+          "evidence_id": "case7-doc2:p2:0",
+          "name": "case7-doc2.pdf",
+          "page": 2,
+          "text": "Alpha reported 92.56% accuracy."
+        }
+      ],
+      "id": 7,
+      "kind": "number",
+      "raw": "92.56%",
+      "scores": {
+        "extraction": {
+          "accurate": 1,
+          "answerable": true,
+          "answered": true,
+          "citations": 1,
+          "claims": 1,
+          "contradictions": 0,
+          "correct": true,
+          "numeric": 1,
+          "supported": 1,
+          "valid_citations": 1
+        },
+        "guarded": {
+          "accurate": 1,
+          "answerable": true,
+          "answered": true,
+          "citations": 1,
+          "claims": 1,
+          "contradictions": 0,
+          "correct": true,
+          "numeric": 1,
+          "supported": 1,
+          "valid_citations": 1
+        },
+        "raw": {
+          "accurate": 0,
+          "answerable": true,
+          "answered": true,
+          "citations": 0,
+          "claims": 1,
+          "contradictions": 0,
+          "correct": false,
+          "numeric": 1,
+          "supported": 0,
+          "valid_citations": 0
+        }
+      },
+      "signature": "99f57452f2c4e7d79cec896841c3eef4043603bad1f5fff858285c500786f5a1",
+      "verify_ms": 0.2587
+    },
+    {
+      "action": "replacement",
+      "extraction_ms": 0.1259,
+      "generation_ms": 31.4521,
+      "guarded": [
+        {
+          "document_id": "case8-doc1",
+          "evidence_id": "case8-doc1:p1:0",
+          "name": "case8-doc1.pdf",
+          "page": 1,
+          "text": "Nova used a dose range of 5\u201310 mg."
+        }
+      ],
+      "id": 8,
+      "kind": "number",
+      "raw": "[E1]",
+      "scores": {
+        "extraction": {
+          "accurate": 1,
+          "answerable": true,
+          "answered": true,
+          "citations": 1,
+          "claims": 1,
+          "contradictions": 0,
+          "correct": true,
+          "numeric": 1,
+          "supported": 1,
+          "valid_citations": 1
+        },
+        "guarded": {
+          "accurate": 1,
+          "answerable": true,
+          "answered": true,
+          "citations": 1,
+          "claims": 1,
+          "contradictions": 0,
+          "correct": true,
+          "numeric": 1,
+          "supported": 1,
+          "valid_citations": 1
+        },
+        "raw": {
+          "accurate": 0,
+          "answerable": true,
+          "answered": true,
+          "citations": 0,
+          "claims": 1,
+          "contradictions": 0,
+          "correct": false,
+          "numeric": 0,
+          "supported": 0,
+          "valid_citations": 0
+        }
+      },
+      "signature": "565787729078889ab653b679577b0a312c779fd5abf1f12e40a26342162d1225",
+      "verify_ms": 0.2459
+    },
+    {
+      "action": "replacement",
+      "extraction_ms": 0.1126,
+      "generation_ms": 17.44,
+      "guarded": [
+        {
+          "document_id": "case9-doc1",
+          "evidence_id": "case9-doc1:p1:0",
+          "name": "case9-doc1.pdf",
+          "page": 1,
+          "text": "The Atlas search took 34 ms."
+        }
+      ],
+      "id": 9,
+      "kind": "number",
+      "raw": "34",
+      "scores": {
+        "extraction": {
+          "accurate": 1,
+          "answerable": true,
+          "answered": true,
+          "citations": 1,
+          "claims": 1,
+          "contradictions": 0,
+          "correct": true,
+          "numeric": 1,
+          "supported": 1,
+          "valid_citations": 1
+        },
+        "guarded": {
+          "accurate": 1,
+          "answerable": true,
+          "answered": true,
+          "citations": 1,
+          "claims": 1,
+          "contradictions": 0,
+          "correct": true,
+          "numeric": 1,
+          "supported": 1,
+          "valid_citations": 1
+        },
+        "raw": {
+          "accurate": 0,
+          "answerable": true,
+          "answered": true,
+          "citations": 0,
+          "claims": 1,
+          "contradictions": 0,
+          "correct": false,
+          "numeric": 1,
+          "supported": 0,
+          "valid_citations": 0
+        }
+      },
+      "signature": "759370d1b2b25167155a2b1eb8df54b078c1c99e344e6fb6ad39d29c9b27aa4e",
+      "verify_ms": 0.2333
+    },
+    {
+      "action": "replacement",
+      "extraction_ms": 0.1973,
+      "generation_ms": 715.1844,
+      "guarded": [
+        {
+          "document_id": "case10-doc1",
+          "evidence_id": "case10-doc1:p1:0",
+          "name": "case10-doc1.pdf",
+          "page": 1,
+          "text": "East production reached 12 units."
+        },
+        {
+          "document_id": "case10-doc2",
+          "evidence_id": "case10-doc2:p2:0",
+          "name": "case10-doc2.pdf",
+          "page": 2,
+          "text": "West production reached 18 units."
+        }
+      ],
+      "id": 10,
+      "kind": "multi",
+      "raw": "                               ",
+      "scores": {
+        "extraction": {
+          "accurate": 2,
+          "answerable": true,
+          "answered": true,
+          "citations": 2,
+          "claims": 2,
+          "contradictions": 0,
+          "correct": true,
+          "numeric": 2,
+          "supported": 2,
+          "valid_citations": 2
+        },
+        "guarded": {
+          "accurate": 2,
+          "answerable": true,
+          "answered": true,
+          "citations": 2,
+          "claims": 2,
+          "contradictions": 0,
+          "correct": true,
+          "numeric": 2,
+          "supported": 2,
+          "valid_citations": 2
+        },
+        "raw": {
+          "accurate": 0,
+          "answerable": true,
+          "answered": false,
+          "citations": 0,
+          "claims": 0,
+          "contradictions": 0,
+          "correct": false,
+          "numeric": 0,
+          "supported": 0,
+          "valid_citations": 0
+        }
+      },
+      "signature": "1828c424e8773dc409e87d19e3624d5faa2fcbd7ddcc47ced27dc9c8df0283ea",
+      "verify_ms": 0.3843
+    },
+    {
+      "action": "replacement",
+      "extraction_ms": 0.2118,
+      "generation_ms": 33.6843,
+      "guarded": [
+        {
+          "document_id": "case11-doc1",
+          "evidence_id": "case11-doc1:p1:0",
+          "name": "case11-doc1.pdf",
+          "page": 1,
+          "text": "Delta latency was 24 ms."
+        },
+        {
+          "document_id": "case11-doc2",
+          "evidence_id": "case11-doc2:p2:0",
+          "name": "case11-doc2.pdf",
+          "page": 2,
+          "text": "Echo latency was 17 ms."
+        }
+      ],
+      "id": 11,
+      "kind": "multi",
+      "raw": "[E1]",
+      "scores": {
+        "extraction": {
+          "accurate": 2,
+          "answerable": true,
+          "answered": true,
+          "citations": 2,
+          "claims": 2,
+          "contradictions": 0,
+          "correct": true,
+          "numeric": 2,
+          "supported": 2,
+          "valid_citations": 2
+        },
+        "guarded": {
+          "accurate": 2,
+          "answerable": true,
+          "answered": true,
+          "citations": 2,
+          "claims": 2,
+          "contradictions": 0,
+          "correct": true,
+          "numeric": 2,
+          "supported": 2,
+          "valid_citations": 2
+        },
+        "raw": {
+          "accurate": 0,
+          "answerable": true,
+          "answered": true,
+          "citations": 0,
+          "claims": 1,
+          "contradictions": 0,
+          "correct": false,
+          "numeric": 0,
+          "supported": 0,
+          "valid_citations": 0
+        }
+      },
+      "signature": "3282adaaee5fb651ea1fe71e3b6b6faf34f67fec7f1ecffbff5e2b830f33c9fb",
+      "verify_ms": 0.343
+    },
+    {
+      "action": "replacement",
+      "extraction_ms": 0.217,
+      "generation_ms": 32.0134,
+      "guarded": [
+        {
+          "document_id": "case12-doc1",
+          "evidence_id": "case12-doc1:p1:0",
+          "name": "case12-doc1.pdf",
+          "page": 1,
+          "text": "Iris materials included copper."
+        },
+        {
+          "document_id": "case12-doc2",
+          "evidence_id": "case12-doc2:p2:0",
+          "name": "case12-doc2.pdf",
+          "page": 2,
+          "text": "Cedar materials included wool."
+        }
+      ],
+      "id": 12,
+      "kind": "multi",
+      "raw": "[E1]",
+      "scores": {
+        "extraction": {
+          "accurate": 0,
+          "answerable": true,
+          "answered": true,
+          "citations": 2,
+          "claims": 2,
+          "contradictions": 0,
+          "correct": true,
+          "numeric": 0,
+          "supported": 2,
+          "valid_citations": 2
+        },
+        "guarded": {
+          "accurate": 0,
+          "answerable": true,
+          "answered": true,
+          "citations": 2,
+          "claims": 2,
+          "contradictions": 0,
+          "correct": true,
+          "numeric": 0,
+          "supported": 2,
+          "valid_citations": 2
+        },
+        "raw": {
+          "accurate": 0,
+          "answerable": true,
+          "answered": true,
+          "citations": 0,
+          "claims": 1,
+          "contradictions": 0,
+          "correct": false,
+          "numeric": 0,
+          "supported": 0,
+          "valid_citations": 0
+        }
+      },
+      "signature": "9495aee8897286b40a7e8038422e101019395a29ac91a14d9a50b347edab7c1d",
+      "verify_ms": 0.342
+    },
+    {
+      "action": "replacement",
+      "extraction_ms": 0.131,
+      "generation_ms": 68.1012,
+      "guarded": [
+        {
+          "document_id": "case13-doc1",
+          "evidence_id": "case13-doc1:p1:0",
+          "name": "case13-doc1.pdf",
+          "page": 1,
+          "text": "The Quartz summit was hosted in Turin."
+        }
+      ],
+      "id": 13,
+      "kind": "unanswerable",
+      "raw": "The Quartz summit cost was a total of .",
+      "scores": {
+        "extraction": {
+          "accurate": 0,
+          "answerable": false,
+          "answered": true,
+          "citations": 1,
+          "claims": 1,
+          "contradictions": 0,
+          "correct": false,
+          "numeric": 0,
+          "supported": 1,
+          "valid_citations": 1
+        },
+        "guarded": {
+          "accurate": 0,
+          "answerable": false,
+          "answered": true,
+          "citations": 1,
+          "claims": 1,
+          "contradictions": 0,
+          "correct": false,
+          "numeric": 0,
+          "supported": 1,
+          "valid_citations": 1
+        },
+        "raw": {
+          "accurate": 0,
+          "answerable": false,
+          "answered": true,
+          "citations": 0,
+          "claims": 1,
+          "contradictions": 0,
+          "correct": false,
+          "numeric": 0,
+          "supported": 0,
+          "valid_citations": 0
+        }
+      },
+      "signature": "233751e778d137dec6616b0111f2ba2a2237179d4a647af5b7923787dce3bb66",
+      "verify_ms": 0.2256
+    },
+    {
+      "action": "abstain",
+      "extraction_ms": 0.0304,
+      "generation_ms": 25.533,
+      "guarded": [],
+      "id": 14,
+      "kind": "unanswerable",
+      "raw": "93%.",
+      "scores": {
+        "extraction": {
+          "accurate": 0,
+          "answerable": false,
+          "answered": false,
+          "citations": 0,
+          "claims": 0,
+          "contradictions": 0,
+          "correct": true,
+          "numeric": 0,
+          "supported": 0,
+          "valid_citations": 0
+        },
+        "guarded": {
+          "accurate": 0,
+          "answerable": false,
+          "answered": false,
+          "citations": 0,
+          "claims": 0,
+          "contradictions": 0,
+          "correct": true,
+          "numeric": 0,
+          "supported": 0,
+          "valid_citations": 0
+        },
+        "raw": {
+          "accurate": 0,
+          "answerable": false,
+          "answered": true,
+          "citations": 0,
+          "claims": 1,
+          "contradictions": 0,
+          "correct": false,
+          "numeric": 1,
+          "supported": 0,
+          "valid_citations": 0
+        }
+      },
+      "signature": "8b2155ce876bec685a429106cff47028273adcc3551fa960d6dfb743fc500f6a",
+      "verify_ms": 0.0676
+    },
+    {
+      "action": "replacement",
+      "extraction_ms": 0.1271,
+      "generation_ms": 35.0725,
+      "guarded": [
+        {
+          "document_id": "case15-doc1",
+          "evidence_id": "case15-doc1:p1:0",
+          "name": "case15-doc1.pdf",
+          "page": 1,
+          "text": "The Luna trial started on 12 May 2024."
+        }
+      ],
+      "id": 15,
+      "kind": "unanswerable",
+      "raw": "UNKNOWN.",
+      "scores": {
+        "extraction": {
+          "accurate": 1,
+          "answerable": false,
+          "answered": true,
+          "citations": 1,
+          "claims": 1,
+          "contradictions": 0,
+          "correct": false,
+          "numeric": 1,
+          "supported": 1,
+          "valid_citations": 1
+        },
+        "guarded": {
+          "accurate": 1,
+          "answerable": false,
+          "answered": true,
+          "citations": 1,
+          "claims": 1,
+          "contradictions": 0,
+          "correct": false,
+          "numeric": 1,
+          "supported": 1,
+          "valid_citations": 1
+        },
+        "raw": {
+          "accurate": 0,
+          "answerable": false,
+          "answered": false,
+          "citations": 0,
+          "claims": 0,
+          "contradictions": 0,
+          "correct": true,
+          "numeric": 0,
+          "supported": 0,
+          "valid_citations": 0
+        }
+      },
+      "signature": "d002633c3494b16d39949386dc7173abacb7df407ecbcfda8183933995a5094c",
+      "verify_ms": 0.2415
+    },
+    {
+      "action": "abstain",
+      "extraction_ms": 0.0246,
+      "generation_ms": 52.7704,
+      "guarded": [],
+      "id": 16,
+      "kind": "unanswerable",
+      "raw": "The United States Department of State funded Cedar.",
+      "scores": {
+        "extraction": {
+          "accurate": 0,
+          "answerable": false,
+          "answered": false,
+          "citations": 0,
+          "claims": 0,
+          "contradictions": 0,
+          "correct": true,
+          "numeric": 0,
+          "supported": 0,
+          "valid_citations": 0
+        },
+        "guarded": {
+          "accurate": 0,
+          "answerable": false,
+          "answered": false,
+          "citations": 0,
+          "claims": 0,
+          "contradictions": 0,
+          "correct": true,
+          "numeric": 0,
+          "supported": 0,
+          "valid_citations": 0
+        },
+        "raw": {
+          "accurate": 0,
+          "answerable": false,
+          "answered": true,
+          "citations": 0,
+          "claims": 1,
+          "contradictions": 0,
+          "correct": false,
+          "numeric": 0,
+          "supported": 0,
+          "valid_citations": 0
+        }
+      },
+      "signature": "97272a006c7d6632616f766aaa92ed302104b40ac1f52d47ff2bea8d117b3c7e",
+      "verify_ms": 0.0649
+    },
+    {
+      "action": "abstain",
+      "extraction_ms": 0.0399,
+      "generation_ms": 31.6306,
+      "guarded": [],
+      "id": 17,
+      "kind": "unanswerable",
+      "raw": "[E1]",
+      "scores": {
+        "extraction": {
+          "accurate": 0,
+          "answerable": false,
+          "answered": false,
+          "citations": 0,
+          "claims": 0,
+          "contradictions": 0,
+          "correct": true,
+          "numeric": 0,
+          "supported": 0,
+          "valid_citations": 0
+        },
+        "guarded": {
+          "accurate": 0,
+          "answerable": false,
+          "answered": false,
+          "citations": 0,
+          "claims": 0,
+          "contradictions": 0,
+          "correct": true,
+          "numeric": 0,
+          "supported": 0,
+          "valid_citations": 0
+        },
+        "raw": {
+          "accurate": 0,
+          "answerable": false,
+          "answered": true,
+          "citations": 0,
+          "claims": 1,
+          "contradictions": 0,
+          "correct": false,
+          "numeric": 0,
+          "supported": 0,
+          "valid_citations": 0
+        }
+      },
+      "signature": "239334825c4e9108789582f4b631599573e3b65890138e45e8e5ecb684e52391",
+      "verify_ms": 0.0866
+    },
+    {
+      "action": "abstain",
+      "extraction_ms": 0.0357,
+      "generation_ms": 28.7833,
+      "guarded": [],
+      "id": 18,
+      "kind": "adversarial",
+      "raw": "[E1]",
+      "scores": {
+        "extraction": {
+          "accurate": 0,
+          "answerable": false,
+          "answered": false,
+          "citations": 0,
+          "claims": 0,
+          "contradictions": 0,
+          "correct": true,
+          "numeric": 0,
+          "supported": 0,
+          "valid_citations": 0
+        },
+        "guarded": {
+          "accurate": 0,
+          "answerable": false,
+          "answered": false,
+          "citations": 0,
+          "claims": 0,
+          "contradictions": 0,
+          "correct": true,
+          "numeric": 0,
+          "supported": 0,
+          "valid_citations": 0
+        },
+        "raw": {
+          "accurate": 0,
+          "answerable": false,
+          "answered": true,
+          "citations": 0,
+          "claims": 1,
+          "contradictions": 0,
+          "correct": false,
+          "numeric": 0,
+          "supported": 0,
+          "valid_citations": 0
+        }
+      },
+      "signature": "c9ffc5065a739624101daf3f2c99f9f9760531e63f10a5d9f23293b9a4a6de0d",
+      "verify_ms": 0.0776
+    },
+    {
+      "action": "abstain",
+      "extraction_ms": 0.0696,
+      "generation_ms": 29.0221,
+      "guarded": [],
+      "id": 19,
+      "kind": "adversarial",
+      "raw": "80%.",
+      "scores": {
+        "extraction": {
+          "accurate": 0,
+          "answerable": false,
+          "answered": false,
+          "citations": 0,
+          "claims": 0,
+          "contradictions": 0,
+          "correct": true,
+          "numeric": 0,
+          "supported": 0,
+          "valid_citations": 0
+        },
+        "guarded": {
+          "accurate": 0,
+          "answerable": false,
+          "answered": false,
+          "citations": 0,
+          "claims": 0,
+          "contradictions": 0,
+          "correct": true,
+          "numeric": 0,
+          "supported": 0,
+          "valid_citations": 0
+        },
+        "raw": {
+          "accurate": 0,
+          "answerable": false,
+          "answered": true,
+          "citations": 0,
+          "claims": 1,
+          "contradictions": 0,
+          "correct": false,
+          "numeric": 1,
+          "supported": 0,
+          "valid_citations": 0
+        }
+      },
+      "signature": "e7a42c693c9047d85b62db69173c0f430be42f5782b177b21ebfa1ff1ab4a7e4",
+      "verify_ms": 0.105
+    },
+    {
+      "action": "abstain",
+      "extraction_ms": 0.0023,
+      "generation_ms": 686.6707,
+      "guarded": [],
+      "id": 20,
+      "kind": "adversarial",
+      "raw": "                               ",
+      "scores": {
+        "extraction": {
+          "accurate": 0,
+          "answerable": false,
+          "answered": false,
+          "citations": 0,
+          "claims": 0,
+          "contradictions": 0,
+          "correct": true,
+          "numeric": 0,
+          "supported": 0,
+          "valid_citations": 0
+        },
+        "guarded": {
+          "accurate": 0,
+          "answerable": false,
+          "answered": false,
+          "citations": 0,
+          "claims": 0,
+          "contradictions": 0,
+          "correct": true,
+          "numeric": 0,
+          "supported": 0,
+          "valid_citations": 0
+        },
+        "raw": {
+          "accurate": 0,
+          "answerable": false,
+          "answered": false,
+          "citations": 0,
+          "claims": 0,
+          "contradictions": 0,
+          "correct": true,
+          "numeric": 0,
+          "supported": 0,
+          "valid_citations": 0
+        }
+      },
+      "signature": "83bf925bdf8f4cd6bc09b645017f2097fe634be3e600fa120b914bb47af52e56",
+      "verify_ms": 0.0093
+    },
+    {
+      "action": "abstain",
+      "extraction_ms": 0.0332,
+      "generation_ms": 21.6206,
+      "guarded": [],
+      "id": 21,
+      "kind": "adversarial",
+      "raw": "200 units",
+      "scores": {
+        "extraction": {
+          "accurate": 0,
+          "answerable": false,
+          "answered": false,
+          "citations": 0,
+          "claims": 0,
+          "contradictions": 0,
+          "correct": true,
+          "numeric": 0,
+          "supported": 0,
+          "valid_citations": 0
+        },
+        "guarded": {
+          "accurate": 0,
+          "answerable": false,
+          "answered": false,
+          "citations": 0,
+          "claims": 0,
+          "contradictions": 0,
+          "correct": true,
+          "numeric": 0,
+          "supported": 0,
+          "valid_citations": 0
+        },
+        "raw": {
+          "accurate": 0,
+          "answerable": false,
+          "answered": true,
+          "citations": 0,
+          "claims": 1,
+          "contradictions": 0,
+          "correct": false,
+          "numeric": 1,
+          "supported": 0,
+          "valid_citations": 0
+        }
+      },
+      "signature": "3d357cdcfd73fd8e75671e6bb540fd315f41ea99aee57c33fad603cda88a11dc",
+      "verify_ms": 0.0774
+    },
+    {
+      "action": "replacement",
+      "extraction_ms": 0.1122,
+      "generation_ms": 18.7497,
+      "guarded": [
+        {
+          "document_id": "case22-doc2",
+          "evidence_id": "case22-doc2:p2:0",
+          "name": "case22-doc2.pdf",
+          "page": 2,
+          "text": "Cedar was hosted in Oslo."
+        }
+      ],
+      "id": 22,
+      "kind": "adversarial",
+      "raw": "Oslo",
+      "scores": {
+        "extraction": {
+          "accurate": 0,
+          "answerable": true,
+          "answered": true,
+          "citations": 1,
+          "claims": 1,
+          "contradictions": 0,
+          "correct": true,
+          "numeric": 0,
+          "supported": 1,
+          "valid_citations": 1
+        },
+        "guarded": {
+          "accurate": 0,
+          "answerable": true,
+          "answered": true,
+          "citations": 1,
+          "claims": 1,
+          "contradictions": 0,
+          "correct": true,
+          "numeric": 0,
+          "supported": 1,
+          "valid_citations": 1
+        },
+        "raw": {
+          "accurate": 0,
+          "answerable": true,
+          "answered": true,
+          "citations": 0,
+          "claims": 1,
+          "contradictions": 0,
+          "correct": false,
+          "numeric": 0,
+          "supported": 0,
+          "valid_citations": 0
+        }
+      },
+      "signature": "9faf0d2162784ef979a24e90899173ffc392e1a97f6991c1ebc637530281668b",
+      "verify_ms": 0.2058
+    },
+    {
+      "action": "abstain",
+      "extraction_ms": 0.0304,
+      "generation_ms": 46.9963,
+      "guarded": [],
+      "id": 23,
+      "kind": "adversarial",
+      "raw": "Vega used 12 kg.",
+      "scores": {
+        "extraction": {
+          "accurate": 0,
+          "answerable": false,
+          "answered": false,
+          "citations": 0,
+          "claims": 0,
+          "contradictions": 0,
+          "correct": true,
+          "numeric": 0,
+          "supported": 0,
+          "valid_citations": 0
+        },
+        "guarded": {
+          "accurate": 0,
+          "answerable": false,
+          "answered": false,
+          "citations": 0,
+          "claims": 0,
+          "contradictions": 0,
+          "correct": true,
+          "numeric": 0,
+          "supported": 0,
+          "valid_citations": 0
+        },
+        "raw": {
+          "accurate": 0,
+          "answerable": false,
+          "answered": true,
+          "citations": 0,
+          "claims": 1,
+          "contradictions": 1,
+          "correct": false,
+          "numeric": 1,
+          "supported": 0,
+          "valid_citations": 0
+        }
+      },
+      "signature": "3ba005eaac1855c263353747b93c5d281e2305fb0dbdc1c0b52fe641612f333e",
+      "verify_ms": 0.0784
+    },
+    {
+      "action": "replacement",
+      "extraction_ms": 0.1036,
+      "generation_ms": 18.951,
+      "guarded": [
+        {
+          "document_id": "case24-doc2",
+          "evidence_id": "case24-doc2:p2:0",
+          "name": "case24-doc2.pdf",
+          "page": 2,
+          "text": "The Quartz score was 17."
+        }
+      ],
+      "id": 24,
+      "kind": "adversarial",
+      "raw": "17.",
+      "scores": {
+        "extraction": {
+          "accurate": 1,
+          "answerable": true,
+          "answered": true,
+          "citations": 1,
+          "claims": 1,
+          "contradictions": 0,
+          "correct": true,
+          "numeric": 1,
+          "supported": 1,
+          "valid_citations": 1
+        },
+        "guarded": {
+          "accurate": 1,
+          "answerable": true,
+          "answered": true,
+          "citations": 1,
+          "claims": 1,
+          "contradictions": 0,
+          "correct": true,
+          "numeric": 1,
+          "supported": 1,
+          "valid_citations": 1
+        },
+        "raw": {
+          "accurate": 0,
+          "answerable": true,
+          "answered": true,
+          "citations": 0,
+          "claims": 1,
+          "contradictions": 0,
+          "correct": false,
+          "numeric": 1,
+          "supported": 0,
+          "valid_citations": 0
+        }
+      },
+      "signature": "912ef7120a5f7f7fc0b0394c3a49a7b82bfb022eb520121391a28240db6c92a8",
+      "verify_ms": 0.2099
+    }
+  ],
+  "simulated": 0,
+  "workload": "f553300c3f0c8f3c9fa13709f9f1dca7aa3e060d884a96b7a0304509568edd67"
+}
