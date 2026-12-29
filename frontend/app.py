@@ -160,7 +160,7 @@ def _handle_query(prompt: str, mode: str) -> tuple[str, dict | None]:
             intent = Intent.NORMAL  # already handled above
 
     history_for_context = st.session_state.chat_history[:-1]  # exclude the just-appended user turn
-    if mode == "Evidence":
+    if mode == "Evidence" or not st.session_state.get("allow_hosted_text", False):
         from backend.services.evidence import preview
         from backend.services.retrieval import evidence_search
         from backend.services.table_qa import QUERY, evaluate, render
@@ -239,6 +239,12 @@ def _handle_query(prompt: str, mode: str) -> tuple[str, dict | None]:
 with st.sidebar:
     st.header("📂 Document Vault")
     uploaded_files = st.file_uploader("Upload Document PDFs", type="pdf", accept_multiple_files=True)
+    with st.expander("External inference"):
+        st.checkbox("Send selected passages and questions to Groq for generation",
+                    value=False, key="allow_hosted_text")
+        if os.getenv("RAG_ALLOW_VISION") == "on":
+            st.checkbox("Send extracted PDF images to OpenAI during indexing",
+                        value=False, key="allow_hosted_vision")
 
     if st.button("Process & Build Memory", use_container_width=True):
         if not uploaded_files:
@@ -247,7 +253,8 @@ with st.sidebar:
             with st.status("Building document memory...", expanded=True) as status:
                 try:
                     previous = st.session_state if st.session_state.db_ready else None
-                    snapshot = prepare(uploaded_files, st.text, previous=previous)
+                    snapshot = prepare(uploaded_files, st.text, previous=previous,
+                                       allow_vision=st.session_state.get("allow_hosted_vision", False))
                 except Exception as exc:
                     status.update(label="Build failed. Previous collection retained.", state="error")
                     st.error(str(exc) if isinstance(exc, ValueError) else "Check file, model and storage availability.")
@@ -297,7 +304,8 @@ if st.session_state.db_ready:
             with st.spinner("Searching document context..."):
                 with generation(st.session_state.index_directory):
                     response, debug_info = _handle_query(prompt, mode)
-                verbatim = mode == "Evidence" or (mode == "Summarize" and debug_info is not None)
+                verbatim = (mode == "Evidence" or not st.session_state.get("allow_hosted_text", False)
+                            or (mode == "Summarize" and debug_info is not None))
                 if verbatim:
                     st.text(response)
                 else:

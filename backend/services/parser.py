@@ -8,7 +8,7 @@ import re
 import fitz
 
 from . import intelligence
-from .config import IMAGES_DIR
+from .config import IMAGES_DIR, debug_log
 from .metadata import build_document_metadata
 from .scope import scoped
 
@@ -119,5 +119,5 @@ def extract_text_and_images(pdf_path: str):
                     )
         return pages, saved, meta
     except (OSError, RuntimeError, ValueError) as exc:
-        print(f"Error parsing PDF: {exc}")
+        debug_log("PDF", f"Parsing failed ({type(exc).__name__})")
         return [], [], {}

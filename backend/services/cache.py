@@ -58,3 +58,17 @@ pair_cache = Cache(capacity=2048, max_bytes=8 * 1024**2, ttl=900)
 
 def enabled():
     return os.getenv("RAG_CACHE", "on") == "on"
+
+
+def evict_generation(scope):
+    from .semantic_cache import _cache as semantic
+
+    for cache, position in (
+        (retrieval_cache, lambda k: k[0][0]),
+        (pair_cache, lambda k: k[0]),
+        (semantic, lambda k: k[0][0]),
+    ):
+        with cache.lock:
+            for key in tuple(cache.data):
+                if position(key) == scope:
+                    cache._remove(key)

@@ -8,6 +8,7 @@ from .scope import scoped
 from .config import (
     DB_DIR as _DB_DIR,
     CHROMA_COLLECTION_NAME,
+    private_request,
 )
 
 # Kept as a module-level name for backward compatibility with any code
@@ -88,11 +89,27 @@ def search_vector_db(
     Searches the database for the most semantically relevant chunks.
     """
     embeddings = get_embedding_model()
-    vector_store = handle(
-        scoped(DB_DIR), version(collection_name, embeddings), embeddings
-    )
+    path = scoped(DB_DIR)
+    name = version(collection_name, embeddings)
     filters = {"document_id": document_id} if document_id else None
-    pairs = vector_store.similarity_search_with_score(query, k=k, filter=filters)
+    if private_request.get():
+        from pathlib import Path
+        import chromadb
+
+        if not (Path(path) / "chroma.sqlite3").is_file():
+            raise FileNotFoundError("Dense index unavailable")
+        with chromadb.PersistentClient(path=path) as client:
+            store = Chroma(
+                client=client,
+                collection_name=name,
+                embedding_function=embeddings,
+                create_collection_if_not_exists=False,
+            )
+            pairs = store.similarity_search_with_score(query, k=k, filter=filters)
+    else:
+        pairs = handle(path, name, embeddings).similarity_search_with_score(
+            query, k=k, filter=filters
+        )
     for doc, distance in pairs:
         doc.metadata["dense_distance"] = float(distance)
     return [doc for doc, _ in pairs]

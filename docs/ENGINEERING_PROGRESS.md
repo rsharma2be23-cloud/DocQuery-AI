@@ -185,3 +185,7 @@ Verified a094d1c382834d4ef5a2d545de36d12e785bb51b. Applying the same subject che
 ### Phase 3D and 3E / handoff
 
 Verified 386c1390cf83b38ca1f8fde4e83e6756b1b59f7f. Final regression passed 153 tests with zero failures or skips and one legacy Chroma warning. Offline PDF smoke, Ruff, report JSON and handoff links passed. See [Phase 3D](PHASE_3D_HANDOFF.md) and [Phase 3E](PHASE_3E_HANDOFF.md) for reproduction and deployment limits.
+
+### Phase 4A / authenticated API and persistent jobs
+
+Recovered verified 91e30b962cee8d4ffdd929c0a10365c8646bb0c4. Added workspace authentication, isolated SQLite uploads and job state, atomic index publication, deadlines, cancellation, verified evidence endpoints and consent controls. Twelve focused tests passed. The real offline API smoke answered three PDFs, restored a stopped-state copy and verified deletion. Concurrency 1/2/4/8 incurred zero errors across 48 uncached retrieval requests. See evaluation/reports/phase4-api.json.

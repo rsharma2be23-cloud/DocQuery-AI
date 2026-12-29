@@ -7,6 +7,10 @@ these values.
 """
 
 import os
+from contextvars import ContextVar
+
+
+private_request = ContextVar("private_request", default=False)
 
 # --- Project paths -----------------------------------------------------
 # backend/services/config.py -> backend/services -> backend -> <project root>
@@ -62,7 +66,7 @@ DEBUG_ENV_VAR = "DEBUG_MODE"
 
 def is_debug() -> bool:
     """Return True when DEBUG_MODE=1 is set in the environment."""
-    return os.getenv(DEBUG_ENV_VAR, "").strip() == "1"
+    return not private_request.get() and os.getenv(DEBUG_ENV_VAR, "").strip() == "1"
 
 
 def debug_log(tag: str, message: str) -> None:

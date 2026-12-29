@@ -1,0 +1,44 @@
+{
+  "answers_verified": 3,
+  "backup_and_restore": true,
+  "cases": {
+    "1": {
+      "errors": 0,
+      "mean_queue_ms": 0.0,
+      "n": 12,
+      "p50_ms": 45.03719999775058,
+      "p95_ms": 48.19556999500492,
+      "peak_bytes": 718553088,
+      "qps": 22.1024718486698
+    },
+    "2": {
+      "errors": 0,
+      "mean_queue_ms": 0.0,
+      "n": 12,
+      "p50_ms": 92.01675000804244,
+      "p95_ms": 104.16352500469657,
+      "peak_bytes": 719200256,
+      "qps": 21.364185115705258
+    },
+    "4": {
+      "errors": 0,
+      "mean_queue_ms": 0.0,
+      "n": 12,
+      "p50_ms": 173.3953000002657,
+      "p95_ms": 184.32184000412235,
+      "peak_bytes": 720232448,
+      "qps": 22.550155774337835
+    },
+    "8": {
+      "errors": 0,
+      "mean_queue_ms": 93.74999999878735,
+      "n": 12,
+      "p50_ms": 284.91624999878695,
+      "p95_ms": 350.30845499932184,
+      "peak_bytes": 720912384,
+      "qps": 22.41354256088083
+    }
+  },
+  "deletion_and_purge": true,
+  "workload": "TestClient, three generated PDFs, real offline MiniLM/BM25/INT8 retrieval, cache disabled"
+}

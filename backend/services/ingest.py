@@ -14,7 +14,9 @@ from .intelligence import rows, figure_rows
 from itertools import chain
 
 
-def prepare(files, progress=lambda _: None, *, previous=None):
+def prepare(
+    files, progress=lambda _: None, *, previous=None, directory=None, allow_vision=None
+):
     chunks, metadata, names, seen = [], [], [], set()
     contexts = []
     warnings = {}
@@ -22,9 +24,17 @@ def prepare(files, progress=lambda _: None, *, previous=None):
     ingest_profile = incremental.profile(context_mode)
     reusable = incremental.previous_records(previous, ingest_profile)
     reused_documents = 0
-    directory = Path(config.DATA_DIR) / "sessions" / uuid4().hex
+    directory = (
+        Path(directory)
+        if directory is not None
+        else Path(config.DATA_DIR) / "sessions" / uuid4().hex
+    )
     directory.mkdir(parents=True)
-    with generation(directory), TemporaryDirectory() as tmp:
+    if allow_vision is None:
+        from os import getenv
+
+        allow_vision = getenv("RAG_ALLOW_VISION") == "on"
+    with generation(directory), TemporaryDirectory(dir=directory) as tmp:
         for file in files:
             name = Path(file.name.replace("\\", "/")).name
             data = file.getvalue()
@@ -66,6 +76,7 @@ def prepare(files, progress=lambda _: None, *, previous=None):
             names.append(name)
             start = len(chunks)
             for page in pages:
+                progress("Processing page")
                 text = page["text"]
                 parts = list(segments(text))
                 if text.strip() and not parts:
@@ -124,7 +135,10 @@ def prepare(files, progress=lambda _: None, *, previous=None):
                     metadata.append(m)
                     if context_mode != "off":
                         contexts.append(contextual.prefix(m))
-            for caption, m in vision.describe_document_images(pages, base):
+            descriptions = (
+                vision.describe_document_images(pages, base) if allow_vision else []
+            )
+            for caption, m in descriptions:
                 m.update(
                     page_id=f"{base['document_id']}_p{m['page_number']}",
                     evidence_id=m["chunk_id"],
