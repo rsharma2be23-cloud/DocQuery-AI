@@ -226,6 +226,35 @@ def hybrid_search_with_diagnostics(
     return docs, info
 
 
+def evidence_search(query, allowed, required=()):
+    """Apply the experimental gate only to previews in the active collection."""
+    from .sufficiency import assess
+
+    enabled = os.getenv("RAG_EVIDENCE_POLICY") == "calibrated"
+    if enabled:
+        from dataclasses import replace
+
+        options = replace(
+            SearchOptions.from_env(), policy=os.getenv("RAG_EVIDENCE_ROUTER", "rule")
+        )
+        docs, info = hybrid_search_with_diagnostics(query, k=5, options=options)
+    else:
+        docs, info = hybrid_search_with_diagnostics(query)
+    docs = [
+        d for d in docs
+        if d.metadata.get("document_id") in allowed
+        and d.metadata.get("document_name") == allowed[d.metadata["document_id"]]
+    ]
+    if enabled:
+        decision = assess(query, docs, info, required)
+        if retrieval_warning(info) and decision["action"] == "answer":
+            decision["action"] = "qualify"
+        info["sufficiency"] = decision
+        if decision["action"] == "abstain":
+            docs = []
+    return docs, info
+
+
 def comparison_search(query, document_ids):
     docs, info = hybrid_search_with_diagnostics(query)
     selected = []

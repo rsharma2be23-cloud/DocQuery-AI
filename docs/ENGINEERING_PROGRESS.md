@@ -149,3 +149,7 @@ Verified 7a943151b69dc07a54c9ffb81f6c376698b97b78. Mined 1,618 unjudged hard neg
 ### Phase 3B / fit projection
 
 Verified d5ec04b7f0dac6751bcabefb3aa075cc7cc6708b. Two resume and version tests passed. [Training and generalization](PHASE_3B_HANDOFF.md) document the negative result. Keep the original encoder. Private checkpoints include the optimizer and epoch histories.
+
+### Phase 3C / evidence sufficiency
+
+Verified cd430b99b7d41d51eb3412ad71535cda0df077db. Thirteen targeted tests passed. Run evaluation.phase3.calibration for nine model/calibration combinations on disjoint evidence documents. Validation selected the Platt-scaled heuristic (.26/.71). Its external challenge precision was .500 at .631 coverage, so the adaptive evidence_search gate remains opt-in. The model JSON stays private.
