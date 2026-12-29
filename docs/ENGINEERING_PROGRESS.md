@@ -197,3 +197,7 @@ Verified API 7c9b02be75d0df034c3ad5c3da9bd326c8717d83 and initial container/CI d
 ### Phase 4B / validated runtime and observability
 
 Verified f0ae85994ea6cf3f3410f1342d63accb1393a50e. GitHub run 52525111569 passed both offline regression and the container build/health/restart smoke. The follow-up upgraded FastEmbed and Pillow. Six MiniLM vectors at the same revision matched within 2.24e-8, and the real PDF API workflow still passed. OSV flagged outstanding advisories in three runtime packages, with no newer PyPI release for those pins. Keep deployment private pending remediation. MLflow local run edd83811ab14486aa338ba1928489f93 recorded the 48-request API workload. Ten focused tests passed after updating the snapshot fixture for parser checkpoints.
+
+### Phase 4A and 4B / handoff
+
+Verified 323674dd445b373a463aed732c7cb57c2b59b111. GitHub run 52525994407 passed 46 offline checks and verified an uploaded PDF persisted after Docker restart. Final local regression passed 160 tests with zero failures and skips, and Ruff passed. The current runtime audit and API benchmark are linked from [Phase 4B](PHASE_4B_HANDOFF.md). See [Phase 4A](PHASE_4A_HANDOFF.md) for API and workspace recovery. No paid service or public deployment was used.
