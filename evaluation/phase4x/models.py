@@ -71,6 +71,8 @@ class Tokens:
                 token_type_ids=pad(types),
                 attention_mask=pad([[1] * len(a) for a in ids]),
             )
+            values["input_mask"] = values["attention_mask"]
+            values["segment_ids"] = values["token_type_ids"]
             x = self.session.run(
                 None, {i.name: values[i.name] for i in self.session.get_inputs()}
             )[0]
@@ -83,7 +85,7 @@ class Tokens:
                 if self.name == "col":
                     keep = [t not in self.skip or marker == 1 for t in ids[j]]
                     row = unit(row[: len(ids[j])][keep])
-                if self.name in ("gte", "splade"):
+                if self.name in ("gte", "splade", "sparsefp"):
                     row = row[: len(ids[j])].copy() if row.ndim == 2 else row.copy()
                 out[i] = row
         return out

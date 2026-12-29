@@ -65,6 +65,14 @@
     "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
     "revision": "9217f5db79a29953eb74d5343926648285ec7e67"
   },
+  "sparsefp": {
+    "files": {
+      "onnx/model.onnx": "0934583a27a031a66b2e847cbc260fbbef29689e969f500436460ef5146a43f2",
+      "tokenizer.json": "2fc687b11de0bc1b3d8348f92e3b49ef1089a621506c7661fbf3248fcd54947e"
+    },
+    "repo": "prithivida/Splade_PP_en_v1",
+    "revision": "762be6a7206e2f299182705972a65e5c46e62be2"
+  },
   "splade": {
     "files": {
       "model.onnx": "74f41deea7c378f09ab752d18742a57535d6e146047f1d7055eb7fb92169b807",
