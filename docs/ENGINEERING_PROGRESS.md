@@ -165,3 +165,7 @@ Verified c711958fe176f9734d5177850efe7f755024d869. CPU-only FLAN-T5-small answer
 ### Phase 3C / application verification
 
 Verified abfb443506169af1b69022f4dc8aa1117c5a4b9a. First generated-PDF smoke exposed a wrong-subject passage when only South was authorized for a North question. Preview now checks named subjects and requested measurements. All ten checks passed on rerun including both policies. Confidence alone would have accepted all five prompts. Full offline regression passed 147 tests, zero failed or skipped, one Chroma deprecation warning. Ruff E9/F63/F7/F82 passed. Frozen tests were not evaluated.
+
+### Phase 3B and 3C / handoff
+
+Verified 1133f3aa78b9c032498f37a3f81db7e1e8761900. [Phase 3B](PHASE_3B_HANDOFF.md) and [Phase 3C](PHASE_3C_HANDOFF.md) contain results, limitations, recovery commands and verified history. Preserve Phase 2 retrieval defaults. Use verified Evidence previews. Keep the calibrated gate opt-in and both local neural probes offline. No Phase 3D work started.
