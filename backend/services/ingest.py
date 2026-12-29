@@ -10,11 +10,14 @@ from .parser import extract_text_and_images
 from .windows import segments
 import json
 from .metadata import build_chunk_metadata
+from .intelligence import rows, figure_rows
+from itertools import chain
 
 
 def prepare(files, progress=lambda _: None, *, previous=None):
     chunks, metadata, names, seen = [], [], [], set()
     contexts = []
+    warnings = {}
     context_mode = contextual.mode()
     ingest_profile = incremental.profile(context_mode)
     reusable = incremental.previous_records(previous, ingest_profile)
@@ -38,6 +41,8 @@ def prepare(files, progress=lambda _: None, *, previous=None):
                 )
                 names.append(name)
                 reused_documents += 1
+                if name in previous.get("processing_warnings", {}):
+                    warnings[name] = previous["processing_warnings"][name]
                 for text, meta, context in records:
                     chunks.append(text)
                     metadata.append(meta.copy())
@@ -51,6 +56,13 @@ def prepare(files, progress=lambda _: None, *, previous=None):
             if not pages:
                 raise ValueError(f"Unable to read {name}")
             base["document_name"] = name
+            issues = [
+                f"Page {page['page_num']}. {issue}"
+                for page in pages
+                for issue in page.get("warnings", [])
+            ]
+            if issues:
+                warnings[name] = issues
             names.append(name)
             start = len(chunks)
             for page in pages:
@@ -66,6 +78,12 @@ def prepare(files, progress=lambda _: None, *, previous=None):
                         base, page["page_num"], len(chunks) - start
                     )
                     m.update(start=offset, end=end)
+                    if "boxes" in page:
+                        m.update(
+                            page_boxes=json.dumps(page["boxes"]),
+                            columns=page["columns"],
+                            ocr=page.get("ocr", False),
+                        )
                     if parent:
                         left, right = parent
                         parent_id = f"{m['page_id']}_{left}_{right}"
@@ -101,6 +119,11 @@ def prepare(files, progress=lambda _: None, *, previous=None):
                         contexts.append(
                             contextual.prefix(m | page_context, parent_excerpt)
                         )
+                for item, m in chain(rows(page, base), figure_rows(page, base)):
+                    chunks.append(item)
+                    metadata.append(m)
+                    if context_mode != "off":
+                        contexts.append(contextual.prefix(m))
             for caption, m in vision.describe_document_images(pages, base):
                 m.update(
                     page_id=f"{base['document_id']}_p{m['page_number']}",
@@ -134,6 +157,7 @@ def prepare(files, progress=lambda _: None, *, previous=None):
     return dict(
         index_directory=str(directory),
         active_documents=names,
+        processing_warnings=warnings,
         all_chunks=chunks,
         all_metadatas=metadata,
         all_contexts=contexts,

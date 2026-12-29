@@ -66,7 +66,8 @@ def _distinct_documents() -> dict:
         doc_id = m.get("document_id")
         if doc_id and doc_id not in seen:
             seen[doc_id] = m.get("document_name", doc_id[:8])
-    return seen
+    selected = st.session_state.get("selected_documents")
+    return seen if selected is None else {key: name for key, name in seen.items() if key in selected}
 
 
 def _text_chunks_for_document(document_id: str) -> list[str]:
@@ -75,7 +76,7 @@ def _text_chunks_for_document(document_id: str) -> list[str]:
     return [
         c
         for c, m in zip(st.session_state.all_chunks, st.session_state.all_metadatas)
-        if m.get("document_id") == document_id and m.get("type") != "image"
+        if m.get("document_id") == document_id and m.get("type") not in {"image", "figure_caption"}
     ]
 
 
@@ -162,14 +163,41 @@ def _handle_query(prompt: str, mode: str) -> tuple[str, dict | None]:
     if mode == "Evidence":
         from backend.services.evidence import preview
         from backend.services.retrieval import evidence_search
+        from backend.services.table_qa import QUERY, evaluate, render
+        from langchain_core.documents import Document
 
         allowed = _distinct_documents()
+        table_docs = [
+            Document(page_content=t, metadata=m)
+            for t,m in zip(st.session_state.all_chunks,st.session_state.all_metadatas)
+            if m.get("type")=="table" and m.get("document_id") in allowed
+            and m.get("document_name")==allowed[m["document_id"]]
+        ]
+        if table_docs and QUERY.fullmatch(prompt.strip()):
+            result = evaluate(prompt,table_docs)
+            if result:
+                return render(result), None
+            if not prompt.lower().startswith(("sum ", "mean ")):
+                return "No unique table with matching rows, column and units was found.", None
+
+        if intent == Intent.FOLLOW_UP and history_for_context:
+            previous = next((m["content"] for m in reversed(history_for_context)
+                             if m["role"] == "user"), "")
+            if previous:
+                docs, info = evidence_search(previous[:320] + " " + prompt, allowed)
+                return preview(prompt, docs, allowed, info), info
         docs, info = evidence_search(prompt, allowed, allowed if intent == Intent.COMPARISON else ())
         return preview(prompt, docs, allowed, info, compare=intent == Intent.COMPARISON), info
 
     # 3. Summarization does not need retrieval — it works from the full
     #    stored document text directly.
     if intent == Intent.SUMMARY:
+        if mode == "Summarize" and prompt.strip().lower() not in {"summarize", "summarize the document", "summary"}:
+            from backend.services.evidence import preview
+            from backend.services.retrieval import evidence_search
+            allowed = _distinct_documents()
+            docs, info = evidence_search(prompt, allowed)
+            return preview(prompt, docs, allowed, info), info
         return _handle_summary(), None
 
     # 4. Query rewriting for follow-ups: retrieval-only, original question
@@ -183,6 +211,8 @@ def _handle_query(prompt: str, mode: str) -> tuple[str, dict | None]:
         relevant_chunks, debug_info = comparison_search(retrieval_query, _distinct_documents())
     else:
         relevant_chunks, debug_info = hybrid_search_with_diagnostics(retrieval_query)
+    allowed = _distinct_documents()
+    relevant_chunks = [doc for doc in relevant_chunks if doc.metadata.get("document_id") in allowed]
     warning = retrieval_warning(debug_info)
     if warning and (not relevant_chunks or debug_info.get("missing_documents")):
         return warning, debug_info
@@ -193,6 +223,10 @@ def _handle_query(prompt: str, mode: str) -> tuple[str, dict | None]:
     # 6. Generation.
     if intent == Intent.EXTRACT:
         response = _handle_extraction(relevant_chunks, prompt)
+        from backend.services.generator import _build_sources
+        source_list = _build_sources(relevant_chunks)
+        if source_list:
+            response += "\n\nPassages supplied for extraction\n\n" + "\n".join(f"- {source}" for source in source_list)
     elif intent == Intent.COMPARISON:
         response = answer_comparison_question(prompt, relevant_chunks, history_for_context)
     else:
@@ -219,11 +253,21 @@ with st.sidebar:
                     st.error(str(exc) if isinstance(exc, ValueError) else "Check file, model and storage availability.")
                 else:
                     st.session_state.update(snapshot)
+                    st.session_state.pop("selected_documents", None)
                     status.update(label="Document memory built successfully!", state="complete", expanded=False)
 
 # --- 4. MAIN CHAT EXPERIENCE ---
 if st.session_state.db_ready:
     st.subheader("Ask Questions About Your Document")
+    documents = {
+        m["document_id"]: m["document_name"] for m in st.session_state.all_metadatas
+        if m.get("document_id") and m.get("document_name")
+    }
+    if len(documents)>1:
+        st.multiselect("Documents to query", documents, default=list(documents),
+                       format_func=documents.get, key="selected_documents")
+    for name, issues in st.session_state.get("processing_warnings", {}).items():
+        st.warning(name + "\n\n" + "\n".join(issues))
 
     mode = st.radio(
         "Mode",

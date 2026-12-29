@@ -1,0 +1,73 @@
+{
+  "cases": [
+    {
+      "answered": true,
+      "citations_correct": true,
+      "correct": true,
+      "id": "MS/2014/page_267.pdf-1",
+      "operator": "subtract"
+    },
+    {
+      "answered": true,
+      "citations_correct": true,
+      "correct": true,
+      "id": "JPM/2013/page_209.pdf-3",
+      "operator": "subtract"
+    },
+    {
+      "answered": true,
+      "citations_correct": true,
+      "correct": true,
+      "id": "MRO/2017/page_111.pdf-3",
+      "operator": "subtract"
+    },
+    {
+      "answered": true,
+      "citations_correct": true,
+      "correct": true,
+      "id": "JPM/2013/page_209.pdf-1",
+      "operator": "subtract"
+    },
+    {
+      "answered": true,
+      "citations_correct": true,
+      "correct": true,
+      "id": "IPG/2009/page_85.pdf-1",
+      "operator": "subtract"
+    },
+    {
+      "answered": true,
+      "citations_correct": true,
+      "correct": true,
+      "id": "RCL/2014/page_17.pdf-1",
+      "operator": "subtract"
+    },
+    {
+      "answered": true,
+      "citations_correct": true,
+      "correct": true,
+      "id": "AES/2017/page_175.pdf-2",
+      "operator": "subtract"
+    },
+    {
+      "answered": true,
+      "citations_correct": true,
+      "correct": true,
+      "id": "UNP/2013/page_44.pdf-2",
+      "operator": "subtract"
+    },
+    {
+      "answered": true,
+      "citations_correct": true,
+      "correct": true,
+      "id": "UNP/2013/page_44.pdf-3",
+      "operator": "subtract"
+    }
+  ],
+  "cited": 9,
+  "correct": 9,
+  "methodology": "First eligible single-operation add/subtract rows with uniquely matched gold operands in distinct rows of one column. Structured requests constructed from gold links. No natural-language question translation or PDF extraction scored.",
+  "sha256": "a847fb7e0d61a3125a1e2909852df6b89f1ee64d2c5ff1bf689e332214deee51",
+  "split": "development",
+  "total": 9
+}

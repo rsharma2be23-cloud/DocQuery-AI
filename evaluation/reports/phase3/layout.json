@@ -1,0 +1,61 @@
+{
+  "auto-off": {
+    "build_ms": 208.3609,
+    "cer": 1.0,
+    "figure_hit_at_5": true,
+    "headers_removed": true,
+    "ms_per_page": 15.565225,
+    "order_accuracy": 1.0,
+    "pages_per_second": 64.24577865080653,
+    "parse_ms": 62.2609,
+    "peak_bytes": 783765504,
+    "scanned": true,
+    "search_ms": 43.3869,
+    "table_answer_accuracy": 1.0,
+    "table_cell_accuracy": 1.0,
+    "table_citations_correct": 7,
+    "table_recall_at_5": 1.0,
+    "warnings": [
+      "Scanned page has no searchable text."
+    ],
+    "wer": 1.0
+  },
+  "auto-on": {
+    "build_ms": 317.8352,
+    "cer": 0.0,
+    "figure_hit_at_5": true,
+    "headers_removed": true,
+    "ms_per_page": 42.81945,
+    "order_accuracy": 1.0,
+    "pages_per_second": 23.35387306469373,
+    "parse_ms": 171.2778,
+    "peak_bytes": 859832320,
+    "scanned": true,
+    "search_ms": 48.2475,
+    "table_answer_accuracy": 1.0,
+    "table_cell_accuracy": 1.0,
+    "table_citations_correct": 7,
+    "table_recall_at_5": 1.0,
+    "warnings": [],
+    "wer": 0.0
+  },
+  "light-off": {
+    "build_ms": 7676.5108,
+    "cer": 1.0,
+    "figure_hit_at_5": false,
+    "headers_removed": false,
+    "ms_per_page": 13.878875,
+    "order_accuracy": 0.8333333333333334,
+    "pages_per_second": 72.05194945555745,
+    "parse_ms": 55.5155,
+    "peak_bytes": 783765504,
+    "scanned": false,
+    "search_ms": 388.8263,
+    "table_answer_accuracy": 0.0,
+    "table_cell_accuracy": 0.0,
+    "table_citations_correct": 0,
+    "table_recall_at_5": 0.0,
+    "warnings": [],
+    "wer": 1.0
+  }
+}

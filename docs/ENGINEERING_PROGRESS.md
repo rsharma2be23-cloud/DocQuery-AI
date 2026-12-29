@@ -173,3 +173,7 @@ Verified 1133f3aa78b9c032498f37a3f81db7e1e8761900. [Phase 3B](PHASE_3B_HANDOFF.m
 ### Phase 3D / corrective evidence
 
 HotpotQA validation sample (24) gained .0208 supporting document recall, with no gains in full two-hop coverage or exact-span correctness. The explicit bridge fixture recovered both facts in two supplemental searches. Keep RAG_CORRECTIVE opt-in. Twenty-two focused tests passed. The 3C tip before this milestone was ab7d79bdf63b33ed54ff0aefa940ee7c1666be3d.
+
+### Phase 3E / layout and table evidence
+
+Verified corrective milestone 2ea2aff8fce7886fe08826bb3b7c39eb63d4074f. Auto layout recovered 9/9 cells, 7/7 fixture calculations and the figure caption. PyMuPDF OCR with pinned English data read the scanned fixture at 0 CER and WER. FinQA dev arithmetic passed 9/9 cases with mapped operands. Nine targeted tests and Ruff passed. The default parser remains light. The earlier local table report is preserved.

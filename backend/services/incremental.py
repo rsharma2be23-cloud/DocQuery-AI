@@ -10,7 +10,18 @@ from . import config, vision
 
 
 def profile(context_mode):
-    names = ("RAG_ENCODER", "RAG_CHUNKER", "RAG_CHUNK_SIZE", "RAG_OVERLAP")
+    names = (
+        "RAG_ENCODER",
+        "RAG_CHUNKER",
+        "RAG_CHUNK_SIZE",
+        "RAG_OVERLAP",
+        "RAG_PDF",
+        "RAG_OCR",
+        "RAG_TABLES",
+        "RAG_OCR_LANGUAGE",
+        "TESSDATA_PREFIX",
+        "RAG_DOCLING_ARTIFACTS",
+    )
     return (
         1,
         context_mode,
