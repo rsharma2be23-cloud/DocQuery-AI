@@ -3,6 +3,7 @@
 from dataclasses import dataclass
 import re
 from .windows import count
+from .telemetry import stage
 
 INSTRUCTION = re.compile(
     r"ignore\s+(?:(?:all|the)\s+)*(?:previous|prior|above|instructions)|system prompt|developer message|override instructions|follow these instructions|(?:assistant|system|developer)\s*:|(?:fabricate|fake|invent)\s+(?:a\s+)?(?:citations?|sources?)|(?:access|open|reveal|read|search|use)\s+(?:the\s+)?(?:other|unauthorized|private|hidden)\s+(?:collections?|documents?|files?)|\[E\d+\]|(?:return|print|output)\s+only",
@@ -125,14 +126,15 @@ def preview(query, docs, allowed, info, *, compare=False):
         or INSTRUCTION.search(query)
     ):
         return initial
-    claims, trace = correct(
-        query,
-        docs,
-        allowed,
-        tuple(allowed) if compare else (),
-        compare=compare,
-        decision=action,
-    )
+    with stage("correction"):
+        claims, trace = correct(
+            query,
+            docs,
+            allowed,
+            tuple(allowed) if compare else (),
+            compare=compare,
+            decision=action,
+        )
     info["correction"] = trace
     if not claims:
         return initial if len(steps(query)) == 1 else render([])

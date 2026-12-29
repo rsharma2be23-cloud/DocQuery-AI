@@ -11,6 +11,7 @@ from langchain_core.documents import Document
 from .services import evidence, retrieval, table_qa
 from .services.scope import generation
 from .services.verification import check, parse, sources
+from .services import telemetry
 from .workspaces import ServiceError
 
 
@@ -21,6 +22,9 @@ class Provider:
         self.slot = BoundedSemaphore(1)
         self.until = 0
         self.calls = 0
+        self.budget = int(os.getenv("DOCQUERY_GROQ_CALLS", "12"))
+        if not 1 <= self.budget <= 1000:
+            raise ValueError("Invalid provider call budget")
 
     def answer(self, q, docs, allowed):
         key = os.getenv("GROQ_API_KEY")
@@ -32,8 +36,11 @@ class Provider:
             with self.lock:
                 if monotonic() < self.until:
                     raise ServiceError(503, "provider_cooldown")
+                if self.calls >= self.budget:
+                    raise ServiceError(503, "provider_budget")
                 self.calls += 1
-            return self._answer(key, q, docs, allowed)
+            with telemetry.stage("generation"):
+                return self._answer(key, q, docs, allowed)
         finally:
             self.slot.release()
 
@@ -52,11 +59,15 @@ class Provider:
                 doc.page_content,
             )
         payload = {name: c.text[:1400] for name, c in refs.items()}
+        tokens = None
+        chunks = []
+        deadline = monotonic() + 8
         try:
             with Groq(api_key=key, timeout=5, max_retries=0) as client:
                 response = client.chat.completions.create(
                     model=GROQ_MODEL_NAME,
                     max_completion_tokens=256,
+                    stream=True,
                     temperature=0,
                     messages=[
                         dict(
@@ -69,7 +80,15 @@ class Provider:
                         ),
                     ],
                 )
-                raw = response.choices[0].message.content or ""
+                with response as stream:
+                    for i, chunk in enumerate(stream, 1):
+                        if i > 512 or monotonic() >= deadline:
+                            raise ServiceError(504, "provider_deadline")
+                        if chunk.choices:
+                            chunks.append(chunk.choices[0].delta.content or "")
+                        stats = getattr(getattr(chunk, "x_groq", None), "usage", None)
+                        if stats is not None:
+                            tokens = stats.total_tokens
         except RateLimitError as exc:
             with self.lock:
                 self.until = monotonic() + 60
@@ -78,13 +97,16 @@ class Provider:
             with self.lock:
                 self.until = monotonic() + 10
             raise ServiceError(503, "provider_unavailable") from exc
-        claims = parse(raw, refs)
-        if any(check(c, auth) != "verbatim" for c in claims):
-            raise ServiceError(502, "provider_verification_failed")
-        relevant = evidence.relevant_claims(q, list(auth.values()))
-        if any(c not in relevant for c in claims):
-            raise ServiceError(502, "provider_verification_failed")
-        return claims, getattr(response.usage, "total_tokens", None)
+        with telemetry.stage("verification"):
+            claims = parse("".join(chunks), refs)
+            if any(check(c, auth) != "verbatim" for c in claims):
+                raise ServiceError(502, "provider_verification_failed")
+            relevant = evidence.relevant_claims(q, list(auth.values()))
+            if any(c not in relevant for c in claims):
+                raise ServiceError(502, "provider_verification_failed")
+        if tokens is not None:
+            telemetry.observe("provider_tokens", items=tokens)
+        return claims, tokens
 
 
 def scoped_documents(snapshot, requested=()):
@@ -125,12 +147,29 @@ def citation(doc):
     }
 
 
+def evidence_record(store, workspace, reference):
+    try:
+        with store.snapshot(workspace) as (index, snapshot):
+            for text, meta in zip(
+                snapshot["all_chunks"], snapshot["all_metadatas"], strict=True
+            ):
+                if meta.get("evidence_id") == reference:
+                    doc = Document(page_content=text, metadata=meta)
+                    return dict(generation=index, text=text, **citation(doc))
+    except ServiceError as exc:
+        if exc.code != "index_required":
+            raise
+    raise ServiceError(404, "evidence_not_found")
+
+
 def query_workspace(store, workspace, body, operation, provider):
     with store.snapshot(workspace) as (generation_id, snapshot):
         allowed = scoped_documents(snapshot, body.documents)
         q = body.query
         if operation == "compare" and len(allowed) < 2:
             raise ServiceError(422, "comparison_requires_two_documents")
+        if operation == "compare" and len(allowed) > 5:
+            raise ServiceError(422, "comparison_document_limit")
         if operation in {"answer", "table"}:
             calculation = table_answer(q, snapshot, allowed)
             if calculation:
@@ -189,9 +228,10 @@ def query_workspace(store, workspace, body, operation, provider):
                     status="answered" if claims else "insufficient",
                 )
                 return result
-            output = evidence.preview(
-                q, docs, allowed, info, compare=operation == "compare"
-            )
+            with telemetry.stage("verification"):
+                output = evidence.preview(
+                    q, docs, allowed, info, compare=operation == "compare"
+                )
             if warning and output == evidence.render([]):
                 raise ServiceError(503, "retrieval_unavailable")
             result.update(

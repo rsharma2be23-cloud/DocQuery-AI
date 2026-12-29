@@ -5,6 +5,7 @@ from langchain_chroma import Chroma
 
 from .hnsw import configuration
 from .scope import scoped
+from .telemetry import stage
 from .config import (
     DB_DIR as _DB_DIR,
     CHROMA_COLLECTION_NAME,
@@ -105,7 +106,11 @@ def search_vector_db(
                 embedding_function=embeddings,
                 create_collection_if_not_exists=False,
             )
-            pairs = store.similarity_search_with_score(query, k=k, filter=filters)
+            with stage("query_embedding"):
+                vector = embeddings.embed_query(query)
+            pairs = store.similarity_search_by_vector_with_relevance_scores(
+                vector, k=k, filter=filters
+            )
     else:
         pairs = handle(path, name, embeddings).similarity_search_with_score(
             query, k=k, filter=filters

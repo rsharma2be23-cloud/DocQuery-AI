@@ -14,7 +14,8 @@ from uuid import uuid4
 
 from filelock import FileLock
 
-from .services import ingest, config
+from .services import ingest, config, telemetry
+from contextvars import copy_context
 
 
 class ServiceError(Exception):
@@ -62,6 +63,11 @@ class Workspaces:
             for path in self.root.glob("indexes/*/*"):
                 if (path.parent.name, path.name) not in live:
                     self.purge(path)
+            with self.db() as db:
+                db.execute(
+                    "UPDATE jobs SET state='succeeded',stage='finished',error='cleanup_interrupted',updated=? WHERE state='cleaning'",
+                    (time(),),
+                )
         except BaseException:
             self.pool.shutdown()
             self.owner.release()
@@ -172,7 +178,7 @@ class Workspaces:
             with self.db() as db:
                 db.execute("BEGIN IMMEDIATE")
                 if db.execute(
-                    "SELECT 1 FROM jobs WHERE workspace=? AND state IN ('queued','running','cancelling')",
+                    "SELECT 1 FROM jobs WHERE workspace=? AND state IN ('queued','running','cancelling','cleaning')",
                     (workspace,),
                 ).fetchone():
                     raise ServiceError(409, "index_job_active")
@@ -199,7 +205,9 @@ class Workspaces:
                         None,
                     ),
                 )
-            task = self.pool.submit(self.run, workspace, job_id, target)
+            task = self.pool.submit(
+                copy_context().run, self.run, workspace, job_id, target
+            )
         except BaseException:
             self.slots.release()
             raise
@@ -287,9 +295,10 @@ class Workspaces:
             has_docs = any(r["id"] != target for r in rows)
             if has_docs:
                 # A delete rebuild uses only retained source PDFs.
-                snapshot = ingest.prepare(
-                    files(), progress, directory=directory, allow_vision=False
-                )
+                with telemetry.stage("index_build"):
+                    snapshot = ingest.prepare(
+                        files(), progress, directory=directory, allow_vision=False
+                    )
                 snapshot.pop("index_directory")
                 (directory / "snapshot.json").write_text(
                     json.dumps(snapshot, allow_nan=False), encoding="utf8"
@@ -315,16 +324,20 @@ class Workspaces:
                 else:
                     db.execute("DELETE FROM live WHERE workspace=?", (workspace,))
                 db.execute(
-                    "UPDATE jobs SET state='succeeded',stage='finished',updated=? WHERE id=?",
+                    "UPDATE jobs SET state='cleaning',stage='cleanup',updated=? WHERE id=?",
                     (time(), job_id),
                 )
             published = True
-            if previous and not self.purge(self.location(workspace, previous)):
-                with self.db() as db:
-                    db.execute(
-                        "UPDATE jobs SET error='previous_generation_cleanup_pending' WHERE id=?",
-                        (job_id,),
-                    )
+            incomplete = previous and not self.purge(self.location(workspace, previous))
+            with self.db() as db:
+                db.execute(
+                    "UPDATE jobs SET state='succeeded',stage='finished',updated=?,error=? WHERE id=?",
+                    (
+                        time(),
+                        "previous_generation_cleanup_pending" if incomplete else None,
+                        job_id,
+                    ),
+                )
         except Exception as exc:
             code = exc.code if isinstance(exc, ServiceError) else "indexing_failed"
             state = "cancelled" if code == "cancelled" else "failed"

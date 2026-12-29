@@ -24,7 +24,7 @@ from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 from starlette.exceptions import HTTPException
 
 from .answers import Provider, query_workspace
-from .services import config
+from .services import config, telemetry
 from .workspaces import ServiceError, Workspaces
 
 LOG = logging.getLogger("docquery.api")
@@ -206,8 +206,10 @@ def create_app(
             else os.getenv("DOCQUERY_GROQ") == "on"
         )
         app.state.counts = Counter()
+        app.state.stages = Counter()
         app.state.rates = defaultdict(deque)
         app.state.lock = Lock()
+        app.state.readiness_lock = Lock()
         try:
             yield
         finally:
@@ -238,12 +240,19 @@ def create_app(
             headers={"WWW-Authenticate": "Bearer"} if status == 401 else None,
         )
 
+    def record_stage(name, seconds, items):
+        with app.state.lock:
+            app.state.stages["count", name] += 1
+            app.state.stages["seconds", name] += seconds
+            app.state.stages["items", name] += items
+
     @app.middleware("http")
     async def request_lifecycle(request, call_next):
         request.state.request_id = uuid4().hex
         request.state.operation = "other"
         start = monotonic()
         token = config.private_request.set(True)
+        trace = telemetry.sink.set(record_stage)
         try:
             response = await call_next(request)
         except ServiceError as exc:
@@ -256,6 +265,7 @@ def create_app(
             )
             response = error(request, 500, "internal_error")
         finally:
+            telemetry.sink.reset(trace)
             config.private_request.reset(token)
         response.headers["X-Request-ID"] = request.state.request_id
         response.headers["Cache-Control"] = "no-store"
@@ -319,6 +329,14 @@ def create_app(
         return {"status": "alive"}
 
     def model_probe():
+        if not app.state.readiness_lock.acquire(blocking=False):
+            raise ServiceError(503, "runtime_warming")
+        try:
+            probe_resources()
+        finally:
+            app.state.readiness_lock.release()
+
+    def probe_resources():
         with app.state.store.db() as db:
             db.execute("SELECT 1 FROM live LIMIT 1")
         if readiness:
@@ -342,6 +360,7 @@ def create_app(
     async def metrics(workspace: str = auth):
         with app.state.lock:
             counters = dict(app.state.counts)
+            stages = dict(app.state.stages)
         with app.state.executor.lock:
             queue = dict(app.state.executor.queue)
         lines = ["# TYPE docquery_requests_total counter"]
@@ -349,6 +368,21 @@ def create_app(
             f'docquery_requests_total{{status="{key}"}} {v}'
             for (kind, key), v in counters.items()
             if kind == "requests"
+        )
+        for kind, name in (
+            ("count", "docquery_stage_total"),
+            ("seconds", "docquery_stage_seconds_sum"),
+            ("items", "docquery_stage_items_total"),
+        ):
+            lines.extend(
+                f'{name}{{stage="{stage}"}} {value}'
+                for (label, stage), value in stages.items()
+                if label == kind
+            )
+        import psutil
+
+        lines.append(
+            f"docquery_process_resident_bytes {psutil.Process().memory_info().rss}"
         )
         for kind, label in [
             ("operations", "docquery_operation_total"),
@@ -383,13 +417,30 @@ def create_app(
         request.state.operation = "upload"
         if request.headers.get("content-type", "").split(";")[0] != "application/pdf":
             raise ServiceError(415, "pdf_content_type_required")
-        data = await request.body()
+        try:
+            data = await asyncio.wait_for(request.body(), timeout=app.state.deadline)
+        except TimeoutError as exc:
+            raise ServiceError(408, "upload_deadline") from exc
         await call(consume, data, x_filename)
         return await call(app.state.store.document, workspace, x_filename, data)
 
     @app.get("/v1/documents", response_model=list[DocumentRecord])
     async def listing(workspace: str = auth):
         return await call(app.state.store.listing, workspace)
+
+    @app.get("/v1/evidence/{evidence_id}")
+    async def citation(
+        evidence_id: Annotated[
+            str,
+            StringConstraints(
+                min_length=1, max_length=180, pattern=r"^[A-Za-z0-9_:-]+$"
+            ),
+        ],
+        workspace: str = auth,
+    ):
+        from .answers import evidence_record
+
+        return await call(evidence_record, app.state.store, workspace, evidence_id)
 
     @app.post("/v1/index", status_code=202, response_model=JobRecord)
     async def indexing(workspace: str = auth):

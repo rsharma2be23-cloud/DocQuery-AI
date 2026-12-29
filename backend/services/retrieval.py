@@ -14,6 +14,7 @@ from .search_options import SearchOptions
 from .windows import expand
 from .branches import dispatch
 from .reranker import rerank_candidates
+from .telemetry import observe, stage
 
 
 def _run_pipeline(
@@ -43,6 +44,12 @@ def _run_pipeline(
         sparse,
     )
     diagnostics.update(info)
+    for branch in ("dense", "bm25"):
+        observe(
+            branch,
+            info.get(branch + "_ms", 0) / 1000,
+            len(dense_docs) if branch == "dense" else len(bm25_meta_scores),
+        )
     dense_meta_scores = [
         (d.metadata, d.metadata.get("dense_distance"), d.page_content)
         for d in dense_docs
@@ -66,15 +73,16 @@ def _run_pipeline(
     ]
 
     # 3. RRF fusion.
-    fused = fuse(
-        query,
-        dense_meta_scores,
-        bm25_meta_scores,
-        options.fusion,
-        options.damping,
-        options.weight,
-    )
-    fused = diversify(fused, 1, len(fused))
+    with stage("fusion"):
+        fused = fuse(
+            query,
+            dense_meta_scores,
+            bm25_meta_scores,
+            options.fusion,
+            options.damping,
+            options.weight,
+        )
+        fused = diversify(fused, 1, len(fused))
     budget = options.candidates
     if options.policy and rerank:
         from .adaptive import decide, branch_order
@@ -133,9 +141,13 @@ def _run_pipeline(
     diagnostics["reranker_used"] = False
     if rerank and candidates:
         try:
-            ranked = rerank_candidates(
-                query, candidates, top_k=len(candidates) if options.diversity < 1 else k
-            )
+            with stage("rerank"):
+                ranked = rerank_candidates(
+                    query,
+                    candidates,
+                    top_k=len(candidates) if options.diversity < 1 else k,
+                )
+            observe("rerank_pairs", items=len(candidates))
             final_candidates = diversify(ranked, options.diversity, k)
             final_candidates.extend(
                 fused[len(candidates) : len(candidates) + k - len(final_candidates)]
@@ -213,10 +225,12 @@ def hybrid_search_with_diagnostics(
             cached = None
         source = "semantic"
     if cached is not None:
+        observe("retrieval_cache_hit", items=1)
         docs, info = deepcopy(cached)
         info.update(query=query, cache=source)
         return docs, info
     docs, info = _run_pipeline(query, k, rerank=rerank, options=options)
+    observe("retrieval_cache_miss", items=1)
     if docs and not retrieval_warning(info):
         value = deepcopy((docs, info))
         size = len(repr(value).encode("utf8"))
@@ -241,7 +255,8 @@ def evidence_search(query, allowed, required=()):
     else:
         docs, info = hybrid_search_with_diagnostics(query)
     docs = [
-        d for d in docs
+        d
+        for d in docs
         if d.metadata.get("document_id") in allowed
         and d.metadata.get("document_name") == allowed[d.metadata["document_id"]]
     ]

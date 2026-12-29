@@ -13,7 +13,7 @@ from .metadata import build_document_metadata
 from .scope import scoped
 
 
-def extract_text_and_images(pdf_path: str):
+def extract_text_and_images(pdf_path: str, *, checkpoint=lambda: None):
     if not os.path.exists(pdf_path):
         raise FileNotFoundError(f"Could not find the PDF at: {pdf_path}")
     image_dir = Path(scoped(IMAGES_DIR))
@@ -34,6 +34,7 @@ def extract_text_and_images(pdf_path: str):
             margins = Counter()
             if policy != "light" and len(pdf) > 1:
                 for page in pdf:
+                    checkpoint()
                     margins.update(
                         {
                             intelligence.margin_key(block, page)
@@ -43,6 +44,7 @@ def extract_text_and_images(pdf_path: str):
                     )
             inferred = ""
             for offset, page in enumerate(pdf, 1):
+                checkpoint()
                 while entry and entry[2] <= offset:
                     level, heading, destination = entry
                     if destination > 0 and heading.strip():

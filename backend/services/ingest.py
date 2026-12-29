@@ -12,6 +12,7 @@ import json
 from .metadata import build_chunk_metadata
 from .intelligence import rows, figure_rows
 from itertools import chain
+from .telemetry import stage, observe
 
 
 def prepare(
@@ -62,7 +63,11 @@ def prepare(
             progress(f"Parsing {name}")
             path = Path(tmp) / "input.pdf"
             path.write_bytes(data)
-            pages, _, base = extract_text_and_images(str(path))
+            with stage("pdf_parse"):
+                pages, _, base = extract_text_and_images(
+                    str(path), checkpoint=lambda: progress("Parsing page")
+                )
+            observe("pdf_pages", items=len(pages))
             if not pages:
                 raise ValueError(f"Unable to read {name}")
             base["document_name"] = name
@@ -158,16 +163,18 @@ def prepare(
                 contextual.indexed_text(t, c, dense=True)
                 for t, c in zip(chunks, contexts)
             ]
-        build_stats = dense_build.build(
-            chunks, metadata, index_texts, incremental.prior_vector_path(previous)
-        )
+        with stage("dense_build"):
+            build_stats = dense_build.build(
+                chunks, metadata, index_texts, incremental.prior_vector_path(previous)
+            )
         lexical_options = {}
         if context_mode in {"lexical", "both"}:
             lexical_options["index_texts"] = [
                 contextual.indexed_text(t, c, dense=False)
                 for t, c in zip(chunks, contexts)
             ]
-        bm25.build_bm25_index(chunks, metadata, **lexical_options)
+        with stage("sparse_build"):
+            bm25.build_bm25_index(chunks, metadata, **lexical_options)
     return dict(
         index_directory=str(directory),
         active_documents=names,

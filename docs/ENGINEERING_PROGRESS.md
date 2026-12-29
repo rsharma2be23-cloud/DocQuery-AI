@@ -189,3 +189,7 @@ Verified 386c1390cf83b38ca1f8fde4e83e6756b1b59f7f. Final regression passed 153 t
 ### Phase 4A / authenticated API and persistent jobs
 
 Recovered verified 91e30b962cee8d4ffdd929c0a10365c8646bb0c4. Added workspace authentication, isolated SQLite uploads and job state, atomic index publication, deadlines, cancellation, verified evidence endpoints and consent controls. Twelve focused tests passed. The real offline API smoke answered three PDFs, restored a stopped-state copy and verified deletion. Concurrency 1/2/4/8 incurred zero errors across 48 uncached retrieval requests. See evaluation/reports/phase4-api.json.
+
+### Phase 4B / CI recovery and runtime instrumentation
+
+Verified API 7c9b02be75d0df034c3ad5c3da9bd326c8717d83 and initial container/CI dddff12e827c39d4a9c22f20393811190d9dca9b. Run 52524448110 built the image. Offline tests initially required a missing model tokenizer and parity dependency. The health probe also encountered a startup connection reset. Added an explicit CI tokenizer fixture, parity dependencies and retry-all-errors for health. Added scoped evidence lookup, phase timers and provider stream verification with a simulated quota test.

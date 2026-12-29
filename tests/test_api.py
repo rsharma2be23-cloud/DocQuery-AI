@@ -192,6 +192,10 @@ def test_evidence_scope_sse_and_provider(tmp_path, monkeypatch):
             for r in output
         )
         assert output[0].json()["generation"] != output[1].json()["generation"]
+        response = c.get(f"/v1/evidence/{k}:1", headers=headers())
+        assert response.status_code == 200 and response.json()["page_number"] == 1
+        assert c.get("/v1/evidence/other", headers=headers()).status_code == 404
+        assert c.get(f"/v1/evidence/{k}:1").status_code == 401
         response = c.post("/v1/answer/stream", json=body, headers=headers())
         assert (
             "event: status" in response.text
@@ -243,3 +247,29 @@ def test_interrupted_jobs_and_readiness(tmp_path):
         assert recovered["state"] == "failed" and recovered["error"] == "interrupted"
         response = c.get("/ready")
         assert response.status_code == 503 and "sensitive" not in response.text
+
+
+def test_failed_rebuild_keeps_last_index_and_evidence_isolated(tmp_path, monkeypatch):
+    monkeypatch.setattr(workspaces.ingest, "prepare", build)
+    with TestClient(app(tmp_path)) as client:
+        doc_id = upload(client).json()["id"]
+        job_id = client.post("/v1/index", headers=headers()).json()["id"]
+        assert wait(client, job_id)["state"] == "succeeded"
+        assert (
+            client.get(f"/v1/evidence/{doc_id}:1", headers=headers("beta")).status_code
+            == 404
+        )
+
+        def broken(*args, **kwargs):
+            raise RuntimeError("private model path")
+
+        monkeypatch.setattr(workspaces.ingest, "prepare", broken)
+        rebuild = client.post("/v1/index", headers=headers()).json()["id"]
+        outcome = wait(client, rebuild)
+        assert outcome["state"] == "failed" and outcome["error"] == "indexing_failed"
+        assert (
+            client.get(f"/v1/evidence/{doc_id}:1", headers=headers()).json()[
+                "generation"
+            ]
+            == job_id
+        )
