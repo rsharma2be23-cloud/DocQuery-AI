@@ -1,0 +1,30 @@
+{
+  "L2-int8": {
+    "exact_order": 0,
+    "max_abs": 2.0206567868590355,
+    "mean_abs": 0.6080735045019537,
+    "overlap10": 0.975,
+    "top1": 0.75
+  },
+  "L2-openvino": {
+    "exact_order": 12,
+    "max_abs": 1.1920928955078125e-05,
+    "mean_abs": 3.064563497900963e-06,
+    "overlap10": 1.0,
+    "top1": 1.0
+  },
+  "dml": {
+    "exact_order": 12,
+    "max_abs": 1.0967254638671875e-05,
+    "mean_abs": 2.7612783014774323e-06,
+    "overlap10": 1.0,
+    "top1": 1.0
+  },
+  "torch": {
+    "exact_order": 12,
+    "max_abs": 9.298324584960938e-06,
+    "mean_abs": 2.3327457408110303e-06,
+    "overlap10": 1.0,
+    "top1": 1.0
+  }
+}
