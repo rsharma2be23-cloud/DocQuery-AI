@@ -181,3 +181,7 @@ Verified corrective milestone 2ea2aff8fce7886fe08826bb3b7c39eb63d4074f. Auto lay
 ### Phase 3D and 3E / generation and graph ablations
 
 Verified a094d1c382834d4ef5a2d545de36d12e785bb51b. Applying the same subject checks to both corrective arms gave 27.1% vs 29.2% supporting-document recall on HotpotQA. Complete support stayed at 3/24. The FLAN paired context arm reduced input tokens 39.8% and lowered correctness from 6/24 to 3/24. The title-link graph improved raw retrieval recall at five from .8542 to .9167, on the same 24 questions. Both experiments stay offline. Twenty-one focused tests passed.
+
+### Phase 3D and 3E / handoff
+
+Verified 386c1390cf83b38ca1f8fde4e83e6756b1b59f7f. Final regression passed 153 tests with zero failures or skips and one legacy Chroma warning. Offline PDF smoke, Ruff, report JSON and handoff links passed. See [Phase 3D](PHASE_3D_HANDOFF.md) and [Phase 3E](PHASE_3E_HANDOFF.md) for reproduction and deployment limits.
