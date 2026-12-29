@@ -75,6 +75,43 @@ def _run_pipeline(
         options.weight,
     )
     fused = diversify(fused, 1, len(fused))
+    budget = options.candidates
+    if options.policy and rerank:
+        from .adaptive import decide, branch_order
+
+        try:
+            route, budget = decide(
+                options.policy, query, dense_meta_scores, bm25_meta_scores
+            )
+            if route == "correct":
+                wider = search_bm25(query, top_k=max(30, options.sparse_k))
+                if failure.get():
+                    raise RuntimeError(failure.get())
+                fused = diversify(
+                    fuse(
+                        query,
+                        dense_meta_scores,
+                        wider or bm25_meta_scores,
+                        "rrf",
+                        options.damping,
+                        0.5,
+                    ),
+                    1,
+                    30,
+                )
+            else:
+                fused = branch_order(route, dense_meta_scores, bm25_meta_scores, fused)
+            diagnostics.update(route=route, pairs=min(len(fused), budget))
+        except (
+            OSError,
+            ValueError,
+            KeyError,
+            RuntimeError,
+            TypeError,
+            IndexError,
+        ) as exc:
+            diagnostics.update(route="fallback", routing_error=type(exc).__name__)
+            budget = options.candidates
     diagnostics["rrf_results"] = [
         {
             "chunk_id": m.get("chunk_id"),
@@ -91,7 +128,7 @@ def _run_pipeline(
 
     # 4. Cross-encoder reranking of the top-N fused candidates, with a
     #    graceful fallback to the RRF ordering on any failure.
-    candidates = fused[: options.candidates]
+    candidates = fused[:budget]
     final_candidates = diversify(fused, options.diversity, k)
     diagnostics["reranker_used"] = False
     if rerank and candidates:
@@ -146,7 +183,7 @@ def hybrid_search_with_diagnostics(
     """
     options = options or SearchOptions.from_env()
     scope = active_generation()
-    if not scope or not cache.enabled():
+    if options.policy or not scope or not cache.enabled():
         return _run_pipeline(query, k, rerank=rerank, options=options)
     identity = (
         scope,
@@ -219,6 +256,9 @@ def retrieval_warning(info):
         return (
             "Comparison incomplete. Evidence is unavailable for one or more documents."
         )
-    if any(key in info for key in ("dense_error", "bm25_error", "reranker_error")):
+    if any(
+        key in info
+        for key in ("dense_error", "bm25_error", "reranker_error", "routing_error")
+    ):
         return "Retrieval service degraded. Results may be incomplete."
     return ""

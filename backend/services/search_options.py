@@ -16,8 +16,11 @@ class SearchOptions:
     damping: int = RRF_K
     weight: float = 0.5
     diversity: float = 1
+    policy: str = ""
 
     def __post_init__(self):
+        if self.policy not in ("", "rule", "learned"):
+            raise ValueError("Unknown routing policy")
         if min(self.dense_k, self.sparse_k, self.candidates, self.damping) < 0:
             raise ValueError("Search depths and damping must be nonnegative")
         if not (self.dense_k or self.sparse_k):

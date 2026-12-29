@@ -1,0 +1,30 @@
+{
+  "fit": "bb025cf79f84767f4657b5f0013820223aff36e6b767bb496f1735400922c299",
+  "importance": {
+    "agreement": 0.4603490347369199,
+    "comparison": 0.0,
+    "dense_rr": 0.49834906363737297,
+    "entities": 0.15778790411592453,
+    "followup": 0.0,
+    "fusion": 0.004297535176850533,
+    "heading": 0.0,
+    "length": 0.11347834954793615,
+    "lexical": 0.6569773904627285,
+    "lexical_rr": 0.14439965291191872,
+    "numbers": 0.33698778117904993,
+    "overlap": 1.14402427957212,
+    "results": 0.0,
+    "similarity": 1.4565439527219441,
+    "title": 0.6162056638294884
+  },
+  "pairs": 3472,
+  "queries": 439,
+  "route_counts": {
+    "correct": 54,
+    "dense": 59,
+    "full": 34,
+    "hybrid": 260,
+    "sparse": 32
+  },
+  "schema": "minilm-l2-v1"
+}

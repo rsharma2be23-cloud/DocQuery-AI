@@ -133,3 +133,7 @@ While the expanded baseline indexes build, the Evidence mode now extracts source
 ### Phase 3A / expanded baselines
 
 Recovered both complete generations and 2,260 deployed/balanced records at verified bc6efe9. Split signatures verified. Six split and retrieval tests passed. With Phase 2 offline settings, RAG_CACHE=off and RAG_RANKER=L2-int8, run evaluation.phase3.baseline for missing historical records only, then evaluation.phase3.measure for held and external single branches, RRF and the validation depth probe. Empty responses count as failures. SciFact held 175 recorded 31,215,640 ms in the original deployed run. Preserve it and show sensitivity separately.
+
+### Phase 3A / opt-in routing
+
+Verified baseline push 462fa4dfda301ed9e4b2c655762d8aa50546fc60. On 186 validation queries depth 10 reached .5982 nDCG@10 vs .5949 for depth 20 but lost .0215 Recall@10. Use 10 selectively, retain 20 for difficult queries and probe 30 for correction. Run evaluation.phase3.train once on fit, then evaluation.phase3.routes with the same offline settings. Local coefficients stay under .phase1. Both controllers completed 505 queries each with zero failures. Thirteen focused tests passed. Defaults unchanged.

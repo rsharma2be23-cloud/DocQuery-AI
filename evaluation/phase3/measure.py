@@ -32,7 +32,12 @@ def run(split, label, options):
     name = "nfcorpus" if split == "external" else "scifact"
     path = index(name, workload(name)[0])
     folder = ROOT / name / (split + "-" + label)
-    signature = digest([str(path), repr(options), label])
+    description = repr(options)
+    if not options.policy:
+        description = description.replace(", policy=''", "")
+    elif options.policy == "learned":
+        description += digest(read(ROOT / "policy.json"))
+    signature = digest([str(path), description, label])
     results = {}
 
     def request():
