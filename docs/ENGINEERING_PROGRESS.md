@@ -161,3 +161,7 @@ Verified b79e679b37f8c29fcbb0c797a57debd9774ceab9. Evidence previews bind the se
 ### Phase 3C / local generation and entailment
 
 Verified c711958fe176f9734d5177850efe7f755024d869. CPU-only FLAN-T5-small answered 21/24, with no output accepted verbatim. Strict correctness 2/24, supplementary short-answer correctness 10/24. All 16 guarded answers came from extraction, with two irrelevant answers. MobileBERT MNLI got 8/12. Neither neural model was promoted. Two accounting tests and Ruff E9/F63/F7/F82 passed after binding the timed generator explicitly.
+
+### Phase 3C / application verification
+
+Verified abfb443506169af1b69022f4dc8aa1117c5a4b9a. First generated-PDF smoke exposed a wrong-subject passage when only South was authorized for a North question. Preview now checks named subjects and requested measurements. All ten checks passed on rerun including both policies. Confidence alone would have accepted all five prompts. Full offline regression passed 147 tests, zero failed or skipped, one Chroma deprecation warning. Ruff E9/F63/F7/F82 passed. Frozen tests were not evaluated.

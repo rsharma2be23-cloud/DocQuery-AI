@@ -1,0 +1,75 @@
+{
+  "checks": [
+    {
+      "action": null,
+      "answered": true,
+      "expected": true,
+      "policy": "off",
+      "route": null
+    },
+    {
+      "action": null,
+      "answered": true,
+      "expected": true,
+      "policy": "off",
+      "route": null
+    },
+    {
+      "action": null,
+      "answered": false,
+      "expected": false,
+      "policy": "off",
+      "route": null
+    },
+    {
+      "action": null,
+      "answered": false,
+      "expected": false,
+      "policy": "off",
+      "route": null
+    },
+    {
+      "action": null,
+      "answered": false,
+      "expected": false,
+      "policy": "off",
+      "route": null
+    },
+    {
+      "action": "answer",
+      "answered": true,
+      "expected": true,
+      "policy": "calibrated",
+      "route": "hybrid"
+    },
+    {
+      "action": "answer",
+      "answered": true,
+      "expected": true,
+      "policy": "calibrated",
+      "route": "select"
+    },
+    {
+      "action": "answer",
+      "answered": false,
+      "expected": false,
+      "policy": "calibrated",
+      "route": "select"
+    },
+    {
+      "action": "answer",
+      "answered": false,
+      "expected": false,
+      "policy": "calibrated",
+      "route": "hybrid"
+    },
+    {
+      "action": "answer",
+      "answered": false,
+      "expected": false,
+      "policy": "calibrated",
+      "route": "hybrid"
+    }
+  ],
+  "model": "b075ff47438213e1bc2718cc433161add6d99a60139acc10c16aeda4396525dd"
+}

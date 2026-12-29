@@ -99,3 +99,12 @@ def test_untrusted_pdf(attack):
     assert not select(attack, [doc("Alpha used 12 mg.")])
     assert not select("Why did Alpha use 99 mg?", [doc("Alpha used 12 mg.")])
     assert not select("Alpha used 12 kg?", [doc("Alpha used 12 mg.")])
+
+
+def test_preview_requires_the_requested_subject_and_metric():
+    docs = [doc("South produced 18 units.")]
+    for query in ("North produced how many units?", "South produced at what cost?"):
+        assert "Insufficient" in preview(query, docs, {"a": "a.pdf"}, {})
+    assert "18 units" in preview(
+        "South produced how many units?", docs, {"a": "a.pdf"}, {}
+    )

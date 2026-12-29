@@ -127,6 +127,46 @@ def preview(query, docs, allowed, info, *, compare=False):
             return render([])
     else:
         claims = select(query, evidence)
+        # A matching subject alone cannot establish a requested measurement.
+        # Keep this stricter preview check separate from raw passage selection.
+        fields = terms(query) & {
+            "cost",
+            "price",
+            "rate",
+            "mortality",
+            "accuracy",
+            "precision",
+            "recall",
+            "latency",
+            "throughput",
+            "temperature",
+            "revenue",
+        }
+        if fields:
+            claims = [c for c in claims if fields <= terms(c.text)]
+        # Require named subjects as well as shared predicates and units.
+        subjects = {
+            word.casefold() for word in re.findall(r"\b[A-Z][\w-]+", query)
+        } & terms(query) - {
+            "which",
+            "who",
+            "whose",
+            "where",
+            "why",
+            "can",
+            "could",
+            "would",
+            "find",
+            "describe",
+            "explain",
+            "provide",
+            "according",
+            "based",
+        }
+        if subjects:
+            claims = [c for c in claims if subjects & terms(c.text)]
+            if not subjects <= set().union(*(terms(c.text) for c in claims)):
+                return render([])
         value = None
     if compare and (
         len(allowed) < 2 or set(allowed) != {c.document_id for c in claims}

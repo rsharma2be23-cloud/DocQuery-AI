@@ -12,7 +12,7 @@ from backend.services.scope import generation
 
 ROOT = Path(".phase1/phase3")
 REPORT = Path("evaluation/reports/phase3")
-ROOT.mkdir(exist_ok=True)
+ROOT.mkdir(exist_ok=True, parents=True)
 DATA = {"scifact": "train", "nfcorpus": "dev"}
 
 
