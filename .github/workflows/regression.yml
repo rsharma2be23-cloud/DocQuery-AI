@@ -1,0 +1,55 @@
+name: Regression
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: regression-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      HF_HUB_OFFLINE: 1
+      TRANSFORMERS_OFFLINE: 1
+      PYTHON_DOTENV_DISABLED: 1
+      ANONYMIZED_TELEMETRY: "False"
+      OMP_NUM_THREADS: 2
+      OPENBLAS_NUM_THREADS: 1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-api.txt
+      - run: python -m pip install -r requirements-api.txt pytest==9.2.0 ruff==0.17.8
+      - run: python -m ruff check --select E9,F63,F7,F82 backend frontend tests evaluation
+      - name: Offline API, citation and retrieval regression
+        run: >-
+          python -m pytest -q
+          tests/test_api.py tests/test_verification.py tests/test_retrieval.py
+          tests/test_retrieval_cache.py tests/test_metrics.py tests/test_rrf.py
+          tests/test_corrective.py tests/test_table_qa.py tests/test_parser.py
+  container:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build --tag docquery-ci .
+      - name: Health, startup and volume restart
+        env:
+          DOCQUERY_TOKENS: '{"ci":"ci-only-placeholder-token-for-container-test"}'
+        run: |
+          docker volume create docquery-ci-data
+          docker run -d --name docquery-ci -p 127.0.0.1:8000:8000 -e DOCQUERY_TOKENS -v docquery-ci-data:/var/lib/docquery docquery-ci
+          curl --fail --retry 20 --retry-connrefused http://127.0.0.1:8000/health
+          curl --fail -H "Authorization: Bearer ci-only-placeholder-token-for-container-test" http://127.0.0.1:8000/v1/documents
+          docker restart docquery-ci
+          curl --fail --retry 20 --retry-connrefused http://127.0.0.1:8000/health
+          docker exec docquery-ci test -f /var/lib/docquery/state.sqlite3

@@ -1,0 +1,21 @@
+services:
+  api:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      DOCQUERY_TOKENS: ${DOCQUERY_TOKENS:?Set workspace bearer credentials}
+      DOCQUERY_GROQ: ${DOCQUERY_GROQ:-off}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+    volumes:
+      - docquery-data:/var/lib/docquery
+      - type: bind
+        source: ${DOCQUERY_MODEL_DIR:-./.phase1}
+        target: /opt/docquery-models
+        read_only: true
+    cpus: 2
+    mem_limit: 2g
+    init: true
+    stop_grace_period: 190s
+volumes:
+  docquery-data:

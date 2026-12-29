@@ -16,3 +16,4 @@ data/images/
 mlruns/
 mlflow.db
 data/sessions/
+data/api/
