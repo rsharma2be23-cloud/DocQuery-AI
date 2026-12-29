@@ -1,0 +1,23 @@
+{
+  "by_source": {
+    "bm25": 439,
+    "dense": 439,
+    "hybrid": 439,
+    "numeric": 176,
+    "technical": 125
+  },
+  "fingerprint": "c0ffbeb3f91f61d80f592dc4b731c9acad38f888b554ebf0ed68619179ffc152",
+  "fit": "bff1a0d64bfe7ff234ecf3bfdefb40c716e572a0f759a960132ced800bf38616",
+  "hard": 1618,
+  "method": "One per stratum in priority order: numeric mismatch, shared identifier, dense, BM25, RRF. Exclude gold, CE top three, >=80% query containment, >=60% positive or selected Jaccard. Unjudged weak negatives only. Random controls outside union. Fit hash buckets only.",
+  "ordinary": 1618,
+  "positives": 490,
+  "queries": 439,
+  "schema": 1,
+  "seed": 43,
+  "source": {
+    "documents": 5183,
+    "sha256": "536e14446a0ba56ed1398ab1055f39fe852686ecad24a6306c80c490fa8e0165",
+    "split": "train"
+  }
+}

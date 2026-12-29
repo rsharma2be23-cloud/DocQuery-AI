@@ -141,3 +141,7 @@ Verified baseline push 462fa4dfda301ed9e4b2c655762d8aa50546fc60. On 186 validati
 ### Phase 3A / decision
 
 Verified routing push 54bc8393f6908d9f03d8f0794ce2f3dc9a9228b8. [Full benchmark tables and reproduction](PHASE_3A.md). The learned policy improved SciFact nDCG but reduced Recall@10 on both datasets and regressed on 35 of 88 external bypasses. Retain Phase 2. Offline CPU and depth controls completed. All 122 tests passed with one Chroma deprecation warning. Ruff E9/F63/F7/F82 passed. Final test splits untouched.
+
+### Phase 3B / grouped ranking
+
+Verified 7a943151b69dc07a54c9ffb81f6c376698b97b78. Mined 1,618 unjudged hard negatives and matched random controls for 439 fit queries. LightGBM trained 48 trees on 391 groups. Selective top-six reranking achieved 11.01 external QPS but lost .0512 nDCG against deployed INT8. Keep it offline. Three targeted tests passed. Models and request checkpoints remain under .phase1/phase3.
