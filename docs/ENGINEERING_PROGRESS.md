@@ -177,3 +177,7 @@ HotpotQA validation sample (24) gained .0208 supporting document recall, with no
 ### Phase 3E / layout and table evidence
 
 Verified corrective milestone 2ea2aff8fce7886fe08826bb3b7c39eb63d4074f. Auto layout recovered 9/9 cells, 7/7 fixture calculations and the figure caption. PyMuPDF OCR with pinned English data read the scanned fixture at 0 CER and WER. FinQA dev arithmetic passed 9/9 cases with mapped operands. Nine targeted tests and Ruff passed. The default parser remains light. The earlier local table report is preserved.
+
+### Phase 3D and 3E / generation and graph ablations
+
+Verified a094d1c382834d4ef5a2d545de36d12e785bb51b. Applying the same subject checks to both corrective arms gave 27.1% vs 29.2% supporting-document recall on HotpotQA. Complete support stayed at 3/24. The FLAN paired context arm reduced input tokens 39.8% and lowered correctness from 6/24 to 3/24. The title-link graph improved raw retrieval recall at five from .8542 to .9167, on the same 24 questions. Both experiments stay offline. Twenty-one focused tests passed.

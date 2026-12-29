@@ -119,7 +119,11 @@ def preview(query, docs, allowed, info, *, compare=False):
     action = info.get("sufficiency", {}).get("action")
     if len(steps(query)) < 2 and initial != render([]) and action != "qualify":
         return initial
-    if re.match(r"^(?:sum|mean) ", query, re.I) or INSTRUCTION.search(query):
+    if (
+        action == "abstain"
+        or re.match(r"^(?:sum|mean) ", query, re.I)
+        or INSTRUCTION.search(query)
+    ):
         return initial
     claims, trace = correct(
         query,
@@ -130,14 +134,68 @@ def preview(query, docs, allowed, info, *, compare=False):
         decision=action,
     )
     info["correction"] = trace
-    if action == "abstain" or not claims:
+    if not claims:
         return initial if len(steps(query)) == 1 else render([])
     prefix = (
         "Evidence is uncertain. Check these passages before relying on them.\n\n"
         if action == "qualify"
         else ""
     )
+    if len(trace["steps"]) > 1:
+        sections = []
+        for step in trace["steps"]:
+            keys = set(step["evidence"])
+            supporting = [claim for claim in claims if claim.evidence_id in keys]
+            if supporting:
+                sections.append(step["query"] + "\n" + render(supporting))
+        if len(sections) == len(trace["steps"]):
+            return prefix + "\n\n".join(sections)
     return prefix + render(claims)
+
+
+def relevant_claims(query, docs, limit=5):
+    claims = select(query, docs, limit=limit)
+    # A matching subject alone cannot establish a requested measurement.
+    # Keep this stricter preview check separate from raw passage selection.
+    fields = terms(query) & {
+        "cost",
+        "price",
+        "rate",
+        "mortality",
+        "accuracy",
+        "precision",
+        "recall",
+        "latency",
+        "throughput",
+        "temperature",
+        "revenue",
+    }
+    if fields:
+        claims = [c for c in claims if fields <= terms(c.text)]
+    # Require named subjects as well as shared predicates and units.
+    subjects = {
+        word.casefold() for word in re.findall(r"\b[A-Z][\w-]+", query)
+    } & terms(query) - {
+        "which",
+        "who",
+        "whose",
+        "where",
+        "why",
+        "can",
+        "could",
+        "would",
+        "find",
+        "describe",
+        "explain",
+        "provide",
+        "according",
+        "based",
+    }
+    if subjects:
+        claims = [c for c in claims if subjects & terms(c.text)]
+        if not subjects <= set().union(*(terms(c.text) for c in claims)):
+            return []
+    return claims
 
 
 def _preview(query, docs, allowed, info, *, compare=False):
@@ -159,47 +217,7 @@ def _preview(query, docs, allowed, info, *, compare=False):
         if not value:
             return render([])
     else:
-        claims = select(query, evidence)
-        # A matching subject alone cannot establish a requested measurement.
-        # Keep this stricter preview check separate from raw passage selection.
-        fields = terms(query) & {
-            "cost",
-            "price",
-            "rate",
-            "mortality",
-            "accuracy",
-            "precision",
-            "recall",
-            "latency",
-            "throughput",
-            "temperature",
-            "revenue",
-        }
-        if fields:
-            claims = [c for c in claims if fields <= terms(c.text)]
-        # Require named subjects as well as shared predicates and units.
-        subjects = {
-            word.casefold() for word in re.findall(r"\b[A-Z][\w-]+", query)
-        } & terms(query) - {
-            "which",
-            "who",
-            "whose",
-            "where",
-            "why",
-            "can",
-            "could",
-            "would",
-            "find",
-            "describe",
-            "explain",
-            "provide",
-            "according",
-            "based",
-        }
-        if subjects:
-            claims = [c for c in claims if subjects & terms(c.text)]
-            if not subjects <= set().union(*(terms(c.text) for c in claims)):
-                return render([])
+        claims = relevant_claims(query, evidence)
         value = None
     if compare and (
         len(allowed) < 2 or set(allowed) != {c.document_id for c in claims}

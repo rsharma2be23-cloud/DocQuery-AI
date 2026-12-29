@@ -19,7 +19,7 @@ QUESTION = r"(?:who|what|which|when|where|how|does|did|is|was)\b"
 def steps(query):
     """Split explicit questions. A dependent clause may use '{previous}'."""
     clauses = re.split(r";\s*|\s+and\s+(?=" + QUESTION + ")", query.strip(), flags=re.I)
-    return tuple(part.strip() for part in clauses[:3] if part.strip())
+    return tuple(part.strip() for part in clauses if part.strip())
 
 
 def scoped(docs, allowed):
@@ -32,7 +32,7 @@ def scoped(docs, allowed):
 
 
 def resolve(query, docs, required, compare=False):
-    claims = evidence.select(query, docs, limit=3)
+    claims = evidence.relevant_claims(query, docs, limit=3)
     ids = {c.document_id for c in claims}
     if set(required) - ids or (compare and len(ids) < 2):
         return []
@@ -99,7 +99,11 @@ def correct(query, base, allowed, required=(), *, compare=False, decision=None):
     deadline = monotonic() + DEADLINE_SECONDS
     clauses = steps(query)
     trace = dict(searches=[], steps=[], stop="initial")
-    if not clauses or len(query) > 1000 or evidence.INSTRUCTION.search(query):
+    if (
+        not 1 <= len(clauses) <= 3
+        or len(query) > 1000
+        or evidence.INSTRUCTION.search(query)
+    ):
         return [], trace
     batches = [scoped(base, allowed)]
     seen = set()
@@ -170,6 +174,7 @@ def correct(query, base, allowed, required=(), *, compare=False, decision=None):
         return [docs[key] for key in sorted(scores, key=scores.get, reverse=True)]
 
     groups = []
+    compare_step = compare and len(clauses) == 1
     for i, clause in enumerate(clauses):
         if "{previous}" in clause:
             if not groups:
@@ -191,12 +196,14 @@ def correct(query, base, allowed, required=(), *, compare=False, decision=None):
             subquery = target = clause
             hop_docs = fused
         claims = resolve(
-            target, hop_docs(), required if len(clauses) == 1 else (), compare
+            target, hop_docs(), required if len(clauses) == 1 else (), compare_step
         )
         uncertain = i == 0 and decision in ("qualify", "abstain")
         if not claims or uncertain:
-            present = {c.document_id for c in evidence.select(target, fused(), limit=5)}
+            present = {c.document_id for c in evidence.relevant_claims(target, fused())}
             for doc_id in required:
+                if len(seen) >= MAX_SEARCHES or monotonic() >= deadline:
+                    break
                 if doc_id not in present:
                     search(subquery, "document", doc_id)
             compact = " ".join(sorted(evidence.terms(subquery)))
@@ -210,7 +217,7 @@ def correct(query, base, allowed, required=(), *, compare=False, decision=None):
                         target,
                         hop_docs(),
                         required if len(clauses) == 1 else (),
-                        compare,
+                        compare_step,
                     )
                     and not uncertain
                 ):
@@ -218,7 +225,7 @@ def correct(query, base, allowed, required=(), *, compare=False, decision=None):
                 search(value, route)
                 uncertain = False
             claims = resolve(
-                target, hop_docs(), required if len(clauses) == 1 else (), compare
+                target, hop_docs(), required if len(clauses) == 1 else (), compare_step
             )
         if not claims:
             break

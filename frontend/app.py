@@ -297,7 +297,8 @@ if st.session_state.db_ready:
             with st.spinner("Searching document context..."):
                 with generation(st.session_state.index_directory):
                     response, debug_info = _handle_query(prompt, mode)
-                if mode == "Evidence":
+                verbatim = mode == "Evidence" or (mode == "Summarize" and debug_info is not None)
+                if verbatim:
                     st.text(response)
                 else:
                     st.markdown(response)
@@ -305,6 +306,6 @@ if st.session_state.db_ready:
                     with st.expander("🔍 Debug: Retrieval Diagnostics"):
                         st.json(debug_info)
 
-        st.session_state.chat_history.append({"role": "assistant", "content": response, "verbatim": mode == "Evidence"})
+        st.session_state.chat_history.append({"role": "assistant", "content": response, "verbatim": verbatim})
 else:
     st.info("👈 Please upload one or more PDFs in the sidebar and click 'Process & Build Memory' to activate the assistant.")

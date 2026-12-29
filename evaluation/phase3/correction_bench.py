@@ -8,7 +8,7 @@ from backend.services import bm25, corrective, dense_build, evidence, retrieval
 from backend.services.search_options import SearchOptions
 from backend.services.windows import count
 from evaluation.metrics import retrieval as ranking
-from evaluation.phase2 import peak
+from evaluation.phase2 import peak, timed
 from . import ROOT, REPORT, digest, generation, read, save
 
 
@@ -44,10 +44,12 @@ def evaluate(corpus, queries, tag):
             start = perf_counter()
             base = baseline(q)
             base_ms = (perf_counter() - start) * 1000
-            original = evidence.select(q, base, limit=3)
+            original = evidence.relevant_claims(q, base, limit=3)
             start = perf_counter()
             fixed, trace = corrective.correct(q, base, allowed)
             correction_ms = (perf_counter() - start) * 1000
+            if tag == "fixture":
+                generation_result = generation_probe(base, fixed)
             for mode, claims, ms in [
                 ("baseline", original, base_ms),
                 ("corrective", fixed, base_ms + correction_ms),
@@ -100,7 +102,43 @@ def evaluate(corpus, queries, tag):
                 for k in group[0]["ranking"]
             },
         )
-    return dict(summary=summary, rows=results, peak_bytes=peak())
+    report = dict(summary=summary, rows=results, peak_bytes=peak())
+    if tag == "fixture":
+        report["generation"] = generation_result
+    return report
+
+
+def generation_probe(base, fixed):
+    """Real decoding on single-query versus corrected contexts for the bridge fixture."""
+    from .local_models import Generator, REVISIONS, assets
+    from .grounded_bench import format_prompt
+    from .reliability import fixture
+    from backend.services.verification import check, parse
+
+    assets()
+    model = Generator()
+    query = "What is the Atlas satellite named, and where was it launched from?"
+    result = {}
+    for mode, texts in (
+        ("single_query", [d.page_content for d in base]),
+        ("corrected", [c.text for c in fixed]),
+    ):
+        _, refs, allowed = fixture(0, texts)
+        prompt = format_prompt(query, {k: c.text for k, c in refs.items()})
+        path = ROOT / "grounded" / (digest([prompt, REVISIONS, 64]) + ".json")
+        if not path.exists():
+            raw, ms = timed(lambda: model(prompt))
+            save(path, dict(output=raw, ms=ms))
+        run = read(path)
+        statuses = [check(c, allowed) for c in parse(run["output"], refs)]
+        result[mode] = dict(
+            raw=run["output"],
+            ms=run["ms"],
+            checks=statuses,
+            accepted=bool(statuses) and all(v == "verbatim" for v in statuses),
+            tokens=len(model.tokenizer.encode(prompt).ids),
+        )
+    return result
 
 
 def main():

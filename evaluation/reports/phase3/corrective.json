@@ -1,6 +1,26 @@
 {
   "fixture": {
-    "peak_bytes": 714883072,
+    "generation": {
+      "corrected": {
+        "accepted": false,
+        "checks": [
+          "missing"
+        ],
+        "ms": 35.2453,
+        "raw": "[E1]",
+        "tokens": 89
+      },
+      "single_query": {
+        "accepted": false,
+        "checks": [
+          "missing"
+        ],
+        "ms": 52.4965,
+        "raw": "[E1]",
+        "tokens": 145
+      }
+    },
+    "peak_bytes": 871833600,
     "rows": [
       {
         "abstained": true,
@@ -8,7 +28,7 @@
         "correct": false,
         "coverage": 0.0,
         "mode": "baseline",
-        "ms": 28.660099997068755,
+        "ms": 28.439300003810786,
         "query": "What is the Atlas satellite named?; Where was {previous} launched from?",
         "ranking": {
           "mrr@10": 0,
@@ -26,7 +46,7 @@
         "correct": true,
         "coverage": 1.0,
         "mode": "corrective",
-        "ms": 50.128599992603995,
+        "ms": 50.07790001400281,
         "query": "What is the Atlas satellite named?; Where was {previous} launched from?",
         "ranking": {
           "mrr@10": 1.0,
@@ -46,7 +66,7 @@
         "correct": 0.0,
         "coverage": 0.0,
         "n": 1,
-        "p95_ms": 28.660099997068755,
+        "p95_ms": 28.439300003810786,
         "ranking": {
           "mrr@10": 0.0,
           "ndcg@10": 0.0,
@@ -63,7 +83,7 @@
         "correct": 1.0,
         "coverage": 1.0,
         "n": 1,
-        "p95_ms": 50.128599992603995,
+        "p95_ms": 50.07790001400281,
         "ranking": {
           "mrr@10": 1.0,
           "ndcg@10": 1.0,
@@ -77,7 +97,7 @@
     }
   },
   "hotpot": {
-    "peak_bytes": 709165056,
+    "peak_bytes": 709365760,
     "rows": [
       {
         "abstained": false,
@@ -85,7 +105,7 @@
         "correct": false,
         "coverage": 1.0,
         "mode": "baseline",
-        "ms": 207.56370000890456,
+        "ms": 185.88879999879282,
         "query": "Were Scott Derrickson and Ed Wood of the same nationality?",
         "ranking": {
           "mrr@10": 1.0,
@@ -103,7 +123,7 @@
         "correct": false,
         "coverage": 1.0,
         "mode": "corrective",
-        "ms": 214.48760000930633,
+        "ms": 192.5358000007691,
         "query": "Were Scott Derrickson and Ed Wood of the same nationality?",
         "ranking": {
           "mrr@10": 1.0,
@@ -121,7 +141,7 @@
         "correct": false,
         "coverage": 0.5,
         "mode": "baseline",
-        "ms": 153.75800000037998,
+        "ms": 142.36090000486,
         "query": "What government position was held by the woman who portrayed Corliss Archer in the film Kiss and Tell?",
         "ranking": {
           "mrr@10": 1.0,
@@ -139,7 +159,7 @@
         "correct": false,
         "coverage": 0.5,
         "mode": "corrective",
-        "ms": 161.06550001131836,
+        "ms": 149.50290000706445,
         "query": "What government position was held by the woman who portrayed Corliss Archer in the film Kiss and Tell?",
         "ranking": {
           "mrr@10": 1.0,
@@ -157,7 +177,7 @@
         "correct": false,
         "coverage": 0.5,
         "mode": "baseline",
-        "ms": 189.41089999862015,
+        "ms": 191.33679999504238,
         "query": "What science fantasy young adult series, told in first person, has a set of companion books narrating the stories of enslaved worlds and alien species?",
         "ranking": {
           "mrr@10": 1.0,
@@ -175,7 +195,7 @@
         "correct": false,
         "coverage": 0.5,
         "mode": "corrective",
-        "ms": 202.84919999539852,
+        "ms": 205.20939999551047,
         "query": "What science fantasy young adult series, told in first person, has a set of companion books narrating the stories of enslaved worlds and alien species?",
         "ranking": {
           "mrr@10": 1.0,
@@ -193,7 +213,7 @@
         "correct": false,
         "coverage": 1.0,
         "mode": "baseline",
-        "ms": 166.44469999300782,
+        "ms": 180.76940000173636,
         "query": "Are the Laleli Mosque and Esma Sultan Mansion located in the same neighborhood?",
         "ranking": {
           "mrr@10": 1.0,
@@ -211,7 +231,7 @@
         "correct": false,
         "coverage": 1.0,
         "mode": "corrective",
-        "ms": 172.8506999934325,
+        "ms": 187.28800000099,
         "query": "Are the Laleli Mosque and Esma Sultan Mansion located in the same neighborhood?",
         "ranking": {
           "mrr@10": 1.0,
@@ -229,7 +249,7 @@
         "correct": false,
         "coverage": 0.5,
         "mode": "baseline",
-        "ms": 172.46990000421647,
+        "ms": 176.03619999135844,
         "query": "The director of the romantic comedy \"Big Stone Gap\" is based in what New York city?",
         "ranking": {
           "mrr@10": 1.0,
@@ -247,7 +267,7 @@
         "correct": false,
         "coverage": 0.5,
         "mode": "corrective",
-        "ms": 181.6195000137668,
+        "ms": 186.59759998263326,
         "query": "The director of the romantic comedy \"Big Stone Gap\" is based in what New York city?",
         "ranking": {
           "mrr@10": 1.0,
@@ -265,7 +285,7 @@
         "correct": true,
         "coverage": 1.0,
         "mode": "baseline",
-        "ms": 134.94340000033844,
+        "ms": 136.64409999910276,
         "query": "2014 S/S is the debut album of a South Korean boy group that was formed by who?",
         "ranking": {
           "mrr@10": 1.0,
@@ -283,7 +303,7 @@
         "correct": true,
         "coverage": 1.0,
         "mode": "corrective",
-        "ms": 144.87269999517594,
+        "ms": 146.67229999031406,
         "query": "2014 S/S is the debut album of a South Korean boy group that was formed by who?",
         "ranking": {
           "mrr@10": 1.0,
@@ -301,7 +321,7 @@
         "correct": false,
         "coverage": 0.5,
         "mode": "baseline",
-        "ms": 179.6794999972917,
+        "ms": 180.13160000555217,
         "query": "Who was known by his stage name Aladin and helped organizations improve their performance as a consultant?",
         "ranking": {
           "mrr@10": 1.0,
@@ -311,7 +331,7 @@
         },
         "raw_tokens": 766,
         "searches": 0,
-        "tokens": 255
+        "tokens": 72
       },
       {
         "abstained": false,
@@ -319,7 +339,7 @@
         "correct": false,
         "coverage": 0.5,
         "mode": "corrective",
-        "ms": 195.9653999947477,
+        "ms": 190.79330000386108,
         "query": "Who was known by his stage name Aladin and helped organizations improve their performance as a consultant?",
         "ranking": {
           "mrr@10": 1.0,
@@ -329,187 +349,7 @@
         },
         "raw_tokens": 766,
         "searches": 0,
-        "tokens": 255
-      },
-      {
-        "abstained": false,
-        "complete": false,
-        "correct": false,
-        "coverage": 0.0,
-        "mode": "baseline",
-        "ms": 134.12329999846406,
-        "query": "The arena where the Lewiston Maineiacs played their home games can seat how many people?",
-        "ranking": {
-          "mrr@10": 0,
-          "ndcg@10": 0.0,
-          "recall@10": 0.0,
-          "recall@5": 0.0
-        },
-        "raw_tokens": 478,
-        "searches": 0,
-        "tokens": 158
-      },
-      {
-        "abstained": false,
-        "complete": false,
-        "correct": false,
-        "coverage": 0.0,
-        "mode": "corrective",
-        "ms": 142.78160000685602,
-        "query": "The arena where the Lewiston Maineiacs played their home games can seat how many people?",
-        "ranking": {
-          "mrr@10": 0,
-          "ndcg@10": 0.0,
-          "recall@10": 0.0,
-          "recall@5": 0.0
-        },
-        "raw_tokens": 478,
-        "searches": 0,
-        "tokens": 158
-      },
-      {
-        "abstained": false,
-        "complete": true,
-        "correct": true,
-        "coverage": 1.0,
-        "mode": "baseline",
-        "ms": 116.73969999537803,
-        "query": "Who is older, Annie Morton or Terry Richardson?",
-        "ranking": {
-          "mrr@10": 1.0,
-          "ndcg@10": 0.9197207891481876,
-          "recall@10": 1.0,
-          "recall@5": 1.0
-        },
-        "raw_tokens": 545,
-        "searches": 0,
-        "tokens": 220
-      },
-      {
-        "abstained": false,
-        "complete": true,
-        "correct": true,
-        "coverage": 1.0,
-        "mode": "corrective",
-        "ms": 127.02959998568986,
-        "query": "Who is older, Annie Morton or Terry Richardson?",
-        "ranking": {
-          "mrr@10": 1.0,
-          "ndcg@10": 0.9197207891481876,
-          "recall@10": 1.0,
-          "recall@5": 1.0
-        },
-        "raw_tokens": 545,
-        "searches": 0,
-        "tokens": 220
-      },
-      {
-        "abstained": false,
-        "complete": false,
-        "correct": false,
-        "coverage": 0.5,
-        "mode": "baseline",
-        "ms": 216.56080000684597,
-        "query": "Are Local H and For Against both from the United States?",
-        "ranking": {
-          "mrr@10": 0.3333333333333333,
-          "ndcg@10": 0.3065735963827292,
-          "recall@10": 0.5,
-          "recall@5": 0.5
-        },
-        "raw_tokens": 1933,
-        "searches": 0,
-        "tokens": 235
-      },
-      {
-        "abstained": false,
-        "complete": false,
-        "correct": false,
-        "coverage": 0.5,
-        "mode": "corrective",
-        "ms": 254.255000007106,
-        "query": "Are Local H and For Against both from the United States?",
-        "ranking": {
-          "mrr@10": 0.3333333333333333,
-          "ndcg@10": 0.3065735963827292,
-          "recall@10": 0.5,
-          "recall@5": 0.5
-        },
-        "raw_tokens": 1933,
-        "searches": 0,
-        "tokens": 235
-      },
-      {
-        "abstained": false,
-        "complete": false,
-        "correct": false,
-        "coverage": 0.5,
-        "mode": "baseline",
-        "ms": 169.36539999733213,
-        "query": "What is the name of the fight song of the university whose main campus is in Lawrence, Kansas and whose branch campuses are in the Kansas City metropolitan area?",
-        "ranking": {
-          "mrr@10": 1.0,
-          "ndcg@10": 0.6131471927654584,
-          "recall@10": 0.5,
-          "recall@5": 0.5
-        },
-        "raw_tokens": 757,
-        "searches": 0,
-        "tokens": 192
-      },
-      {
-        "abstained": false,
-        "complete": false,
-        "correct": false,
-        "coverage": 0.5,
-        "mode": "corrective",
-        "ms": 185.68510000477545,
-        "query": "What is the name of the fight song of the university whose main campus is in Lawrence, Kansas and whose branch campuses are in the Kansas City metropolitan area?",
-        "ranking": {
-          "mrr@10": 1.0,
-          "ndcg@10": 0.6131471927654584,
-          "recall@10": 0.5,
-          "recall@5": 0.5
-        },
-        "raw_tokens": 757,
-        "searches": 0,
-        "tokens": 192
-      },
-      {
-        "abstained": false,
-        "complete": false,
-        "correct": false,
-        "coverage": 0.5,
-        "mode": "baseline",
-        "ms": 138.61209999595303,
-        "query": "What screenwriter with credits for \"Evolution\" co-wrote a film starring Nicolas Cage and T\u00e9a Leoni?",
-        "ranking": {
-          "mrr@10": 1.0,
-          "ndcg@10": 0.6131471927654584,
-          "recall@10": 0.5,
-          "recall@5": 0.5
-        },
-        "raw_tokens": 443,
-        "searches": 0,
-        "tokens": 191
-      },
-      {
-        "abstained": false,
-        "complete": false,
-        "correct": false,
-        "coverage": 0.5,
-        "mode": "corrective",
-        "ms": 146.8276999949012,
-        "query": "What screenwriter with credits for \"Evolution\" co-wrote a film starring Nicolas Cage and T\u00e9a Leoni?",
-        "ranking": {
-          "mrr@10": 1.0,
-          "ndcg@10": 0.6131471927654584,
-          "recall@10": 0.5,
-          "recall@5": 0.5
-        },
-        "raw_tokens": 443,
-        "searches": 0,
-        "tokens": 191
+        "tokens": 72
       },
       {
         "abstained": true,
@@ -517,7 +357,187 @@
         "correct": false,
         "coverage": 0.0,
         "mode": "baseline",
-        "ms": 182.81530000967905,
+        "ms": 133.93740000901744,
+        "query": "The arena where the Lewiston Maineiacs played their home games can seat how many people?",
+        "ranking": {
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        },
+        "raw_tokens": 478,
+        "searches": 0,
+        "tokens": 0
+      },
+      {
+        "abstained": true,
+        "complete": false,
+        "correct": false,
+        "coverage": 0.0,
+        "mode": "corrective",
+        "ms": 215.61090000614058,
+        "query": "The arena where the Lewiston Maineiacs played their home games can seat how many people?",
+        "ranking": {
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        },
+        "raw_tokens": 478,
+        "searches": 3,
+        "tokens": 0
+      },
+      {
+        "abstained": true,
+        "complete": false,
+        "correct": false,
+        "coverage": 0.0,
+        "mode": "baseline",
+        "ms": 118.51519999618176,
+        "query": "Who is older, Annie Morton or Terry Richardson?",
+        "ranking": {
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        },
+        "raw_tokens": 545,
+        "searches": 0,
+        "tokens": 0
+      },
+      {
+        "abstained": true,
+        "complete": false,
+        "correct": false,
+        "coverage": 0.0,
+        "mode": "corrective",
+        "ms": 195.8440000016708,
+        "query": "Who is older, Annie Morton or Terry Richardson?",
+        "ranking": {
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        },
+        "raw_tokens": 545,
+        "searches": 3,
+        "tokens": 0
+      },
+      {
+        "abstained": false,
+        "complete": false,
+        "correct": false,
+        "coverage": 0.5,
+        "mode": "baseline",
+        "ms": 203.3484999992652,
+        "query": "Are Local H and For Against both from the United States?",
+        "ranking": {
+          "mrr@10": 0.3333333333333333,
+          "ndcg@10": 0.3065735963827292,
+          "recall@10": 0.5,
+          "recall@5": 0.5
+        },
+        "raw_tokens": 1933,
+        "searches": 0,
+        "tokens": 235
+      },
+      {
+        "abstained": false,
+        "complete": false,
+        "correct": false,
+        "coverage": 0.5,
+        "mode": "corrective",
+        "ms": 239.9773999932222,
+        "query": "Are Local H and For Against both from the United States?",
+        "ranking": {
+          "mrr@10": 0.3333333333333333,
+          "ndcg@10": 0.3065735963827292,
+          "recall@10": 0.5,
+          "recall@5": 0.5
+        },
+        "raw_tokens": 1933,
+        "searches": 0,
+        "tokens": 235
+      },
+      {
+        "abstained": true,
+        "complete": false,
+        "correct": false,
+        "coverage": 0.0,
+        "mode": "baseline",
+        "ms": 170.93719998956658,
+        "query": "What is the name of the fight song of the university whose main campus is in Lawrence, Kansas and whose branch campuses are in the Kansas City metropolitan area?",
+        "ranking": {
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        },
+        "raw_tokens": 757,
+        "searches": 0,
+        "tokens": 0
+      },
+      {
+        "abstained": true,
+        "complete": false,
+        "correct": false,
+        "coverage": 0.0,
+        "mode": "corrective",
+        "ms": 276.9156999856932,
+        "query": "What is the name of the fight song of the university whose main campus is in Lawrence, Kansas and whose branch campuses are in the Kansas City metropolitan area?",
+        "ranking": {
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        },
+        "raw_tokens": 757,
+        "searches": 3,
+        "tokens": 0
+      },
+      {
+        "abstained": true,
+        "complete": false,
+        "correct": false,
+        "coverage": 0.0,
+        "mode": "baseline",
+        "ms": 138.5469000088051,
+        "query": "What screenwriter with credits for \"Evolution\" co-wrote a film starring Nicolas Cage and T\u00e9a Leoni?",
+        "ranking": {
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        },
+        "raw_tokens": 443,
+        "searches": 0,
+        "tokens": 0
+      },
+      {
+        "abstained": true,
+        "complete": false,
+        "correct": false,
+        "coverage": 0.0,
+        "mode": "corrective",
+        "ms": 210.90250000997912,
+        "query": "What screenwriter with credits for \"Evolution\" co-wrote a film starring Nicolas Cage and T\u00e9a Leoni?",
+        "ranking": {
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        },
+        "raw_tokens": 443,
+        "searches": 3,
+        "tokens": 0
+      },
+      {
+        "abstained": true,
+        "complete": false,
+        "correct": false,
+        "coverage": 0.0,
+        "mode": "baseline",
+        "ms": 181.98530000518076,
         "query": "What year did Guns N Roses perform a promo for a movie starring Arnold Schwarzenegger as a former New York Police detective?",
         "ranking": {
           "mrr@10": 0,
@@ -535,7 +555,7 @@
         "correct": false,
         "coverage": 0.0,
         "mode": "corrective",
-        "ms": 211.84650000941474,
+        "ms": 210.48800001153722,
         "query": "What year did Guns N Roses perform a promo for a movie starring Arnold Schwarzenegger as a former New York Police detective?",
         "ranking": {
           "mrr@10": 0,
@@ -548,76 +568,76 @@
         "tokens": 0
       },
       {
-        "abstained": false,
+        "abstained": true,
         "complete": false,
         "correct": false,
-        "coverage": 0.5,
+        "coverage": 0.0,
         "mode": "baseline",
-        "ms": 199.43249999778345,
+        "ms": 197.08250000257976,
         "query": "Are Random House Tower and 888 7th Avenue both used for real estate?",
         "ranking": {
-          "mrr@10": 1.0,
-          "ndcg@10": 0.6131471927654584,
-          "recall@10": 0.5,
-          "recall@5": 0.5
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
         },
         "raw_tokens": 1836,
         "searches": 0,
-        "tokens": 143
+        "tokens": 0
       },
       {
-        "abstained": false,
+        "abstained": true,
         "complete": false,
         "correct": false,
-        "coverage": 0.5,
+        "coverage": 0.0,
         "mode": "corrective",
-        "ms": 226.63509999983944,
+        "ms": 326.7539999942528,
         "query": "Are Random House Tower and 888 7th Avenue both used for real estate?",
         "ranking": {
-          "mrr@10": 1.0,
-          "ndcg@10": 0.6131471927654584,
-          "recall@10": 0.5,
-          "recall@5": 0.5
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
         },
         "raw_tokens": 1836,
-        "searches": 0,
-        "tokens": 143
+        "searches": 3,
+        "tokens": 0
       },
       {
-        "abstained": false,
+        "abstained": true,
         "complete": false,
         "correct": false,
-        "coverage": 0.5,
+        "coverage": 0.0,
         "mode": "baseline",
-        "ms": 98.3639000041876,
+        "ms": 94.50059999653604,
         "query": "The football manager who recruited David Beckham managed Manchester United during what timeframe?",
         "ranking": {
-          "mrr@10": 0.5,
-          "ndcg@10": 0.38685280723454163,
-          "recall@10": 0.5,
-          "recall@5": 0.5
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
         },
         "raw_tokens": 300,
         "searches": 0,
-        "tokens": 205
+        "tokens": 0
       },
       {
-        "abstained": false,
+        "abstained": true,
         "complete": false,
         "correct": false,
-        "coverage": 0.5,
+        "coverage": 0.0,
         "mode": "corrective",
-        "ms": 105.2623000141466,
+        "ms": 155.15559999039397,
         "query": "The football manager who recruited David Beckham managed Manchester United during what timeframe?",
         "ranking": {
-          "mrr@10": 0.5,
-          "ndcg@10": 0.38685280723454163,
-          "recall@10": 0.5,
-          "recall@5": 0.5
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
         },
         "raw_tokens": 300,
-        "searches": 0,
-        "tokens": 205
+        "searches": 3,
+        "tokens": 0
       },
       {
         "abstained": false,
@@ -625,7 +645,7 @@
         "correct": false,
         "coverage": 0.5,
         "mode": "baseline",
-        "ms": 217.41509999264963,
+        "ms": 214.61069998622406,
         "query": "Brown State Fishing Lake is in a country that has a population of how many inhabitants ?",
         "ranking": {
           "mrr@10": 1.0,
@@ -643,7 +663,7 @@
         "correct": false,
         "coverage": 0.5,
         "mode": "corrective",
-        "ms": 226.6142000007676,
+        "ms": 223.93509998801164,
         "query": "Brown State Fishing Lake is in a country that has a population of how many inhabitants ?",
         "ranking": {
           "mrr@10": 1.0,
@@ -661,7 +681,7 @@
         "correct": false,
         "coverage": 0.0,
         "mode": "baseline",
-        "ms": 170.86660000495613,
+        "ms": 170.02370000409428,
         "query": "The Vermont Catamounts men's soccer team currently competes in a conference that was formerly known as what from 1988 to 1996?",
         "ranking": {
           "mrr@10": 0,
@@ -674,58 +694,58 @@
         "tokens": 0
       },
       {
+        "abstained": true,
+        "complete": false,
+        "correct": false,
+        "coverage": 0.0,
+        "mode": "corrective",
+        "ms": 212.41230001032818,
+        "query": "The Vermont Catamounts men's soccer team currently competes in a conference that was formerly known as what from 1988 to 1996?",
+        "ranking": {
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        },
+        "raw_tokens": 707,
+        "searches": 3,
+        "tokens": 0
+      },
+      {
+        "abstained": true,
+        "complete": false,
+        "correct": false,
+        "coverage": 0.0,
+        "mode": "baseline",
+        "ms": 146.26660000067204,
+        "query": "Are Giuseppe Verdi and Ambroise Thomas both Opera composers ?",
+        "ranking": {
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        },
+        "raw_tokens": 406,
+        "searches": 0,
+        "tokens": 0
+      },
+      {
         "abstained": false,
         "complete": false,
         "correct": false,
         "coverage": 0.5,
         "mode": "corrective",
-        "ms": 196.51999999769032,
-        "query": "The Vermont Catamounts men's soccer team currently competes in a conference that was formerly known as what from 1988 to 1996?",
+        "ms": 206.22609999554697,
+        "query": "Are Giuseppe Verdi and Ambroise Thomas both Opera composers ?",
         "ranking": {
-          "mrr@10": 1.0,
-          "ndcg@10": 0.6131471927654584,
+          "mrr@10": 0.3333333333333333,
+          "ndcg@10": 0.3065735963827292,
           "recall@10": 0.5,
           "recall@5": 0.5
         },
-        "raw_tokens": 707,
+        "raw_tokens": 406,
         "searches": 1,
-        "tokens": 51
-      },
-      {
-        "abstained": false,
-        "complete": false,
-        "correct": false,
-        "coverage": 0.5,
-        "mode": "baseline",
-        "ms": 144.83279999694787,
-        "query": "Are Giuseppe Verdi and Ambroise Thomas both Opera composers ?",
-        "ranking": {
-          "mrr@10": 1.0,
-          "ndcg@10": 0.6131471927654584,
-          "recall@10": 0.5,
-          "recall@5": 0.5
-        },
-        "raw_tokens": 406,
-        "searches": 0,
-        "tokens": 151
-      },
-      {
-        "abstained": false,
-        "complete": false,
-        "correct": false,
-        "coverage": 0.5,
-        "mode": "corrective",
-        "ms": 151.73040000081528,
-        "query": "Are Giuseppe Verdi and Ambroise Thomas both Opera composers ?",
-        "ranking": {
-          "mrr@10": 1.0,
-          "ndcg@10": 0.6131471927654584,
-          "recall@10": 0.5,
-          "recall@5": 0.5
-        },
-        "raw_tokens": 406,
-        "searches": 0,
-        "tokens": 151
+        "tokens": 366
       },
       {
         "abstained": true,
@@ -733,7 +753,7 @@
         "correct": false,
         "coverage": 0.0,
         "mode": "baseline",
-        "ms": 166.5274999977555,
+        "ms": 165.80570000223815,
         "query": "Roger O. Egeberg was Assistant Secretary for Health and Scientific Affairs during the administration of a president that served during what years?",
         "ranking": {
           "mrr@10": 0,
@@ -751,7 +771,7 @@
         "correct": false,
         "coverage": 0.0,
         "mode": "corrective",
-        "ms": 197.52640000660904,
+        "ms": 196.30700000561774,
         "query": "Roger O. Egeberg was Assistant Secretary for Health and Scientific Affairs during the administration of a president that served during what years?",
         "ranking": {
           "mrr@10": 0,
@@ -764,76 +784,76 @@
         "tokens": 0
       },
       {
-        "abstained": false,
+        "abstained": true,
         "complete": false,
         "correct": false,
-        "coverage": 0.5,
+        "coverage": 0.0,
         "mode": "baseline",
-        "ms": 142.1822999982396,
+        "ms": 144.18620000651572,
         "query": "Which writer was from England, Henry Roth or Robert Erskine Childers?",
         "ranking": {
-          "mrr@10": 1.0,
-          "ndcg@10": 0.6131471927654584,
-          "recall@10": 0.5,
-          "recall@5": 0.5
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
         },
         "raw_tokens": 426,
         "searches": 0,
-        "tokens": 195
+        "tokens": 0
       },
       {
-        "abstained": false,
+        "abstained": true,
         "complete": false,
         "correct": false,
-        "coverage": 0.5,
+        "coverage": 0.0,
         "mode": "corrective",
-        "ms": 151.52819998911582,
+        "ms": 232.57019999437034,
         "query": "Which writer was from England, Henry Roth or Robert Erskine Childers?",
         "ranking": {
-          "mrr@10": 1.0,
-          "ndcg@10": 0.6131471927654584,
-          "recall@10": 0.5,
-          "recall@5": 0.5
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
         },
         "raw_tokens": 426,
-        "searches": 0,
-        "tokens": 195
+        "searches": 3,
+        "tokens": 0
       },
       {
-        "abstained": false,
+        "abstained": true,
         "complete": false,
         "correct": false,
-        "coverage": 0.5,
+        "coverage": 0.0,
         "mode": "baseline",
-        "ms": 192.58950000221375,
+        "ms": 193.46180000866298,
         "query": "Which other Mexican Formula One race car driver has held the podium besides the Force India driver born in 1990?",
         "ranking": {
-          "mrr@10": 1.0,
-          "ndcg@10": 0.6131471927654584,
-          "recall@10": 0.5,
-          "recall@5": 0.5
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
         },
         "raw_tokens": 512,
         "searches": 0,
-        "tokens": 53
+        "tokens": 0
       },
       {
-        "abstained": false,
+        "abstained": true,
         "complete": false,
         "correct": false,
-        "coverage": 0.5,
+        "coverage": 0.0,
         "mode": "corrective",
-        "ms": 196.28790000570007,
+        "ms": 244.5103000063682,
         "query": "Which other Mexican Formula One race car driver has held the podium besides the Force India driver born in 1990?",
         "ranking": {
-          "mrr@10": 1.0,
-          "ndcg@10": 0.6131471927654584,
-          "recall@10": 0.5,
-          "recall@5": 0.5
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
         },
         "raw_tokens": 512,
-        "searches": 0,
-        "tokens": 53
+        "searches": 3,
+        "tokens": 0
       },
       {
         "abstained": false,
@@ -841,7 +861,7 @@
         "correct": false,
         "coverage": 0.5,
         "mode": "baseline",
-        "ms": 188.1679000071017,
+        "ms": 185.2531999902567,
         "query": "This singer of A Rather Blustery Day also voiced what hedgehog?",
         "ranking": {
           "mrr@10": 1.0,
@@ -859,7 +879,7 @@
         "correct": false,
         "coverage": 0.5,
         "mode": "corrective",
-        "ms": 198.0881000054069,
+        "ms": 196.61029998678714,
         "query": "This singer of A Rather Blustery Day also voiced what hedgehog?",
         "ranking": {
           "mrr@10": 1.0,
@@ -872,76 +892,76 @@
         "tokens": 175
       },
       {
-        "abstained": false,
+        "abstained": true,
         "complete": false,
         "correct": false,
-        "coverage": 0.5,
+        "coverage": 0.0,
         "mode": "baseline",
-        "ms": 233.71950000000652,
+        "ms": 225.27460000128485,
         "query": "Aside from the Apple Remote, what other device can control the program Apple Remote was originally designed to interact with?",
         "ranking": {
-          "mrr@10": 1.0,
-          "ndcg@10": 0.6131471927654584,
-          "recall@10": 0.5,
-          "recall@5": 0.5
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
         },
         "raw_tokens": 564,
         "searches": 0,
-        "tokens": 153
+        "tokens": 0
       },
       {
-        "abstained": false,
+        "abstained": true,
         "complete": false,
         "correct": false,
-        "coverage": 0.5,
+        "coverage": 0.0,
         "mode": "corrective",
-        "ms": 244.7766999976011,
+        "ms": 315.13380000251345,
         "query": "Aside from the Apple Remote, what other device can control the program Apple Remote was originally designed to interact with?",
         "ranking": {
-          "mrr@10": 1.0,
-          "ndcg@10": 0.6131471927654584,
-          "recall@10": 0.5,
-          "recall@5": 0.5
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
         },
         "raw_tokens": 564,
-        "searches": 0,
-        "tokens": 153
+        "searches": 3,
+        "tokens": 0
       },
       {
-        "abstained": false,
+        "abstained": true,
         "complete": false,
         "correct": false,
-        "coverage": 0.5,
+        "coverage": 0.0,
         "mode": "baseline",
-        "ms": 155.5517999950098,
+        "ms": 148.57750000373926,
         "query": "Which performance act has a higher instrument to person ratio, Badly Drawn Boy or Wolf Alice? ",
         "ranking": {
-          "mrr@10": 0.5,
-          "ndcg@10": 0.38685280723454163,
-          "recall@10": 0.5,
-          "recall@5": 0.5
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
         },
         "raw_tokens": 327,
         "searches": 0,
-        "tokens": 159
+        "tokens": 0
       },
       {
-        "abstained": false,
+        "abstained": true,
         "complete": false,
         "correct": false,
-        "coverage": 0.5,
+        "coverage": 0.0,
         "mode": "corrective",
-        "ms": 161.5728000033414,
+        "ms": 206.81279999553226,
         "query": "Which performance act has a higher instrument to person ratio, Badly Drawn Boy or Wolf Alice? ",
         "ranking": {
-          "mrr@10": 0.5,
-          "ndcg@10": 0.38685280723454163,
-          "recall@10": 0.5,
-          "recall@5": 0.5
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
         },
         "raw_tokens": 327,
-        "searches": 0,
-        "tokens": 159
+        "searches": 3,
+        "tokens": 0
       }
     ],
     "source": {
@@ -955,38 +975,38 @@
     },
     "summary": {
       "baseline": {
-        "abstained": 0.125,
-        "complete": 0.16666666666666666,
-        "correct": 0.08333333333333333,
-        "coverage": 0.5,
+        "abstained": 0.5833333333333334,
+        "complete": 0.125,
+        "correct": 0.041666666666666664,
+        "coverage": 0.2708333333333333,
         "n": 24,
-        "p95_ms": 217.28695499477908,
+        "p95_ms": 212.9213699881802,
         "ranking": {
-          "mrr@10": 0.7638888888888888,
-          "ndcg@10": 0.5371097622957978,
-          "recall@10": 0.5,
-          "recall@5": 0.5
+          "mrr@10": 0.38888888888888884,
+          "ndcg@10": 0.28771573092181946,
+          "recall@10": 0.2708333333333333,
+          "recall@5": 0.2708333333333333
         },
         "raw_tokens": 659.5416666666666,
         "searches": 0.0,
-        "tokens": 147.83333333333334
+        "tokens": 64.375
       },
       "corrective": {
-        "abstained": 0.08333333333333333,
-        "complete": 0.16666666666666666,
-        "correct": 0.08333333333333333,
-        "coverage": 0.5208333333333334,
+        "abstained": 0.5416666666666666,
+        "complete": 0.125,
+        "correct": 0.041666666666666664,
+        "coverage": 0.2916666666666667,
         "n": 24,
-        "p95_ms": 242.05545999793682,
+        "p95_ms": 309.40108499999036,
         "ranking": {
-          "mrr@10": 0.8055555555555555,
-          "ndcg@10": 0.5626575619943585,
-          "recall@10": 0.5208333333333334,
-          "recall@5": 0.5208333333333334
+          "mrr@10": 0.40277777777777773,
+          "ndcg@10": 0.30048963077109986,
+          "recall@10": 0.2916666666666667,
+          "recall@5": 0.2916666666666667
         },
         "raw_tokens": 659.5416666666666,
-        "searches": 0.2916666666666667,
-        "tokens": 149.95833333333334
+        "searches": 1.6666666666666667,
+        "tokens": 79.625
       }
     }
   }
