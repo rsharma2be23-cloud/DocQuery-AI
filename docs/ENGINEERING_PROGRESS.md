@@ -137,3 +137,7 @@ Recovered both complete generations and 2,260 deployed/balanced records at verif
 ### Phase 3A / opt-in routing
 
 Verified baseline push 462fa4dfda301ed9e4b2c655762d8aa50546fc60. On 186 validation queries depth 10 reached .5982 nDCG@10 vs .5949 for depth 20 but lost .0215 Recall@10. Use 10 selectively, retain 20 for difficult queries and probe 30 for correction. Run evaluation.phase3.train once on fit, then evaluation.phase3.routes with the same offline settings. Local coefficients stay under .phase1. Both controllers completed 505 queries each with zero failures. Thirteen focused tests passed. Defaults unchanged.
+
+### Phase 3A / decision
+
+Verified routing push 54bc8393f6908d9f03d8f0794ce2f3dc9a9228b8. [Full benchmark tables and reproduction](PHASE_3A.md). The learned policy improved SciFact nDCG but reduced Recall@10 on both datasets and regressed on 35 of 88 external bypasses. Retain Phase 2. Offline CPU and depth controls completed. All 122 tests passed with one Chroma deprecation warning. Ruff E9/F63/F7/F82 passed. Final test splits untouched.

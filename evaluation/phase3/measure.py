@@ -25,10 +25,13 @@ STATIC = dict(
 )
 
 
-def run(split, label, options):
+def run(split, label, options, *, sample=None):
     assert os.getenv("RAG_CACHE") == "off" and os.getenv("RAG_RANKER") == "L2-int8"
     rows = partitions()[split]
     assert digest(rows) == read(REPORT / "split.json")[split]["signature"]
+    if sample:
+        rows = sorted(rows, key=lambda r: digest(r["id"]))[:sample]
+        label += f"-probe{sample}"
     name = "nfcorpus" if split == "external" else "scifact"
     path = index(name, workload(name)[0])
     folder = ROOT / name / (split + "-" + label)
