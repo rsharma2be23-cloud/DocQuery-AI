@@ -1,0 +1,22 @@
+{
+  "arms": {
+    "cascade": "L2-int8",
+    "full": "L2-int8",
+    "quality": "e32"
+  },
+  "balanced": "gpu4",
+  "eligible": [
+    "clean2",
+    "tuned4",
+    "gpu4",
+    "gpu6"
+  ],
+  "gpu": "L4-dml",
+  "live_frontier": [
+    "directml",
+    "gpu4"
+  ],
+  "note": "Include the pruned cascade for error analysis even if it failed selection.",
+  "quality": "quality",
+  "validation": "643d9aa56905d3d6558dbf17e8a6070af3a7647d5659a697169ef9816ddfa0d2"
+}

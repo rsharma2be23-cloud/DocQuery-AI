@@ -1,0 +1,5615 @@
+{
+  "arms": {
+    "cascade": "L2-int8",
+    "ettin": "e17",
+    "full": "L2-int8",
+    "quality": "e32"
+  },
+  "diagnostics": [
+    {
+      "branch_ms": null,
+      "candidate_recall": 0.0,
+      "cascade_loss": false,
+      "feature_ms": 5.5967,
+      "id": "364",
+      "kept_recall": 0.0,
+      "pruned": 0,
+      "pruned_top10": 0,
+      "rescues": 0,
+      "rrf_bypass_loss": false
+    },
+    {
+      "branch_ms": null,
+      "candidate_recall": 1.0,
+      "cascade_loss": false,
+      "feature_ms": 5.6199,
+      "id": "651",
+      "kept_recall": 1.0,
+      "pruned": 0,
+      "pruned_top10": 0,
+      "rescues": 0,
+      "rrf_bypass_loss": true
+    },
+    {
+      "branch_ms": null,
+      "candidate_recall": 0.0,
+      "cascade_loss": false,
+      "feature_ms": 4.4198,
+      "id": "749",
+      "kept_recall": 0.0,
+      "pruned": 0,
+      "pruned_top10": 0,
+      "rescues": 0,
+      "rrf_bypass_loss": false
+    },
+    {
+      "branch_ms": null,
+      "candidate_recall": 1.0,
+      "cascade_loss": false,
+      "feature_ms": 6.3233,
+      "id": "18",
+      "kept_recall": 1.0,
+      "pruned": 0,
+      "pruned_top10": 0,
+      "rescues": 1,
+      "rrf_bypass_loss": true
+    },
+    {
+      "branch_ms": null,
+      "candidate_recall": 1.0,
+      "cascade_loss": false,
+      "feature_ms": 8.0567,
+      "id": "1070",
+      "kept_recall": 1.0,
+      "pruned": 0,
+      "pruned_top10": 0,
+      "rescues": 0,
+      "rrf_bypass_loss": false
+    },
+    {
+      "branch_ms": null,
+      "candidate_recall": 1.0,
+      "cascade_loss": false,
+      "feature_ms": 6.9901,
+      "id": "339",
+      "kept_recall": 1.0,
+      "pruned": 0,
+      "pruned_top10": 0,
+      "rescues": 0,
+      "rrf_bypass_loss": false
+    },
+    {
+      "branch_ms": null,
+      "candidate_recall": 1.0,
+      "cascade_loss": false,
+      "feature_ms": 5.5155,
+      "id": "95",
+      "kept_recall": 1.0,
+      "pruned": 0,
+      "pruned_top10": 0,
+      "rescues": 0,
+      "rrf_bypass_loss": false
+    },
+    {
+      "branch_ms": null,
+      "candidate_recall": 1.0,
+      "cascade_loss": false,
+      "feature_ms": 8.7239,
+      "id": "885",
+      "kept_recall": 1.0,
+      "pruned": 0,
+      "pruned_top10": 0,
+      "rescues": 0,
+      "rrf_bypass_loss": false
+    },
+    {
+      "branch_ms": null,
+      "candidate_recall": 1.0,
+      "cascade_loss": false,
+      "feature_ms": 4.2148,
+      "id": "1166",
+      "kept_recall": 1.0,
+      "pruned": 0,
+      "pruned_top10": 0,
+      "rescues": 0,
+      "rrf_bypass_loss": false
+    },
+    {
+      "branch_ms": null,
+      "candidate_recall": 1.0,
+      "cascade_loss": false,
+      "feature_ms": 5.3552,
+      "id": "357",
+      "kept_recall": 1.0,
+      "pruned": 0,
+      "pruned_top10": 0,
+      "rescues": 0,
+      "rrf_bypass_loss": false
+    },
+    {
+      "branch_ms": null,
+      "candidate_recall": 1.0,
+      "cascade_loss": false,
+      "feature_ms": 8.7623,
+      "id": "822",
+      "kept_recall": 1.0,
+      "pruned": 0,
+      "pruned_top10": 0,
+      "rescues": 0,
+      "rrf_bypass_loss": false
+    },
+    {
+      "branch_ms": null,
+      "candidate_recall": 1.0,
+      "cascade_loss": false,
+      "feature_ms": 7.0511,
+      "id": "663",
+      "kept_recall": 1.0,
+      "pruned": 0,
+      "pruned_top10": 0,
+      "rescues": 0,
+      "rrf_bypass_loss": false
+    },
+    {
+      "branch_ms": null,
+      "candidate_recall": 1.0,
+      "cascade_loss": false,
+      "feature_ms": 6.0261,
+      "id": "1206",
+      "kept_recall": 1.0,
+      "pruned": 0,
+      "pruned_top10": 0,
+      "rescues": 0,
+      "rrf_bypass_loss": false
+    },
+    {
+      "branch_ms": null,
+      "candidate_recall": 1.0,
+      "cascade_loss": false,
+      "feature_ms": 5.0333,
+      "id": "1027",
+      "kept_recall": 1.0,
+      "pruned": 0,
+      "pruned_top10": 0,
+      "rescues": 0,
+      "rrf_bypass_loss": false
+    },
+    {
+      "branch_ms": null,
+      "candidate_recall": 1.0,
+      "cascade_loss": false,
+      "feature_ms": 5.4355,
+      "id": "358",
+      "kept_recall": 1.0,
+      "pruned": 0,
+      "pruned_top10": 0,
+      "rescues": 0,
+      "rrf_bypass_loss": false
+    },
+    {
+      "branch_ms": null,
+      "candidate_recall": 1.0,
+      "cascade_loss": false,
+      "feature_ms": 4.9755,
+      "id": "568",
+      "kept_recall": 1.0,
+      "pruned": 0,
+      "pruned_top10": 0,
+      "rescues": 0,
+      "rrf_bypass_loss": false
+    },
+    {
+      "branch_ms": null,
+      "candidate_recall": 1.0,
+      "cascade_loss": false,
+      "feature_ms": 5.4095,
+      "id": "114",
+      "kept_recall": 1.0,
+      "pruned": 0,
+      "pruned_top10": 0,
+      "rescues": 0,
+      "rrf_bypass_loss": false
+    },
+    {
+      "branch_ms": null,
+      "candidate_recall": 1.0,
+      "cascade_loss": true,
+      "feature_ms": 6.6382,
+      "id": "26",
+      "kept_recall": 0.0,
+      "pruned": 1,
+      "pruned_top10": 1,
+      "rescues": 0,
+      "rrf_bypass_loss": true
+    },
+    {
+      "branch_ms": null,
+      "candidate_recall": 1.0,
+      "cascade_loss": false,
+      "feature_ms": 5.4421,
+      "id": "1190",
+      "kept_recall": 1.0,
+      "pruned": 0,
+      "pruned_top10": 0,
+      "rescues": 0,
+      "rrf_bypass_loss": false
+    },
+    {
+      "branch_ms": null,
+      "candidate_recall": 0.0,
+      "cascade_loss": false,
+      "feature_ms": 4.4087,
+      "id": "351",
+      "kept_recall": 0.0,
+      "pruned": 0,
+      "pruned_top10": 0,
+      "rescues": 0,
+      "rrf_bypass_loss": false
+    },
+    {
+      "branch_ms": null,
+      "candidate_recall": 1.0,
+      "cascade_loss": false,
+      "feature_ms": 6.0693,
+      "id": "650",
+      "kept_recall": 1.0,
+      "pruned": 0,
+      "pruned_top10": 0,
+      "rescues": 0,
+      "rrf_bypass_loss": false
+    },
+    {
+      "branch_ms": null,
+      "candidate_recall": 1.0,
+      "cascade_loss": false,
+      "feature_ms": 4.6444,
+      "id": "669",
+      "kept_recall": 1.0,
+      "pruned": 0,
+      "pruned_top10": 0,
+      "rescues": 0,
+      "rrf_bypass_loss": false
+    },
+    {
+      "branch_ms": null,
+      "candidate_recall": 1.0,
+      "cascade_loss": false,
+      "feature_ms": 7.0652,
+      "id": "926",
+      "kept_recall": 1.0,
+      "pruned": 0,
+      "pruned_top10": 0,
+      "rescues": 0,
+      "rrf_bypass_loss": false
+    },
+    {
+      "branch_ms": null,
+      "candidate_recall": 1.0,
+      "cascade_loss": false,
+      "feature_ms": 4.6398,
+      "id": "668",
+      "kept_recall": 1.0,
+      "pruned": 0,
+      "pruned_top10": 0,
+      "rescues": 0,
+      "rrf_bypass_loss": false
+    },
+    {
+      "branch_ms": null,
+      "candidate_recall": 0.0,
+      "cascade_loss": false,
+      "feature_ms": 5.1768,
+      "id": "545",
+      "kept_recall": 0.0,
+      "pruned": 0,
+      "pruned_top10": 0,
+      "rescues": 0,
+      "rrf_bypass_loss": false
+    },
+    {
+      "branch_ms": null,
+      "candidate_recall": 0.0,
+      "cascade_loss": false,
+      "feature_ms": 4.563,
+      "id": "1214",
+      "kept_recall": 0.0,
+      "pruned": 0,
+      "pruned_top10": 0,
+      "rescues": 0,
+      "rrf_bypass_loss": false
+    },
+    {
+      "branch_ms": null,
+      "candidate_recall": 0.0,
+      "cascade_loss": false,
+      "feature_ms": 6.8836,
+      "id": "1158",
+      "kept_recall": 0.0,
+      "pruned": 0,
+      "pruned_top10": 0,
+      "rescues": 0,
+      "rrf_bypass_loss": false
+    },
+    {
+      "branch_ms": null,
+      "candidate_recall": 1.0,
+      "cascade_loss": false,
+      "feature_ms": 7.159,
+      "id": "4",
+      "kept_recall": 1.0,
+      "pruned": 0,
+      "pruned_top10": 0,
+      "rescues": 1,
+      "rrf_bypass_loss": true
+    },
+    {
+      "branch_ms": null,
+      "candidate_recall": 1.0,
+      "cascade_loss": false,
+      "feature_ms": 6.4173,
+      "id": "156",
+      "kept_recall": 1.0,
+      "pruned": 0,
+      "pruned_top10": 0,
+      "rescues": 0,
+      "rrf_bypass_loss": false
+    },
+    {
+      "branch_ms": null,
+      "candidate_recall": 1.0,
+      "cascade_loss": false,
+      "feature_ms": 5.6695,
+      "id": "244",
+      "kept_recall": 1.0,
+      "pruned": 0,
+      "pruned_top10": 0,
+      "rescues": 0,
+      "rrf_bypass_loss": false
+    },
+    {
+      "branch_ms": null,
+      "candidate_recall": 1.0,
+      "cascade_loss": false,
+      "feature_ms": 4.3587,
+      "id": "1348",
+      "kept_recall": 1.0,
+      "pruned": 0,
+      "pruned_top10": 0,
+      "rescues": 0,
+      "rrf_bypass_loss": false
+    },
+    {
+      "branch_ms": null,
+      "candidate_recall": 1.0,
+      "cascade_loss": false,
+      "feature_ms": 10.1716,
+      "id": "647",
+      "kept_recall": 1.0,
+      "pruned": 0,
+      "pruned_top10": 0,
+      "rescues": 0,
+      "rrf_bypass_loss": true
+    },
+    {
+      "branch_ms": null,
+      "candidate_recall": 1.0,
+      "cascade_loss": false,
+      "feature_ms": 5.9657,
+      "id": "371",
+      "kept_recall": 1.0,
+      "pruned": 0,
+      "pruned_top10": 0,
+      "rescues": 0,
+      "rrf_bypass_loss": false
+    },
+    {
+      "branch_ms": null,
+      "candidate_recall": 1.0,
+      "cascade_loss": true,
+      "feature_ms": 5.0906,
+      "id": "345",
+      "kept_recall": 1.0,
+      "pruned": 0,
+      "pruned_top10": 0,
+      "rescues": 0,
+      "rrf_bypass_loss": true
+    },
+    {
+      "branch_ms": null,
+      "candidate_recall": 1.0,
+      "cascade_loss": false,
+      "feature_ms": 8.8421,
+      "id": "665",
+      "kept_recall": 1.0,
+      "pruned": 0,
+      "pruned_top10": 0,
+      "rescues": 0,
+      "rrf_bypass_loss": false
+    },
+    {
+      "branch_ms": null,
+      "candidate_recall": 0.0,
+      "cascade_loss": false,
+      "feature_ms": 8.061,
+      "id": "139",
+      "kept_recall": 0.0,
+      "pruned": 0,
+      "pruned_top10": 0,
+      "rescues": 0,
+      "rrf_bypass_loss": false
+    },
+    {
+      "branch_ms": null,
+      "candidate_recall": 0.0,
+      "cascade_loss": false,
+      "feature_ms": 7.4713,
+      "id": "414",
+      "kept_recall": 0.0,
+      "pruned": 0,
+      "pruned_top10": 0,
+      "rescues": 0,
+      "rrf_bypass_loss": false
+    },
+    {
+      "branch_ms": null,
+      "candidate_recall": 1.0,
+      "cascade_loss": false,
+      "feature_ms": 6.171,
+      "id": "155",
+      "kept_recall": 1.0,
+      "pruned": 0,
+      "pruned_top10": 0,
+      "rescues": 0,
+      "rrf_bypass_loss": false
+    },
+    {
+      "branch_ms": null,
+      "candidate_recall": 0.0,
+      "cascade_loss": false,
+      "feature_ms": 7.4724,
+      "id": "828",
+      "kept_recall": 0.0,
+      "pruned": 0,
+      "pruned_top10": 0,
+      "rescues": 0,
+      "rrf_bypass_loss": false
+    },
+    {
+      "branch_ms": null,
+      "candidate_recall": 1.0,
+      "cascade_loss": false,
+      "feature_ms": 9.9021,
+      "id": "927",
+      "kept_recall": 1.0,
+      "pruned": 0,
+      "pruned_top10": 0,
+      "rescues": 0,
+      "rrf_bypass_loss": false
+    },
+    {
+      "branch_ms": null,
+      "candidate_recall": 0.6666666666666666,
+      "cascade_loss": false,
+      "feature_ms": 3.9333,
+      "id": "738",
+      "kept_recall": 0.6666666666666666,
+      "pruned": 0,
+      "pruned_top10": 0,
+      "rescues": 0,
+      "rrf_bypass_loss": true
+    },
+    {
+      "branch_ms": null,
+      "candidate_recall": 1.0,
+      "cascade_loss": false,
+      "feature_ms": 4.2381,
+      "id": "184",
+      "kept_recall": 1.0,
+      "pruned": 0,
+      "pruned_top10": 0,
+      "rescues": 0,
+      "rrf_bypass_loss": false
+    },
+    {
+      "branch_ms": null,
+      "candidate_recall": 1.0,
+      "cascade_loss": true,
+      "feature_ms": 4.3207,
+      "id": "737",
+      "kept_recall": 0.5,
+      "pruned": 1,
+      "pruned_top10": 1,
+      "rescues": 0,
+      "rrf_bypass_loss": true
+    },
+    {
+      "branch_ms": null,
+      "candidate_recall": 1.0,
+      "cascade_loss": false,
+      "feature_ms": 4.453,
+      "id": "1351",
+      "kept_recall": 1.0,
+      "pruned": 0,
+      "pruned_top10": 0,
+      "rescues": 0,
+      "rrf_bypass_loss": false
+    },
+    {
+      "branch_ms": null,
+      "candidate_recall": 1.0,
+      "cascade_loss": false,
+      "feature_ms": 4.9744,
+      "id": "838",
+      "kept_recall": 1.0,
+      "pruned": 0,
+      "pruned_top10": 0,
+      "rescues": 0,
+      "rrf_bypass_loss": false
+    },
+    {
+      "branch_ms": null,
+      "candidate_recall": 0.0,
+      "cascade_loss": false,
+      "feature_ms": 5.8457,
+      "id": "92",
+      "kept_recall": 0.0,
+      "pruned": 0,
+      "pruned_top10": 0,
+      "rescues": 0,
+      "rrf_bypass_loss": false
+    },
+    {
+      "branch_ms": null,
+      "candidate_recall": 1.0,
+      "cascade_loss": false,
+      "feature_ms": 5.3276,
+      "id": "210",
+      "kept_recall": 1.0,
+      "pruned": 0,
+      "pruned_top10": 0,
+      "rescues": 0,
+      "rrf_bypass_loss": false
+    },
+    {
+      "branch_ms": null,
+      "candidate_recall": 1.0,
+      "cascade_loss": false,
+      "feature_ms": 4.5527,
+      "id": "407",
+      "kept_recall": 1.0,
+      "pruned": 0,
+      "pruned_top10": 0,
+      "rescues": 0,
+      "rrf_bypass_loss": true
+    }
+  ],
+  "n": 48,
+  "peak_bytes": 769933312,
+  "results": {
+    "adaptive": {
+      "pairs": 0.0,
+      "quality": {
+        "hit@5": 0.625,
+        "mrr@10": 0.5159970238095238,
+        "ndcg@10": 0.5528266034993018,
+        "ndcg@5": 0.5243767648365819,
+        "recall@10": 0.6805555555555555,
+        "recall@5": 0.6006944444444445
+      }
+    },
+    "cascade": {
+      "ms": {
+        "mean": 298.825325,
+        "n": 48,
+        "p50": 290.68494999999996,
+        "p95": 382.301615,
+        "p99": 416.355647
+      },
+      "pairs": 15.479166666666666,
+      "quality": {
+        "hit@5": 0.6666666666666666,
+        "mrr@10": 0.46709656084656076,
+        "ndcg@10": 0.5232916838242962,
+        "ndcg@5": 0.5026547980721018,
+        "recall@10": 0.7118055555555555,
+        "recall@5": 0.6493055555555555
+      }
+    },
+    "ettin": {
+      "ms": {
+        "mean": 416.1623208333333,
+        "n": 48,
+        "p50": 421.12645,
+        "p95": 521.3899949999999,
+        "p99": 549.747166
+      },
+      "pairs": 20.0,
+      "quality": {
+        "hit@5": 0.6666666666666666,
+        "mrr@10": 0.5980902777777778,
+        "ndcg@10": 0.6088459569635519,
+        "ndcg@5": 0.576411484264977,
+        "recall@10": 0.7118055555555555,
+        "recall@5": 0.6215277777777778
+      }
+    },
+    "full": {
+      "ms": {
+        "mean": 371.0929416666666,
+        "n": 48,
+        "p50": 366.1836,
+        "p95": 477.25425,
+        "p99": 528.2992290000001
+      },
+      "pairs": 20.0,
+      "quality": {
+        "hit@5": 0.6666666666666666,
+        "mrr@10": 0.4664351851851852,
+        "ndcg@10": 0.5317565109022157,
+        "ndcg@5": 0.5057704274698432,
+        "recall@10": 0.7430555555555555,
+        "recall@5": 0.6597222222222222
+      }
+    },
+    "lambda": {
+      "pairs": 0.0,
+      "quality": {
+        "hit@5": 0.6666666666666666,
+        "mrr@10": 0.5516203703703704,
+        "ndcg@10": 0.5613580641271751,
+        "ndcg@5": 0.5510568891421491,
+        "recall@10": 0.6527777777777778,
+        "recall@5": 0.6215277777777778
+      }
+    },
+    "listwise": {
+      "pairs": 0.0,
+      "quality": {
+        "hit@5": 0.625,
+        "mrr@10": 0.5325479497354498,
+        "ndcg@10": 0.5664624354690136,
+        "ndcg@5": 0.5212600429036981,
+        "recall@10": 0.7256944444444445,
+        "recall@5": 0.5902777777777778
+      }
+    },
+    "margin": {
+      "pairs": 0.0,
+      "quality": {
+        "hit@5": 0.6875,
+        "mrr@10": 0.5488095238095237,
+        "ndcg@10": 0.5706198373924363,
+        "ndcg@5": 0.5591252380142802,
+        "recall@10": 0.6840277777777778,
+        "recall@5": 0.6527777777777778
+      }
+    },
+    "pair": {
+      "pairs": 0.0,
+      "quality": {
+        "hit@5": 0.6875,
+        "mrr@10": 0.5423611111111111,
+        "ndcg@10": 0.5652156508965024,
+        "ndcg@5": 0.5537649510897255,
+        "recall@10": 0.6840277777777778,
+        "recall@5": 0.6527777777777778
+      }
+    },
+    "point": {
+      "pairs": 0.0,
+      "quality": {
+        "hit@5": 0.7083333333333334,
+        "mrr@10": 0.5180555555555556,
+        "ndcg@10": 0.5512719631155032,
+        "ndcg@5": 0.5467218081817914,
+        "recall@10": 0.6840277777777778,
+        "recall@5": 0.6736111111111112
+      }
+    },
+    "quality": {
+      "ms": {
+        "mean": 1071.8121395833332,
+        "n": 48,
+        "p50": 1108.0432500000002,
+        "p95": 1232.01144,
+        "p99": 1275.572837
+      },
+      "pairs": 20.0,
+      "quality": {
+        "hit@5": 0.7083333333333334,
+        "mrr@10": 0.631795634920635,
+        "ndcg@10": 0.652369053910738,
+        "ndcg@5": 0.6228811326524969,
+        "recall@10": 0.7638888888888888,
+        "recall@5": 0.6805555555555555
+      }
+    },
+    "robust": {
+      "pairs": 0.0,
+      "quality": {
+        "hit@5": 0.6458333333333334,
+        "mrr@10": 0.5460896164021164,
+        "ndcg@10": 0.5779260193547041,
+        "ndcg@5": 0.5508100952395205,
+        "recall@10": 0.7013888888888888,
+        "recall@5": 0.6215277777777778
+      }
+    },
+    "rrf": {
+      "pairs": 0.0,
+      "quality": {
+        "hit@5": 0.6458333333333334,
+        "mrr@10": 0.554770171957672,
+        "ndcg@10": 0.5841707444484944,
+        "ndcg@5": 0.5570548203333109,
+        "recall@10": 0.7013888888888888,
+        "recall@5": 0.6215277777777778
+      }
+    },
+    "score": {
+      "pairs": 0.0,
+      "quality": {
+        "hit@5": 0.625,
+        "mrr@10": 0.5503472222222222,
+        "ndcg@10": 0.5677622142665598,
+        "ndcg@5": 0.5471968613357373,
+        "recall@10": 0.6631944444444445,
+        "recall@5": 0.6006944444444445
+      }
+    },
+    "supervised": {
+      "pairs": 0.0,
+      "quality": {
+        "hit@5": 0.6875,
+        "mrr@10": 0.5635664682539682,
+        "ndcg@10": 0.5891513069460473,
+        "ndcg@5": 0.5682584398550125,
+        "recall@10": 0.7118055555555555,
+        "recall@5": 0.6527777777777778
+      }
+    },
+    "weighted": {
+      "pairs": 0.0,
+      "quality": {
+        "hit@5": 0.6458333333333334,
+        "mrr@10": 0.554770171957672,
+        "ndcg@10": 0.5744809942301927,
+        "ndcg@5": 0.5472719235449622,
+        "recall@10": 0.7048611111111112,
+        "recall@5": 0.6215277777777778
+      }
+    }
+  },
+  "rows": {
+    "cascade": [
+      {
+        "id": "364",
+        "ids": [
+          "2601324",
+          "17814815",
+          "7039855",
+          "58006489",
+          "25687558",
+          "22178316",
+          "7482674",
+          "9197786",
+          "35467590",
+          "29745822"
+        ],
+        "ms": 182.1539,
+        "pairs": 16,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "651",
+        "ids": [
+          "9433958",
+          "10559501",
+          "7155555",
+          "3493623",
+          "26731863",
+          "152245",
+          "4402497",
+          "37727521",
+          "2947124",
+          "5137019"
+        ],
+        "ms": 314.2161,
+        "pairs": 16,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "749",
+        "ids": [
+          "28006126",
+          "40608679",
+          "10562341",
+          "306006",
+          "25479072",
+          "6961811",
+          "29288582",
+          "85326624",
+          "22210434",
+          "36271512"
+        ],
+        "ms": 261.5783,
+        "pairs": 16,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "18",
+        "ids": [
+          "1387104",
+          "10958594",
+          "24980622",
+          "5641851",
+          "52188256",
+          "39580129",
+          "22942787",
+          "30226988",
+          "9285396",
+          "42731834"
+        ],
+        "ms": 409.3491,
+        "pairs": 16,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0.14285714285714285,
+          "ndcg@10": 0.3333333333333333,
+          "ndcg@5": 0.0,
+          "recall@10": 1.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "1070",
+        "ids": [
+          "154243324",
+          "20334484",
+          "31019903",
+          "33135135",
+          "6129301",
+          "40817021",
+          "40631095",
+          "25493293",
+          "25649714",
+          "35271381"
+        ],
+        "ms": 300.4124,
+        "pairs": 16,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0.1111111111111111,
+          "ndcg@10": 0.3010299956639812,
+          "ndcg@5": 0.0,
+          "recall@10": 1.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "339",
+        "ids": [
+          "23349986",
+          "24211561",
+          "36288526",
+          "15948830",
+          "14252892",
+          "6083952",
+          "20645335",
+          "20130904",
+          "9846940",
+          "3898784"
+        ],
+        "ms": 301.13349999999997,
+        "pairs": 12,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "95",
+        "ids": [
+          "13966946",
+          "12409683",
+          "18074797",
+          "18025240",
+          "4999387",
+          "15237660",
+          "46765242",
+          "5704562",
+          "30741007",
+          "293661"
+        ],
+        "ms": 338.58439999999996,
+        "pairs": 16,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "885",
+        "ids": [
+          "6477536",
+          "9754833",
+          "7098463",
+          "27150276",
+          "7552215",
+          "5402581",
+          "12209494",
+          "10072941",
+          "2328272",
+          "8642784"
+        ],
+        "ms": 380.6512,
+        "pairs": 16,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "1166",
+        "ids": [
+          "22522432",
+          "9889151",
+          "16626264",
+          "9451052",
+          "11844791",
+          "17518195",
+          "27274441",
+          "13907427",
+          "8411251",
+          "20781656"
+        ],
+        "ms": 260.9945,
+        "pairs": 16,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.6309297535714575,
+          "ndcg@5": 0.6309297535714575,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "357",
+        "ids": [
+          "20821402",
+          "25838286",
+          "18111172",
+          "41403996",
+          "12207340",
+          "12552297",
+          "21561474",
+          "13791206",
+          "41022628",
+          "25462689"
+        ],
+        "ms": 270.62940000000003,
+        "pairs": 16,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 0.3333333333333333,
+          "ndcg@10": 0.5,
+          "ndcg@5": 0.5,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "822",
+        "ids": [
+          "2319305",
+          "15319019",
+          "2272614",
+          "25014337",
+          "6426919",
+          "6421792",
+          "43311750",
+          "641786",
+          "10326242",
+          "40127292"
+        ],
+        "ms": 280.3721,
+        "pairs": 16,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.6309297535714575,
+          "ndcg@5": 0.6309297535714575,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "663",
+        "ids": [
+          "22080671",
+          "25148216",
+          "5979056",
+          "14407673",
+          "2316374",
+          "35062452",
+          "22150633",
+          "2260571",
+          "3093512",
+          "18489989"
+        ],
+        "ms": 344.80260000000004,
+        "pairs": 16,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "1206",
+        "ids": [
+          "18909530",
+          "46277811",
+          "11951999",
+          "735130",
+          "3868322",
+          "11721676",
+          "27061085",
+          "8724666",
+          "344240",
+          "38380061"
+        ],
+        "ms": 316.9194,
+        "pairs": 16,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "1027",
+        "ids": [
+          "22185730",
+          "3113630",
+          "16686383",
+          "23634484",
+          "24721866",
+          "3973445",
+          "36464673",
+          "26019505",
+          "52873726",
+          "26688294"
+        ],
+        "ms": 281.7617,
+        "pairs": 12,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.6309297535714575,
+          "ndcg@5": 0.6309297535714575,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "358",
+        "ids": [
+          "20821402",
+          "41403996",
+          "18111172",
+          "25838286",
+          "12207340",
+          "12552297",
+          "21561474",
+          "13791206",
+          "41022628",
+          "25462689"
+        ],
+        "ms": 312.056,
+        "pairs": 16,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 0.3333333333333333,
+          "ndcg@10": 0.5,
+          "ndcg@5": 0.5,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "568",
+        "ids": [
+          "4462419",
+          "23418635",
+          "6441369",
+          "12152977",
+          "9988425",
+          "20524091",
+          "4784069",
+          "4452318",
+          "42484543",
+          "4254064"
+        ],
+        "ms": 269.7989,
+        "pairs": 16,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.6309297535714575,
+          "ndcg@5": 0.6309297535714575,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "114",
+        "ids": [
+          "33872649",
+          "34760396",
+          "23686039",
+          "45218443",
+          "39668245",
+          "7711685",
+          "22490293",
+          "196664003",
+          "7438803",
+          "12824568"
+        ],
+        "ms": 261.0338,
+        "pairs": 16,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "26",
+        "ids": [
+          "38410121",
+          "8756719",
+          "1373287",
+          "14260013",
+          "17925632",
+          "21009874",
+          "35301079",
+          "43122426",
+          "28910120",
+          "708425"
+        ],
+        "ms": 368.9964,
+        "pairs": 16,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "1190",
+        "ids": [
+          "3471191",
+          "18333304",
+          "341324",
+          "2360905",
+          "24735908",
+          "86704258",
+          "3662132",
+          "10827901",
+          "13494853",
+          "24979644"
+        ],
+        "ms": 267.4276,
+        "pairs": 16,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "351",
+        "ids": [
+          "21622715",
+          "3052213",
+          "9669099",
+          "2452989",
+          "27078065",
+          "37249641",
+          "12040627",
+          "4411760",
+          "51817902",
+          "14797520"
+        ],
+        "ms": 234.46620000000001,
+        "pairs": 16,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "650",
+        "ids": [
+          "12789595",
+          "15041758",
+          "24159217",
+          "195689316",
+          "21958900",
+          "11624482",
+          "13906581",
+          "38664102",
+          "36799998",
+          "13205096"
+        ],
+        "ms": 324.8974,
+        "pairs": 16,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "669",
+        "ids": [
+          "22150633",
+          "25148216",
+          "6493422",
+          "22997657",
+          "1744097",
+          "14407673",
+          "44724517",
+          "18489989",
+          "39506601",
+          "6315132"
+        ],
+        "ms": 275.6782,
+        "pairs": 17,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.6934264036172708,
+          "ndcg@5": 0.6934264036172708,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "926",
+        "ids": [
+          "16390264",
+          "5641851",
+          "14021596",
+          "10374686",
+          "13515165",
+          "5596332",
+          "5884524",
+          "30226988",
+          "25121903",
+          "32084655"
+        ],
+        "ms": 377.0873,
+        "pairs": 16,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "668",
+        "ids": [
+          "25148216",
+          "18489989",
+          "2452989",
+          "6493422",
+          "14407673",
+          "22150633",
+          "44724517",
+          "1744097",
+          "39506601",
+          "35062452"
+        ],
+        "ms": 247.91410000000002,
+        "pairs": 16,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.8772153153380493,
+          "ndcg@5": 0.8772153153380493,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "545",
+        "ids": [
+          "9021186",
+          "11784947",
+          "1970884",
+          "5633957",
+          "5137019",
+          "7137057",
+          "37727521",
+          "44366096",
+          "7820043",
+          "10559501"
+        ],
+        "ms": 255.851,
+        "pairs": 12,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "1214",
+        "ids": [
+          "10648422",
+          "21498497",
+          "17934603",
+          "7948486",
+          "2192419",
+          "34469966",
+          "6853699",
+          "36444198",
+          "7489663",
+          "13905670"
+        ],
+        "ms": 247.92159999999998,
+        "pairs": 16,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "1158",
+        "ids": [
+          "11360768",
+          "17691617",
+          "12794099",
+          "24634621",
+          "32322418",
+          "13906581",
+          "2028532",
+          "6129301",
+          "6841927",
+          "29124963"
+        ],
+        "ms": 341.2365,
+        "pairs": 16,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "4",
+        "ids": [
+          "10958594",
+          "1387104",
+          "24980622",
+          "52188256",
+          "39580129",
+          "22942787",
+          "5641851",
+          "30226988",
+          "42731834",
+          "9285396"
+        ],
+        "ms": 374.1988,
+        "pairs": 16,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0.16666666666666666,
+          "ndcg@10": 0.3562071871080222,
+          "ndcg@5": 0.0,
+          "recall@10": 1.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "156",
+        "ids": [
+          "37549932",
+          "34439544",
+          "39381118",
+          "11900630",
+          "8496132",
+          "22890091",
+          "4323425",
+          "30580263",
+          "39424916",
+          "30224907"
+        ],
+        "ms": 307.3947,
+        "pairs": 16,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "244",
+        "ids": [
+          "23273454",
+          "13778710",
+          "24042363",
+          "21498497",
+          "8596357",
+          "31313782",
+          "2647374",
+          "188911",
+          "24707550",
+          "5798227"
+        ],
+        "ms": 348.44710000000003,
+        "pairs": 16,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 0.25,
+          "ndcg@10": 0.43067655807339306,
+          "ndcg@5": 0.43067655807339306,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "1348",
+        "ids": [
+          "3835423",
+          "19005293",
+          "40473317",
+          "21878751",
+          "12100963",
+          "24879055",
+          "12966719",
+          "5800138",
+          "8300657",
+          "10648422"
+        ],
+        "ms": 213.0769,
+        "pairs": 16,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.6309297535714575,
+          "ndcg@5": 0.6309297535714575,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "647",
+        "ids": [
+          "15041758",
+          "19945096",
+          "24276304",
+          "6517267",
+          "39059143",
+          "13906581",
+          "5836",
+          "10893238",
+          "13870943",
+          "46353045"
+        ],
+        "ms": 355.2106,
+        "pairs": 16,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "371",
+        "ids": [
+          "1550937",
+          "7399084",
+          "21012916",
+          "32101982",
+          "29125354",
+          "26071782",
+          "51952430",
+          "25453683",
+          "14767844",
+          "15488881"
+        ],
+        "ms": 250.458,
+        "pairs": 16,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "345",
+        "ids": [
+          "30580263",
+          "7688110",
+          "20738970",
+          "4394817",
+          "9641846",
+          "28697248",
+          "22890091",
+          "1507222",
+          "5254463",
+          "935034"
+        ],
+        "ms": 287.919,
+        "pairs": 13,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 0.25,
+          "ndcg@10": 0.43067655807339306,
+          "ndcg@5": 0.43067655807339306,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "665",
+        "ids": [
+          "12580014",
+          "44724517",
+          "36310858",
+          "14367469",
+          "25738896",
+          "24783597",
+          "39559521",
+          "14863011",
+          "20310709",
+          "3583084"
+        ],
+        "ms": 344.7017,
+        "pairs": 16,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "139",
+        "ids": [
+          "35314705",
+          "13223957",
+          "25028913",
+          "6807122",
+          "6751418",
+          "31293581",
+          "22488511",
+          "37912677",
+          "22621251",
+          "15678772"
+        ],
+        "ms": 422.56899999999996,
+        "pairs": 16,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "414",
+        "ids": [
+          "4505748",
+          "51386222",
+          "4709641",
+          "20937018",
+          "18852643",
+          "12443371",
+          "24906548",
+          "24530130",
+          "37205759",
+          "6947286"
+        ],
+        "ms": 351.3579,
+        "pairs": 16,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "155",
+        "ids": [
+          "34439544",
+          "37549932",
+          "11900630",
+          "30224907",
+          "30580263",
+          "34436231",
+          "4323425",
+          "22890091",
+          "39424916",
+          "8496132"
+        ],
+        "ms": 374.5985,
+        "pairs": 12,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.6309297535714575,
+          "ndcg@5": 0.6309297535714575,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "828",
+        "ids": [
+          "6157837",
+          "4700428",
+          "26199970",
+          "25816994",
+          "3866315",
+          "26025370",
+          "14584755",
+          "7821634",
+          "10342807",
+          "43417006"
+        ],
+        "ms": 348.63009999999997,
+        "pairs": 16,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "927",
+        "ids": [
+          "16390264",
+          "5641851",
+          "10374686",
+          "13515165",
+          "5884524",
+          "5596332",
+          "14021596",
+          "30226988",
+          "5372432",
+          "25121903"
+        ],
+        "ms": 383.19030000000004,
+        "pairs": 16,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "738",
+        "ids": [
+          "4417558",
+          "6609935",
+          "16562534",
+          "36345185",
+          "29073751",
+          "3506723",
+          "6784372",
+          "26297042",
+          "5700349",
+          "13777138"
+        ],
+        "ms": 200.21110000000002,
+        "pairs": 16,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.5307212739772434,
+          "ndcg@5": 0.5307212739772434,
+          "recall@10": 0.6666666666666666,
+          "recall@5": 0.6666666666666666
+        }
+      },
+      {
+        "id": "184",
+        "ids": [
+          "188911",
+          "43619625",
+          "10078024",
+          "12827098",
+          "3495456",
+          "7521113",
+          "46193388",
+          "4366738",
+          "42465769",
+          "8137081"
+        ],
+        "ms": 197.5993,
+        "pairs": 13,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 0.25,
+          "ndcg@10": 0.43067655807339306,
+          "ndcg@5": 0.43067655807339306,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "737",
+        "ids": [
+          "4417558",
+          "6609935",
+          "36345185",
+          "29073751",
+          "3506723",
+          "3720107",
+          "34735369",
+          "13777138",
+          "2119889",
+          "9063688"
+        ],
+        "ms": 208.0253,
+        "pairs": 16,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.38685280723454163,
+          "ndcg@5": 0.38685280723454163,
+          "recall@10": 0.5,
+          "recall@5": 0.5
+        }
+      },
+      {
+        "id": "1351",
+        "ids": [
+          "35231675",
+          "36111909",
+          "28369117",
+          "21598000",
+          "7925817",
+          "18126445",
+          "16090672",
+          "11983390",
+          "34498093",
+          "1546650"
+        ],
+        "ms": 223.7817,
+        "pairs": 16,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 0.3333333333333333,
+          "ndcg@10": 0.5,
+          "ndcg@5": 0.5,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "838",
+        "ids": [
+          "30208015",
+          "23180075",
+          "23286603",
+          "15928989",
+          "18852643",
+          "1568684",
+          "15058155",
+          "45166582",
+          "11557602",
+          "21380348"
+        ],
+        "ms": 261.5468,
+        "pairs": 16,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 0.25,
+          "ndcg@10": 0.43067655807339306,
+          "ndcg@5": 0.43067655807339306,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "92",
+        "ids": [
+          "13464392",
+          "16390264",
+          "9813098",
+          "20606520",
+          "32159283",
+          "14021596",
+          "5151024",
+          "38376189",
+          "5035827",
+          "12513972"
+        ],
+        "ms": 283.91880000000003,
+        "pairs": 12,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "210",
+        "ids": [
+          "13794374",
+          "38025907",
+          "33569870",
+          "2423940",
+          "22674621",
+          "15879931",
+          "25319221",
+          "13277039",
+          "1933281",
+          "8317408"
+        ],
+        "ms": 293.4509,
+        "pairs": 16,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "407",
+        "ids": [
+          "24311787",
+          "9889151",
+          "9451052",
+          "27274441",
+          "5966635",
+          "9881829",
+          "20781656",
+          "12588500",
+          "29877890",
+          "406733"
+        ],
+        "ms": 285.4055,
+        "pairs": 16,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.6309297535714575,
+          "ndcg@5": 0.6309297535714575,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      }
+    ],
+    "ettin": [
+      {
+        "id": "364",
+        "ids": [
+          "43990286",
+          "2601324",
+          "17814815",
+          "7039855",
+          "14893428",
+          "58006489",
+          "22178316",
+          "36618603",
+          "9197786",
+          "25687558"
+        ],
+        "ms": 350.7287,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "651",
+        "ids": [
+          "9433958",
+          "4402497",
+          "37727521",
+          "10559501",
+          "26731863",
+          "34287602",
+          "7155555",
+          "11016410",
+          "34378726",
+          "9539248"
+        ],
+        "ms": 421.4849,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "749",
+        "ids": [
+          "36271512",
+          "40608679",
+          "28006126",
+          "25479072",
+          "10562341",
+          "35651106",
+          "22210434",
+          "18834078",
+          "29288582",
+          "6961811"
+        ],
+        "ms": 444.7815,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "18",
+        "ids": [
+          "52188256",
+          "10958594",
+          "5641851",
+          "25121903",
+          "6078882",
+          "30226988",
+          "1387104",
+          "42731834",
+          "24980622",
+          "7613033"
+        ],
+        "ms": 437.302,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "1070",
+        "ids": [
+          "31019903",
+          "154243324",
+          "6129301",
+          "33135135",
+          "25493293",
+          "35271381",
+          "20334484",
+          "25649714",
+          "144555102",
+          "4463588"
+        ],
+        "ms": 421.1866,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0.125,
+          "ndcg@10": 0.31546487678572877,
+          "ndcg@5": 0.0,
+          "recall@10": 1.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "339",
+        "ids": [
+          "23349986",
+          "24211561",
+          "32001951",
+          "36288526",
+          "20645335",
+          "6083952",
+          "15948830",
+          "11968641",
+          "3898784",
+          "20130904"
+        ],
+        "ms": 415.5684,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "95",
+        "ids": [
+          "22482820",
+          "30741007",
+          "14834714",
+          "13966946",
+          "5704562",
+          "6415816",
+          "18025240",
+          "4999387",
+          "22613657",
+          "12409683"
+        ],
+        "ms": 435.1297,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "885",
+        "ids": [
+          "6477536",
+          "9754833",
+          "9754530",
+          "7098463",
+          "12438901",
+          "7552215",
+          "5402581",
+          "2328272",
+          "37424881",
+          "27150276"
+        ],
+        "ms": 540.5187,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "1166",
+        "ids": [
+          "9889151",
+          "8411251",
+          "9451052",
+          "406733",
+          "20781656",
+          "29877890",
+          "11844791",
+          "17518195",
+          "13907427",
+          "20630805"
+        ],
+        "ms": 433.1326,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "357",
+        "ids": [
+          "20821402",
+          "18111172",
+          "41403996",
+          "12207340",
+          "25838286",
+          "21221346",
+          "12552297",
+          "21561474",
+          "8577229",
+          "27635177"
+        ],
+        "ms": 499.607,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.6309297535714575,
+          "ndcg@5": 0.6309297535714575,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "822",
+        "ids": [
+          "2319305",
+          "15319019",
+          "6426919",
+          "25014337",
+          "40127292",
+          "641786",
+          "6421792",
+          "2272614",
+          "43311750",
+          "8925851"
+        ],
+        "ms": 441.777,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.6309297535714575,
+          "ndcg@5": 0.6309297535714575,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "663",
+        "ids": [
+          "22080671",
+          "25148216",
+          "18489989",
+          "5979056",
+          "22150633",
+          "7581911",
+          "14407673",
+          "8150638",
+          "7711685",
+          "7373453"
+        ],
+        "ms": 421.0663,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "1206",
+        "ids": [
+          "18909530",
+          "27061085",
+          "25858295",
+          "92499",
+          "8724666",
+          "11951999",
+          "34982259",
+          "46277811",
+          "35660758",
+          "40090058"
+        ],
+        "ms": 429.1696,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "1027",
+        "ids": [
+          "22185730",
+          "16686383",
+          "26019505",
+          "29806339",
+          "52873726",
+          "3113630",
+          "665817",
+          "6492658",
+          "23634484",
+          "3973445"
+        ],
+        "ms": 431.1951,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0.16666666666666666,
+          "ndcg@10": 0.3562071871080222,
+          "ndcg@5": 0.0,
+          "recall@10": 1.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "358",
+        "ids": [
+          "20821402",
+          "18111172",
+          "41403996",
+          "12207340",
+          "25838286",
+          "21221346",
+          "21561474",
+          "12552297",
+          "8577229",
+          "27635177"
+        ],
+        "ms": 487.3273,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.6309297535714575,
+          "ndcg@5": 0.6309297535714575,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "568",
+        "ids": [
+          "4462419",
+          "23418635",
+          "42565477",
+          "6441369",
+          "4423327",
+          "20524091",
+          "4254064",
+          "13777138",
+          "19489351",
+          "42484543"
+        ],
+        "ms": 418.1463,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.6309297535714575,
+          "ndcg@5": 0.6309297535714575,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "114",
+        "ids": [
+          "33872649",
+          "7438803",
+          "45218443",
+          "5132461",
+          "39668245",
+          "23686039",
+          "22490293",
+          "5956016",
+          "34760396",
+          "154243324"
+        ],
+        "ms": 403.681,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "26",
+        "ids": [
+          "32390525",
+          "37205685",
+          "8756719",
+          "38410121",
+          "46112052",
+          "1373287",
+          "24735908",
+          "79696454",
+          "43122426",
+          "708425"
+        ],
+        "ms": 431.868,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "1190",
+        "ids": [
+          "2360905",
+          "86704258",
+          "28441310",
+          "30655442",
+          "13494853",
+          "7396492",
+          "9872468",
+          "52850476",
+          "3471191",
+          "4283694"
+        ],
+        "ms": 397.1076,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 0.25,
+          "ndcg@10": 0.43067655807339306,
+          "ndcg@5": 0.43067655807339306,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "351",
+        "ids": [
+          "41811327",
+          "29785642",
+          "51817902",
+          "27078065",
+          "21622715",
+          "27134931",
+          "39048693",
+          "3052213",
+          "12040627",
+          "14692646"
+        ],
+        "ms": 368.273,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "650",
+        "ids": [
+          "12789595",
+          "24159217",
+          "15041758",
+          "6517267",
+          "195689316",
+          "16284655",
+          "36799998",
+          "36178047",
+          "63858430",
+          "4857093"
+        ],
+        "ms": 404.5547,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "669",
+        "ids": [
+          "22150633",
+          "25148216",
+          "18489989",
+          "6446747",
+          "42009630",
+          "41877386",
+          "22997657",
+          "13759726",
+          "6493422",
+          "1744097"
+        ],
+        "ms": 400.3183,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.5714285040141098,
+          "ndcg@5": 0.38685280723454163,
+          "recall@10": 1.0,
+          "recall@5": 0.5
+        }
+      },
+      {
+        "id": "926",
+        "ids": [
+          "16390264",
+          "5641851",
+          "10374686",
+          "14021596",
+          "24575065",
+          "5372432",
+          "25121903",
+          "29495185",
+          "32084655",
+          "9274291"
+        ],
+        "ms": 437.2934,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "668",
+        "ids": [
+          "25148216",
+          "18489989",
+          "22150633",
+          "6446747",
+          "21271817",
+          "7581911",
+          "2452989",
+          "13759726",
+          "44724517",
+          "42009630"
+        ],
+        "ms": 386.9889,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.6131471927654584,
+          "ndcg@5": 0.6131471927654584,
+          "recall@10": 0.5,
+          "recall@5": 0.5
+        }
+      },
+      {
+        "id": "545",
+        "ids": [
+          "7137057",
+          "5838067",
+          "10559501",
+          "1970884",
+          "11784947",
+          "9539248",
+          "25014337",
+          "37727521",
+          "5137019",
+          "5633957"
+        ],
+        "ms": 412.019,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "1214",
+        "ids": [
+          "14492339",
+          "7948486",
+          "21498497",
+          "34469966",
+          "10648422",
+          "7489663",
+          "22406695",
+          "34016987",
+          "22621251",
+          "3330111"
+        ],
+        "ms": 400.9966,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "1158",
+        "ids": [
+          "2028532",
+          "28806780",
+          "25691541",
+          "11748341",
+          "24634621",
+          "6129301",
+          "32322418",
+          "11360768",
+          "6841927",
+          "17691617"
+        ],
+        "ms": 435.2471,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "4",
+        "ids": [
+          "5641851",
+          "25121903",
+          "10958594",
+          "30226988",
+          "52188256",
+          "6078882",
+          "1387104",
+          "23830488",
+          "24980622",
+          "42731834"
+        ],
+        "ms": 450.2739,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "156",
+        "ids": [
+          "37549932",
+          "34439544",
+          "11900630",
+          "30580263",
+          "4323425",
+          "22890091",
+          "8496132",
+          "12762485",
+          "16550075",
+          "14863011"
+        ],
+        "ms": 424.8314,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "244",
+        "ids": [
+          "21498497",
+          "13778710",
+          "188911",
+          "31313782",
+          "23273454",
+          "1871230",
+          "46926352",
+          "28517384",
+          "24042363",
+          "8596357"
+        ],
+        "ms": 434.2528,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "1348",
+        "ids": [
+          "19005293",
+          "3835423",
+          "21878751",
+          "24879055",
+          "8300657",
+          "40473317",
+          "2248870",
+          "12100963",
+          "40365566",
+          "21320417"
+        ],
+        "ms": 385.0634,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "647",
+        "ids": [
+          "15041758",
+          "19945096",
+          "24318630",
+          "20109325",
+          "9274291",
+          "46353045",
+          "24276304",
+          "6517267",
+          "39059143",
+          "13906581"
+        ],
+        "ms": 435.863,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "371",
+        "ids": [
+          "1550937",
+          "29125354",
+          "7399084",
+          "1667063",
+          "38587347",
+          "32101982",
+          "51952430",
+          "21012916",
+          "15488881",
+          "22210434"
+        ],
+        "ms": 380.2613,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "345",
+        "ids": [
+          "30580263",
+          "4394817",
+          "9641846",
+          "1507222",
+          "18956141",
+          "28697248",
+          "7688110",
+          "29224825",
+          "935034",
+          "8300657"
+        ],
+        "ms": 442.8766,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.6309297535714575,
+          "ndcg@5": 0.6309297535714575,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "665",
+        "ids": [
+          "12580014",
+          "4362729",
+          "13989491",
+          "39559521",
+          "11233339",
+          "32250572",
+          "36310858",
+          "13798951",
+          "20310709",
+          "25738896"
+        ],
+        "ms": 418.5368,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "139",
+        "ids": [
+          "6807122",
+          "31293581",
+          "22621251",
+          "22488511",
+          "37912677",
+          "13025574",
+          "6504953",
+          "6751418",
+          "4468861",
+          "49556906"
+        ],
+        "ms": 533.1193,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "414",
+        "ids": [
+          "20937018",
+          "18852643",
+          "4505748",
+          "4709641",
+          "51386222",
+          "24530130",
+          "12443371",
+          "6947286",
+          "8524891",
+          "24906548"
+        ],
+        "ms": 557.9309,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "155",
+        "ids": [
+          "37549932",
+          "34439544",
+          "4323425",
+          "30580263",
+          "11900630",
+          "22890091",
+          "39381118",
+          "30224907",
+          "8496132",
+          "16550075"
+        ],
+        "ms": 429.4388,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "828",
+        "ids": [
+          "14584755",
+          "6157837",
+          "26025370",
+          "25816994",
+          "26199970",
+          "40145839",
+          "43417006",
+          "36540079",
+          "4700428",
+          "7821634"
+        ],
+        "ms": 405.3005,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "927",
+        "ids": [
+          "16390264",
+          "5641851",
+          "10374686",
+          "29495185",
+          "24575065",
+          "14021596",
+          "25121903",
+          "5372432",
+          "13515165",
+          "30226988"
+        ],
+        "ms": 378.0267,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "738",
+        "ids": [
+          "6609935",
+          "4417558",
+          "29073751",
+          "3506723",
+          "36345185",
+          "16562534",
+          "1539159",
+          "13135544",
+          "6784372",
+          "26297042"
+        ],
+        "ms": 288.2951,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.6364391809889587,
+          "ndcg@5": 0.46927872602275644,
+          "recall@10": 0.6666666666666666,
+          "recall@5": 0.3333333333333333
+        }
+      },
+      {
+        "id": "184",
+        "ids": [
+          "12827098",
+          "22973574",
+          "7521113",
+          "46193388",
+          "22406695",
+          "42465769",
+          "8137081",
+          "188911",
+          "3495456",
+          "1122198"
+        ],
+        "ms": 337.6148,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "737",
+        "ids": [
+          "6609935",
+          "36345185",
+          "3506723",
+          "4417558",
+          "1539159",
+          "29073751",
+          "34735369",
+          "2119889",
+          "15491404",
+          "16562534"
+        ],
+        "ms": 291.269,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.7903864795495061,
+          "ndcg@5": 0.6131471927654584,
+          "recall@10": 1.0,
+          "recall@5": 0.5
+        }
+      },
+      {
+        "id": "1351",
+        "ids": [
+          "28369117",
+          "7925817",
+          "1546650",
+          "34498093",
+          "15426878",
+          "16090672",
+          "11983390",
+          "21598000",
+          "12871281",
+          "16562534"
+        ],
+        "ms": 312.5824,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "838",
+        "ids": [
+          "6259170",
+          "23286603",
+          "21380348",
+          "45166582",
+          "18852643",
+          "15928989",
+          "21557614",
+          "23180075",
+          "11557602",
+          "36889513"
+        ],
+        "ms": 292.784,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0.16666666666666666,
+          "ndcg@10": 0.3562071871080222,
+          "ndcg@5": 0.0,
+          "recall@10": 1.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "92",
+        "ids": [
+          "70516463",
+          "24524403",
+          "2352142",
+          "32159283",
+          "9813098",
+          "5035827",
+          "13464392",
+          "10128893",
+          "38376189",
+          "14021596"
+        ],
+        "ms": 399.2693,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "210",
+        "ids": [
+          "13794374",
+          "2423940",
+          "21395936",
+          "33569870",
+          "38025907",
+          "6936141",
+          "7285256",
+          "36889513",
+          "40935722",
+          "8816869"
+        ],
+        "ms": 374.9774,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "407",
+        "ids": [
+          "9889151",
+          "8411251",
+          "29877890",
+          "20781656",
+          "9451052",
+          "406733",
+          "32638085",
+          "5966635",
+          "17518195",
+          "13790144"
+        ],
+        "ms": 496.7547,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      }
+    ],
+    "full": [
+      {
+        "id": "364",
+        "ids": [
+          "2601324",
+          "17814815",
+          "7039855",
+          "25789730",
+          "58006489",
+          "25687558",
+          "22178316",
+          "7482674",
+          "9197786",
+          "35467590"
+        ],
+        "ms": 212.9963,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "651",
+        "ids": [
+          "9433958",
+          "10559501",
+          "7155555",
+          "3493623",
+          "26731863",
+          "152245",
+          "4402497",
+          "37727521",
+          "21700295",
+          "9904546"
+        ],
+        "ms": 374.1819,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "749",
+        "ids": [
+          "28006126",
+          "40608679",
+          "10562341",
+          "306006",
+          "25479072",
+          "6961811",
+          "35651106",
+          "85326624",
+          "3952288",
+          "29288582"
+        ],
+        "ms": 326.1397,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "18",
+        "ids": [
+          "1387104",
+          "10958594",
+          "5641851",
+          "24980622",
+          "52188256",
+          "39580129",
+          "13030852",
+          "30226988",
+          "22942787",
+          "6078882"
+        ],
+        "ms": 477.3673,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0.1111111111111111,
+          "ndcg@10": 0.3010299956639812,
+          "ndcg@5": 0.0,
+          "recall@10": 1.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "1070",
+        "ids": [
+          "154243324",
+          "20334484",
+          "33135135",
+          "6129301",
+          "31019903",
+          "40817021",
+          "40631095",
+          "25493293",
+          "25649714",
+          "35271381"
+        ],
+        "ms": 345.2005,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0.1111111111111111,
+          "ndcg@10": 0.3010299956639812,
+          "ndcg@5": 0.0,
+          "recall@10": 1.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "339",
+        "ids": [
+          "23349986",
+          "24211561",
+          "36288526",
+          "15948830",
+          "14252892",
+          "20887554",
+          "6083952",
+          "32001951",
+          "20645335",
+          "40156901"
+        ],
+        "ms": 471.528,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "95",
+        "ids": [
+          "13966946",
+          "12409683",
+          "1805641",
+          "18074797",
+          "18025240",
+          "4999387",
+          "15237660",
+          "9110810",
+          "5704562",
+          "46765242"
+        ],
+        "ms": 357.0549,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "885",
+        "ids": [
+          "6477536",
+          "9754833",
+          "7098463",
+          "27150276",
+          "7552215",
+          "5402581",
+          "12209494",
+          "10072941",
+          "2328272",
+          "12438901"
+        ],
+        "ms": 477.0443,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "1166",
+        "ids": [
+          "22522432",
+          "9889151",
+          "9451052",
+          "16626264",
+          "17518195",
+          "27274441",
+          "11844791",
+          "406733",
+          "13907427",
+          "12240507"
+        ],
+        "ms": 318.4693,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.6309297535714575,
+          "ndcg@5": 0.6309297535714575,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "357",
+        "ids": [
+          "20821402",
+          "25838286",
+          "18111172",
+          "41403996",
+          "12207340",
+          "12552297",
+          "21561474",
+          "27635177",
+          "13791206",
+          "41022628"
+        ],
+        "ms": 368.3801,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 0.3333333333333333,
+          "ndcg@10": 0.5,
+          "ndcg@5": 0.5,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "822",
+        "ids": [
+          "2319305",
+          "15319019",
+          "2272614",
+          "25014337",
+          "6426919",
+          "6421792",
+          "641786",
+          "43311750",
+          "10326242",
+          "40127292"
+        ],
+        "ms": 426.5026,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.6309297535714575,
+          "ndcg@5": 0.6309297535714575,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "663",
+        "ids": [
+          "22080671",
+          "25148216",
+          "5979056",
+          "14407673",
+          "2316374",
+          "35062452",
+          "22150633",
+          "2260571",
+          "3093512",
+          "18489989"
+        ],
+        "ms": 430.0517,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "1206",
+        "ids": [
+          "18909530",
+          "46277811",
+          "11951999",
+          "735130",
+          "11721676",
+          "3868322",
+          "27061085",
+          "8724666",
+          "35660758",
+          "344240"
+        ],
+        "ms": 457.5477,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "1027",
+        "ids": [
+          "22185730",
+          "3113630",
+          "16686383",
+          "23634484",
+          "24721866",
+          "3973445",
+          "36464673",
+          "19004126",
+          "26019505",
+          "52873726"
+        ],
+        "ms": 438.8329,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.6309297535714575,
+          "ndcg@5": 0.6309297535714575,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "358",
+        "ids": [
+          "20821402",
+          "41403996",
+          "25838286",
+          "18111172",
+          "12207340",
+          "12552297",
+          "21561474",
+          "27635177",
+          "13791206",
+          "41022628"
+        ],
+        "ms": 370.0773,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 0.25,
+          "ndcg@10": 0.43067655807339306,
+          "ndcg@5": 0.43067655807339306,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "568",
+        "ids": [
+          "4462419",
+          "23418635",
+          "6441369",
+          "12152977",
+          "42565477",
+          "9988425",
+          "4423327",
+          "20524091",
+          "4784069",
+          "4452318"
+        ],
+        "ms": 325.7797,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.6309297535714575,
+          "ndcg@5": 0.6309297535714575,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "114",
+        "ids": [
+          "33872649",
+          "18855191",
+          "34760396",
+          "23686039",
+          "45218443",
+          "7711685",
+          "39668245",
+          "196664003",
+          "22490293",
+          "7438803"
+        ],
+        "ms": 330.4844,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "26",
+        "ids": [
+          "38410121",
+          "8756719",
+          "1373287",
+          "24735908",
+          "14260013",
+          "17925632",
+          "21009874",
+          "35301079",
+          "43122426",
+          "32390525"
+        ],
+        "ms": 444.352,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0.1,
+          "ndcg@10": 0.2890648263178879,
+          "ndcg@5": 0.0,
+          "recall@10": 1.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "1190",
+        "ids": [
+          "3471191",
+          "18333304",
+          "341324",
+          "2360905",
+          "24735908",
+          "28441310",
+          "86704258",
+          "3662132",
+          "10827901",
+          "13494853"
+        ],
+        "ms": 307.4161,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "351",
+        "ids": [
+          "21622715",
+          "3052213",
+          "9669099",
+          "2452989",
+          "27078065",
+          "37249641",
+          "12040627",
+          "4411760",
+          "5373138",
+          "51817902"
+        ],
+        "ms": 275.2435,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "650",
+        "ids": [
+          "12789595",
+          "15041758",
+          "24159217",
+          "195689316",
+          "6517267",
+          "21958900",
+          "13906581",
+          "11624482",
+          "4857093",
+          "38664102"
+        ],
+        "ms": 390.854,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "669",
+        "ids": [
+          "22150633",
+          "25148216",
+          "6493422",
+          "22997657",
+          "1744097",
+          "41877386",
+          "14407673",
+          "44724517",
+          "18489989",
+          "39506601"
+        ],
+        "ms": 306.3522,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.6934264036172708,
+          "ndcg@5": 0.6934264036172708,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "926",
+        "ids": [
+          "16390264",
+          "5641851",
+          "10374686",
+          "13515165",
+          "14021596",
+          "5884524",
+          "5596332",
+          "34208005",
+          "30226988",
+          "25121903"
+        ],
+        "ms": 443.3492,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "668",
+        "ids": [
+          "25148216",
+          "18489989",
+          "2452989",
+          "6493422",
+          "14407673",
+          "22150633",
+          "44724517",
+          "1744097",
+          "39506601",
+          "35062452"
+        ],
+        "ms": 311.9343,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.8772153153380493,
+          "ndcg@5": 0.8772153153380493,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "545",
+        "ids": [
+          "9021186",
+          "1970884",
+          "11784947",
+          "5633957",
+          "5137019",
+          "7137057",
+          "37727521",
+          "44366096",
+          "7820043",
+          "25014337"
+        ],
+        "ms": 353.402,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "1214",
+        "ids": [
+          "22621251",
+          "10648422",
+          "25606339",
+          "17934603",
+          "7948486",
+          "21498497",
+          "2192419",
+          "34469966",
+          "6853699",
+          "36444198"
+        ],
+        "ms": 337.4675,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "1158",
+        "ids": [
+          "11360768",
+          "17691617",
+          "12794099",
+          "24634621",
+          "32322418",
+          "13906581",
+          "581832",
+          "2028532",
+          "6129301",
+          "6841927"
+        ],
+        "ms": 414.3473,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "4",
+        "ids": [
+          "10958594",
+          "1387104",
+          "24980622",
+          "52188256",
+          "39580129",
+          "22942787",
+          "5641851",
+          "30226988",
+          "42731834",
+          "9285396"
+        ],
+        "ms": 427.3242,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0.16666666666666666,
+          "ndcg@10": 0.3562071871080222,
+          "ndcg@5": 0.0,
+          "recall@10": 1.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "156",
+        "ids": [
+          "37549932",
+          "34439544",
+          "11900630",
+          "39381118",
+          "8496132",
+          "22890091",
+          "4323425",
+          "30580263",
+          "30224907",
+          "1127562"
+        ],
+        "ms": 381.9642,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "244",
+        "ids": [
+          "19843244",
+          "23273454",
+          "13778710",
+          "24042363",
+          "21498497",
+          "31313782",
+          "8596357",
+          "2647374",
+          "188911",
+          "28517384"
+        ],
+        "ms": 427.4237,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 0.2,
+          "ndcg@10": 0.38685280723454163,
+          "ndcg@5": 0.38685280723454163,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "1348",
+        "ids": [
+          "3835423",
+          "19005293",
+          "40473317",
+          "21878751",
+          "12100963",
+          "24879055",
+          "40365566",
+          "13398997",
+          "12966719",
+          "5800138"
+        ],
+        "ms": 258.0392,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.6309297535714575,
+          "ndcg@5": 0.6309297535714575,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "647",
+        "ids": [
+          "15041758",
+          "19945096",
+          "24276304",
+          "6517267",
+          "9274291",
+          "39059143",
+          "13906581",
+          "24318630",
+          "20109325",
+          "5836"
+        ],
+        "ms": 433.6857,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "371",
+        "ids": [
+          "1550937",
+          "7399084",
+          "21012916",
+          "32101982",
+          "51952430",
+          "26071782",
+          "29125354",
+          "25453683",
+          "14767844",
+          "14644164"
+        ],
+        "ms": 311.8981,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "345",
+        "ids": [
+          "30580263",
+          "7688110",
+          "4394817",
+          "20738970",
+          "9641846",
+          "28697248",
+          "22890091",
+          "1507222",
+          "5254463",
+          "39465575"
+        ],
+        "ms": 347.5559,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 0.3333333333333333,
+          "ndcg@10": 0.5,
+          "ndcg@5": 0.5,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "665",
+        "ids": [
+          "12580014",
+          "13989491",
+          "44724517",
+          "14367469",
+          "36310858",
+          "25738896",
+          "24783597",
+          "39559521",
+          "14863011",
+          "20310709"
+        ],
+        "ms": 363.9871,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "139",
+        "ids": [
+          "35314705",
+          "25028913",
+          "13223957",
+          "6807122",
+          "31293581",
+          "6751418",
+          "22488511",
+          "37912677",
+          "26067999",
+          "22621251"
+        ],
+        "ms": 544.8288,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "414",
+        "ids": [
+          "4505748",
+          "51386222",
+          "4709641",
+          "20937018",
+          "18852643",
+          "12443371",
+          "24906548",
+          "24530130",
+          "37205759",
+          "6947286"
+        ],
+        "ms": 509.6595,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "155",
+        "ids": [
+          "34439544",
+          "37549932",
+          "11900630",
+          "30224907",
+          "30580263",
+          "34436231",
+          "2686003",
+          "4323425",
+          "22890091",
+          "39424916"
+        ],
+        "ms": 474.5419,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.6309297535714575,
+          "ndcg@5": 0.6309297535714575,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "828",
+        "ids": [
+          "6157837",
+          "4700428",
+          "26199970",
+          "35747505",
+          "25816994",
+          "3866315",
+          "26025370",
+          "14584755",
+          "7821634",
+          "10342807"
+        ],
+        "ms": 386.888,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "927",
+        "ids": [
+          "16390264",
+          "5641851",
+          "10374686",
+          "13515165",
+          "5884524",
+          "5596332",
+          "14021596",
+          "5372432",
+          "30226988",
+          "25121903"
+        ],
+        "ms": 461.2316,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "738",
+        "ids": [
+          "4417558",
+          "6609935",
+          "16562534",
+          "36345185",
+          "29073751",
+          "3506723",
+          "6784372",
+          "26297042",
+          "14188138",
+          "5700349"
+        ],
+        "ms": 228.8221,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.5307212739772434,
+          "ndcg@5": 0.5307212739772434,
+          "recall@10": 0.6666666666666666,
+          "recall@5": 0.6666666666666666
+        }
+      },
+      {
+        "id": "184",
+        "ids": [
+          "188911",
+          "43619625",
+          "10078024",
+          "2853291",
+          "12827098",
+          "3495456",
+          "46193388",
+          "4366738",
+          "7521113",
+          "42465769"
+        ],
+        "ms": 272.7038,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 0.2,
+          "ndcg@10": 0.38685280723454163,
+          "ndcg@5": 0.38685280723454163,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "737",
+        "ids": [
+          "4417558",
+          "6609935",
+          "36345185",
+          "29073751",
+          "16562534",
+          "3506723",
+          "3720107",
+          "15491404",
+          "34735369",
+          "13777138"
+        ],
+        "ms": 253.2377,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.6240505200038379,
+          "ndcg@5": 0.6240505200038379,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "1351",
+        "ids": [
+          "35231675",
+          "36111909",
+          "28369117",
+          "6333347",
+          "21598000",
+          "7925817",
+          "18126445",
+          "16090672",
+          "11983390",
+          "16562534"
+        ],
+        "ms": 316.6209,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 0.3333333333333333,
+          "ndcg@10": 0.5,
+          "ndcg@5": 0.5,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "838",
+        "ids": [
+          "30208015",
+          "23180075",
+          "23286603",
+          "15928989",
+          "18852643",
+          "1568684",
+          "6259170",
+          "15058155",
+          "45166582",
+          "11557602"
+        ],
+        "ms": 284.2822,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 0.25,
+          "ndcg@10": 0.43067655807339306,
+          "ndcg@5": 0.43067655807339306,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "92",
+        "ids": [
+          "10128893",
+          "13464392",
+          "16390264",
+          "9813098",
+          "20606520",
+          "2352142",
+          "32159283",
+          "24524403",
+          "5151024",
+          "18256197"
+        ],
+        "ms": 416.0927,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "210",
+        "ids": [
+          "13794374",
+          "38025907",
+          "33569870",
+          "22674621",
+          "2423940",
+          "25319221",
+          "15879931",
+          "13277039",
+          "1933281",
+          "8317408"
+        ],
+        "ms": 326.308,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "407",
+        "ids": [
+          "24311787",
+          "9889151",
+          "9451052",
+          "8548635",
+          "27274441",
+          "5966635",
+          "9881829",
+          "22522432",
+          "20781656",
+          "12588500"
+        ],
+        "ms": 293.0092,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.6309297535714575,
+          "ndcg@5": 0.6309297535714575,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      }
+    ],
+    "quality": [
+      {
+        "id": "364",
+        "ids": [
+          "2601324",
+          "58006489",
+          "36618603",
+          "7039855",
+          "7482674",
+          "22178316",
+          "14893428",
+          "35467590",
+          "43990286",
+          "9197786"
+        ],
+        "ms": 1059.6904,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "651",
+        "ids": [
+          "9433958",
+          "10559501",
+          "4402497",
+          "11016410",
+          "7155555",
+          "26731863",
+          "12885341",
+          "34287602",
+          "38376189",
+          "9539248"
+        ],
+        "ms": 1124.6673,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "749",
+        "ids": [
+          "36271512",
+          "10562341",
+          "28006126",
+          "40608679",
+          "25479072",
+          "306006",
+          "35651106",
+          "2462673",
+          "6961811",
+          "6123924"
+        ],
+        "ms": 1086.5634,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "18",
+        "ids": [
+          "10958594",
+          "5641851",
+          "52188256",
+          "30226988",
+          "25121903",
+          "2058909",
+          "1387104",
+          "42731834",
+          "6078882",
+          "22942787"
+        ],
+        "ms": 1121.3542,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0.1,
+          "ndcg@10": 0.2890648263178879,
+          "ndcg@5": 0.0,
+          "recall@10": 1.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "1070",
+        "ids": [
+          "31019903",
+          "154243324",
+          "25493293",
+          "33135135",
+          "6129301",
+          "20334484",
+          "25649714",
+          "144555102",
+          "12667988",
+          "50670403"
+        ],
+        "ms": 1111.6376,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0.14285714285714285,
+          "ndcg@10": 0.3333333333333333,
+          "ndcg@5": 0.0,
+          "recall@10": 1.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "339",
+        "ids": [
+          "23349986",
+          "40156901",
+          "24211561",
+          "36288526",
+          "21958900",
+          "15948830",
+          "3898784",
+          "9846940",
+          "13514898",
+          "8814634"
+        ],
+        "ms": 1147.5829,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "95",
+        "ids": [
+          "18025240",
+          "13966946",
+          "1215116",
+          "4999387",
+          "30741007",
+          "12409683",
+          "18074797",
+          "9110810",
+          "15237660",
+          "1805641"
+        ],
+        "ms": 1155.803,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 0.3333333333333333,
+          "ndcg@10": 0.5,
+          "ndcg@5": 0.5,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "885",
+        "ids": [
+          "6477536",
+          "9754833",
+          "12438901",
+          "9967265",
+          "7552215",
+          "27150276",
+          "7098463",
+          "5114940",
+          "9754530",
+          "2328272"
+        ],
+        "ms": 1109.0216,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "1166",
+        "ids": [
+          "9889151",
+          "9451052",
+          "17518195",
+          "8411251",
+          "11844791",
+          "22522432",
+          "406733",
+          "20781656",
+          "29877890",
+          "27274441"
+        ],
+        "ms": 1156.2592,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "357",
+        "ids": [
+          "20821402",
+          "18111172",
+          "41403996",
+          "12207340",
+          "25838286",
+          "41022628",
+          "12552297",
+          "21561474",
+          "27635177",
+          "13791206"
+        ],
+        "ms": 1149.1451,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.6309297535714575,
+          "ndcg@5": 0.6309297535714575,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "822",
+        "ids": [
+          "15319019",
+          "2319305",
+          "6426919",
+          "25014337",
+          "6421792",
+          "641786",
+          "40127292",
+          "2638387",
+          "43311750",
+          "8925851"
+        ],
+        "ms": 1057.0445,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "663",
+        "ids": [
+          "22080671",
+          "25148216",
+          "5979056",
+          "18489989",
+          "12014458",
+          "7581911",
+          "7711685",
+          "22150633",
+          "8150638",
+          "14407673"
+        ],
+        "ms": 1267.0701,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "1206",
+        "ids": [
+          "18909530",
+          "27061085",
+          "735130",
+          "25858295",
+          "92499",
+          "344240",
+          "8724666",
+          "38380061",
+          "11951999",
+          "34982259"
+        ],
+        "ms": 1150.6135,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "1027",
+        "ids": [
+          "22185730",
+          "52873726",
+          "16686383",
+          "26019505",
+          "29806339",
+          "3113630",
+          "665817",
+          "36464673",
+          "6492658",
+          "3973445"
+        ],
+        "ms": 1129.1253,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0.16666666666666666,
+          "ndcg@10": 0.3562071871080222,
+          "ndcg@5": 0.0,
+          "recall@10": 1.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "358",
+        "ids": [
+          "20821402",
+          "18111172",
+          "41403996",
+          "12207340",
+          "21561474",
+          "25838286",
+          "27635177",
+          "12552297",
+          "41022628",
+          "21221346"
+        ],
+        "ms": 1238.8293,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.6309297535714575,
+          "ndcg@5": 0.6309297535714575,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "568",
+        "ids": [
+          "23418635",
+          "6441369",
+          "4462419",
+          "42565477",
+          "9988425",
+          "12152977",
+          "4423327",
+          "20524091",
+          "11360430",
+          "4784069"
+        ],
+        "ms": 1175.2481,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "114",
+        "ids": [
+          "33872649",
+          "18855191",
+          "34760396",
+          "23686039",
+          "7438803",
+          "45218443",
+          "12824568",
+          "4423203",
+          "84085333",
+          "154243324"
+        ],
+        "ms": 1086.682,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "26",
+        "ids": [
+          "38410121",
+          "21009874",
+          "32390525",
+          "8756719",
+          "17925632",
+          "37205685",
+          "25938221",
+          "24735908",
+          "46112052",
+          "1373287"
+        ],
+        "ms": 1156.183,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 0.3333333333333333,
+          "ndcg@10": 0.5,
+          "ndcg@5": 0.5,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "1190",
+        "ids": [
+          "86704258",
+          "10827901",
+          "4283694",
+          "30655442",
+          "2360905",
+          "7396492",
+          "3662132",
+          "28441310",
+          "12030680",
+          "9872468"
+        ],
+        "ms": 1134.9801,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 0.25,
+          "ndcg@10": 0.43067655807339306,
+          "ndcg@5": 0.43067655807339306,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "351",
+        "ids": [
+          "21622715",
+          "39048693",
+          "51817902",
+          "41811327",
+          "12040627",
+          "27134931",
+          "9669099",
+          "29785642",
+          "37249641",
+          "4411760"
+        ],
+        "ms": 1037.0201,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "650",
+        "ids": [
+          "12789595",
+          "24159217",
+          "15041758",
+          "36799998",
+          "38664102",
+          "4857093",
+          "6517267",
+          "11624482",
+          "63858430",
+          "9278263"
+        ],
+        "ms": 1048.8109,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "669",
+        "ids": [
+          "25148216",
+          "22150633",
+          "18489989",
+          "6446747",
+          "6493422",
+          "44724517",
+          "22997657",
+          "13759726",
+          "1744097",
+          "41877386"
+        ],
+        "ms": 1059.1186,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.8503449055347546,
+          "ndcg@5": 0.8503449055347546,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "926",
+        "ids": [
+          "16390264",
+          "5641851",
+          "5372432",
+          "25121903",
+          "32084655",
+          "10374686",
+          "20610390",
+          "24575065",
+          "2058909",
+          "30226988"
+        ],
+        "ms": 1142.6772,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "668",
+        "ids": [
+          "25148216",
+          "18489989",
+          "22150633",
+          "21271817",
+          "6446747",
+          "6493422",
+          "2452989",
+          "7581911",
+          "44724517",
+          "14407673"
+        ],
+        "ms": 1043.3157,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.8315546295836225,
+          "ndcg@5": 0.6131471927654584,
+          "recall@10": 1.0,
+          "recall@5": 0.5
+        }
+      },
+      {
+        "id": "545",
+        "ids": [
+          "11784947",
+          "9539248",
+          "25014337",
+          "7137057",
+          "1970884",
+          "5838067",
+          "44366096",
+          "10559501",
+          "5137019",
+          "5633957"
+        ],
+        "ms": 1107.0649,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "1214",
+        "ids": [
+          "13905670",
+          "3330111",
+          "21498497",
+          "17934603",
+          "14492339",
+          "7948486",
+          "10648422",
+          "5752492",
+          "22621251",
+          "11156883"
+        ],
+        "ms": 1065.0727,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "1158",
+        "ids": [
+          "17691617",
+          "24634621",
+          "2028532",
+          "25691541",
+          "11748341",
+          "11360768",
+          "28806780",
+          "12794099",
+          "32322418",
+          "6129301"
+        ],
+        "ms": 1115.5601,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "4",
+        "ids": [
+          "10958594",
+          "5641851",
+          "30226988",
+          "2058909",
+          "52188256",
+          "1387104",
+          "25121903",
+          "42731834",
+          "24980622",
+          "6078882"
+        ],
+        "ms": 1211.7299,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "156",
+        "ids": [
+          "37549932",
+          "34439544",
+          "34436231",
+          "11900630",
+          "4323425",
+          "39381118",
+          "22890091",
+          "12762485",
+          "8496132",
+          "30580263"
+        ],
+        "ms": 1046.7588,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "244",
+        "ids": [
+          "21498497",
+          "13778710",
+          "24042363",
+          "29509926",
+          "188911",
+          "31313782",
+          "46135768",
+          "2647374",
+          "23273454",
+          "24707550"
+        ],
+        "ms": 1146.9082,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "1348",
+        "ids": [
+          "19005293",
+          "3835423",
+          "40365566",
+          "21878751",
+          "21320417",
+          "24879055",
+          "12100963",
+          "2248870",
+          "696006",
+          "40473317"
+        ],
+        "ms": 990.7907,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "647",
+        "ids": [
+          "15041758",
+          "19945096",
+          "24318630",
+          "20109325",
+          "24276304",
+          "13906581",
+          "9274291",
+          "6517267",
+          "52827184",
+          "13870943"
+        ],
+        "ms": 1131.0837,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "371",
+        "ids": [
+          "1550937",
+          "7399084",
+          "38587347",
+          "29125354",
+          "26071782",
+          "15488881",
+          "21012916",
+          "14767844",
+          "32101982",
+          "25453683"
+        ],
+        "ms": 1047.236,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "345",
+        "ids": [
+          "4394817",
+          "30580263",
+          "9641846",
+          "935034",
+          "18956141",
+          "8300657",
+          "7688110",
+          "28697248",
+          "25238950",
+          "29224825"
+        ],
+        "ms": 1219.3497,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "665",
+        "ids": [
+          "12580014",
+          "13989491",
+          "4362729",
+          "25738896",
+          "20310709",
+          "39559521",
+          "36310858",
+          "32250572",
+          "14367469",
+          "17539488"
+        ],
+        "ms": 1138.0163,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "139",
+        "ids": [
+          "6807122",
+          "4468861",
+          "22488511",
+          "22621251",
+          "25028913",
+          "31293581",
+          "37912677",
+          "13025574",
+          "14700857",
+          "6504953"
+        ],
+        "ms": 1283.113,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "414",
+        "ids": [
+          "6947286",
+          "20937018",
+          "51386222",
+          "4505748",
+          "4709641",
+          "24530130",
+          "18852643",
+          "6917133",
+          "15347087",
+          "8524891"
+        ],
+        "ms": 1185.731,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "155",
+        "ids": [
+          "37549932",
+          "34439544",
+          "34436231",
+          "39381118",
+          "4323425",
+          "11900630",
+          "22890091",
+          "30580263",
+          "30224907",
+          "16550075"
+        ],
+        "ms": 998.9801,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "828",
+        "ids": [
+          "26025370",
+          "14584755",
+          "6157837",
+          "7821634",
+          "4700428",
+          "2522977",
+          "26199970",
+          "3866315",
+          "43417006",
+          "25816994"
+        ],
+        "ms": 1025.2661,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "927",
+        "ids": [
+          "16390264",
+          "5641851",
+          "5372432",
+          "10374686",
+          "25121903",
+          "24575065",
+          "20610390",
+          "30226988",
+          "14021596",
+          "2058909"
+        ],
+        "ms": 829.5616,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "738",
+        "ids": [
+          "4417558",
+          "6609935",
+          "3506723",
+          "16562534",
+          "36345185",
+          "8997410",
+          "29073751",
+          "6784372",
+          "14188138",
+          "2119889"
+        ],
+        "ms": 759.7552,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.49818925746641285,
+          "ndcg@5": 0.49818925746641285,
+          "recall@10": 0.6666666666666666,
+          "recall@5": 0.6666666666666666
+        }
+      },
+      {
+        "id": "184",
+        "ids": [
+          "12827098",
+          "7521113",
+          "22973574",
+          "46193388",
+          "10078024",
+          "22406695",
+          "188911",
+          "42465769",
+          "8137081",
+          "3495456"
+        ],
+        "ms": 779.3599,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "737",
+        "ids": [
+          "6609935",
+          "4417558",
+          "36345185",
+          "1539159",
+          "2119889",
+          "16562534",
+          "3506723",
+          "34735369",
+          "15491404",
+          "8997410"
+        ],
+        "ms": 747.2451,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.8315546295836225,
+          "ndcg@5": 0.6131471927654584,
+          "recall@10": 1.0,
+          "recall@5": 0.5
+        }
+      },
+      {
+        "id": "1351",
+        "ids": [
+          "28369117",
+          "7925817",
+          "16090672",
+          "11983390",
+          "21598000",
+          "15426878",
+          "35231675",
+          "1546650",
+          "36111909",
+          "34498093"
+        ],
+        "ms": 806.3215,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "838",
+        "ids": [
+          "45166582",
+          "15928989",
+          "11557602",
+          "23286603",
+          "21380348",
+          "21557614",
+          "36889513",
+          "18852643",
+          "37207226",
+          "35760786"
+        ],
+        "ms": 819.1198,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.6309297535714575,
+          "ndcg@5": 0.6309297535714575,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "92",
+        "ids": [
+          "9813098",
+          "20606520",
+          "24524403",
+          "2352142",
+          "12513972",
+          "13464392",
+          "16390264",
+          "38376189",
+          "70516463",
+          "32159283"
+        ],
+        "ms": 1045.1467,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "210",
+        "ids": [
+          "13794374",
+          "21395936",
+          "15879931",
+          "2423940",
+          "1933281",
+          "8816869",
+          "8317408",
+          "36889513",
+          "38025907",
+          "7285256"
+        ],
+        "ms": 1024.9495,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "407",
+        "ids": [
+          "9889151",
+          "20781656",
+          "9451052",
+          "5966635",
+          "8411251",
+          "27274441",
+          "406733",
+          "29877890",
+          "17518195",
+          "9881829"
+        ],
+        "ms": 974.4191,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      }
+    ]
+  },
+  "shift": {
+    "agreement": -0.5685414062573625,
+    "comparison": 0.0,
+    "dense_gap": 0.1496858877084069,
+    "dense_rr": -0.4203674795020591,
+    "entities": -0.25729615429547187,
+    "followup": -0.013914743517841749,
+    "fusion": -0.6368979351187686,
+    "fusion_gap": 0.4900844390496275,
+    "heading": -0.2740976491836152,
+    "identifiers": -0.26137039072811086,
+    "length": -0.07742728485092502,
+    "lexical": -0.3760275256121825,
+    "lexical_rr": -0.4268077259667281,
+    "numbers": 0.035399429922568976,
+    "numeric_consistency": 0.067860400547035,
+    "overlap": -0.19254683593699554,
+    "results": 0.0,
+    "similarity": -0.426396112970097,
+    "sparse_gap": 0.010631449330559822,
+    "title": -0.2740976491836152
+  }
+}

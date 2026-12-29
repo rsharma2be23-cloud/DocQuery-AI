@@ -1,0 +1,4394 @@
+{
+  "arms": {
+    "cascade": "L2-int8",
+    "full": "L2-int8",
+    "quality": "e32"
+  },
+  "diagnostics": [
+    {
+      "branch_ms": null,
+      "candidate_recall": 0.0,
+      "cascade_loss": false,
+      "feature_ms": 8.7845,
+      "id": "PLAIN-3036",
+      "kept_recall": 0.0,
+      "pruned": 0,
+      "pruned_top10": 0,
+      "rescues": 0,
+      "rrf_bypass_loss": false
+    },
+    {
+      "branch_ms": null,
+      "candidate_recall": 0.2727272727272727,
+      "cascade_loss": true,
+      "feature_ms": 7.9946,
+      "id": "PLAIN-2101",
+      "kept_recall": 0.18181818181818182,
+      "pruned": 1,
+      "pruned_top10": 1,
+      "rescues": 0,
+      "rrf_bypass_loss": true
+    },
+    {
+      "branch_ms": null,
+      "candidate_recall": 0.42857142857142855,
+      "cascade_loss": false,
+      "feature_ms": 7.1893,
+      "id": "PLAIN-3341",
+      "kept_recall": 0.42857142857142855,
+      "pruned": 0,
+      "pruned_top10": 0,
+      "rescues": 0,
+      "rrf_bypass_loss": true
+    },
+    {
+      "branch_ms": null,
+      "candidate_recall": 0.039603960396039604,
+      "cascade_loss": false,
+      "feature_ms": 5.8663,
+      "id": "PLAIN-816",
+      "kept_recall": 0.039603960396039604,
+      "pruned": 0,
+      "pruned_top10": 0,
+      "rescues": 0,
+      "rrf_bypass_loss": true
+    },
+    {
+      "branch_ms": null,
+      "candidate_recall": 0.0,
+      "cascade_loss": false,
+      "feature_ms": 6.5091,
+      "id": "PLAIN-1536",
+      "kept_recall": 0.0,
+      "pruned": 0,
+      "pruned_top10": 0,
+      "rescues": 0,
+      "rrf_bypass_loss": false
+    },
+    {
+      "branch_ms": null,
+      "candidate_recall": 0.25925925925925924,
+      "cascade_loss": false,
+      "feature_ms": 6.7852,
+      "id": "PLAIN-1261",
+      "kept_recall": 0.25925925925925924,
+      "pruned": 0,
+      "pruned_top10": 0,
+      "rescues": 0,
+      "rrf_bypass_loss": false
+    },
+    {
+      "branch_ms": null,
+      "candidate_recall": 0.0,
+      "cascade_loss": false,
+      "feature_ms": 7.3159,
+      "id": "PLAIN-164",
+      "kept_recall": 0.0,
+      "pruned": 0,
+      "pruned_top10": 0,
+      "rescues": 0,
+      "rrf_bypass_loss": false
+    },
+    {
+      "branch_ms": null,
+      "candidate_recall": 0.26666666666666666,
+      "cascade_loss": false,
+      "feature_ms": 7.4317,
+      "id": "PLAIN-1038",
+      "kept_recall": 0.26666666666666666,
+      "pruned": 0,
+      "pruned_top10": 0,
+      "rescues": 1,
+      "rrf_bypass_loss": false
+    },
+    {
+      "branch_ms": null,
+      "candidate_recall": 0.24390243902439024,
+      "cascade_loss": true,
+      "feature_ms": 11.1992,
+      "id": "PLAIN-2196",
+      "kept_recall": 0.21951219512195122,
+      "pruned": 1,
+      "pruned_top10": 1,
+      "rescues": 2,
+      "rrf_bypass_loss": true
+    },
+    {
+      "branch_ms": null,
+      "candidate_recall": 0.8333333333333334,
+      "cascade_loss": false,
+      "feature_ms": 16.6994,
+      "id": "PLAIN-2429",
+      "kept_recall": 0.8333333333333334,
+      "pruned": 0,
+      "pruned_top10": 0,
+      "rescues": 2,
+      "rrf_bypass_loss": true
+    },
+    {
+      "branch_ms": null,
+      "candidate_recall": 0.1111111111111111,
+      "cascade_loss": false,
+      "feature_ms": 3.3212,
+      "id": "PLAIN-1373",
+      "kept_recall": 0.1111111111111111,
+      "pruned": 0,
+      "pruned_top10": 0,
+      "rescues": 0,
+      "rrf_bypass_loss": false
+    },
+    {
+      "branch_ms": null,
+      "candidate_recall": 0.0,
+      "cascade_loss": false,
+      "feature_ms": 14.7532,
+      "id": "PLAIN-1397",
+      "kept_recall": 0.0,
+      "pruned": 0,
+      "pruned_top10": 0,
+      "rescues": 0,
+      "rrf_bypass_loss": false
+    },
+    {
+      "branch_ms": null,
+      "candidate_recall": 1.0,
+      "cascade_loss": false,
+      "feature_ms": 10.8933,
+      "id": "PLAIN-3351",
+      "kept_recall": 1.0,
+      "pruned": 0,
+      "pruned_top10": 0,
+      "rescues": 0,
+      "rrf_bypass_loss": false
+    },
+    {
+      "branch_ms": null,
+      "candidate_recall": 0.04477611940298507,
+      "cascade_loss": false,
+      "feature_ms": 13.7992,
+      "id": "PLAIN-1017",
+      "kept_recall": 0.029850746268656716,
+      "pruned": 1,
+      "pruned_top10": 0,
+      "rescues": 0,
+      "rrf_bypass_loss": false
+    },
+    {
+      "branch_ms": null,
+      "candidate_recall": 0.18478260869565216,
+      "cascade_loss": false,
+      "feature_ms": 6.8028,
+      "id": "PLAIN-1129",
+      "kept_recall": 0.16304347826086957,
+      "pruned": 2,
+      "pruned_top10": 1,
+      "rescues": 1,
+      "rrf_bypass_loss": false
+    },
+    {
+      "branch_ms": null,
+      "candidate_recall": 0.8,
+      "cascade_loss": false,
+      "feature_ms": 11.0226,
+      "id": "PLAIN-467",
+      "kept_recall": 0.8,
+      "pruned": 0,
+      "pruned_top10": 0,
+      "rescues": 0,
+      "rrf_bypass_loss": false
+    },
+    {
+      "branch_ms": null,
+      "candidate_recall": 0.25,
+      "cascade_loss": false,
+      "feature_ms": 11.7935,
+      "id": "PLAIN-1740",
+      "kept_recall": 0.25,
+      "pruned": 0,
+      "pruned_top10": 0,
+      "rescues": 0,
+      "rrf_bypass_loss": true
+    },
+    {
+      "branch_ms": null,
+      "candidate_recall": 0.0,
+      "cascade_loss": false,
+      "feature_ms": 8.5274,
+      "id": "PLAIN-1140",
+      "kept_recall": 0.0,
+      "pruned": 0,
+      "pruned_top10": 0,
+      "rescues": 0,
+      "rrf_bypass_loss": false
+    },
+    {
+      "branch_ms": null,
+      "candidate_recall": 0.0,
+      "cascade_loss": false,
+      "feature_ms": 5.9409,
+      "id": "PLAIN-2310",
+      "kept_recall": 0.0,
+      "pruned": 0,
+      "pruned_top10": 0,
+      "rescues": 0,
+      "rrf_bypass_loss": false
+    },
+    {
+      "branch_ms": null,
+      "candidate_recall": 0.16176470588235295,
+      "cascade_loss": false,
+      "feature_ms": 10.1213,
+      "id": "PLAIN-142",
+      "kept_recall": 0.1323529411764706,
+      "pruned": 2,
+      "pruned_top10": 0,
+      "rescues": 1,
+      "rrf_bypass_loss": false
+    },
+    {
+      "branch_ms": null,
+      "candidate_recall": 0.0,
+      "cascade_loss": false,
+      "feature_ms": 6.1405,
+      "id": "PLAIN-1049",
+      "kept_recall": 0.0,
+      "pruned": 0,
+      "pruned_top10": 0,
+      "rescues": 0,
+      "rrf_bypass_loss": false
+    },
+    {
+      "branch_ms": null,
+      "candidate_recall": 0.025974025974025976,
+      "cascade_loss": false,
+      "feature_ms": 8.1011,
+      "id": "PLAIN-1982",
+      "kept_recall": 0.025974025974025976,
+      "pruned": 0,
+      "pruned_top10": 0,
+      "rescues": 0,
+      "rrf_bypass_loss": false
+    },
+    {
+      "branch_ms": null,
+      "candidate_recall": 0.11904761904761904,
+      "cascade_loss": false,
+      "feature_ms": 8.8062,
+      "id": "PLAIN-2689",
+      "kept_recall": 0.09523809523809523,
+      "pruned": 1,
+      "pruned_top10": 1,
+      "rescues": 0,
+      "rrf_bypass_loss": false
+    },
+    {
+      "branch_ms": null,
+      "candidate_recall": 0.125,
+      "cascade_loss": true,
+      "feature_ms": 10.4247,
+      "id": "PLAIN-2699",
+      "kept_recall": 0.125,
+      "pruned": 0,
+      "pruned_top10": 0,
+      "rescues": 0,
+      "rrf_bypass_loss": false
+    },
+    {
+      "branch_ms": null,
+      "candidate_recall": 0.0,
+      "cascade_loss": false,
+      "feature_ms": 5.4117,
+      "id": "PLAIN-1077",
+      "kept_recall": 0.0,
+      "pruned": 0,
+      "pruned_top10": 0,
+      "rescues": 0,
+      "rrf_bypass_loss": false
+    },
+    {
+      "branch_ms": null,
+      "candidate_recall": 0.0,
+      "cascade_loss": false,
+      "feature_ms": 8.4588,
+      "id": "PLAIN-1939",
+      "kept_recall": 0.0,
+      "pruned": 0,
+      "pruned_top10": 0,
+      "rescues": 0,
+      "rrf_bypass_loss": false
+    },
+    {
+      "branch_ms": null,
+      "candidate_recall": 0.0,
+      "cascade_loss": false,
+      "feature_ms": 7.7756,
+      "id": "PLAIN-2439",
+      "kept_recall": 0.0,
+      "pruned": 0,
+      "pruned_top10": 0,
+      "rescues": 0,
+      "rrf_bypass_loss": false
+    },
+    {
+      "branch_ms": null,
+      "candidate_recall": 0.09090909090909091,
+      "cascade_loss": false,
+      "feature_ms": 9.7394,
+      "id": "PLAIN-2669",
+      "kept_recall": 0.09090909090909091,
+      "pruned": 0,
+      "pruned_top10": 0,
+      "rescues": 0,
+      "rrf_bypass_loss": true
+    },
+    {
+      "branch_ms": null,
+      "candidate_recall": 0.32558139534883723,
+      "cascade_loss": false,
+      "feature_ms": 8.5492,
+      "id": "PLAIN-226",
+      "kept_recall": 0.23255813953488372,
+      "pruned": 4,
+      "pruned_top10": 2,
+      "rescues": 1,
+      "rrf_bypass_loss": true
+    },
+    {
+      "branch_ms": null,
+      "candidate_recall": 0.0,
+      "cascade_loss": false,
+      "feature_ms": 3.7051,
+      "id": "PLAIN-1556",
+      "kept_recall": 0.0,
+      "pruned": 0,
+      "pruned_top10": 0,
+      "rescues": 0,
+      "rrf_bypass_loss": false
+    },
+    {
+      "branch_ms": null,
+      "candidate_recall": 0.0,
+      "cascade_loss": false,
+      "feature_ms": 5.2957,
+      "id": "PLAIN-644",
+      "kept_recall": 0.0,
+      "pruned": 0,
+      "pruned_top10": 0,
+      "rescues": 0,
+      "rrf_bypass_loss": false
+    },
+    {
+      "branch_ms": null,
+      "candidate_recall": 0.11290322580645161,
+      "cascade_loss": false,
+      "feature_ms": 8.4137,
+      "id": "PLAIN-2155",
+      "kept_recall": 0.11290322580645161,
+      "pruned": 0,
+      "pruned_top10": 0,
+      "rescues": 2,
+      "rrf_bypass_loss": false
+    },
+    {
+      "branch_ms": null,
+      "candidate_recall": 0.10101010101010101,
+      "cascade_loss": true,
+      "feature_ms": 11.249,
+      "id": "PLAIN-2609",
+      "kept_recall": 0.09090909090909091,
+      "pruned": 1,
+      "pruned_top10": 0,
+      "rescues": 0,
+      "rrf_bypass_loss": true
+    },
+    {
+      "branch_ms": null,
+      "candidate_recall": 0.1,
+      "cascade_loss": false,
+      "feature_ms": 9.3015,
+      "id": "PLAIN-195",
+      "kept_recall": 0.06666666666666667,
+      "pruned": 1,
+      "pruned_top10": 0,
+      "rescues": 0,
+      "rrf_bypass_loss": true
+    },
+    {
+      "branch_ms": null,
+      "candidate_recall": 0.0,
+      "cascade_loss": false,
+      "feature_ms": 8.3807,
+      "id": "PLAIN-901",
+      "kept_recall": 0.0,
+      "pruned": 0,
+      "pruned_top10": 0,
+      "rescues": 0,
+      "rrf_bypass_loss": false
+    },
+    {
+      "branch_ms": null,
+      "candidate_recall": 0.13513513513513514,
+      "cascade_loss": false,
+      "feature_ms": 6.192,
+      "id": "PLAIN-2639",
+      "kept_recall": 0.12162162162162163,
+      "pruned": 1,
+      "pruned_top10": 0,
+      "rescues": 0,
+      "rrf_bypass_loss": true
+    },
+    {
+      "branch_ms": null,
+      "candidate_recall": 0.125,
+      "cascade_loss": false,
+      "feature_ms": 4.6089,
+      "id": "PLAIN-1589",
+      "kept_recall": 0.10714285714285714,
+      "pruned": 1,
+      "pruned_top10": 1,
+      "rescues": 0,
+      "rrf_bypass_loss": true
+    },
+    {
+      "branch_ms": null,
+      "candidate_recall": 0.03571428571428571,
+      "cascade_loss": false,
+      "feature_ms": 5.4927,
+      "id": "PLAIN-1876",
+      "kept_recall": 0.03571428571428571,
+      "pruned": 0,
+      "pruned_top10": 0,
+      "rescues": 2,
+      "rrf_bypass_loss": true
+    },
+    {
+      "branch_ms": null,
+      "candidate_recall": 0.2,
+      "cascade_loss": false,
+      "feature_ms": 6.0413,
+      "id": "PLAIN-43",
+      "kept_recall": 0.2,
+      "pruned": 0,
+      "pruned_top10": 0,
+      "rescues": 0,
+      "rrf_bypass_loss": false
+    },
+    {
+      "branch_ms": null,
+      "candidate_recall": 0.0,
+      "cascade_loss": false,
+      "feature_ms": 11.1499,
+      "id": "PLAIN-3431",
+      "kept_recall": 0.0,
+      "pruned": 0,
+      "pruned_top10": 0,
+      "rescues": 0,
+      "rrf_bypass_loss": false
+    },
+    {
+      "branch_ms": null,
+      "candidate_recall": 0.2692307692307692,
+      "cascade_loss": true,
+      "feature_ms": 4.7195,
+      "id": "PLAIN-848",
+      "kept_recall": 0.23076923076923078,
+      "pruned": 1,
+      "pruned_top10": 1,
+      "rescues": 0,
+      "rrf_bypass_loss": true
+    },
+    {
+      "branch_ms": null,
+      "candidate_recall": 0.75,
+      "cascade_loss": false,
+      "feature_ms": 5.6096,
+      "id": "PLAIN-2990",
+      "kept_recall": 0.5,
+      "pruned": 1,
+      "pruned_top10": 0,
+      "rescues": 0,
+      "rrf_bypass_loss": true
+    },
+    {
+      "branch_ms": null,
+      "candidate_recall": 0.0,
+      "cascade_loss": false,
+      "feature_ms": 9.5302,
+      "id": "PLAIN-837",
+      "kept_recall": 0.0,
+      "pruned": 0,
+      "pruned_top10": 0,
+      "rescues": 0,
+      "rrf_bypass_loss": false
+    },
+    {
+      "branch_ms": null,
+      "candidate_recall": 0.05405405405405406,
+      "cascade_loss": false,
+      "feature_ms": 7.3254,
+      "id": "PLAIN-955",
+      "kept_recall": 0.05405405405405406,
+      "pruned": 0,
+      "pruned_top10": 0,
+      "rescues": 0,
+      "rrf_bypass_loss": false
+    },
+    {
+      "branch_ms": null,
+      "candidate_recall": 0.027522935779816515,
+      "cascade_loss": false,
+      "feature_ms": 7.0205,
+      "id": "PLAIN-1319",
+      "kept_recall": 0.01834862385321101,
+      "pruned": 1,
+      "pruned_top10": 0,
+      "rescues": 2,
+      "rrf_bypass_loss": true
+    },
+    {
+      "branch_ms": null,
+      "candidate_recall": 0.0,
+      "cascade_loss": false,
+      "feature_ms": 6.0149,
+      "id": "PLAIN-132",
+      "kept_recall": 0.0,
+      "pruned": 0,
+      "pruned_top10": 0,
+      "rescues": 0,
+      "rrf_bypass_loss": false
+    },
+    {
+      "branch_ms": null,
+      "candidate_recall": 0.21052631578947367,
+      "cascade_loss": false,
+      "feature_ms": 8.4789,
+      "id": "PLAIN-3160",
+      "kept_recall": 0.21052631578947367,
+      "pruned": 0,
+      "pruned_top10": 0,
+      "rescues": 1,
+      "rrf_bypass_loss": true
+    },
+    {
+      "branch_ms": null,
+      "candidate_recall": 0.08695652173913043,
+      "cascade_loss": false,
+      "feature_ms": 6.8863,
+      "id": "PLAIN-1971",
+      "kept_recall": 0.08695652173913043,
+      "pruned": 0,
+      "pruned_top10": 0,
+      "rescues": 0,
+      "rrf_bypass_loss": true
+    }
+  ],
+  "n": 48,
+  "peak_bytes": 681861120,
+  "results": {
+    "adaptive": {
+      "pairs": 0.0,
+      "quality": {
+        "hit@5": 0.625,
+        "mrr@10": 0.5567956349206349,
+        "ndcg@10": 0.3222989699755919,
+        "ndcg@5": 0.37484316119844224,
+        "recall@10": 0.12384749474096755,
+        "recall@5": 0.08153287082989862
+      }
+    },
+    "cascade": {
+      "ms": {
+        "mean": 389.4524875,
+        "n": 48,
+        "p50": 362.6818,
+        "p95": 565.55085,
+        "p99": 623.35961
+      },
+      "pairs": 15.041666666666666,
+      "quality": {
+        "hit@5": 0.625,
+        "mrr@10": 0.5568287037037037,
+        "ndcg@10": 0.33654313873098357,
+        "ndcg@5": 0.3855950802142096,
+        "recall@10": 0.12866928919552115,
+        "recall@5": 0.10017711214304877
+      }
+    },
+    "full": {
+      "ms": {
+        "mean": 468.02872083333324,
+        "n": 48,
+        "p50": 443.7512,
+        "p95": 718.40768,
+        "p99": 821.3314550000001
+      },
+      "pairs": 18.75,
+      "quality": {
+        "hit@5": 0.625,
+        "mrr@10": 0.5336805555555556,
+        "ndcg@10": 0.32848828855056655,
+        "ndcg@5": 0.3728315981023688,
+        "recall@10": 0.13040878744237236,
+        "recall@5": 0.09870859710545478
+      }
+    },
+    "lambda": {
+      "pairs": 0.0,
+      "quality": {
+        "hit@5": 0.625,
+        "mrr@10": 0.5309027777777778,
+        "ndcg@10": 0.28728859656972566,
+        "ndcg@5": 0.33076347818664814,
+        "recall@10": 0.08475674780285729,
+        "recall@5": 0.05234353748359044
+      }
+    },
+    "listwise": {
+      "pairs": 0.0,
+      "quality": {
+        "hit@5": 0.625,
+        "mrr@10": 0.5282986111111111,
+        "ndcg@10": 0.31570837307059496,
+        "ndcg@5": 0.3536018964127022,
+        "recall@10": 0.11588814815626496,
+        "recall@5": 0.05972983427742077
+      }
+    },
+    "margin": {
+      "pairs": 0.0,
+      "quality": {
+        "hit@5": 0.625,
+        "mrr@10": 0.5449652777777777,
+        "ndcg@10": 0.3213578254954579,
+        "ndcg@5": 0.3646359530213281,
+        "recall@10": 0.12055471192315048,
+        "recall@5": 0.06515211261636578
+      }
+    },
+    "pair": {
+      "pairs": 0.0,
+      "quality": {
+        "hit@5": 0.625,
+        "mrr@10": 0.5345486111111111,
+        "ndcg@10": 0.3151839528506558,
+        "ndcg@5": 0.36191910661466026,
+        "recall@10": 0.11528129740050995,
+        "recall@5": 0.06368280645955962
+      }
+    },
+    "point": {
+      "pairs": 0.0,
+      "quality": {
+        "hit@5": 0.6041666666666666,
+        "mrr@10": 0.49780092592592595,
+        "ndcg@10": 0.31048901743061513,
+        "ndcg@5": 0.34568587726696903,
+        "recall@10": 0.11992178004021858,
+        "recall@5": 0.06019488989879849
+      }
+    },
+    "quality": {
+      "ms": {
+        "mean": 1553.55681875,
+        "n": 48,
+        "p50": 1441.31315,
+        "p95": 2513.394425,
+        "p99": 2696.363169
+      },
+      "pairs": 18.75,
+      "quality": {
+        "hit@5": 0.6041666666666666,
+        "mrr@10": 0.5357638888888889,
+        "ndcg@10": 0.3436262577588218,
+        "ndcg@5": 0.38378662430379956,
+        "recall@10": 0.12970452319064518,
+        "recall@5": 0.0571575329427424
+      }
+    },
+    "robust": {
+      "pairs": 0.0,
+      "quality": {
+        "hit@5": 0.625,
+        "mrr@10": 0.527281746031746,
+        "ndcg@10": 0.30974447281831063,
+        "ndcg@5": 0.37020493734014503,
+        "recall@10": 0.11358310018668506,
+        "recall@5": 0.0857659862979
+      }
+    },
+    "rrf": {
+      "pairs": 0.0,
+      "quality": {
+        "hit@5": 0.625,
+        "mrr@10": 0.5349206349206349,
+        "ndcg@10": 0.3143355164800197,
+        "ndcg@5": 0.37726694880640005,
+        "recall@10": 0.11411774605166457,
+        "recall@5": 0.08218947552985408
+      }
+    },
+    "score": {
+      "pairs": 0.0,
+      "quality": {
+        "hit@5": 0.625,
+        "mrr@10": 0.5381944444444444,
+        "ndcg@10": 0.3239200205757887,
+        "ndcg@5": 0.38144834530638944,
+        "recall@10": 0.12245733631810314,
+        "recall@5": 0.08110665529669955
+      }
+    },
+    "supervised": {
+      "pairs": 0.0,
+      "quality": {
+        "hit@5": 0.6041666666666666,
+        "mrr@10": 0.5454861111111111,
+        "ndcg@10": 0.3253023522361633,
+        "ndcg@5": 0.3597845516618004,
+        "recall@10": 0.1253172637947684,
+        "recall@5": 0.06009580750272122
+      }
+    },
+    "weighted": {
+      "pairs": 0.0,
+      "quality": {
+        "hit@5": 0.625,
+        "mrr@10": 0.5567956349206349,
+        "ndcg@10": 0.3222989699755919,
+        "ndcg@5": 0.37484316119844224,
+        "recall@10": 0.12384749474096755,
+        "recall@5": 0.08153287082989862
+      }
+    }
+  },
+  "rows": {
+    "cascade": [
+      {
+        "id": "PLAIN-3036",
+        "ids": [
+          "MED-3221",
+          "MED-707",
+          "MED-3644",
+          "MED-4738",
+          "MED-4474",
+          "MED-3226",
+          "MED-1138",
+          "MED-1134",
+          "MED-1655",
+          "MED-3642"
+        ],
+        "ms": 403.06019999999995,
+        "pairs": 15,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "PLAIN-2101",
+        "ids": [
+          "MED-2678",
+          "MED-2172",
+          "MED-2169",
+          "MED-2176",
+          "MED-4821",
+          "MED-2221",
+          "MED-5197",
+          "MED-4975",
+          "MED-4472",
+          "MED-2418"
+        ],
+        "ms": 357.0573,
+        "pairs": 16,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.22009176629808017,
+          "ndcg@5": 0.3391602052736161,
+          "recall@10": 0.09090909090909091,
+          "recall@5": 0.09090909090909091
+        }
+      },
+      {
+        "id": "PLAIN-3341",
+        "ids": [
+          "MED-4620",
+          "MED-5010",
+          "MED-4619",
+          "MED-1352",
+          "MED-2009",
+          "MED-4496",
+          "MED-4298",
+          "MED-1234",
+          "MED-4600",
+          "MED-3386"
+        ],
+        "ms": 227.3967,
+        "pairs": 12,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.5857421563596759,
+          "ndcg@5": 0.7227265726449519,
+          "recall@10": 0.42857142857142855,
+          "recall@5": 0.42857142857142855
+        }
+      },
+      {
+        "id": "PLAIN-816",
+        "ids": [
+          "MED-1651",
+          "MED-5287",
+          "MED-4287",
+          "MED-4822",
+          "MED-1534",
+          "MED-1533",
+          "MED-5288",
+          "MED-866",
+          "MED-1535",
+          "MED-4172"
+        ],
+        "ms": 285.6847,
+        "pairs": 15,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.44988737637276544,
+          "ndcg@5": 0.4703652827859579,
+          "recall@10": 0.039603960396039604,
+          "recall@5": 0.019801980198019802
+        }
+      },
+      {
+        "id": "PLAIN-1536",
+        "ids": [
+          "MED-1864",
+          "MED-3549",
+          "MED-905",
+          "MED-2431",
+          "MED-4589",
+          "MED-1525",
+          "MED-4961",
+          "MED-818",
+          "MED-3100",
+          "MED-4559"
+        ],
+        "ms": 416.956,
+        "pairs": 15,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "PLAIN-1261",
+        "ids": [
+          "MED-4384",
+          "MED-5247",
+          "MED-2896",
+          "MED-2901",
+          "MED-2900",
+          "MED-5246",
+          "MED-2894",
+          "MED-3397",
+          "MED-1021",
+          "MED-2005"
+        ],
+        "ms": 406.6248,
+        "pairs": 15,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.5834330535576521,
+          "ndcg@5": 0.7860137352654724,
+          "recall@10": 0.18518518518518517,
+          "recall@5": 0.14814814814814814
+        }
+      },
+      {
+        "id": "PLAIN-164",
+        "ids": [
+          "MED-2200",
+          "MED-5109",
+          "MED-3587",
+          "MED-3436",
+          "MED-1161",
+          "MED-1667",
+          "MED-1198",
+          "MED-2572",
+          "MED-2137",
+          "MED-1849"
+        ],
+        "ms": 321.9892,
+        "pairs": 16,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "PLAIN-1038",
+        "ids": [
+          "MED-3278",
+          "MED-4183",
+          "MED-3274",
+          "MED-3978",
+          "MED-3976",
+          "MED-3984",
+          "MED-5034",
+          "MED-5060",
+          "MED-1724",
+          "MED-3983"
+        ],
+        "ms": 557.6449,
+        "pairs": 16,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.7215194105726963,
+          "ndcg@5": 0.7860137352654724,
+          "recall@10": 0.23333333333333334,
+          "recall@5": 0.13333333333333333
+        }
+      },
+      {
+        "id": "PLAIN-2196",
+        "ids": [
+          "MED-2206",
+          "MED-2191",
+          "MED-2202",
+          "MED-2185",
+          "MED-2209",
+          "MED-2188",
+          "MED-888",
+          "MED-2189",
+          "MED-2195",
+          "MED-4350"
+        ],
+        "ms": 569.8079,
+        "pairs": 16,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.9266360779006398,
+          "ndcg@5": 1.0,
+          "recall@10": 0.21951219512195122,
+          "recall@5": 0.12195121951219512
+        }
+      },
+      {
+        "id": "PLAIN-2429",
+        "ids": [
+          "MED-2292",
+          "MED-977",
+          "MED-736",
+          "MED-979",
+          "MED-975",
+          "MED-976",
+          "MED-970",
+          "MED-972",
+          "MED-974",
+          "MED-3673"
+        ],
+        "ms": 492.7413,
+        "pairs": 16,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.6371887829752378,
+          "ndcg@5": 0.4912596920895758,
+          "recall@10": 0.8333333333333334,
+          "recall@5": 0.5
+        }
+      },
+      {
+        "id": "PLAIN-1373",
+        "ids": [
+          "MED-2330",
+          "MED-2324",
+          "MED-2325",
+          "MED-4663",
+          "MED-5135",
+          "MED-3669",
+          "MED-2086",
+          "MED-3971",
+          "MED-1041",
+          "MED-3935"
+        ],
+        "ms": 273.6418,
+        "pairs": 15,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.4690000933206748,
+          "ndcg@5": 0.7227265726449519,
+          "recall@10": 0.1111111111111111,
+          "recall@5": 0.1111111111111111
+        }
+      },
+      {
+        "id": "PLAIN-1397",
+        "ids": [
+          "MED-3707",
+          "MED-4807",
+          "MED-2026",
+          "MED-2359",
+          "MED-4841",
+          "MED-4133",
+          "MED-1122",
+          "MED-2355",
+          "MED-2369",
+          "MED-4920"
+        ],
+        "ms": 630.2202,
+        "pairs": 16,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "PLAIN-3351",
+        "ids": [
+          "MED-5172",
+          "MED-3486",
+          "MED-5173",
+          "MED-5025",
+          "MED-4870",
+          "MED-1525",
+          "MED-2210",
+          "MED-2204",
+          "MED-2349",
+          "MED-1240"
+        ],
+        "ms": 539.4177,
+        "pairs": 17,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 0.25,
+          "ndcg@10": 0.43067655807339306,
+          "ndcg@5": 0.43067655807339306,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "PLAIN-1017",
+        "ids": [
+          "MED-4156",
+          "MED-3112",
+          "MED-5065",
+          "MED-4553",
+          "MED-4740",
+          "MED-3808",
+          "MED-1961",
+          "MED-4545",
+          "MED-5102",
+          "MED-3608"
+        ],
+        "ms": 379.0728,
+        "pairs": 12,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.22009176629808017,
+          "ndcg@5": 0.3391602052736161,
+          "recall@10": 0.014925373134328358,
+          "recall@5": 0.014925373134328358
+        }
+      },
+      {
+        "id": "PLAIN-1129",
+        "ids": [
+          "MED-3439",
+          "MED-3438",
+          "MED-3429",
+          "MED-3436",
+          "MED-746",
+          "MED-3398",
+          "MED-3424",
+          "MED-3434",
+          "MED-3428",
+          "MED-3427"
+        ],
+        "ms": 549.8659,
+        "pairs": 16,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.914856882358379,
+          "ndcg@5": 0.8687949224876582,
+          "recall@10": 0.09782608695652174,
+          "recall@5": 0.043478260869565216
+        }
+      },
+      {
+        "id": "PLAIN-467",
+        "ids": [
+          "MED-5040",
+          "MED-4782",
+          "MED-5146",
+          "MED-5149",
+          "MED-2225",
+          "MED-2228",
+          "MED-5039",
+          "MED-5283",
+          "MED-2227",
+          "MED-5285"
+        ],
+        "ms": 615.6232,
+        "pairs": 16,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.6661998717660157,
+          "ndcg@5": 0.5531464700081437,
+          "recall@10": 0.6,
+          "recall@5": 0.4
+        }
+      },
+      {
+        "id": "PLAIN-1740",
+        "ids": [
+          "MED-1299",
+          "MED-1294",
+          "MED-1300",
+          "MED-3151",
+          "MED-4511",
+          "MED-4540",
+          "MED-2498",
+          "MED-3712",
+          "MED-846",
+          "MED-2010"
+        ],
+        "ms": 550.3337,
+        "pairs": 12,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.5637884576902256,
+          "ndcg@5": 0.8687949224876582,
+          "recall@10": 0.25,
+          "recall@5": 0.25
+        }
+      },
+      {
+        "id": "PLAIN-1140",
+        "ids": [
+          "MED-2254",
+          "MED-4418",
+          "MED-4727",
+          "MED-945",
+          "MED-3486",
+          "MED-3497",
+          "MED-4205",
+          "MED-1144",
+          "MED-2725",
+          "MED-2738"
+        ],
+        "ms": 397.4234,
+        "pairs": 12,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "PLAIN-2310",
+        "ids": [
+          "MED-4712",
+          "MED-3923",
+          "MED-1204",
+          "MED-3421",
+          "MED-4654",
+          "MED-3659",
+          "MED-3662",
+          "MED-941",
+          "MED-3666",
+          "MED-3750"
+        ],
+        "ms": 347.1216,
+        "pairs": 15,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "PLAIN-142",
+        "ids": [
+          "MED-4548",
+          "MED-1834",
+          "MED-859",
+          "MED-3590",
+          "MED-3608",
+          "MED-4471",
+          "MED-3636",
+          "MED-3619",
+          "MED-3615",
+          "MED-3624"
+        ],
+        "ms": 482.355,
+        "pairs": 16,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 0.2,
+          "ndcg@10": 0.3578132733310991,
+          "ndcg@5": 0.13120507751234178,
+          "recall@10": 0.07352941176470588,
+          "recall@5": 0.014705882352941176
+        }
+      },
+      {
+        "id": "PLAIN-1049",
+        "ids": [
+          "MED-1021",
+          "MED-1712",
+          "MED-2509",
+          "MED-1097",
+          "MED-2324",
+          "MED-2763",
+          "MED-3380",
+          "MED-926",
+          "MED-5345",
+          "MED-2112"
+        ],
+        "ms": 243.4838,
+        "pairs": 12,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "PLAIN-1982",
+        "ids": [
+          "MED-3654",
+          "MED-4132",
+          "MED-1375",
+          "MED-708",
+          "MED-4178",
+          "MED-2201",
+          "MED-3230",
+          "MED-3085",
+          "MED-3770",
+          "MED-3356"
+        ],
+        "ms": 518.3686,
+        "pairs": 16,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0.1111111111111111,
+          "ndcg@10": 0.06625422345438903,
+          "ndcg@5": 0.0,
+          "recall@10": 0.012987012987012988,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "PLAIN-2689",
+        "ids": [
+          "MED-3459",
+          "MED-5046",
+          "MED-3157",
+          "MED-5164",
+          "MED-3154",
+          "MED-3161",
+          "MED-3602",
+          "MED-4412",
+          "MED-3466",
+          "MED-2300"
+        ],
+        "ms": 473.2147,
+        "pairs": 12,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.47479014188018454,
+          "ndcg@5": 0.5087403079104241,
+          "recall@10": 0.09523809523809523,
+          "recall@5": 0.047619047619047616
+        }
+      },
+      {
+        "id": "PLAIN-2699",
+        "ids": [
+          "MED-3252",
+          "MED-3249",
+          "MED-3251",
+          "MED-4114",
+          "MED-3247",
+          "MED-2591",
+          "MED-1411",
+          "MED-1268",
+          "MED-1271",
+          "MED-3965"
+        ],
+        "ms": 327.67859999999996,
+        "pairs": 16,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.5541432109622958,
+          "ndcg@5": 0.8539316501572937,
+          "recall@10": 0.125,
+          "recall@5": 0.125
+        }
+      },
+      {
+        "id": "PLAIN-1077",
+        "ids": [
+          "MED-863",
+          "MED-4792",
+          "MED-1219",
+          "MED-4403",
+          "MED-1221",
+          "MED-2400",
+          "MED-4360",
+          "MED-1217",
+          "MED-3178",
+          "MED-4795"
+        ],
+        "ms": 213.48749999999998,
+        "pairs": 12,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "PLAIN-1939",
+        "ids": [
+          "MED-4493",
+          "MED-4494",
+          "MED-5032",
+          "MED-4487",
+          "MED-5235",
+          "MED-1600",
+          "MED-4758",
+          "MED-4983",
+          "MED-335",
+          "MED-5326"
+        ],
+        "ms": 328.6721,
+        "pairs": 16,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "PLAIN-2439",
+        "ids": [
+          "MED-4132",
+          "MED-4136",
+          "MED-1055",
+          "MED-4429",
+          "MED-4127",
+          "MED-4635",
+          "MED-2572",
+          "MED-2495",
+          "MED-4484",
+          "MED-2747"
+        ],
+        "ms": 293.7638,
+        "pairs": 16,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "PLAIN-2669",
+        "ids": [
+          "MED-2991",
+          "MED-1810",
+          "MED-3315",
+          "MED-2492",
+          "MED-4427",
+          "MED-2700",
+          "MED-2745",
+          "MED-3095",
+          "MED-2339",
+          "MED-3086"
+        ],
+        "ms": 360.8513,
+        "pairs": 16,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.3531437764338091,
+          "ndcg@5": 0.3391602052736161,
+          "recall@10": 0.05454545454545454,
+          "recall@5": 0.01818181818181818
+        }
+      },
+      {
+        "id": "PLAIN-226",
+        "ids": [
+          "MED-4134",
+          "MED-4138",
+          "MED-4139",
+          "MED-4129",
+          "MED-4128",
+          "MED-4148",
+          "MED-4144",
+          "MED-4135",
+          "MED-4137",
+          "MED-4141"
+        ],
+        "ms": 267.0257,
+        "pairs": 12,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "recall@10": 0.23255813953488372,
+          "recall@5": 0.11627906976744186
+        }
+      },
+      {
+        "id": "PLAIN-1556",
+        "ids": [
+          "MED-2353",
+          "MED-4201",
+          "MED-2521",
+          "MED-4991",
+          "MED-1150",
+          "MED-2645",
+          "MED-4654",
+          "MED-1797",
+          "MED-2144",
+          "MED-1291"
+        ],
+        "ms": 302.3856,
+        "pairs": 15,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "PLAIN-644",
+        "ids": [
+          "MED-717",
+          "MED-5198",
+          "MED-2461",
+          "MED-3272",
+          "MED-918",
+          "MED-4253",
+          "MED-720",
+          "MED-3278",
+          "MED-718",
+          "MED-952"
+        ],
+        "ms": 305.7477,
+        "pairs": 16,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "PLAIN-2155",
+        "ids": [
+          "MED-4323",
+          "MED-4750",
+          "MED-1763",
+          "MED-1762",
+          "MED-3919",
+          "MED-4322",
+          "MED-1595",
+          "MED-3850",
+          "MED-1019",
+          "MED-3515"
+        ],
+        "ms": 305.9122,
+        "pairs": 16,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.3222722491219547,
+          "ndcg@5": 0.38356636737133565,
+          "recall@10": 0.04838709677419355,
+          "recall@5": 0.03225806451612903
+        }
+      },
+      {
+        "id": "PLAIN-2609",
+        "ids": [
+          "MED-2456",
+          "MED-4831",
+          "MED-2458",
+          "MED-5072",
+          "MED-4349",
+          "MED-1991",
+          "MED-2646",
+          "MED-2452",
+          "MED-4389",
+          "MED-4255"
+        ],
+        "ms": 376.7348,
+        "pairs": 16,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.6528642754944294,
+          "ndcg@5": 0.7860137352654724,
+          "recall@10": 0.06060606060606061,
+          "recall@5": 0.04040404040404041
+        }
+      },
+      {
+        "id": "PLAIN-195",
+        "ids": [
+          "MED-3956",
+          "MED-3959",
+          "MED-4745",
+          "MED-4681",
+          "MED-4950",
+          "MED-2424",
+          "MED-1954",
+          "MED-1763",
+          "MED-4748",
+          "MED-3023"
+        ],
+        "ms": 400.2023,
+        "pairs": 16,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.3589542101716347,
+          "ndcg@5": 0.5531464700081437,
+          "recall@10": 0.06666666666666667,
+          "recall@5": 0.06666666666666667
+        }
+      },
+      {
+        "id": "PLAIN-901",
+        "ids": [
+          "MED-2093",
+          "MED-1142",
+          "MED-5024",
+          "MED-1161",
+          "MED-1160",
+          "MED-4187",
+          "MED-1152",
+          "MED-1157",
+          "MED-2913",
+          "MED-5169"
+        ],
+        "ms": 270.8246,
+        "pairs": 12,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "PLAIN-2639",
+        "ids": [
+          "MED-2725",
+          "MED-3497",
+          "MED-5059",
+          "MED-4869",
+          "MED-3092",
+          "MED-1140",
+          "MED-5063",
+          "MED-3089",
+          "MED-2494",
+          "MED-3090"
+        ],
+        "ms": 467.33910000000003,
+        "pairs": 16,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.6719377023185354,
+          "ndcg@5": 0.830419897363192,
+          "recall@10": 0.08108108108108109,
+          "recall@5": 0.05405405405405406
+        }
+      },
+      {
+        "id": "PLAIN-1589",
+        "ids": [
+          "MED-4599",
+          "MED-4674",
+          "MED-749",
+          "MED-3001",
+          "MED-5346",
+          "MED-3636",
+          "MED-4598",
+          "MED-4673",
+          "MED-3754",
+          "MED-2112"
+        ],
+        "ms": 237.3942,
+        "pairs": 16,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.6601585067762745,
+          "ndcg@5": 0.6992148198508501,
+          "recall@10": 0.10714285714285714,
+          "recall@5": 0.05357142857142857
+        }
+      },
+      {
+        "id": "PLAIN-1876",
+        "ids": [
+          "MED-4258",
+          "MED-1249",
+          "MED-1250",
+          "MED-1807",
+          "MED-1258",
+          "MED-1869",
+          "MED-1319",
+          "MED-2332",
+          "MED-1873",
+          "MED-5069"
+        ],
+        "ms": 364.51230000000004,
+        "pairs": 16,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.6987957033953601,
+          "ndcg@5": 0.8539316501572937,
+          "recall@10": 0.023809523809523808,
+          "recall@5": 0.015873015873015872
+        }
+      },
+      {
+        "id": "PLAIN-43",
+        "ids": [
+          "MED-2774",
+          "MED-2772",
+          "MED-2136",
+          "MED-2769",
+          "MED-5359",
+          "MED-2771",
+          "MED-4752",
+          "MED-5192",
+          "MED-4898",
+          "MED-5189"
+        ],
+        "ms": 337.53659999999996,
+        "pairs": 16,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.5321408435198608,
+          "ndcg@5": 0.6992148198508501,
+          "recall@10": 0.13333333333333333,
+          "recall@5": 0.1
+        }
+      },
+      {
+        "id": "PLAIN-3431",
+        "ids": [
+          "MED-981",
+          "MED-4726",
+          "MED-4683",
+          "MED-2942",
+          "MED-4313",
+          "MED-5325",
+          "MED-2294",
+          "MED-3273",
+          "MED-4104",
+          "MED-2296"
+        ],
+        "ms": 367.214,
+        "pairs": 12,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "PLAIN-848",
+        "ids": [
+          "MED-3978",
+          "MED-3976",
+          "MED-4956",
+          "MED-3977",
+          "MED-4183",
+          "MED-5060",
+          "MED-2815",
+          "MED-3982",
+          "MED-4201",
+          "MED-4955"
+        ],
+        "ms": 355.5775,
+        "pairs": 16,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.601572065456638,
+          "ndcg@5": 0.6992148198508501,
+          "recall@10": 0.19230769230769232,
+          "recall@5": 0.11538461538461539
+        }
+      },
+      {
+        "id": "PLAIN-2990",
+        "ids": [
+          "MED-746",
+          "MED-4422",
+          "MED-2271",
+          "MED-5165",
+          "MED-3439",
+          "MED-3396",
+          "MED-3427",
+          "MED-3429",
+          "MED-3434",
+          "MED-940"
+        ],
+        "ms": 348.253,
+        "pairs": 16,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.4144299250118475,
+          "ndcg@5": 0.4144299250118475,
+          "recall@10": 0.5,
+          "recall@5": 0.5
+        }
+      },
+      {
+        "id": "PLAIN-837",
+        "ids": [
+          "MED-1231",
+          "MED-2939",
+          "MED-2941",
+          "MED-1030",
+          "MED-2938",
+          "MED-1205",
+          "MED-1393",
+          "MED-1657",
+          "MED-1663",
+          "MED-2945"
+        ],
+        "ms": 491.72799999999995,
+        "pairs": 16,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "PLAIN-955",
+        "ids": [
+          "MED-3376",
+          "MED-3208",
+          "MED-1533",
+          "MED-4418",
+          "MED-3810",
+          "MED-3057",
+          "MED-3046",
+          "MED-4972",
+          "MED-1208",
+          "MED-3050"
+        ],
+        "ms": 351.0684,
+        "pairs": 16,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.33013764944712026,
+          "ndcg@5": 0.5087403079104241,
+          "recall@10": 0.05405405405405406,
+          "recall@5": 0.05405405405405406
+        }
+      },
+      {
+        "id": "PLAIN-1319",
+        "ids": [
+          "MED-1986",
+          "MED-3394",
+          "MED-2896",
+          "MED-4691",
+          "MED-1677",
+          "MED-2845",
+          "MED-2852",
+          "MED-2424",
+          "MED-5368",
+          "MED-727"
+        ],
+        "ms": 453.2869,
+        "pairs": 16,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0.16666666666666666,
+          "ndcg@10": 0.15176219107803537,
+          "ndcg@5": 0.0,
+          "recall@10": 0.01834862385321101,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "PLAIN-132",
+        "ids": [
+          "MED-4777",
+          "MED-5052",
+          "MED-2339",
+          "MED-4365",
+          "MED-5167",
+          "MED-2905",
+          "MED-3032",
+          "MED-5166",
+          "MED-3726",
+          "MED-5069"
+        ],
+        "ms": 329.0932,
+        "pairs": 16,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "PLAIN-3160",
+        "ids": [
+          "MED-1890",
+          "MED-4676",
+          "MED-2371",
+          "MED-1252",
+          "MED-751",
+          "MED-5124",
+          "MED-1885",
+          "MED-2372",
+          "MED-2849",
+          "MED-1884"
+        ],
+        "ms": 473.7619,
+        "pairs": 17,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.23365080824310533,
+          "ndcg@5": 0.36005461457723403,
+          "recall@10": 0.10526315789473684,
+          "recall@5": 0.10526315789473684
+        }
+      },
+      {
+        "id": "PLAIN-1971",
+        "ids": [
+          "MED-2244",
+          "MED-4589",
+          "MED-3475",
+          "MED-1947",
+          "MED-2783",
+          "MED-2810",
+          "MED-4390",
+          "MED-3683",
+          "MED-1441",
+          "MED-691"
+        ],
+        "ms": 324.5627,
+        "pairs": 15,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.33013764944712026,
+          "ndcg@5": 0.5087403079104241,
+          "recall@10": 0.08695652173913043,
+          "recall@5": 0.08695652173913043
+        }
+      }
+    ],
+    "full": [
+      {
+        "id": "PLAIN-3036",
+        "ids": [
+          "MED-3221",
+          "MED-707",
+          "MED-3644",
+          "MED-4738",
+          "MED-4474",
+          "MED-3226",
+          "MED-1138",
+          "MED-1134",
+          "MED-1655",
+          "MED-3642"
+        ],
+        "ms": 349.3811,
+        "pairs": 15,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "PLAIN-2101",
+        "ids": [
+          "MED-2678",
+          "MED-2172",
+          "MED-2169",
+          "MED-4412",
+          "MED-2176",
+          "MED-2675",
+          "MED-4821",
+          "MED-2221",
+          "MED-4040",
+          "MED-5197"
+        ],
+        "ms": 476.6279,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.2984900352767555,
+          "ndcg@5": 0.3391602052736161,
+          "recall@10": 0.18181818181818182,
+          "recall@5": 0.09090909090909091
+        }
+      },
+      {
+        "id": "PLAIN-3341",
+        "ids": [
+          "MED-4620",
+          "MED-5010",
+          "MED-4619",
+          "MED-4863",
+          "MED-1352",
+          "MED-4455",
+          "MED-2009",
+          "MED-4034",
+          "MED-4496",
+          "MED-5283"
+        ],
+        "ms": 337.5613,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.5857421563596759,
+          "ndcg@5": 0.7227265726449519,
+          "recall@10": 0.42857142857142855,
+          "recall@5": 0.42857142857142855
+        }
+      },
+      {
+        "id": "PLAIN-816",
+        "ids": [
+          "MED-1651",
+          "MED-5287",
+          "MED-4287",
+          "MED-4822",
+          "MED-1534",
+          "MED-1533",
+          "MED-5288",
+          "MED-866",
+          "MED-1535",
+          "MED-4172"
+        ],
+        "ms": 274.106,
+        "pairs": 15,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.44988737637276544,
+          "ndcg@5": 0.4703652827859579,
+          "recall@10": 0.039603960396039604,
+          "recall@5": 0.019801980198019802
+        }
+      },
+      {
+        "id": "PLAIN-1536",
+        "ids": [
+          "MED-1864",
+          "MED-3549",
+          "MED-905",
+          "MED-2431",
+          "MED-4589",
+          "MED-1525",
+          "MED-4961",
+          "MED-818",
+          "MED-3100",
+          "MED-4559"
+        ],
+        "ms": 409.4281,
+        "pairs": 15,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "PLAIN-1261",
+        "ids": [
+          "MED-4384",
+          "MED-5247",
+          "MED-2896",
+          "MED-2901",
+          "MED-2900",
+          "MED-5246",
+          "MED-2894",
+          "MED-3397",
+          "MED-1021",
+          "MED-2005"
+        ],
+        "ms": 399.4284,
+        "pairs": 15,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.5834330535576521,
+          "ndcg@5": 0.7860137352654724,
+          "recall@10": 0.18518518518518517,
+          "recall@5": 0.14814814814814814
+        }
+      },
+      {
+        "id": "PLAIN-164",
+        "ids": [
+          "MED-2200",
+          "MED-5109",
+          "MED-3587",
+          "MED-3436",
+          "MED-1161",
+          "MED-1667",
+          "MED-1198",
+          "MED-2572",
+          "MED-2137",
+          "MED-2498"
+        ],
+        "ms": 370.8457,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "PLAIN-1038",
+        "ids": [
+          "MED-3278",
+          "MED-4183",
+          "MED-3274",
+          "MED-3978",
+          "MED-3976",
+          "MED-3984",
+          "MED-5034",
+          "MED-5060",
+          "MED-1724",
+          "MED-3983"
+        ],
+        "ms": 680.4723,
+        "pairs": 19,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.7215194105726963,
+          "ndcg@5": 0.7860137352654724,
+          "recall@10": 0.23333333333333334,
+          "recall@5": 0.13333333333333333
+        }
+      },
+      {
+        "id": "PLAIN-2196",
+        "ids": [
+          "MED-2191",
+          "MED-2206",
+          "MED-2202",
+          "MED-2185",
+          "MED-2209",
+          "MED-2194",
+          "MED-2188",
+          "MED-888",
+          "MED-2189",
+          "MED-2195"
+        ],
+        "ms": 674.0308,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.9305687780632227,
+          "ndcg@5": 1.0,
+          "recall@10": 0.21951219512195122,
+          "recall@5": 0.12195121951219512
+        }
+      },
+      {
+        "id": "PLAIN-2429",
+        "ids": [
+          "MED-2292",
+          "MED-977",
+          "MED-736",
+          "MED-979",
+          "MED-975",
+          "MED-976",
+          "MED-970",
+          "MED-972",
+          "MED-974",
+          "MED-4837"
+        ],
+        "ms": 576.1813,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.6371887829752378,
+          "ndcg@5": 0.4912596920895758,
+          "recall@10": 0.8333333333333334,
+          "recall@5": 0.5
+        }
+      },
+      {
+        "id": "PLAIN-1373",
+        "ids": [
+          "MED-2330",
+          "MED-2324",
+          "MED-2325",
+          "MED-4663",
+          "MED-5135",
+          "MED-3669",
+          "MED-2086",
+          "MED-3971",
+          "MED-1041",
+          "MED-3935"
+        ],
+        "ms": 278.2962,
+        "pairs": 15,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.4690000933206748,
+          "ndcg@5": 0.7227265726449519,
+          "recall@10": 0.1111111111111111,
+          "recall@5": 0.1111111111111111
+        }
+      },
+      {
+        "id": "PLAIN-1397",
+        "ids": [
+          "MED-4807",
+          "MED-3707",
+          "MED-2026",
+          "MED-2359",
+          "MED-4841",
+          "MED-1122",
+          "MED-4133",
+          "MED-2355",
+          "MED-2369",
+          "MED-5061"
+        ],
+        "ms": 743.7111,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "PLAIN-3351",
+        "ids": [
+          "MED-5172",
+          "MED-5173",
+          "MED-3486",
+          "MED-5025",
+          "MED-4870",
+          "MED-4456",
+          "MED-1525",
+          "MED-1871",
+          "MED-1247",
+          "MED-2210"
+        ],
+        "ms": 621.1228,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 0.25,
+          "ndcg@10": 0.43067655807339306,
+          "ndcg@5": 0.43067655807339306,
+          "recall@10": 1.0,
+          "recall@5": 1.0
+        }
+      },
+      {
+        "id": "PLAIN-1017",
+        "ids": [
+          "MED-3112",
+          "MED-4156",
+          "MED-5065",
+          "MED-4553",
+          "MED-4740",
+          "MED-956",
+          "MED-4518",
+          "MED-2115",
+          "MED-4203",
+          "MED-3808"
+        ],
+        "ms": 719.6471,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.13886244387355454,
+          "ndcg@5": 0.21398626473452756,
+          "recall@10": 0.014925373134328358,
+          "recall@5": 0.014925373134328358
+        }
+      },
+      {
+        "id": "PLAIN-1129",
+        "ids": [
+          "MED-3439",
+          "MED-3438",
+          "MED-3429",
+          "MED-3436",
+          "MED-746",
+          "MED-3398",
+          "MED-3424",
+          "MED-3407",
+          "MED-3427",
+          "MED-3428"
+        ],
+        "ms": 592.2733,
+        "pairs": 18,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.914856882358379,
+          "ndcg@5": 0.8687949224876582,
+          "recall@10": 0.09782608695652174,
+          "recall@5": 0.043478260869565216
+        }
+      },
+      {
+        "id": "PLAIN-467",
+        "ids": [
+          "MED-5148",
+          "MED-5040",
+          "MED-5146",
+          "MED-4782",
+          "MED-5149",
+          "MED-5152",
+          "MED-2226",
+          "MED-2225",
+          "MED-2228",
+          "MED-5039"
+        ],
+        "ms": 716.1059,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.4580939004085911,
+          "ndcg@5": 0.36005461457723403,
+          "recall@10": 0.6,
+          "recall@5": 0.4
+        }
+      },
+      {
+        "id": "PLAIN-1740",
+        "ids": [
+          "MED-1299",
+          "MED-1294",
+          "MED-3151",
+          "MED-1300",
+          "MED-4511",
+          "MED-4540",
+          "MED-4869",
+          "MED-5109",
+          "MED-2498",
+          "MED-846"
+        ],
+        "ms": 890.1646,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.5637884576902256,
+          "ndcg@5": 0.8687949224876582,
+          "recall@10": 0.25,
+          "recall@5": 0.25
+        }
+      },
+      {
+        "id": "PLAIN-1140",
+        "ids": [
+          "MED-2254",
+          "MED-4418",
+          "MED-2407",
+          "MED-4727",
+          "MED-945",
+          "MED-3486",
+          "MED-3497",
+          "MED-4205",
+          "MED-1144",
+          "MED-5138"
+        ],
+        "ms": 520.7592,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "PLAIN-2310",
+        "ids": [
+          "MED-4712",
+          "MED-3923",
+          "MED-1204",
+          "MED-3421",
+          "MED-4654",
+          "MED-3659",
+          "MED-3662",
+          "MED-941",
+          "MED-3666",
+          "MED-3750"
+        ],
+        "ms": 320.0037,
+        "pairs": 15,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "PLAIN-142",
+        "ids": [
+          "MED-4548",
+          "MED-1834",
+          "MED-859",
+          "MED-3590",
+          "MED-3636",
+          "MED-1603",
+          "MED-4471",
+          "MED-3608",
+          "MED-3619",
+          "MED-3615"
+        ],
+        "ms": 613.7511,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 0.2,
+          "ndcg@10": 0.284449351231739,
+          "ndcg@5": 0.13120507751234178,
+          "recall@10": 0.058823529411764705,
+          "recall@5": 0.014705882352941176
+        }
+      },
+      {
+        "id": "PLAIN-1049",
+        "ids": [
+          "MED-1021",
+          "MED-1712",
+          "MED-2509",
+          "MED-1097",
+          "MED-1053",
+          "MED-2324",
+          "MED-3603",
+          "MED-3380",
+          "MED-2763",
+          "MED-1351"
+        ],
+        "ms": 359.9007,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "PLAIN-1982",
+        "ids": [
+          "MED-3654",
+          "MED-4132",
+          "MED-1375",
+          "MED-5110",
+          "MED-708",
+          "MED-4178",
+          "MED-2201",
+          "MED-2180",
+          "MED-3230",
+          "MED-3085"
+        ],
+        "ms": 691.5728,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "PLAIN-2689",
+        "ids": [
+          "MED-3459",
+          "MED-5046",
+          "MED-4789",
+          "MED-3157",
+          "MED-4506",
+          "MED-5164",
+          "MED-3467",
+          "MED-3154",
+          "MED-3161",
+          "MED-4412"
+        ],
+        "ms": 615.7361,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.45449827622138,
+          "ndcg@5": 0.48522855511632257,
+          "recall@10": 0.09523809523809523,
+          "recall@5": 0.047619047619047616
+        }
+      },
+      {
+        "id": "PLAIN-2699",
+        "ids": [
+          "MED-3252",
+          "MED-3249",
+          "MED-3251",
+          "MED-3247",
+          "MED-4114",
+          "MED-2591",
+          "MED-1411",
+          "MED-1271",
+          "MED-1268",
+          "MED-3965"
+        ],
+        "ms": 459.1395,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.5637884576902256,
+          "ndcg@5": 0.8687949224876582,
+          "recall@10": 0.125,
+          "recall@5": 0.125
+        }
+      },
+      {
+        "id": "PLAIN-1077",
+        "ids": [
+          "MED-863",
+          "MED-2121",
+          "MED-4792",
+          "MED-1219",
+          "MED-4403",
+          "MED-1221",
+          "MED-1220",
+          "MED-2087",
+          "MED-2400",
+          "MED-4360"
+        ],
+        "ms": 261.2677,
+        "pairs": 15,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "PLAIN-1939",
+        "ids": [
+          "MED-4493",
+          "MED-4494",
+          "MED-4487",
+          "MED-5032",
+          "MED-1600",
+          "MED-5235",
+          "MED-4758",
+          "MED-4983",
+          "MED-335",
+          "MED-5326"
+        ],
+        "ms": 383.0505,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "PLAIN-2439",
+        "ids": [
+          "MED-4132",
+          "MED-4136",
+          "MED-1055",
+          "MED-4429",
+          "MED-4635",
+          "MED-4127",
+          "MED-2572",
+          "MED-2495",
+          "MED-4484",
+          "MED-2214"
+        ],
+        "ms": 335.7905,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "PLAIN-2669",
+        "ids": [
+          "MED-2991",
+          "MED-1810",
+          "MED-3315",
+          "MED-2492",
+          "MED-4427",
+          "MED-2700",
+          "MED-2745",
+          "MED-3095",
+          "MED-4433",
+          "MED-2339"
+        ],
+        "ms": 410.2816,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.28952298823485745,
+          "ndcg@5": 0.3391602052736161,
+          "recall@10": 0.03636363636363636,
+          "recall@5": 0.01818181818181818
+        }
+      },
+      {
+        "id": "PLAIN-226",
+        "ids": [
+          "MED-4134",
+          "MED-4138",
+          "MED-4139",
+          "MED-4129",
+          "MED-4128",
+          "MED-4144",
+          "MED-4148",
+          "MED-4146",
+          "MED-4130",
+          "MED-4135"
+        ],
+        "ms": 418.4111,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "recall@10": 0.23255813953488372,
+          "recall@5": 0.11627906976744186
+        }
+      },
+      {
+        "id": "PLAIN-1556",
+        "ids": [
+          "MED-2353",
+          "MED-4201",
+          "MED-2521",
+          "MED-4991",
+          "MED-1150",
+          "MED-2645",
+          "MED-4654",
+          "MED-1797",
+          "MED-2144",
+          "MED-1291"
+        ],
+        "ms": 257.2108,
+        "pairs": 15,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "PLAIN-644",
+        "ids": [
+          "MED-717",
+          "MED-5198",
+          "MED-2461",
+          "MED-3272",
+          "MED-1598",
+          "MED-918",
+          "MED-4253",
+          "MED-720",
+          "MED-3278",
+          "MED-4548"
+        ],
+        "ms": 443.1475,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "PLAIN-2155",
+        "ids": [
+          "MED-4323",
+          "MED-4750",
+          "MED-1763",
+          "MED-1762",
+          "MED-3919",
+          "MED-4322",
+          "MED-3850",
+          "MED-1019",
+          "MED-1595",
+          "MED-3515"
+        ],
+        "ms": 350.4696,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.31516255047698366,
+          "ndcg@5": 0.38356636737133565,
+          "recall@10": 0.04838709677419355,
+          "recall@5": 0.03225806451612903
+        }
+      },
+      {
+        "id": "PLAIN-2609",
+        "ids": [
+          "MED-2456",
+          "MED-5072",
+          "MED-4831",
+          "MED-2458",
+          "MED-4349",
+          "MED-1991",
+          "MED-2646",
+          "MED-2452",
+          "MED-4389",
+          "MED-4255"
+        ],
+        "ms": 450.8489,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.6816808362189437,
+          "ndcg@5": 0.830419897363192,
+          "recall@10": 0.06060606060606061,
+          "recall@5": 0.04040404040404041
+        }
+      },
+      {
+        "id": "PLAIN-195",
+        "ids": [
+          "MED-3956",
+          "MED-3959",
+          "MED-4745",
+          "MED-4681",
+          "MED-4950",
+          "MED-2424",
+          "MED-1954",
+          "MED-1763",
+          "MED-4748",
+          "MED-3023"
+        ],
+        "ms": 453.0951,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.3589542101716347,
+          "ndcg@5": 0.5531464700081437,
+          "recall@10": 0.06666666666666667,
+          "recall@5": 0.06666666666666667
+        }
+      },
+      {
+        "id": "PLAIN-901",
+        "ids": [
+          "MED-2093",
+          "MED-1142",
+          "MED-2496",
+          "MED-5024",
+          "MED-2391",
+          "MED-1161",
+          "MED-1160",
+          "MED-4187",
+          "MED-4179",
+          "MED-1152"
+        ],
+        "ms": 364.3611,
+        "pairs": 15,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "PLAIN-2639",
+        "ids": [
+          "MED-2725",
+          "MED-3497",
+          "MED-5059",
+          "MED-4869",
+          "MED-3092",
+          "MED-1140",
+          "MED-5063",
+          "MED-3089",
+          "MED-2494",
+          "MED-3090"
+        ],
+        "ms": 460.9873,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.6719377023185354,
+          "ndcg@5": 0.830419897363192,
+          "recall@10": 0.08108108108108109,
+          "recall@5": 0.05405405405405406
+        }
+      },
+      {
+        "id": "PLAIN-1589",
+        "ids": [
+          "MED-4674",
+          "MED-749",
+          "MED-4599",
+          "MED-3636",
+          "MED-5346",
+          "MED-3001",
+          "MED-4598",
+          "MED-4673",
+          "MED-4371",
+          "MED-3754"
+        ],
+        "ms": 286.0261,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.6175852859163219,
+          "ndcg@5": 0.5087403079104241,
+          "recall@10": 0.10714285714285714,
+          "recall@5": 0.03571428571428571
+        }
+      },
+      {
+        "id": "PLAIN-1876",
+        "ids": [
+          "MED-4258",
+          "MED-1249",
+          "MED-1250",
+          "MED-1807",
+          "MED-1869",
+          "MED-1258",
+          "MED-1319",
+          "MED-2332",
+          "MED-1873",
+          "MED-2010"
+        ],
+        "ms": 444.3549,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.6987957033953601,
+          "ndcg@5": 0.8539316501572937,
+          "recall@10": 0.023809523809523808,
+          "recall@5": 0.015873015873015872
+        }
+      },
+      {
+        "id": "PLAIN-43",
+        "ids": [
+          "MED-2774",
+          "MED-2772",
+          "MED-2136",
+          "MED-2769",
+          "MED-5359",
+          "MED-2771",
+          "MED-4752",
+          "MED-4898",
+          "MED-5192",
+          "MED-5189"
+        ],
+        "ms": 433.6716,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.5321408435198608,
+          "ndcg@5": 0.6992148198508501,
+          "recall@10": 0.13333333333333333,
+          "recall@5": 0.1
+        }
+      },
+      {
+        "id": "PLAIN-3431",
+        "ids": [
+          "MED-981",
+          "MED-922",
+          "MED-4726",
+          "MED-4683",
+          "MED-2942",
+          "MED-4313",
+          "MED-1528",
+          "MED-5325",
+          "MED-1456",
+          "MED-2294"
+        ],
+        "ms": 571.9249,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "PLAIN-848",
+        "ids": [
+          "MED-3978",
+          "MED-3976",
+          "MED-3977",
+          "MED-4956",
+          "MED-4183",
+          "MED-5060",
+          "MED-2341",
+          "MED-3982",
+          "MED-2815",
+          "MED-4201"
+        ],
+        "ms": 350.1478,
+        "pairs": 17,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.6901935063354874,
+          "ndcg@5": 0.7227265726449519,
+          "recall@10": 0.23076923076923078,
+          "recall@5": 0.11538461538461539
+        }
+      },
+      {
+        "id": "PLAIN-2990",
+        "ids": [
+          "MED-746",
+          "MED-4422",
+          "MED-2271",
+          "MED-3396",
+          "MED-5165",
+          "MED-3439",
+          "MED-3427",
+          "MED-940",
+          "MED-3429",
+          "MED-3434"
+        ],
+        "ms": 460.7286,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.3973220069685352,
+          "ndcg@5": 0.3973220069685352,
+          "recall@10": 0.5,
+          "recall@5": 0.5
+        }
+      },
+      {
+        "id": "PLAIN-837",
+        "ids": [
+          "MED-1231",
+          "MED-2939",
+          "MED-2941",
+          "MED-1030",
+          "MED-2938",
+          "MED-3661",
+          "MED-1393",
+          "MED-1205",
+          "MED-1657",
+          "MED-1663"
+        ],
+        "ms": 544.1728,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "PLAIN-955",
+        "ids": [
+          "MED-3376",
+          "MED-3208",
+          "MED-1533",
+          "MED-4418",
+          "MED-3810",
+          "MED-3057",
+          "MED-3046",
+          "MED-4972",
+          "MED-1208",
+          "MED-3050"
+        ],
+        "ms": 311.6723,
+        "pairs": 16,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.33013764944712026,
+          "ndcg@5": 0.5087403079104241,
+          "recall@10": 0.05405405405405406,
+          "recall@5": 0.05405405405405406
+        }
+      },
+      {
+        "id": "PLAIN-1319",
+        "ids": [
+          "MED-1986",
+          "MED-3394",
+          "MED-2896",
+          "MED-4691",
+          "MED-1677",
+          "MED-2845",
+          "MED-2852",
+          "MED-2424",
+          "MED-5368",
+          "MED-727"
+        ],
+        "ms": 546.9042,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0.16666666666666666,
+          "ndcg@10": 0.15176219107803537,
+          "ndcg@5": 0.0,
+          "recall@10": 0.01834862385321101,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "PLAIN-132",
+        "ids": [
+          "MED-4777",
+          "MED-3465",
+          "MED-5052",
+          "MED-2339",
+          "MED-4365",
+          "MED-1293",
+          "MED-5167",
+          "MED-2618",
+          "MED-2924",
+          "MED-5166"
+        ],
+        "ms": 407.1038,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "PLAIN-3160",
+        "ids": [
+          "MED-1890",
+          "MED-4676",
+          "MED-2371",
+          "MED-751",
+          "MED-1885",
+          "MED-1252",
+          "MED-5124",
+          "MED-2849",
+          "MED-2372",
+          "MED-2977"
+        ],
+        "ms": 506.7325,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.21726071285222986,
+          "ndcg@5": 0.21398626473452756,
+          "recall@10": 0.10526315789473684,
+          "recall@5": 0.05263157894736842
+        }
+      },
+      {
+        "id": "PLAIN-1971",
+        "ids": [
+          "MED-2244",
+          "MED-4589",
+          "MED-3475",
+          "MED-1947",
+          "MED-2783",
+          "MED-2810",
+          "MED-4390",
+          "MED-3683",
+          "MED-1441",
+          "MED-691"
+        ],
+        "ms": 322.7704,
+        "pairs": 15,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.33013764944712026,
+          "ndcg@5": 0.5087403079104241,
+          "recall@10": 0.08695652173913043,
+          "recall@5": 0.08695652173913043
+        }
+      }
+    ],
+    "quality": [
+      {
+        "id": "PLAIN-3036",
+        "ids": [
+          "MED-5053",
+          "MED-4474",
+          "MED-1136",
+          "MED-3221",
+          "MED-4525",
+          "MED-1134",
+          "MED-3145",
+          "MED-3644",
+          "MED-4738",
+          "MED-3226"
+        ],
+        "ms": 901.6204,
+        "pairs": 15,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "PLAIN-2101",
+        "ids": [
+          "MED-2678",
+          "MED-2172",
+          "MED-2675",
+          "MED-2169",
+          "MED-5197",
+          "MED-2677",
+          "MED-2176",
+          "MED-4412",
+          "MED-4040",
+          "MED-2221"
+        ],
+        "ms": 1377.7529,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.40853591842579556,
+          "ndcg@5": 0.5087403079104241,
+          "recall@10": 0.2727272727272727,
+          "recall@5": 0.18181818181818182
+        }
+      },
+      {
+        "id": "PLAIN-3341",
+        "ids": [
+          "MED-2595",
+          "MED-5283",
+          "MED-2597",
+          "MED-1173",
+          "MED-4620",
+          "MED-5010",
+          "MED-4298",
+          "MED-4314",
+          "MED-4496",
+          "MED-4619"
+        ],
+        "ms": 1137.8935,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 0.2,
+          "ndcg@10": 0.2837066858129651,
+          "ndcg@5": 0.13120507751234178,
+          "recall@10": 0.42857142857142855,
+          "recall@5": 0.14285714285714285
+        }
+      },
+      {
+        "id": "PLAIN-816",
+        "ids": [
+          "MED-5287",
+          "MED-1651",
+          "MED-4822",
+          "MED-4287",
+          "MED-1534",
+          "MED-5288",
+          "MED-1533",
+          "MED-866",
+          "MED-1625",
+          "MED-4868"
+        ],
+        "ms": 1060.3546,
+        "pairs": 15,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.2973694836145356,
+          "ndcg@5": 0.34519134224686937,
+          "recall@10": 0.0297029702970297,
+          "recall@5": 0.019801980198019802
+        }
+      },
+      {
+        "id": "PLAIN-1536",
+        "ids": [
+          "MED-1887",
+          "MED-3100",
+          "MED-2431",
+          "MED-1493",
+          "MED-4559",
+          "MED-3951",
+          "MED-1864",
+          "MED-4589",
+          "MED-4961",
+          "MED-1866"
+        ],
+        "ms": 1263.6475,
+        "pairs": 15,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "PLAIN-1261",
+        "ids": [
+          "MED-2901",
+          "MED-4384",
+          "MED-2896",
+          "MED-2900",
+          "MED-5246",
+          "MED-2894",
+          "MED-5247",
+          "MED-2005",
+          "MED-1019",
+          "MED-1021"
+        ],
+        "ms": 1114.6563,
+        "pairs": 15,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.6421867266689009,
+          "ndcg@5": 0.8687949224876582,
+          "recall@10": 0.18518518518518517,
+          "recall@5": 0.14814814814814814
+        }
+      },
+      {
+        "id": "PLAIN-164",
+        "ids": [
+          "MED-2184",
+          "MED-1787",
+          "MED-1029",
+          "MED-4329",
+          "MED-2200",
+          "MED-1198",
+          "MED-2724",
+          "MED-1667",
+          "MED-5109",
+          "MED-3761"
+        ],
+        "ms": 1505.8228,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "PLAIN-1038",
+        "ids": [
+          "MED-5060",
+          "MED-3978",
+          "MED-3976",
+          "MED-3274",
+          "MED-4183",
+          "MED-4148",
+          "MED-5034",
+          "MED-3984",
+          "MED-5110",
+          "MED-1724"
+        ],
+        "ms": 2166.5719,
+        "pairs": 19,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.6332196796270029,
+          "ndcg@5": 0.8687949224876582,
+          "recall@10": 0.16666666666666666,
+          "recall@5": 0.13333333333333333
+        }
+      },
+      {
+        "id": "PLAIN-2196",
+        "ids": [
+          "MED-2202",
+          "MED-2206",
+          "MED-2189",
+          "MED-888",
+          "MED-2191",
+          "MED-2209",
+          "MED-2195",
+          "MED-2188",
+          "MED-2194",
+          "MED-3535"
+        ],
+        "ms": 2253.093,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.8415908474314974,
+          "ndcg@5": 0.8539316501572937,
+          "recall@10": 0.1951219512195122,
+          "recall@5": 0.0975609756097561
+        }
+      },
+      {
+        "id": "PLAIN-2429",
+        "ids": [
+          "MED-2292",
+          "MED-736",
+          "MED-975",
+          "MED-979",
+          "MED-4637",
+          "MED-976",
+          "MED-972",
+          "MED-977",
+          "MED-974",
+          "MED-4668"
+        ],
+        "ms": 2133.8157,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 0.3333333333333333,
+          "ndcg@10": 0.5759669634972138,
+          "ndcg@5": 0.3156484524795145,
+          "recall@10": 0.8333333333333334,
+          "recall@5": 0.3333333333333333
+        }
+      },
+      {
+        "id": "PLAIN-1373",
+        "ids": [
+          "MED-2330",
+          "MED-2324",
+          "MED-2325",
+          "MED-2086",
+          "MED-1037",
+          "MED-1097",
+          "MED-4663",
+          "MED-4960",
+          "MED-5135",
+          "MED-1041"
+        ],
+        "ms": 1279.2345,
+        "pairs": 15,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.4690000933206748,
+          "ndcg@5": 0.7227265726449519,
+          "recall@10": 0.1111111111111111,
+          "recall@5": 0.1111111111111111
+        }
+      },
+      {
+        "id": "PLAIN-1397",
+        "ids": [
+          "MED-3707",
+          "MED-4133",
+          "MED-2026",
+          "MED-4841",
+          "MED-2369",
+          "MED-2355",
+          "MED-2363",
+          "MED-4920",
+          "MED-2741",
+          "MED-5061"
+        ],
+        "ms": 2373.3271,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "PLAIN-3351",
+        "ids": [
+          "MED-5172",
+          "MED-3486",
+          "MED-2204",
+          "MED-4870",
+          "MED-5173",
+          "MED-5025",
+          "MED-1240",
+          "MED-2210",
+          "MED-1126",
+          "MED-3102"
+        ],
+        "ms": 2803.4561,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0.16666666666666666,
+          "ndcg@10": 0.3562071871080222,
+          "ndcg@5": 0.0,
+          "recall@10": 1.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "PLAIN-1017",
+        "ids": [
+          "MED-4978",
+          "MED-4156",
+          "MED-3112",
+          "MED-1961",
+          "MED-5065",
+          "MED-4545",
+          "MED-2608",
+          "MED-4203",
+          "MED-956",
+          "MED-5160"
+        ],
+        "ms": 2575.5988,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.3589542101716347,
+          "ndcg@5": 0.5531464700081437,
+          "recall@10": 0.029850746268656716,
+          "recall@5": 0.029850746268656716
+        }
+      },
+      {
+        "id": "PLAIN-1129",
+        "ids": [
+          "MED-3438",
+          "MED-3439",
+          "MED-3428",
+          "MED-3436",
+          "MED-3431",
+          "MED-3420",
+          "MED-3433",
+          "MED-746",
+          "MED-3398",
+          "MED-3429"
+        ],
+        "ms": 2010.6775,
+        "pairs": 18,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.9305687780632227,
+          "ndcg@5": 1.0,
+          "recall@10": 0.09782608695652174,
+          "recall@5": 0.05434782608695652
+        }
+      },
+      {
+        "id": "PLAIN-467",
+        "ids": [
+          "MED-2227",
+          "MED-4782",
+          "MED-5146",
+          "MED-5149",
+          "MED-5283",
+          "MED-1149",
+          "MED-2223",
+          "MED-5285",
+          "MED-4335",
+          "MED-5039"
+        ],
+        "ms": 2494.9507,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.3120255505658846,
+          "ndcg@5": 0.21398626473452756,
+          "recall@10": 0.4,
+          "recall@5": 0.2
+        }
+      },
+      {
+        "id": "PLAIN-1740",
+        "ids": [
+          "MED-4511",
+          "MED-1294",
+          "MED-3151",
+          "MED-2498",
+          "MED-1300",
+          "MED-4540",
+          "MED-2010",
+          "MED-1299",
+          "MED-844",
+          "MED-3712"
+        ],
+        "ms": 2498.7288,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 0.5,
+          "ndcg@10": 0.40348266660099286,
+          "ndcg@5": 0.5147714448836774,
+          "recall@10": 0.25,
+          "recall@5": 0.1875
+        }
+      },
+      {
+        "id": "PLAIN-1140",
+        "ids": [
+          "MED-4418",
+          "MED-4727",
+          "MED-2254",
+          "MED-5138",
+          "MED-2407",
+          "MED-4992",
+          "MED-3385",
+          "MED-4205",
+          "MED-2738",
+          "MED-3497"
+        ],
+        "ms": 2424.5983,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "PLAIN-2310",
+        "ids": [
+          "MED-941",
+          "MED-4654",
+          "MED-1027",
+          "MED-4712",
+          "MED-3659",
+          "MED-3662",
+          "MED-1204",
+          "MED-3923",
+          "MED-3666",
+          "MED-1041"
+        ],
+        "ms": 1487.2657,
+        "pairs": 15,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "PLAIN-142",
+        "ids": [
+          "MED-3620",
+          "MED-3608",
+          "MED-3630",
+          "MED-3619",
+          "MED-3609",
+          "MED-3632",
+          "MED-3615",
+          "MED-859",
+          "MED-3636",
+          "MED-2940"
+        ],
+        "ms": 2199.933,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.8669479898642709,
+          "ndcg@5": 1.0,
+          "recall@10": 0.11764705882352941,
+          "recall@5": 0.07352941176470588
+        }
+      },
+      {
+        "id": "PLAIN-1049",
+        "ids": [
+          "MED-1878",
+          "MED-3603",
+          "MED-1351",
+          "MED-5346",
+          "MED-3380",
+          "MED-3625",
+          "MED-5345",
+          "MED-1053",
+          "MED-1097",
+          "MED-843"
+        ],
+        "ms": 1759.2598,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "PLAIN-1982",
+        "ids": [
+          "MED-3654",
+          "MED-4132",
+          "MED-1375",
+          "MED-3769",
+          "MED-4028",
+          "MED-4178",
+          "MED-3085",
+          "MED-4686",
+          "MED-3356",
+          "MED-3770"
+        ],
+        "ms": 2521.2913,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 0.25,
+          "ndcg@10": 0.1584091525685025,
+          "ndcg@5": 0.14606834984270645,
+          "recall@10": 0.025974025974025976,
+          "recall@5": 0.012987012987012988
+        }
+      },
+      {
+        "id": "PLAIN-2689",
+        "ids": [
+          "MED-3157",
+          "MED-3459",
+          "MED-3467",
+          "MED-5164",
+          "MED-3466",
+          "MED-3894",
+          "MED-3154",
+          "MED-2999",
+          "MED-3925",
+          "MED-2300"
+        ],
+        "ms": 1414.1576,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.5541432109622958,
+          "ndcg@5": 0.8539316501572937,
+          "recall@10": 0.09523809523809523,
+          "recall@5": 0.09523809523809523
+        }
+      },
+      {
+        "id": "PLAIN-2699",
+        "ids": [
+          "MED-3252",
+          "MED-3249",
+          "MED-3247",
+          "MED-4114",
+          "MED-4871",
+          "MED-1411",
+          "MED-3251",
+          "MED-4849",
+          "MED-1108",
+          "MED-1271"
+        ],
+        "ms": 1187.8017,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.5423640154200348,
+          "ndcg@5": 0.7227265726449519,
+          "recall@10": 0.125,
+          "recall@5": 0.09375
+        }
+      },
+      {
+        "id": "PLAIN-1077",
+        "ids": [
+          "MED-2087",
+          "MED-2400",
+          "MED-4403",
+          "MED-1219",
+          "MED-1220",
+          "MED-1221",
+          "MED-4792",
+          "MED-2121",
+          "MED-2116",
+          "MED-3178"
+        ],
+        "ms": 704.3254,
+        "pairs": 15,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "PLAIN-1939",
+        "ids": [
+          "MED-4493",
+          "MED-4487",
+          "MED-4494",
+          "MED-1600",
+          "MED-4758",
+          "MED-5032",
+          "MED-5235",
+          "MED-5326",
+          "MED-4983",
+          "MED-335"
+        ],
+        "ms": 1026.2525,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "PLAIN-2439",
+        "ids": [
+          "MED-2747",
+          "MED-2572",
+          "MED-4132",
+          "MED-1055",
+          "MED-4635",
+          "MED-4484",
+          "MED-4136",
+          "MED-1054",
+          "MED-4429",
+          "MED-2749"
+        ],
+        "ms": 1212.7635,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "PLAIN-2669",
+        "ids": [
+          "MED-2991",
+          "MED-3089",
+          "MED-1956",
+          "MED-2745",
+          "MED-4427",
+          "MED-1801",
+          "MED-1810",
+          "MED-2088",
+          "MED-4497",
+          "MED-2700"
+        ],
+        "ms": 1001.4621,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.3589542101716347,
+          "ndcg@5": 0.5531464700081437,
+          "recall@10": 0.03636363636363636,
+          "recall@5": 0.03636363636363636
+        }
+      },
+      {
+        "id": "PLAIN-226",
+        "ids": [
+          "MED-4148",
+          "MED-4146",
+          "MED-4129",
+          "MED-4139",
+          "MED-4128",
+          "MED-4138",
+          "MED-4137",
+          "MED-4134",
+          "MED-4141",
+          "MED-4135"
+        ],
+        "ms": 1438.7944,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "recall@10": 0.23255813953488372,
+          "recall@5": 0.11627906976744186
+        }
+      },
+      {
+        "id": "PLAIN-1556",
+        "ids": [
+          "MED-2353",
+          "MED-2521",
+          "MED-4654",
+          "MED-4201",
+          "MED-1150",
+          "MED-1797",
+          "MED-1291",
+          "MED-719",
+          "MED-4963",
+          "MED-2144"
+        ],
+        "ms": 868.3344,
+        "pairs": 15,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "PLAIN-644",
+        "ids": [
+          "MED-720",
+          "MED-3278",
+          "MED-3272",
+          "MED-718",
+          "MED-717",
+          "MED-918",
+          "MED-4253",
+          "MED-5198",
+          "MED-1526",
+          "MED-4677"
+        ],
+        "ms": 1194.5309,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "PLAIN-2155",
+        "ids": [
+          "MED-4747",
+          "MED-1763",
+          "MED-1595",
+          "MED-4323",
+          "MED-4954",
+          "MED-3850",
+          "MED-4750",
+          "MED-1019",
+          "MED-5224",
+          "MED-4749"
+        ],
+        "ms": 1396.2673,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.6911279212606075,
+          "ndcg@5": 0.8539316501572937,
+          "recall@10": 0.0967741935483871,
+          "recall@5": 0.06451612903225806
+        }
+      },
+      {
+        "id": "PLAIN-2609",
+        "ids": [
+          "MED-2646",
+          "MED-2456",
+          "MED-2450",
+          "MED-5072",
+          "MED-4349",
+          "MED-2464",
+          "MED-1293",
+          "MED-2458",
+          "MED-2452",
+          "MED-4831"
+        ],
+        "ms": 1474.4661,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.8630152897016882,
+          "ndcg@5": 1.0,
+          "recall@10": 0.08080808080808081,
+          "recall@5": 0.050505050505050504
+        }
+      },
+      {
+        "id": "PLAIN-195",
+        "ids": [
+          "MED-3956",
+          "MED-4950",
+          "MED-4745",
+          "MED-3959",
+          "MED-4681",
+          "MED-4679",
+          "MED-2424",
+          "MED-1763",
+          "MED-1780",
+          "MED-4748"
+        ],
+        "ms": 1351.4161,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.31488013066763093,
+          "ndcg@5": 0.48522855511632257,
+          "recall@10": 0.06666666666666667,
+          "recall@5": 0.06666666666666667
+        }
+      },
+      {
+        "id": "PLAIN-901",
+        "ids": [
+          "MED-2093",
+          "MED-2913",
+          "MED-5169",
+          "MED-2391",
+          "MED-930",
+          "MED-1161",
+          "MED-1142",
+          "MED-4179",
+          "MED-4187",
+          "MED-2496"
+        ],
+        "ms": 1338.0822,
+        "pairs": 15,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "PLAIN-2639",
+        "ids": [
+          "MED-2725",
+          "MED-5059",
+          "MED-4869",
+          "MED-3497",
+          "MED-3089",
+          "MED-3092",
+          "MED-3381",
+          "MED-2494",
+          "MED-3090",
+          "MED-3085"
+        ],
+        "ms": 1514.6846,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.7917063341896681,
+          "ndcg@5": 0.7860137352654724,
+          "recall@10": 0.10810810810810811,
+          "recall@5": 0.05405405405405406
+        }
+      },
+      {
+        "id": "PLAIN-1589",
+        "ids": [
+          "MED-4674",
+          "MED-4599",
+          "MED-5346",
+          "MED-749",
+          "MED-3001",
+          "MED-2112",
+          "MED-3636",
+          "MED-1037",
+          "MED-2524",
+          "MED-4371"
+        ],
+        "ms": 1196.3978,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.5861163849908828,
+          "ndcg@5": 0.6843515475204855,
+          "recall@10": 0.08928571428571429,
+          "recall@5": 0.05357142857142857
+        }
+      },
+      {
+        "id": "PLAIN-1876",
+        "ids": [
+          "MED-4258",
+          "MED-1250",
+          "MED-3273",
+          "MED-2332",
+          "MED-1873",
+          "MED-1807",
+          "MED-1869",
+          "MED-1249",
+          "MED-1258",
+          "MED-3242"
+        ],
+        "ms": 1503.5543,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.8268133666517739,
+          "ndcg@5": 0.8539316501572937,
+          "recall@10": 0.031746031746031744,
+          "recall@5": 0.015873015873015872
+        }
+      },
+      {
+        "id": "PLAIN-43",
+        "ids": [
+          "MED-2774",
+          "MED-2772",
+          "MED-4752",
+          "MED-2769",
+          "MED-5359",
+          "MED-2136",
+          "MED-4898",
+          "MED-2771",
+          "MED-5355",
+          "MED-5192"
+        ],
+        "ms": 1464.7959,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.5231737964779628,
+          "ndcg@5": 0.6992148198508501,
+          "recall@10": 0.13333333333333333,
+          "recall@5": 0.1
+        }
+      },
+      {
+        "id": "PLAIN-3431",
+        "ids": [
+          "MED-2294",
+          "MED-1614",
+          "MED-1528",
+          "MED-4683",
+          "MED-981",
+          "MED-4313",
+          "MED-3273",
+          "MED-5325",
+          "MED-4726",
+          "MED-2942"
+        ],
+        "ms": 1443.8319,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "PLAIN-848",
+        "ids": [
+          "MED-5060",
+          "MED-2815",
+          "MED-3977",
+          "MED-1755",
+          "MED-4183",
+          "MED-3982",
+          "MED-3976",
+          "MED-3978",
+          "MED-2341",
+          "MED-4201"
+        ],
+        "ms": 944.4826,
+        "pairs": 17,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.6175852859163219,
+          "ndcg@5": 0.5087403079104241,
+          "recall@10": 0.23076923076923078,
+          "recall@5": 0.07692307692307693
+        }
+      },
+      {
+        "id": "PLAIN-2990",
+        "ids": [
+          "MED-2271",
+          "MED-940",
+          "MED-3396",
+          "MED-3430",
+          "MED-3434",
+          "MED-5165",
+          "MED-3439",
+          "MED-4422",
+          "MED-3427",
+          "MED-3432"
+        ],
+        "ms": 1537.6413,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0.16666666666666666,
+          "ndcg@10": 0.2622073738811406,
+          "ndcg@5": 0.0,
+          "recall@10": 0.5,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "PLAIN-837",
+        "ids": [
+          "MED-2939",
+          "MED-2946",
+          "MED-2945",
+          "MED-1030",
+          "MED-1231",
+          "MED-1205",
+          "MED-2370",
+          "MED-5266",
+          "MED-2941",
+          "MED-2938"
+        ],
+        "ms": 1608.028,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "PLAIN-955",
+        "ids": [
+          "MED-1533",
+          "MED-3376",
+          "MED-3208",
+          "MED-3535",
+          "MED-4972",
+          "MED-1208",
+          "MED-3810",
+          "MED-4418",
+          "MED-3352",
+          "MED-3173"
+        ],
+        "ms": 1136.2574,
+        "pairs": 16,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.3589542101716347,
+          "ndcg@5": 0.5531464700081437,
+          "recall@10": 0.05405405405405406,
+          "recall@5": 0.05405405405405406
+        }
+      },
+      {
+        "id": "PLAIN-1319",
+        "ids": [
+          "MED-3394",
+          "MED-5368",
+          "MED-1257",
+          "MED-2896",
+          "MED-4691",
+          "MED-3929",
+          "MED-4707",
+          "MED-1677",
+          "MED-2424",
+          "MED-2852"
+        ],
+        "ms": 1456.404,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0.1,
+          "ndcg@10": 0.06362078819895171,
+          "ndcg@5": 0.0,
+          "recall@10": 0.009174311926605505,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "PLAIN-132",
+        "ids": [
+          "MED-5052",
+          "MED-2670",
+          "MED-2924",
+          "MED-4777",
+          "MED-5069",
+          "MED-4365",
+          "MED-5166",
+          "MED-1293",
+          "MED-2618",
+          "MED-1407"
+        ],
+        "ms": 1484.4542,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 0,
+          "mrr@10": 0,
+          "ndcg@10": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.0,
+          "recall@5": 0.0
+        }
+      },
+      {
+        "id": "PLAIN-3160",
+        "ids": [
+          "MED-4676",
+          "MED-1890",
+          "MED-1885",
+          "MED-751",
+          "MED-2371",
+          "MED-1884",
+          "MED-2372",
+          "MED-1889",
+          "MED-1252",
+          "MED-5124"
+        ],
+        "ms": 1304.529,
+        "pairs": 20,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.2863459897524692,
+          "ndcg@5": 0.3391602052736161,
+          "recall@10": 0.10526315789473684,
+          "recall@5": 0.05263157894736842
+        }
+      },
+      {
+        "id": "PLAIN-1971",
+        "ids": [
+          "MED-3475",
+          "MED-1441",
+          "MED-2783",
+          "MED-2244",
+          "MED-2810",
+          "MED-4589",
+          "MED-4390",
+          "MED-1407",
+          "MED-1947",
+          "MED-3182"
+        ],
+        "ms": 1023.4619,
+        "pairs": 15,
+        "scores": {
+          "hit@5": 1,
+          "mrr@10": 1.0,
+          "ndcg@10": 0.31488013066763093,
+          "ndcg@5": 0.48522855511632257,
+          "recall@10": 0.08695652173913043,
+          "recall@5": 0.08695652173913043
+        }
+      }
+    ]
+  },
+  "shift": {
+    "agreement": -0.5775743661395369,
+    "comparison": 0.022222222222222223,
+    "dense_gap": -0.2330594316052954,
+    "dense_rr": -0.376506701593691,
+    "entities": -0.3604446338402668,
+    "followup": -0.26572671492136535,
+    "fusion": -0.6533217931125864,
+    "fusion_gap": 0.17169867339415104,
+    "heading": -0.1562936284909269,
+    "identifiers": -0.44893150611800153,
+    "length": 0.012917538039296473,
+    "lexical": -0.9409231399652885,
+    "lexical_rr": -0.48483591146950183,
+    "numbers": -0.5050619301054431,
+    "numeric_consistency": -0.45151152913763715,
+    "overlap": -0.316582762476511,
+    "results": 0.0,
+    "similarity": -0.5299786394385984,
+    "sparse_gap": -0.6160143682026811,
+    "title": -0.1562936284909269
+  }
+}
