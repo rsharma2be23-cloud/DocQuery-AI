@@ -1,0 +1,72 @@
+{
+  "answers_verified": 3,
+  "backup_and_restore": true,
+  "cases": {
+    "1": {
+      "errors": 0,
+      "mean_queue_ms": 0.06964166823308915,
+      "n": 12,
+      "p50_ms": 43.910849999519996,
+      "p95_ms": 47.64130999901681,
+      "peak_bytes": 722567168,
+      "qps": 22.567415924020146
+    },
+    "2": {
+      "errors": 0,
+      "mean_queue_ms": 0.10259999908157624,
+      "n": 12,
+      "p50_ms": 89.6754499990493,
+      "p95_ms": 100.5874800037418,
+      "peak_bytes": 722927616,
+      "qps": 21.68698345488231
+    },
+    "4": {
+      "errors": 0,
+      "mean_queue_ms": 0.18821666647757715,
+      "n": 12,
+      "p50_ms": 175.02404999686405,
+      "p95_ms": 190.82130998940556,
+      "peak_bytes": 723349504,
+      "qps": 21.898273759310932
+    },
+    "8": {
+      "errors": 0,
+      "mean_queue_ms": 94.24856666494937,
+      "n": 12,
+      "p50_ms": 290.0439000004553,
+      "p95_ms": 347.08711500497884,
+      "peak_bytes": 723591168,
+      "qps": 23.125553447431162
+    }
+  },
+  "deletion_and_purge": true,
+  "git_sha": "f0ae85994ea6cf3f3410f1342d63accb1393a50e",
+  "hardware": {
+    "cpu": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+    "logical_cpus": 16,
+    "system": "Windows"
+  },
+  "inputs": "9a1b0887127477bdcc6132a38b25df0c7ec65bf3953b3a1b72bc1e65cbed27e6",
+  "model": {
+    "encoder": "sentence-transformers/all-MiniLM-L6-v2",
+    "fastembed": "0.10.0",
+    "pillow": "13.0.0",
+    "reranker": "c59496615f43975f310bf624320d4558f6e5c758be1fe2d29e26762ff4ea4fb5",
+    "revision": "d13954661f83248295ba75c1ed411eef3b7b936e"
+  },
+  "stages": [
+    "docquery_stage_total{stage=\"pdf_parse\"} 3",
+    "docquery_stage_total{stage=\"pdf_pages\"} 3",
+    "docquery_stage_total{stage=\"dense_build\"} 1",
+    "docquery_stage_total{stage=\"sparse_build\"} 1",
+    "docquery_stage_total{stage=\"index_build\"} 1",
+    "docquery_stage_total{stage=\"query_embedding\"} 51",
+    "docquery_stage_total{stage=\"dense\"} 51",
+    "docquery_stage_total{stage=\"bm25\"} 51",
+    "docquery_stage_total{stage=\"fusion\"} 51",
+    "docquery_stage_total{stage=\"rerank\"} 51",
+    "docquery_stage_total{stage=\"rerank_pairs\"} 51",
+    "docquery_stage_total{stage=\"verification\"} 3"
+  ],
+  "workload": "TestClient, three generated PDFs, real offline MiniLM/BM25/INT8 retrieval, cache disabled"
+}

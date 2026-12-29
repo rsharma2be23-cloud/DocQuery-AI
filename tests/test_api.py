@@ -192,6 +192,16 @@ def test_evidence_scope_sse_and_provider(tmp_path, monkeypatch):
             for r in output
         )
         assert output[0].json()["generation"] != output[1].json()["generation"]
+        summary = c.post(
+            "/v1/summarize", json={"query": "summary"}, headers=headers()
+        ).json()
+        assert (
+            summary["source"] == "extractive_summary"
+            and summary["claims"][0]["page"] == 1
+        )
+        extract = c.post("/v1/extract", json=body, headers=headers()).json()
+        assert extract["fields"]["quantities"][0]["value"] == "92"
+        assert extract["fields"]["quantities"][0]["unit"] == "percent"
         response = c.get(f"/v1/evidence/{k}:1", headers=headers())
         assert response.status_code == 200 and response.json()["page_number"] == 1
         assert c.get("/v1/evidence/other", headers=headers()).status_code == 404
@@ -273,3 +283,34 @@ def test_failed_rebuild_keeps_last_index_and_evidence_isolated(tmp_path, monkeyp
             ]
             == job_id
         )
+
+
+def test_request_deadline_keeps_native_call_bounded():
+    import asyncio
+    import pytest
+    from backend.main import Executor
+
+    pool = Executor(1)
+    entered = Event()
+    release = Event()
+
+    def stalled():
+        entered.set()
+        release.wait(1)
+        return "late"
+
+    async def scenario():
+        task = asyncio.create_task(pool.call(stalled, timeout=0.06))
+        assert await asyncio.to_thread(entered.wait, 1)
+        with pytest.raises(workspaces.ServiceError, match="request_deadline"):
+            await task
+        with pytest.raises(workspaces.ServiceError, match="request_deadline"):
+            await pool.call(lambda: "should not run", timeout=0.02)
+        release.set()
+        assert await pool.call(lambda: "ready", timeout=1) == "ready"
+
+    try:
+        asyncio.run(scenario())
+    finally:
+        release.set()
+        pool.pool.shutdown(wait=True)

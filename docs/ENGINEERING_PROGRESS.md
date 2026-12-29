@@ -193,3 +193,7 @@ Recovered verified 91e30b962cee8d4ffdd929c0a10365c8646bb0c4. Added workspace aut
 ### Phase 4B / CI recovery and runtime instrumentation
 
 Verified API 7c9b02be75d0df034c3ad5c3da9bd326c8717d83 and initial container/CI dddff12e827c39d4a9c22f20393811190d9dca9b. Run 52524448110 built the image. Offline tests initially required a missing model tokenizer and parity dependency. The health probe also encountered a startup connection reset. Added an explicit CI tokenizer fixture, parity dependencies and retry-all-errors for health. Added scoped evidence lookup, phase timers and provider stream verification with a simulated quota test.
+
+### Phase 4B / validated runtime and observability
+
+Verified f0ae85994ea6cf3f3410f1342d63accb1393a50e. GitHub run 52525111569 passed both offline regression and the container build/health/restart smoke. The follow-up upgraded FastEmbed and Pillow. Six MiniLM vectors at the same revision matched within 2.24e-8, and the real PDF API workflow still passed. OSV flagged outstanding advisories in three runtime packages, with no newer PyPI release for those pins. Keep deployment private pending remediation. MLflow local run edd83811ab14486aa338ba1928489f93 recorded the 48-request API workload. Ten focused tests passed after updating the snapshot fixture for parser checkpoints.

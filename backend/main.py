@@ -12,7 +12,7 @@ import os
 from pathlib import Path
 import re
 from threading import BoundedSemaphore, Lock
-from time import monotonic
+from time import monotonic, perf_counter
 from typing import Annotated
 from uuid import uuid4
 
@@ -89,6 +89,7 @@ def identities(raw):
 
 def consume(data, name):
     import fitz
+    from .services.parser import pdf_lock
 
     if not re.fullmatch(r"[ \w.-]{1,120}\.[pP][dD][fF]", name) or name.startswith(
         (".", " ")
@@ -97,7 +98,7 @@ def consume(data, name):
     if not data.startswith(b"%PDF-"):
         raise ServiceError(415, "invalid_pdf")
     try:
-        with fitz.open(stream=data, filetype="pdf") as pdf:
+        with pdf_lock, fitz.open(stream=data, filetype="pdf") as pdf:
             if pdf.needs_pass or not 1 <= len(pdf) <= MAX_PAGES:
                 raise ServiceError(422, "pdf_limits")
             if any(
@@ -121,10 +122,10 @@ class Executor:
     async def call(self, fn, *args, timeout=15):
         if not self.slots.acquire(blocking=False):
             raise ServiceError(429, "request_queue_full")
-        queued = monotonic()
+        queued = perf_counter()
 
         def run():
-            elapsed = monotonic() - queued
+            elapsed = perf_counter() - queued
             with self.lock:
                 self.queue.update(count=1, seconds=elapsed)
             if elapsed >= timeout:
@@ -140,7 +141,7 @@ class Executor:
         try:
             return await asyncio.wait_for(
                 asyncio.wrap_future(future),
-                timeout=max(0, timeout - (monotonic() - queued)),
+                timeout=max(0, timeout - (perf_counter() - queued)),
             )
         except TimeoutError as exc:
             raise ServiceError(504, "request_deadline") from exc
@@ -358,6 +359,9 @@ def create_app(
 
     @app.get("/metrics")
     async def metrics(workspace: str = auth):
+        owner = os.getenv("DOCQUERY_METRICS_WORKSPACE")
+        if (owner and workspace != owner) or (not owner and len(app.state.tokens) > 1):
+            raise ServiceError(403, "metrics_access_denied")
         with app.state.lock:
             counters = dict(app.state.counts)
             stages = dict(app.state.stages)

@@ -1,4 +1,4 @@
-def track(metrics, fingerprint):
+def track(metrics, fingerprint, *, tags=None):
     """Optional local-only tracking. Never use an ambient tracking URI."""
     import mlflow
     from pathlib import Path
@@ -8,6 +8,13 @@ def track(metrics, fingerprint):
     mlflow.set_tracking_uri("sqlite:///" + path.as_posix())
     with mlflow.start_run():
         mlflow.set_tag("input_sha256", fingerprint)
+        if tags:
+            mlflow.set_tags(tags)
         mlflow.log_metrics(
-            {k.replace("@", "_at_"): v for k, v in metrics.items() if isinstance(v, (float, int))}
+            {
+                k.replace("@", "_at_"): v
+                for k, v in metrics.items()
+                if isinstance(v, (float, int))
+            }
         )
+        return mlflow.active_run().info.run_id

@@ -11,7 +11,8 @@ def test_snapshot_order_cleanup_and_rollback(tmp_path, monkeypatch):
     monkeypatch.setattr(ingest.config, "DATA_DIR", str(tmp_path))
     seen = []
 
-    def parse(path):
+    def parse(path, *, checkpoint=lambda: None):
+        checkpoint()
         seen.append(Path(path))
         return (
             [{"page_num": 1, "text": "example", "section": "heading"}],

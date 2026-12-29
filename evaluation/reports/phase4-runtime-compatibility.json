@@ -1,0 +1,8 @@
+{
+  "fastembed": "0.10.0",
+  "inputs": "ac2deab3351856b7fabd42969dbcd8208149c19b9d723cbd61d45237881458d6",
+  "max_absolute_difference": 2.2319439935136742e-08,
+  "model_revision": "d13954661f83248295ba75c1ed411eef3b7b936e",
+  "pillow": "13.0.0",
+  "vectors": 6
+}

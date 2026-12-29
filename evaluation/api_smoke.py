@@ -1,7 +1,11 @@
 """Run real PDF, CPU retrieval, API restart and deletion with in-process HTTP."""
 
 from concurrent.futures import ThreadPoolExecutor
+from importlib.metadata import version
 import os
+import json
+import platform
+from subprocess import check_output
 from shutil import copytree
 from time import monotonic, perf_counter, sleep
 from uuid import uuid4
@@ -11,7 +15,7 @@ import numpy as np
 
 from backend.main import create_app
 from evaluation.phase2 import peak
-from evaluation.repro import save
+from evaluation.repro import digest, save
 from evaluation.runners.smoke import upload
 
 TOKEN = uuid4().hex + uuid4().hex
@@ -100,6 +104,16 @@ def main():
                 mean_queue_ms=1000 * (after["seconds"] - before["seconds"]) / count,
                 peak_bytes=peak(),
             )
+        metrics = client.get("/metrics", headers=HEADERS).text
+        for stage in ("pdf_parse", "query_embedding", "rerank", "verification"):
+            assert f'docquery_stage_total{{stage="{stage}"}}' in metrics
+        from backend.services.vector_store import get_embedding_model
+        from backend.services.inference import ROOT as ranker_root
+
+        model = get_embedding_model()
+        ranker = json.loads(
+            (ranker_root / "L2" / "export.json").read_text(encoding="utf8")
+        )
     backup = root.with_name(root.name + "-restored")
     copytree(
         root,
@@ -123,8 +137,27 @@ def main():
         answers_verified=3,
         backup_and_restore=True,
         deletion_and_purge=True,
+        inputs=digest([TEXTS, QUERIES, EXPECTED]),
+        git_sha=check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
+        hardware=dict(
+            system=platform.system(),
+            cpu=platform.processor(),
+            logical_cpus=os.cpu_count(),
+        ),
+        model=dict(
+            encoder=model.name,
+            revision=model.revision,
+            reranker=ranker["files"]["int8.onnx"],
+            fastembed=version("fastembed"),
+            pillow=version("pillow"),
+        ),
+        stages=[
+            line
+            for line in metrics.splitlines()
+            if line.startswith("docquery_stage_total")
+        ],
     )
-    save(Path("evaluation/reports/phase4-api.json"), report)
+    save(Path("evaluation/reports/phase4-api-verified.json"), report)
     print(report)
 
 

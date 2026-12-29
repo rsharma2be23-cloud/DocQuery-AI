@@ -5,12 +5,13 @@ from threading import BoundedSemaphore, Lock
 from time import monotonic
 import json
 import os
+import re
 
 from langchain_core.documents import Document
 
 from .services import evidence, retrieval, table_qa
 from .services.scope import generation
-from .services.verification import check, parse, sources
+from .services.verification import NUMBER, check, parse, sources
 from .services import telemetry
 from .workspaces import ServiceError
 
@@ -162,6 +163,60 @@ def evidence_record(store, workspace, reference):
     raise ServiceError(404, "evidence_not_found")
 
 
+def offline_summary(snapshot, allowed, limit):
+    """Select a checked lead sentence from each selected document."""
+    selected = {}
+    for text, meta in zip(
+        snapshot["all_chunks"], snapshot["all_metadatas"], strict=True
+    ):
+        key = meta["document_id"]
+        if (
+            key in allowed
+            and key not in selected
+            and meta.get("evidence_id")
+            and meta.get("type") not in {"image", "table"}
+        ):
+            selected[key] = Document(page_content=text, metadata=meta)
+    auth = sources(selected.values(), allowed)
+    claims = []
+    for (key, ref), doc in auth.items():
+        meta = doc.metadata
+        for sentence in evidence.sentences(doc.page_content):
+            if len(sentence) > 400:
+                continue
+            claim = evidence.Claim(
+                ref, key, meta["document_name"], meta["page_number"], sentence
+            )
+            if check(claim, auth) == "verbatim":
+                claims.append(claim)
+                break
+        if len(claims) >= limit:
+            break
+    return claims
+
+
+def extracted_fields(claims):
+    values = []
+    for claim in claims:
+        for match in NUMBER.finditer(claim.text):
+            tail = claim.text[match.end() :]
+            unit = re.match(
+                r"\s*(%|percent\b|percentage points\b|mg\b|kg\b|ms\b|mL\b|USD\b|units\b|samples\b|records\b)",
+                tail,
+            )
+            values.append(
+                dict(
+                    value=match[0],
+                    unit=unit[1] if unit else None,
+                    evidence_id=claim.evidence_id,
+                    page_number=claim.page,
+                    document_id=claim.document_id,
+                    document_name=claim.name,
+                )
+            )
+    return dict(evidence=[asdict(c) for c in claims], quantities=values)
+
+
 def query_workspace(store, workspace, body, operation, provider):
     with store.snapshot(workspace) as (generation_id, snapshot):
         allowed = scoped_documents(snapshot, body.documents)
@@ -189,6 +244,21 @@ def query_workspace(store, workspace, body, operation, provider):
         if evidence.INSTRUCTION.search(q):
             return dict(
                 generation=generation_id, status="insufficient", source="policy"
+            )
+        if operation == "summarize" and q.casefold().rstrip(".") in {
+            "summary",
+            "summarize",
+            "summarize the document",
+            "overview",
+        }:
+            with telemetry.stage("verification"):
+                claims = offline_summary(snapshot, allowed, body.limit)
+            return dict(
+                generation=generation_id,
+                status="answered" if claims else "insufficient",
+                source="extractive_summary",
+                answer=evidence.render(claims),
+                claims=[asdict(c) for c in claims],
             )
         with generation(snapshot["index_directory"]):
             if operation == "compare" or body.documents:
@@ -244,10 +314,7 @@ def query_workspace(store, workspace, body, operation, provider):
                 else "answered",
             )
             if operation == "extract":
-                result["fields"] = dict(
-                    evidence=[
-                        asdict(c)
-                        for c in evidence.relevant_claims(q, docs, limit=body.limit)
-                    ]
+                result["fields"] = extracted_fields(
+                    evidence.relevant_claims(q, docs, limit=body.limit)
                 )
             return result

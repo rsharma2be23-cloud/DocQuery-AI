@@ -4,6 +4,7 @@ from collections import Counter
 import os
 from pathlib import Path
 import re
+from threading import RLock
 
 import fitz
 
@@ -11,6 +12,9 @@ from . import intelligence
 from .config import IMAGES_DIR, debug_log
 from .metadata import build_document_metadata
 from .scope import scoped
+
+
+pdf_lock = RLock()
 
 
 def extract_text_and_images(pdf_path: str, *, checkpoint=lambda: None):
@@ -24,7 +28,7 @@ def extract_text_and_images(pdf_path: str, *, checkpoint=lambda: None):
         raise ValueError("Unknown PDF processing policy")
     pages, saved = [], []
     try:
-        with fitz.open(pdf_path) as pdf:
+        with pdf_lock, fitz.open(pdf_path) as pdf:
             title = ((pdf.metadata or {}).get("title") or "").strip()
             if title:
                 meta["title"] = title

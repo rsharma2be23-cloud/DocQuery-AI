@@ -328,7 +328,14 @@ class Workspaces:
                     (time(), job_id),
                 )
             published = True
-            incomplete = previous and not self.purge(self.location(workspace, previous))
+            obsolete = (
+                [path for path in directory.parent.glob("*") if path.name != job_id]
+                if target
+                else [self.location(workspace, previous)]
+                if previous
+                else []
+            )
+            incomplete = any([not self.purge(path) for path in obsolete])
             with self.db() as db:
                 db.execute(
                     "UPDATE jobs SET state='succeeded',stage='finished',updated=?,error=? WHERE id=?",

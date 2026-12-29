@@ -50,10 +50,12 @@ jobs:
           docker volume create docquery-ci-data
           docker run -d --name docquery-ci -p 127.0.0.1:8000:8000 -e DOCQUERY_TOKENS -v docquery-ci-data:/var/lib/docquery docquery-ci
           curl --fail --retry 20 --retry-all-errors --retry-delay 1 http://127.0.0.1:8000/health
-          curl --fail -H "Authorization: Bearer ci-only-placeholder-token-for-container-test" http://127.0.0.1:8000/v1/documents
+          docker exec docquery-ci python -c 'import fitz,sys; d=fitz.open(); d.new_page().insert_text((40,50),"CI persistence fixture."); sys.stdout.buffer.write(d.tobytes())' |
+            curl --fail-with-body --data-binary @- -H "Authorization: Bearer ci-only-placeholder-token-for-container-test" -H "Content-Type: application/pdf" -H "X-Filename: fixture.pdf" http://127.0.0.1:8000/v1/documents
           docker restart docquery-ci
           curl --fail --retry 20 --retry-all-errors --retry-delay 1 http://127.0.0.1:8000/health
           docker exec docquery-ci test -f /var/lib/docquery/state.sqlite3
+          curl --fail -H "Authorization: Bearer ci-only-placeholder-token-for-container-test" http://127.0.0.1:8000/v1/documents | grep -F fixture.pdf
       - name: Container startup logs
         if: failure()
         run: docker logs docquery-ci
