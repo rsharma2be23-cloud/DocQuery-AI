@@ -7,6 +7,7 @@ import chromadb
 import numpy as np
 
 from . import vector_store
+from .local_chroma import persistent
 from .config import CHROMA_COLLECTION_NAME
 from .hnsw import configuration
 from .scope import scoped
@@ -35,15 +36,13 @@ def build(
     hits = 0
     embedded = 0
     with ExitStack() as stack:
-        client = stack.enter_context(chromadb.PersistentClient(path=str(path)))
+        client = stack.enter_context(persistent(path))
         collection = client.create_collection(
             name, embedding_function=None, configuration=configuration()
         )
         previous = None
         if previous_path and (previous_path / "chroma.sqlite3").is_file():
-            source = stack.enter_context(
-                chromadb.PersistentClient(path=str(previous_path))
-            )
+            source = stack.enter_context(persistent(previous_path))
             try:
                 previous = source.get_collection(name, embedding_function=None)
             except chromadb.errors.NotFoundError:

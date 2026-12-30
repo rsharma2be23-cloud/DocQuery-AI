@@ -6,6 +6,8 @@ Run from the root with the 4Y offline CPU environment and the CUDA overlay for t
 
 ## Progress
 
+- Previous main verified at de599e91ad8027f0a15c804f61b8a0a4e88cc096. Storage and runtime risk review complete. Re-resolved unchanged Linux lock, audited 112 pins, nine CVEs still open. 16 tests and five real PDF recovery checks passed. Next run model-backed container CI.
+
 - Previous main verified at a57ee8f076d0fa9eb614ac404dea83382f5506e2. Serving complete. 15 focused tests passed. CUDA with RAG_LEXICAL_RESIDENCY=multi, 373/390 versus 188/390 at 6/s. Matching payload fingerprints, 12/12 separate local generations each. Keep opt-in. Next finish runtime controls and audit.
 
 - Answerability complete. 27 focused tests passed. Cached span.pt holds two epochs, do not repeat training or select on test. 600 held-out examples, baseline/guard/experimental reader false accepts 181/166/95. Keep reader experimental. Next check multi-workspace BM25 residency and serving.

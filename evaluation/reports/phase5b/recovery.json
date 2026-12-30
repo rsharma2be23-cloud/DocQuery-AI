@@ -1,0 +1,33 @@
+{
+  "cases": [
+    {
+      "case": "unavailable_reranker",
+      "ms": 14.201500016497448,
+      "recovered": true
+    },
+    {
+      "case": "corrupt_lexical_manifest",
+      "ms": 14.33910001651384,
+      "recovered": true
+    },
+    {
+      "case": "index_build_failure_old_generation_visible",
+      "ms": 333.9087000058498,
+      "recovered": true
+    },
+    {
+      "case": "stopped_backup_restore",
+      "ms": 87.9236999899149,
+      "recovered": true
+    },
+    {
+      "case": "delete_after_restore_invalidates_evidence",
+      "ms": 40.13330000452697,
+      "recovered": true
+    }
+  ],
+  "engine": "L2-int8",
+  "passed": 5,
+  "scope": "One synthetic PDF, local TestClient, no provider calls",
+  "total": 5
+}

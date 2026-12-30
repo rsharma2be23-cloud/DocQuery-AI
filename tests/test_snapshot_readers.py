@@ -73,7 +73,8 @@ def test_client_budget_never_evicts_active(monkeypatch):
     closed = []
 
     class Client:
-        def __init__(self, path):
+        def __init__(self, path, settings):
+            assert settings.chroma_server_host is None
             self.path = path
 
         def close(self):

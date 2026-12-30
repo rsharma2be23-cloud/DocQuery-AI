@@ -76,11 +76,11 @@ class Clients:
 
     @contextmanager
     def acquire(self, path):
-        import chromadb
+        from .local_chroma import persistent
 
         with self.lock:
             if path not in self.entries:
-                self.entries[path] = (chromadb.PersistentClient(path=path), 0)
+                self.entries[path] = (persistent(path), 0)
             client, n = self.entries[path]
             self.entries[path] = (client, n + 1)
             self.entries.move_to_end(path)

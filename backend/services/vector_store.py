@@ -95,7 +95,7 @@ def search_vector_db(
     filters = {"document_id": document_id} if document_id else None
     if private_request.get():
         from pathlib import Path
-        import chromadb
+        from .local_chroma import persistent
 
         if not (Path(path) / "chroma.sqlite3").is_file():
             raise FileNotFoundError("Dense index unavailable")
@@ -104,7 +104,7 @@ def search_vector_db(
         lease = active.get()
         pool = lease[1] if lease else None
         with (
-            pool.acquire(path) if pool else chromadb.PersistentClient(path=path)
+            pool.acquire(path) if pool else persistent(path)
         ) as client:
             store = Chroma(
                 client=client,

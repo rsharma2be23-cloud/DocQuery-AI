@@ -58,7 +58,7 @@ def indexed_text(evidence, context, *, dense):
 
 def build_dense(evidence, metadata, index_texts):
     """Store dense vectors of search text alongside the raw evidence."""
-    import chromadb
+    from .local_chroma import persistent
 
     from . import vector_store
     from .config import CHROMA_COLLECTION_NAME
@@ -70,7 +70,7 @@ def build_dense(evidence, metadata, index_texts):
     model = vector_store.get_embedding_model()
     path = scoped(vector_store.DB_DIR)
     name = vector_store.version(CHROMA_COLLECTION_NAME, model)
-    with chromadb.PersistentClient(path=path) as client:
+    with persistent(path) as client:
         collection = client.get_or_create_collection(
             name, embedding_function=None, configuration=configuration()
         )
