@@ -37,6 +37,7 @@ jobs:
           tests/test_verification.py tests/test_retrieval.py tests/test_directml.py
           tests/test_retrieval_cache.py tests/test_metrics.py tests/test_rrf.py
           tests/test_corrective.py tests/test_table_qa.py tests/test_parser.py
+          tests/test_observability.py tests/test_phase5a_gate.py
   container:
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
