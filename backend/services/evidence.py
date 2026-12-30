@@ -155,8 +155,26 @@ def preview(query, docs, allowed, info, *, compare=False):
     return prefix + render(claims)
 
 
+def compatible_question(query, sentence):
+    """Reject explicit mismatches in the premise of a fact-finding question."""
+    if not re.match(r"^(?:who|whose|what|where|when|which|how)\b", query.strip(), re.I):
+        return True
+    q, s = terms(query), terms(sentence)
+    if q & {"not", "never"} and not s & {"not", "never"}:
+        return False
+    return not any(
+        a in q and b in s and a not in s
+        for pair in (("east", "west"), ("north", "south"), ("left-wing", "right-wing"))
+        for a, b in (pair, pair[::-1])
+    )
+
+
 def relevant_claims(query, docs, limit=5):
-    claims = select(query, docs, limit=limit)
+    claims = [
+        c
+        for c in select(query, docs, limit=limit)
+        if compatible_question(query, c.text)
+    ]
     # A matching subject alone cannot establish a requested measurement.
     # Keep this stricter preview check separate from raw passage selection.
     fields = terms(query) & {

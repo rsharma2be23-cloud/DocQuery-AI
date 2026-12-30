@@ -337,5 +337,7 @@ def query_workspace(store, workspace, body, operation, provider):
             if operation == "extract":
                 result["fields"] = extracted_fields(
                     evidence.relevant_claims(q, docs, limit=body.limit)
+                    if result["status"] == "answered"
+                    else []
                 )
             return result

@@ -202,6 +202,18 @@ def test_evidence_scope_sse_and_provider(tmp_path, monkeypatch):
         extract = c.post("/v1/extract", json=body, headers=headers()).json()
         assert extract["fields"]["quantities"][0]["value"] == "92"
         assert extract["fields"]["quantities"][0]["unit"] == "percent"
+        with monkeypatch.context() as guard:
+            guard.setattr(
+                answers.retrieval,
+                "evidence_search",
+                lambda q, allowed: (
+                    search(q, allowed)[0],
+                    {"sufficiency": {"action": "abstain"}},
+                ),
+            )
+            rejected = c.post("/v1/extract", json=body, headers=headers()).json()
+            assert rejected["status"] == "insufficient"
+            assert rejected["fields"] == {"evidence": [], "quantities": []}
         response = c.get(f"/v1/evidence/{k}:1", headers=headers())
         assert response.status_code == 200 and response.json()["page_number"] == 1
         assert c.get("/v1/evidence/other", headers=headers()).status_code == 404

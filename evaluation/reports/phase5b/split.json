@@ -1,0 +1,21 @@
+{
+  "calibration": {
+    "articles": 51,
+    "ids": "4eae8bf9f464576964820ef632926ff101b6ba3dfa4501a0701efd03b56f3cc1",
+    "n": 1000
+  },
+  "excluded_articles": 30,
+  "revision": "777b2f369bc1c2f850df8bd367ed1654bda4497b",
+  "seed": 530,
+  "source_sha256": "68dcfbb971bd3e96d5b46c7177b16c1a4e7d4bdef19fb204502738552dede002",
+  "test": {
+    "articles": 84,
+    "ids": "40c75e4ba9a003446f236eca79c0e6e8c40a62c42183ab11f408a036a49228d7",
+    "n": 600
+  },
+  "train": {
+    "articles": 276,
+    "ids": "7ffbaab8249d0a307f5c3516d5ca6b91a46e961f19a9f5efb10e41356f8d91ed",
+    "n": 12000
+  }
+}

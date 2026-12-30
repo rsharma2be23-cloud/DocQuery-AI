@@ -1,0 +1,18 @@
+{
+  "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "history": [
+    {
+      "epoch": 1,
+      "mean_loss": 2.2455144938451035,
+      "seconds": 41.353104500012705
+    },
+    {
+      "epoch": 2,
+      "mean_loss": 1.543668056620989,
+      "seconds": 41.04712639999343
+    }
+  ],
+  "peak_bytes": 627229696,
+  "retained": 11936,
+  "torch": "2.6.0+cu124"
+}
