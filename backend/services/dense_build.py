@@ -10,9 +10,18 @@ from . import vector_store
 from .config import CHROMA_COLLECTION_NAME
 from .hnsw import configuration
 from .scope import scoped
+from .telemetry import stage
 
 
-def build(evidence, metadata, index_texts, previous_path=None, *, precomputed=None, batch_size=256):
+def build(
+    evidence,
+    metadata,
+    index_texts,
+    previous_path=None,
+    *,
+    precomputed=None,
+    batch_size=256,
+):
     if not 1 <= batch_size <= 1024:
         raise ValueError("Invalid write batch")
     if not (len(evidence) == len(metadata) == len(index_texts)):
@@ -65,13 +74,14 @@ def build(evidence, metadata, index_texts, previous_path=None, *, precomputed=No
                 if identity not in reused
             }
             if precomputed is None:
-                new = dict(
-                    zip(
-                        missing,
-                        model.embed_documents(list(missing.values())),
-                        strict=True,
+                with stage("document_embedding"):
+                    new = dict(
+                        zip(
+                            missing,
+                            model.embed_documents(list(missing.values())),
+                            strict=True,
+                        )
                     )
-                )
                 vectors = [
                     reused[identity] if identity in reused else new[identity[1]]
                     for identity in keys_and_digests

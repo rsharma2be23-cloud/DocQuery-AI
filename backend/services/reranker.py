@@ -18,6 +18,7 @@ import os
 from . import cache
 from .resources import serialized, THREADS
 from .scope import active_generation
+from .telemetry import observe
 from typing import List, Tuple
 
 from .config import RERANKER_MODEL_NAME, debug_log
@@ -84,6 +85,8 @@ def rerank_candidates(
         keys = [(scope, id(model), q, t) for q, t in pairs]
         raw_scores = [cache.pair_cache.get(key) for key in keys]
         missing = [i for i, score in enumerate(raw_scores) if score is None]
+        observe("pair_cache_hit", items=len(pairs) - len(missing))
+        observe("pair_cache_miss", items=len(missing))
         if missing:
             predicted = model.predict([pairs[i] for i in missing])
             if len(predicted) != len(missing):

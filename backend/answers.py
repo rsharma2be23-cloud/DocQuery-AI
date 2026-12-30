@@ -90,6 +90,13 @@ class Provider:
                         stats = getattr(getattr(chunk, "x_groq", None), "usage", None)
                         if stats is not None:
                             tokens = stats.total_tokens
+                            for field, name in (
+                                ("prompt_tokens", "input_tokens"),
+                                ("completion_tokens", "output_tokens"),
+                            ):
+                                value = getattr(stats, field, None)
+                                if isinstance(value, int) and value >= 0:
+                                    telemetry.observe(name, items=value)
         except RateLimitError as exc:
             with self.lock:
                 self.until = monotonic() + 60
@@ -101,9 +108,11 @@ class Provider:
         with telemetry.stage("verification"):
             claims = parse("".join(chunks), refs)
             if any(check(c, auth) != "verbatim" for c in claims):
+                telemetry.observe("citation_rejected", items=1)
                 raise ServiceError(502, "provider_verification_failed")
             relevant = evidence.relevant_claims(q, list(auth.values()))
             if any(c not in relevant for c in claims):
+                telemetry.observe("citation_rejected", items=1)
                 raise ServiceError(502, "provider_verification_failed")
         if tokens is not None:
             telemetry.observe("provider_tokens", items=tokens)
@@ -300,7 +309,7 @@ def query_workspace(store, workspace, body, operation, provider):
                     status="answered" if claims else "insufficient",
                 )
                 return result
-            with telemetry.stage("verification"):
+            with telemetry.stage("evidence_selection"), telemetry.stage("verification"):
                 output = evidence.preview(
                     q, docs, allowed, info, compare=operation == "compare"
                 )

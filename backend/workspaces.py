@@ -173,7 +173,9 @@ class Workspaces:
             entry = self.retrieval_views.get(directory)
         if entry is None or entry[0] != stamp:
             data = self.state(workspace, index)
-            allowed = {m["document_id"]: m["document_name"] for m in data["all_metadatas"]}
+            allowed = {
+                m["document_id"]: m["document_name"] for m in data["all_metadatas"]
+            }
             entry = (stamp, tuple(allowed.items()))
             if len(allowed) <= self.max_documents:
                 with self.lock:
@@ -198,7 +200,10 @@ class Workspaces:
             if index is None:
                 raise ServiceError(409, "index_required")
             with telemetry.stage("snapshot_load"):
-                if retrieval_only and os.getenv("DOCQUERY_RETRIEVAL_VIEW", "on") == "on":
+                if (
+                    retrieval_only
+                    and os.getenv("DOCQUERY_RETRIEVAL_VIEW", "on") == "on"
+                ):
                     snapshot = self.retrieval_state(workspace, index)
                 else:
                     snapshot = self.state(workspace, index)
@@ -249,9 +254,13 @@ class Workspaces:
                         None,
                     ),
                 )
-            task = self.pool.submit(
-                copy_context().run, self.run, workspace, job_id, target
-            )
+            enqueued = perf_counter()
+
+            def execute():
+                telemetry.observe("index_queue", perf_counter() - enqueued)
+                self.run(workspace, job_id, target)
+
+            task = self.pool.submit(copy_context().run, execute)
         except BaseException:
             self.slots.release()
             raise
@@ -362,7 +371,11 @@ class Workspaces:
                 (directory / "snapshot.json").write_text(
                     json.dumps(snapshot, allow_nan=False), encoding="utf8"
                 )
-            with self.guard(workspace).publish(), self.db() as db:
+            with (
+                telemetry.stage("index_publish"),
+                self.guard(workspace).publish(),
+                self.db() as db,
+            ):
                 db.execute("BEGIN IMMEDIATE")
                 current = db.execute(
                     "SELECT state FROM jobs WHERE id=?", (job_id,)
@@ -404,6 +417,7 @@ class Workspaces:
                         job_id,
                     ),
                 )
+            telemetry.observe("index_success", perf_counter() - started, 1)
         except Exception as exc:
             code = exc.code if isinstance(exc, ServiceError) else "indexing_failed"
             state = "cancelled" if code == "cancelled" else "failed"
@@ -414,3 +428,8 @@ class Workspaces:
                     "UPDATE jobs SET state=?,stage='finished',updated=?,error=? WHERE id=?",
                     (state, time(), code, job_id),
                 )
+            telemetry.observe(
+                "index_cancelled" if state == "cancelled" else "index_failed",
+                perf_counter() - started,
+                1,
+            )

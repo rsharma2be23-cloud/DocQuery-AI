@@ -6,6 +6,7 @@ from .table_qa import (
 import json, os, re
 from pathlib import Path
 from .contextual import captions
+from .telemetry import stage
 
 
 def margin_key(block, page):
@@ -80,12 +81,13 @@ def analyze(page, record, blocks, columns):
     )
     if scanned and os.getenv("RAG_OCR") == "on":
         try:
-            layer = page.get_textpage_ocr(
-                full=True,
-                dpi=200,
-                language=os.getenv("RAG_OCR_LANGUAGE", "eng"),
-                tessdata=os.getenv("TESSDATA_PREFIX"),
-            )
+            with stage("pdf_ocr"):
+                layer = page.get_textpage_ocr(
+                    full=True,
+                    dpi=200,
+                    language=os.getenv("RAG_OCR_LANGUAGE", "eng"),
+                    tessdata=os.getenv("TESSDATA_PREFIX"),
+                )
             record["text"] = page.get_text(textpage=layer).strip()
             record["boxes"] = [
                 list(b[:4]) for b in page.get_text("blocks", textpage=layer)

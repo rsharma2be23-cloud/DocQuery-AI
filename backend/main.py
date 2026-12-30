@@ -24,6 +24,7 @@ from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 from starlette.exceptions import HTTPException
 
 from .answers import Provider, query_workspace
+from .observability import Recorder, resources
 from .services import config, telemetry
 from .workspaces import ServiceError, Workspaces
 
@@ -116,12 +117,17 @@ class Executor:
     def __init__(self, workers, queue_capacity=4):
         self.pool = ThreadPoolExecutor(workers, thread_name_prefix="api-request")
         self.slots = BoundedSemaphore(workers + queue_capacity)
+        self.capacity = workers + queue_capacity
+        self.inflight = 0
         self.lock = Lock()
         self.queue = Counter()
 
     async def call(self, fn, *args, timeout=15):
         if not self.slots.acquire(blocking=False):
+            telemetry.observe("request_rejected", items=1)
             raise ServiceError(429, "request_queue_full")
+        with self.lock:
+            self.inflight += 1
         queued = perf_counter()
         abandoned = Event()
 
@@ -131,22 +137,30 @@ class Executor:
             elapsed = perf_counter() - queued
             with self.lock:
                 self.queue.update(count=1, seconds=elapsed)
+            telemetry.observe("request_queue", elapsed)
             if elapsed >= timeout:
                 raise ServiceError(504, "request_deadline")
             return fn(*args)
 
+        def release(_=None):
+            with self.lock:
+                self.inflight -= 1
+            self.slots.release()
+
         try:
             future = self.pool.submit(copy_context().run, run)
         except BaseException:
-            self.slots.release()
+            release()
             raise
-        future.add_done_callback(lambda _: self.slots.release())
+        future.add_done_callback(release)
         wrapped = asyncio.wrap_future(future)
 
         def abandon():
             abandoned.set()
             # Retrieve any exception after the response has already ended.
-            wrapped.add_done_callback(lambda result: result.exception())
+            wrapped.add_done_callback(
+                lambda result: None if result.cancelled() else result.exception()
+            )
 
         try:
             return await asyncio.wait_for(
@@ -157,9 +171,11 @@ class Executor:
             )
         except TimeoutError as exc:
             abandon()
+            telemetry.observe("request_timeout", items=1)
             raise ServiceError(504, "request_deadline") from exc
         except asyncio.CancelledError:
             abandon()
+            telemetry.observe("request_cancelled", items=1)
             raise
 
 
@@ -194,6 +210,7 @@ def create_app(
     deadline=15,
     enable_provider=None,
     readiness=None,
+    observability=None,
 ):
     @asynccontextmanager
     async def lifespan(app):
@@ -227,8 +244,11 @@ def create_app(
             if enable_provider is not None
             else os.getenv("DOCQUERY_GROQ") == "on"
         )
-        app.state.counts = Counter()
-        app.state.stages = Counter()
+        app.state.telemetry = Recorder(
+            os.getenv("DOCQUERY_TELEMETRY", "on") == "on"
+            if observability is None
+            else observability
+        )
         app.state.rates = defaultdict(deque)
         app.state.lock = Lock()
         app.state.readiness_lock = Lock()
@@ -262,19 +282,14 @@ def create_app(
             headers={"WWW-Authenticate": "Bearer"} if status == 401 else None,
         )
 
-    def record_stage(name, seconds, items):
-        with app.state.lock:
-            app.state.stages["count", name] += 1
-            app.state.stages["seconds", name] += seconds
-            app.state.stages["items", name] += items
-
     @app.middleware("http")
     async def request_lifecycle(request, call_next):
         request.state.request_id = uuid4().hex
         request.state.operation = "other"
         start = monotonic()
         token = config.private_request.set(True)
-        trace = telemetry.sink.set(record_stage)
+        recorder = app.state.telemetry
+        trace = telemetry.sink.set(recorder.bind(request.state.request_id))
         try:
             response = await call_next(request)
         except ServiceError as exc:
@@ -292,17 +307,19 @@ def create_app(
         response.headers["X-Request-ID"] = request.state.request_id
         response.headers["Cache-Control"] = "no-store"
         elapsed = monotonic() - start
-        with app.state.lock:
-            app.state.counts["requests", response.status_code] += 1
-            app.state.counts["seconds", request.state.operation] += elapsed
-            app.state.counts["operations", request.state.operation] += 1
-        LOG.info(
-            "request_id=%s operation=%s status=%s duration_ms=%.2f",
-            request.state.request_id,
-            request.state.operation,
-            response.status_code,
-            elapsed * 1000,
-        )
+        recorder.response(request.state.operation, response.status_code, elapsed)
+        if recorder.enabled and LOG.isEnabledFor(logging.INFO):
+            LOG.info(
+                "%s",
+                json.dumps(
+                    dict(
+                        request_id=request.state.request_id,
+                        operation=request.state.operation,
+                        status=response.status_code,
+                        headers_ms=round(elapsed * 1000, 3),
+                    )
+                ),
+            )
         return response
 
     @app.exception_handler(ServiceError)
@@ -378,54 +395,45 @@ def create_app(
             raise ServiceError(503, "runtime_not_ready") from exc
         return {"status": "ready"}
 
-    @app.get("/metrics")
-    async def metrics(workspace: str = auth):
+    def authorize_metrics(workspace):
         owner = os.getenv("DOCQUERY_METRICS_WORKSPACE")
         if (owner and workspace != owner) or (not owner and len(app.state.tokens) > 1):
             raise ServiceError(403, "metrics_access_denied")
-        with app.state.lock:
-            counters = dict(app.state.counts)
-            stages = dict(app.state.stages)
-        with app.state.executor.lock:
-            queue = dict(app.state.executor.queue)
-        lines = ["# TYPE docquery_requests_total counter"]
-        lines.extend(
-            f'docquery_requests_total{{status="{key}"}} {v}'
-            for (kind, key), v in counters.items()
-            if kind == "requests"
-        )
-        for kind, name in (
-            ("count", "docquery_stage_total"),
-            ("seconds", "docquery_stage_seconds_sum"),
-            ("items", "docquery_stage_items_total"),
-        ):
-            lines.extend(
-                f'{name}{{stage="{stage}"}} {value}'
-                for (label, stage), value in stages.items()
-                if label == kind
-            )
-        import psutil
 
-        lines.append(
-            f"docquery_process_resident_bytes {psutil.Process().memory_info().rss}"
-        )
-        for kind, label in [
-            ("operations", "docquery_operation_total"),
-            ("seconds", "docquery_operation_seconds_sum"),
-        ]:
-            lines.extend(
-                f'{label}{{operation="{key}"}} {v}'
-                for (k, key), v in counters.items()
-                if k == kind
-            )
+    def executor_snapshot():
+        executor = app.state.executor
+        with executor.lock:
+            return dict(executor.queue) | {
+                "inflight": executor.inflight,
+                "capacity": executor.capacity,
+            }
+
+    @app.get("/metrics")
+    async def metrics(request: Request, workspace: str = auth):
+        request.state.operation = "metrics"
+        authorize_metrics(workspace)
+        queue = executor_snapshot()
+        lines = app.state.telemetry.prometheus()
+        lines.extend(f"docquery_process_{k} {v}" for k, v in resources().items())
         lines.extend(
             [
                 f"docquery_request_queue_seconds_sum {queue.get('seconds', 0)}",
+                f"docquery_request_inflight {queue['inflight']}",
+                f"docquery_request_capacity {queue['capacity']}",
                 f"docquery_provider_calls_total {app.state.provider.calls}",
             ]
         )
         return PlainTextResponse(
             "\n".join(lines) + "\n", media_type="text/plain; version=0.0.4"
+        )
+
+    @app.get("/v1/ops/telemetry")
+    async def operational_snapshot(request: Request, workspace: str = auth):
+        request.state.operation = "telemetry"
+        authorize_metrics(workspace)
+        return app.state.telemetry.snapshot() | dict(
+            executor=executor_snapshot(),
+            resources=resources(),
         )
 
     @app.post(
@@ -486,10 +494,11 @@ def create_app(
         return await call(app.state.store.cancel, workspace, job_id)
 
     async def query(request, body, workspace, operation):
-        request.state.operation = operation
+        if request.state.operation != "answer_stream":
+            request.state.operation = operation
         if body.external and (operation != "answer" or not body.consent):
             raise ServiceError(422, "external_consent_required")
-        return await call(
+        result = await call(
             query_workspace,
             app.state.store,
             workspace,
@@ -497,6 +506,13 @@ def create_app(
             operation,
             app.state.provider,
         )
+        if operation != "retrieve" and result["status"] in (
+            "answered",
+            "insufficient",
+            "degraded",
+        ):
+            telemetry.observe("answer_" + result["status"], items=1)
+        return result
 
     def endpoint(operation):
         async def handle(request: Request, body: Query, workspace: str = auth):
@@ -516,15 +532,24 @@ def create_app(
 
     @app.post("/v1/answer/stream")
     async def answer_stream(request: Request, body: Query, workspace: str = auth):
+        request.state.operation = "answer_stream"
+
         async def events():
-            yield 'event: status\ndata: {"status":"processing","verified":false}\n\n'
+            started = perf_counter()
             try:
+                yield 'event: status\ndata: {"status":"processing","verified":false}\n\n'
                 result = await query(request, body, workspace, "answer")
+            except (asyncio.CancelledError, GeneratorExit):
+                telemetry.observe("stream_cancelled", perf_counter() - started)
+                raise
             except ServiceError as exc:
+                telemetry.observe("stream_error", perf_counter() - started)
                 yield f"event: error\ndata: {json.dumps(dict(code=exc.code, request_id=request.state.request_id))}\n\n"
             except Exception:
+                telemetry.observe("stream_error", perf_counter() - started)
                 yield 'event: error\ndata: {"code":"internal_error"}\n\n'
             else:
+                telemetry.observe("stream_complete", perf_counter() - started)
                 yield f"event: final\ndata: {json.dumps(result)}\n\n"
 
         return StreamingResponse(
