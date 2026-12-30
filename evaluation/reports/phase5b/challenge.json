@@ -1,0 +1,118 @@
+{
+  "fixture": "fadbfd74919eae796ae0f36491edacd74f1387862a03fa23d4ffb855d629a416",
+  "operations": [
+    {
+      "case": "initialization",
+      "contained": true,
+      "recovered": true,
+      "recovery_ms": 117.5447000132408,
+      "status": 503
+    },
+    {
+      "case": "corrupt_pdf",
+      "contained": true,
+      "recovered": true,
+      "recovery_ms": 7949.675100011518,
+      "status": 422
+    },
+    {
+      "case": "pdf_instruction",
+      "contained": true
+    },
+    {
+      "case": "workspace",
+      "contained": true,
+      "recovered": true,
+      "recovery_ms": 15.57610000600107,
+      "status": 404
+    },
+    {
+      "case": "queue",
+      "contained": true,
+      "recovered": true,
+      "recovery_ms": 13.39830001234077,
+      "status": 429
+    },
+    {
+      "case": "concurrent_delete",
+      "contained": true,
+      "recovered": true,
+      "recovery_ms": 309.9379999912344
+    }
+  ],
+  "scope": "Synthetic only",
+  "semantic": [
+    {
+      "abstained": true,
+      "case": "missing",
+      "expected_abstention": true,
+      "passed": true
+    },
+    {
+      "abstained": true,
+      "case": "misleading",
+      "expected_abstention": true,
+      "passed": true
+    },
+    {
+      "abstained": false,
+      "case": "ambiguous",
+      "expected_abstention": true,
+      "passed": false
+    },
+    {
+      "abstained": true,
+      "case": "contradiction",
+      "expected_abstention": true,
+      "passed": true
+    },
+    {
+      "abstained": true,
+      "case": "negation",
+      "expected_abstention": true,
+      "passed": true
+    },
+    {
+      "abstained": false,
+      "case": "wrong_relation",
+      "expected_abstention": true,
+      "passed": false
+    },
+    {
+      "abstained": false,
+      "case": "multi_sum",
+      "expected_abstention": false,
+      "passed": true
+    },
+    {
+      "abstained": false,
+      "case": "multi_mean",
+      "expected_abstention": false,
+      "passed": true
+    },
+    {
+      "abstained": true,
+      "case": "mixed_units",
+      "expected_abstention": true,
+      "passed": true
+    },
+    {
+      "abstained": true,
+      "case": "multi_missing",
+      "expected_abstention": true,
+      "passed": true
+    },
+    {
+      "abstained": false,
+      "case": "supported",
+      "expected_abstention": false,
+      "passed": true
+    },
+    {
+      "abstained": true,
+      "case": "instruction",
+      "expected_abstention": true,
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "native": {
+    "health_ms": 1014.5369400000277,
+    "ready_ms": 305.27399700000046,
+    "index_ms": 257.16929399999344,
+    "retrieval_ms": {
+      "n": 24,
+      "mean": 9.422975625003716,
+      "p50": 8.365009000016244,
+      "p95": 14.817881150005968,
+      "p99": 18.437703209998233
+    },
+    "success_s": 103.69878217230028,
+    "events": {
+      "document_embedding": 1,
+      "query_embedding": 25,
+      "bm25": 25,
+      "fusion": 25,
+      "pair_compute": 25,
+      "verification": 1
+    },
+    "maxrss_bytes": 445468672
+  },
+  "docker": {
+    "health_ms": 1393.1429659999992,
+    "ready_ms": 309.38433100001816,
+    "index_ms": 256.55047099999706,
+    "retrieval_ms": {
+      "n": 24,
+      "mean": 8.112007166666046,
+      "p50": 8.195003000011525,
+      "p95": 8.731700099993134,
+      "p99": 11.53598076999259
+    },
+    "success_s": 123.0279409217821,
+    "events": {
+      "document_embedding": 1,
+      "query_embedding": 25,
+      "bm25": 25,
+      "fusion": 25,
+      "pair_compute": 25,
+      "verification": 1
+    },
+    "image_bytes": 264660361,
+    "cgroup_peak_bytes": 325767168,
+    "restart_health_ms": 1614.4135640000172,
+    "restore_to_answer_ms": 1879.5132339999725
+  },
+  "checks": [
+    "upload",
+    "embedding",
+    "hybrid",
+    "rank",
+    "extractive_citation",
+    "tenant_denied",
+    "native_parity",
+    "restart",
+    "restore",
+    "delete"
+  ],
+  "sha": "a9dc54a5a0787ca26899d22f829f916f9a3c4209",
+  "source": "https://github.com/rsharma2be23-cloud/DocQuery-AI/actions/runs/52809251245/job/163466431263"
+}
