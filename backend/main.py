@@ -11,7 +11,7 @@ import logging
 import os
 from pathlib import Path
 import re
-from threading import BoundedSemaphore, Lock
+from threading import BoundedSemaphore, Event, Lock
 from time import monotonic, perf_counter
 from typing import Annotated
 from uuid import uuid4
@@ -113,9 +113,9 @@ def consume(data, name):
 
 
 class Executor:
-    def __init__(self, workers):
+    def __init__(self, workers, queue_capacity=4):
         self.pool = ThreadPoolExecutor(workers, thread_name_prefix="api-request")
-        self.slots = BoundedSemaphore(workers + 4)
+        self.slots = BoundedSemaphore(workers + queue_capacity)
         self.lock = Lock()
         self.queue = Counter()
 
@@ -123,8 +123,11 @@ class Executor:
         if not self.slots.acquire(blocking=False):
             raise ServiceError(429, "request_queue_full")
         queued = perf_counter()
+        abandoned = Event()
 
         def run():
+            if abandoned.is_set():
+                return
             elapsed = perf_counter() - queued
             with self.lock:
                 self.queue.update(count=1, seconds=elapsed)
@@ -138,13 +141,26 @@ class Executor:
             self.slots.release()
             raise
         future.add_done_callback(lambda _: self.slots.release())
+        wrapped = asyncio.wrap_future(future)
+
+        def abandon():
+            abandoned.set()
+            # Retrieve any exception after the response has already ended.
+            wrapped.add_done_callback(lambda result: result.exception())
+
         try:
             return await asyncio.wait_for(
-                asyncio.wrap_future(future),
+                # Keep the admission slot until the worker removes this item
+                # from the executor queue, including after a client timeout.
+                asyncio.shield(wrapped),
                 timeout=max(0, timeout - (perf_counter() - queued)),
             )
         except TimeoutError as exc:
+            abandon()
             raise ServiceError(504, "request_deadline") from exc
+        except asyncio.CancelledError:
+            abandon()
+            raise
 
 
 class BodyLimit:
@@ -188,9 +204,14 @@ def create_app(
         )
         request_workers = int(os.getenv("DOCQUERY_REQUEST_WORKERS", str(requests)))
         request_timeout = float(os.getenv("DOCQUERY_REQUEST_SECONDS", str(deadline)))
-        if not 1 <= request_workers <= 8 or not 0.01 <= request_timeout <= 90:
-            raise ValueError("Invalid request worker or deadline configuration")
-        app.state.executor = Executor(request_workers)
+        queue_capacity = int(os.getenv("DOCQUERY_REQUEST_QUEUE", "4"))
+        if not (
+            1 <= request_workers <= 8
+            and 0.01 <= request_timeout <= 90
+            and 0 <= queue_capacity <= 12
+        ):
+            raise ValueError("Invalid request worker, queue or deadline configuration")
+        app.state.executor = Executor(request_workers, queue_capacity)
         app.state.deadline = request_timeout
         index_workers = int(os.getenv("DOCQUERY_INDEX_WORKERS", "1"))
         index_timeout = int(os.getenv("DOCQUERY_INDEX_SECONDS", "180"))

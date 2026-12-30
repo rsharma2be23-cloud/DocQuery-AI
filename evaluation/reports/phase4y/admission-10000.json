@@ -1,0 +1,174 @@
+{
+  "attempts_per_run": 128,
+  "clients": 16,
+  "engine": "L4-cuda",
+  "query_signature": "e533a3960cc5a713b910e9b68907839f6cc957bea14317f691dbca2931cf237c",
+  "trials": [
+    {
+      "attempt_ms": {
+        "mean": 47.724110156250006,
+        "n": 128,
+        "p50": 17.67705,
+        "p95": 300.7048049999998,
+        "p99": 367.73509300000006
+      },
+      "elapsed_seconds": 0.5535696000151802,
+      "payloads_match": true,
+      "process_peak_bytes": 1607778304,
+      "qps": 23.483948539882807,
+      "queue_capacity": 4,
+      "queue_mean_ms": 106.41409999852141,
+      "status": {
+        "200": 13,
+        "429": 115
+      },
+      "successful_ms": {
+        "mean": 284.70696153846154,
+        "n": 13,
+        "p50": 308.3606,
+        "p95": 382.89344,
+        "p99": 398.360528
+      },
+      "torch_peak_allocated_bytes": 166627328,
+      "torch_peak_reserved_bytes": 239075328
+    },
+    {
+      "attempt_ms": {
+        "mean": 497.06268124999997,
+        "n": 128,
+        "p50": 522.65945,
+        "p95": 531.237785,
+        "p99": 532.382206
+      },
+      "elapsed_seconds": 4.2103072999743745,
+      "payloads_match": true,
+      "process_peak_bytes": 1607778304,
+      "qps": 30.401581376442298,
+      "queue_capacity": 12,
+      "queue_mean_ms": 358.96546249932726,
+      "status": {
+        "200": 128
+      },
+      "successful_ms": {
+        "mean": 497.06268124999997,
+        "n": 128,
+        "p50": 522.65945,
+        "p95": 531.237785,
+        "p99": 532.382206
+      },
+      "torch_peak_allocated_bytes": 166627328,
+      "torch_peak_reserved_bytes": 239075328
+    },
+    {
+      "attempt_ms": {
+        "mean": 519.2649984375,
+        "n": 128,
+        "p50": 525.86995,
+        "p95": 692.71461,
+        "p99": 694.5050160000001
+      },
+      "elapsed_seconds": 4.390169100021012,
+      "payloads_match": true,
+      "process_peak_bytes": 1607778304,
+      "qps": 29.156052325954224,
+      "queue_capacity": 12,
+      "queue_mean_ms": 375.44783671773985,
+      "status": {
+        "200": 128
+      },
+      "successful_ms": {
+        "mean": 519.2649984375,
+        "n": 128,
+        "p50": 525.86995,
+        "p95": 692.71461,
+        "p99": 694.5050160000001
+      },
+      "torch_peak_allocated_bytes": 166627328,
+      "torch_peak_reserved_bytes": 239075328
+    },
+    {
+      "attempt_ms": {
+        "mean": 53.4464984375,
+        "n": 128,
+        "p50": 19.8756,
+        "p95": 320.0808149999998,
+        "p99": 403.14777900000007
+      },
+      "elapsed_seconds": 0.6038821999973152,
+      "payloads_match": true,
+      "process_peak_bytes": 1607778304,
+      "qps": 21.527377359454867,
+      "queue_capacity": 4,
+      "queue_mean_ms": 111.64899999410129,
+      "status": {
+        "200": 13,
+        "429": 115
+      },
+      "successful_ms": {
+        "mean": 312.81245384615386,
+        "n": 13,
+        "p50": 328.2656,
+        "p95": 421.88431999999995,
+        "p99": 437.89390399999996
+      },
+      "torch_peak_allocated_bytes": 166627328,
+      "torch_peak_reserved_bytes": 239075328
+    },
+    {
+      "attempt_ms": {
+        "mean": 53.3732875,
+        "n": 128,
+        "p50": 21.043300000000002,
+        "p95": 331.04085999999984,
+        "p99": 410.12849100000005
+      },
+      "elapsed_seconds": 0.6078904999885708,
+      "payloads_match": true,
+      "process_peak_bytes": 1607778304,
+      "qps": 21.385430435653163,
+      "queue_capacity": 4,
+      "queue_mean_ms": 118.0880384613724,
+      "status": {
+        "200": 13,
+        "429": 115
+      },
+      "successful_ms": {
+        "mean": 315.6758615384615,
+        "n": 13,
+        "p50": 337.32,
+        "p95": 425.28707999999995,
+        "p99": 441.715896
+      },
+      "torch_peak_allocated_bytes": 166627328,
+      "torch_peak_reserved_bytes": 239075328
+    },
+    {
+      "attempt_ms": {
+        "mean": 500.82113437500004,
+        "n": 128,
+        "p50": 527.6765,
+        "p95": 532.54556,
+        "p99": 534.0537770000001
+      },
+      "elapsed_seconds": 4.24290369998198,
+      "payloads_match": true,
+      "process_peak_bytes": 1607778304,
+      "qps": 30.16801913287441,
+      "queue_capacity": 12,
+      "queue_mean_ms": 361.49537500091355,
+      "status": {
+        "200": 128
+      },
+      "successful_ms": {
+        "mean": 500.82113437500004,
+        "n": 128,
+        "p50": 527.6765,
+        "p95": 532.54556,
+        "p99": 534.0537770000001
+      },
+      "torch_peak_allocated_bytes": 166627328,
+      "torch_peak_reserved_bytes": 239075328
+    }
+  ],
+  "workers": 4
+}

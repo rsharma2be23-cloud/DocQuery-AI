@@ -33,7 +33,10 @@ GitHub main verified at `8e97276a95a26e7f1407899ea44b15c1d1223f46` for the prece
 GitHub main verified at `e3a9405045da0b51c859ebdff814a4e8d381ce20` for the preceding milestone.
 
 7. CUDA profile complete. Under the isolated CUDA overlay run `python -m evaluation.phase4y.gpu` then `serve N cuda` with RAG_RANKER=L4-cuda. Repeat 10k on the separate DirectML overlay with L4-dml and label dml. Same L4, same 10k HTTP fixture and compact view. Single-client p95 253.32 → 67.61 ms and four-client 5.25 → 31.36 QPS. Matching returned evidence orders at levels 1–8. Sixteen focused tests and Ruff passed. Training CI passed.
+GitHub main verified at `f457815f4c884f90f2cf79e945a87229de73f6fa`. CUDA milestone [CI passed](https://github.com/rsharma2be23-cloud/DocQuery-AI/actions/runs/52702942404).
+
+8. Queue ablation complete. Relative to four waiting slots, twelve waiting slots admitted 384/384 versus 39/384 requests over three 128-attempt runs at 16 clients and four workers. Median successful throughput was 30.17 versus 21.53 requests/s. Compare successful latency and 429 counts separately in `evaluation/reports/phase4y/admission-10000.json`. The 12-slot profile is opt-in via `DOCQUERY_REQUEST_QUEUE=12`. Expired queued tasks hold their admission slot until dequeued and skip application work. Twelve focused tests and Ruff passed.
 
 ## Next
 
-Run complete offline regression, verify artifacts and local MLflow readback, finish the charts and report, then push and check CI. No Phase 4C work.
+Run final CPU regression, verify tracked outputs and complete the report, research matrix and handoff. No new model or index experiments are pending.

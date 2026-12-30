@@ -348,3 +348,38 @@ def test_request_deadline_keeps_native_call_bounded():
     finally:
         release.set()
         pool.pool.shutdown(wait=True)
+
+
+def test_expired_queue_entries_hold_slots_until_drained():
+    import asyncio
+    import pytest
+    from backend.main import Executor
+
+    executor = Executor(1, queue_capacity=1)
+    entered = Event()
+    release = Event()
+    ran = Event()
+
+    def stalled():
+        entered.set()
+        assert release.wait(5)
+
+    async def scenario():
+        active = asyncio.create_task(executor.call(stalled))
+        assert await asyncio.to_thread(entered.wait, 2)
+        with pytest.raises(workspaces.ServiceError, match="request_deadline"):
+            await executor.call(ran.set, timeout=0.01)
+        with pytest.raises(workspaces.ServiceError, match="request_queue_full"):
+            await executor.call(ran.set)
+        release.set()
+        await active
+
+    try:
+        asyncio.run(scenario())
+    finally:
+        release.set()
+        executor.pool.shutdown(wait=True)
+    assert not ran.is_set()
+    assert executor.slots.acquire(blocking=False)
+    assert executor.slots.acquire(blocking=False)
+    assert not executor.slots.acquire(blocking=False)
