@@ -1,0 +1,578 @@
+{
+  "cases": [
+    {
+      "domain": "squad",
+      "id": "57263677ec44d21400f3dc49",
+      "kind": "span",
+      "missing_labels": 0,
+      "positive": true
+    },
+    {
+      "domain": "squad",
+      "id": "571090abb654c5140001f997",
+      "kind": "span",
+      "missing_labels": 0,
+      "positive": true
+    },
+    {
+      "domain": "squad",
+      "id": "571153422419e3140095557e",
+      "kind": "span",
+      "missing_labels": 0,
+      "positive": true
+    },
+    {
+      "domain": "squad",
+      "id": "5730b6592461fd1900a9cfcf",
+      "kind": "span",
+      "missing_labels": 0,
+      "positive": true
+    },
+    {
+      "domain": "squad",
+      "id": "5705e63175f01819005e7724",
+      "kind": "span",
+      "missing_labels": 0,
+      "positive": true
+    },
+    {
+      "domain": "squad",
+      "id": "5728510f4b864d1900164937",
+      "kind": "span",
+      "missing_labels": 0,
+      "positive": true
+    },
+    {
+      "domain": "squad",
+      "id": "5727aeac3acd2414000de98a",
+      "kind": "span",
+      "missing_labels": 0,
+      "positive": true
+    },
+    {
+      "domain": "squad",
+      "id": "57265700dd62a815002e8212",
+      "kind": "span",
+      "missing_labels": 0,
+      "positive": true
+    },
+    {
+      "domain": "squad",
+      "id": "57264684708984140094c126",
+      "kind": "span",
+      "missing_labels": 0,
+      "positive": true
+    },
+    {
+      "domain": "squad",
+      "id": "57268bf9dd62a815002e890b",
+      "kind": "span",
+      "missing_labels": 0,
+      "positive": true
+    },
+    {
+      "domain": "squad",
+      "id": "5730035e04bcaa1900d77002",
+      "kind": "span",
+      "missing_labels": 0,
+      "positive": true
+    },
+    {
+      "domain": "squad",
+      "id": "5728eff82ca10214002daade",
+      "kind": "span",
+      "missing_labels": 0,
+      "positive": true
+    },
+    {
+      "domain": "squad",
+      "id": "572fc8a904bcaa1900d76d1f",
+      "kind": "span",
+      "missing_labels": 0,
+      "positive": true
+    },
+    {
+      "domain": "squad",
+      "id": "5705e63175f01819005e7720",
+      "kind": "span",
+      "missing_labels": 0,
+      "positive": true
+    },
+    {
+      "domain": "squad",
+      "id": "57378e311c456719005744b3",
+      "kind": "span",
+      "missing_labels": 0,
+      "positive": true
+    },
+    {
+      "domain": "squad",
+      "id": "5725c69738643c19005accbb",
+      "kind": "span",
+      "missing_labels": 0,
+      "positive": true
+    },
+    {
+      "domain": "squad",
+      "id": "572fbb04a23a5019007fc8f8",
+      "kind": "span",
+      "missing_labels": 0,
+      "positive": true
+    },
+    {
+      "domain": "squad",
+      "id": "5727f7523acd2414000df110",
+      "kind": "span",
+      "missing_labels": 0,
+      "positive": true
+    },
+    {
+      "domain": "squad",
+      "id": "572feddda23a5019007fcb5f",
+      "kind": "span",
+      "missing_labels": 0,
+      "positive": true
+    },
+    {
+      "domain": "squad",
+      "id": "572647935951b619008f6eca",
+      "kind": "span",
+      "missing_labels": 0,
+      "positive": true
+    },
+    {
+      "domain": "squad",
+      "id": "57376828c3c5551400e51ebd",
+      "kind": "span",
+      "missing_labels": 0,
+      "positive": true
+    },
+    {
+      "domain": "squad",
+      "id": "57281edd3acd2414000df4eb",
+      "kind": "span",
+      "missing_labels": 0,
+      "positive": true
+    },
+    {
+      "domain": "squad",
+      "id": "5725cfd0271a42140099d225",
+      "kind": "span",
+      "missing_labels": 0,
+      "positive": true
+    },
+    {
+      "domain": "squad",
+      "id": "57114e8d50c2381900b54a5b",
+      "kind": "span",
+      "missing_labels": 0,
+      "positive": true
+    },
+    {
+      "domain": "squad",
+      "id": "5ad25f29d7d075001a428f60",
+      "kind": "unanswerable",
+      "missing_labels": 0,
+      "positive": false
+    },
+    {
+      "domain": "squad",
+      "id": "5a25fa34c93d92001a400370",
+      "kind": "unanswerable",
+      "missing_labels": 0,
+      "positive": false
+    },
+    {
+      "domain": "squad",
+      "id": "5a6659d3846392001a1e1b0f",
+      "kind": "unanswerable",
+      "missing_labels": 0,
+      "positive": false
+    },
+    {
+      "domain": "squad",
+      "id": "5ad24e85d7d075001a428c52",
+      "kind": "unanswerable",
+      "missing_labels": 0,
+      "positive": false
+    },
+    {
+      "domain": "squad",
+      "id": "5ad4d55f5b96ef001a10a278",
+      "kind": "unanswerable",
+      "missing_labels": 0,
+      "positive": false
+    },
+    {
+      "domain": "squad",
+      "id": "5a0c99fcf5590b0018dab4a8",
+      "kind": "unanswerable",
+      "missing_labels": 0,
+      "positive": false
+    },
+    {
+      "domain": "squad",
+      "id": "5a836273e60761001a2eb640",
+      "kind": "unanswerable",
+      "missing_labels": 0,
+      "positive": false
+    },
+    {
+      "domain": "squad",
+      "id": "5acff73377cf76001a68668c",
+      "kind": "unanswerable",
+      "missing_labels": 0,
+      "positive": false
+    },
+    {
+      "domain": "squad",
+      "id": "5ad4bdbd5b96ef001a109edc",
+      "kind": "unanswerable",
+      "missing_labels": 0,
+      "positive": false
+    },
+    {
+      "domain": "squad",
+      "id": "5a0c7fb2f5590b0018dab446",
+      "kind": "unanswerable",
+      "missing_labels": 0,
+      "positive": false
+    },
+    {
+      "domain": "squad",
+      "id": "5a592c9d3e1742001a15cfd7",
+      "kind": "unanswerable",
+      "missing_labels": 0,
+      "positive": false
+    },
+    {
+      "domain": "squad",
+      "id": "5a1c60f0b4fb5d0018714611",
+      "kind": "unanswerable",
+      "missing_labels": 0,
+      "positive": false
+    },
+    {
+      "domain": "squad",
+      "id": "5ad50de85b96ef001a10ab12",
+      "kind": "unanswerable",
+      "missing_labels": 0,
+      "positive": false
+    },
+    {
+      "domain": "squad",
+      "id": "5a58db973e1742001a15ce4e",
+      "kind": "unanswerable",
+      "missing_labels": 0,
+      "positive": false
+    },
+    {
+      "domain": "squad",
+      "id": "5a38d6e6a4b263001a8c1952",
+      "kind": "unanswerable",
+      "missing_labels": 0,
+      "positive": false
+    },
+    {
+      "domain": "squad",
+      "id": "5ad56d3e5b96ef001a10ae87",
+      "kind": "unanswerable",
+      "missing_labels": 0,
+      "positive": false
+    },
+    {
+      "domain": "squad",
+      "id": "5a38c6bca4b263001a8c1915",
+      "kind": "unanswerable",
+      "missing_labels": 0,
+      "positive": false
+    },
+    {
+      "domain": "squad",
+      "id": "5ad242e5d7d075001a4289a4",
+      "kind": "unanswerable",
+      "missing_labels": 0,
+      "positive": false
+    },
+    {
+      "domain": "squad",
+      "id": "5ad14d8e645df0001a2d16b6",
+      "kind": "unanswerable",
+      "missing_labels": 0,
+      "positive": false
+    },
+    {
+      "domain": "squad",
+      "id": "5a2ec77ba83784001a7d2466",
+      "kind": "unanswerable",
+      "missing_labels": 0,
+      "positive": false
+    },
+    {
+      "domain": "squad",
+      "id": "5a668172f038b7001ab0befa",
+      "kind": "unanswerable",
+      "missing_labels": 0,
+      "positive": false
+    },
+    {
+      "domain": "squad",
+      "id": "5ad01a6277cf76001a686a0c",
+      "kind": "unanswerable",
+      "missing_labels": 0,
+      "positive": false
+    },
+    {
+      "domain": "squad",
+      "id": "5a38baa2a4b263001a8c18dd",
+      "kind": "unanswerable",
+      "missing_labels": 0,
+      "positive": false
+    },
+    {
+      "domain": "squad",
+      "id": "5acf8c4b77cf76001a6851bc",
+      "kind": "unanswerable",
+      "missing_labels": 0,
+      "positive": false
+    },
+    {
+      "domain": "hotpot",
+      "id": "5a8b20335542996c9b8d5fb3",
+      "kind": "bridge",
+      "missing_labels": 0,
+      "positive": true
+    },
+    {
+      "domain": "hotpot",
+      "id": "5ade99235542997c77adee7f",
+      "kind": "bridge",
+      "missing_labels": 0,
+      "positive": true
+    },
+    {
+      "domain": "hotpot",
+      "id": "5ac1b1345542994ab5c67dd0",
+      "kind": "bridge",
+      "missing_labels": 0,
+      "positive": true
+    },
+    {
+      "domain": "hotpot",
+      "id": "5ac401bb55429919431738f4",
+      "kind": "bridge",
+      "missing_labels": 0,
+      "positive": true
+    },
+    {
+      "domain": "hotpot",
+      "id": "5ab6993f554299110f219a2b",
+      "kind": "bridge",
+      "missing_labels": 0,
+      "positive": true
+    },
+    {
+      "domain": "hotpot",
+      "id": "5a85fc995542996432c5715f",
+      "kind": "comparison",
+      "missing_labels": 0,
+      "positive": true
+    },
+    {
+      "domain": "hotpot",
+      "id": "5adf8c375542995534e8c7dd",
+      "kind": "bridge",
+      "missing_labels": 0,
+      "positive": true
+    },
+    {
+      "domain": "hotpot",
+      "id": "5adbf44355429944faac23ce",
+      "kind": "bridge",
+      "missing_labels": 0,
+      "positive": true
+    },
+    {
+      "domain": "hotpot",
+      "id": "5ab296a6554299194fa93415",
+      "kind": "comparison",
+      "missing_labels": 0,
+      "positive": true
+    },
+    {
+      "domain": "hotpot",
+      "id": "5ae3d0bb5542990afbd1e1e5",
+      "kind": "comparison",
+      "missing_labels": 0,
+      "positive": true
+    },
+    {
+      "domain": "hotpot",
+      "id": "5a735bae55429901807dafef",
+      "kind": "bridge",
+      "missing_labels": 0,
+      "positive": true
+    },
+    {
+      "domain": "hotpot",
+      "id": "5a80caac554299260e20a161",
+      "kind": "comparison",
+      "missing_labels": 0,
+      "positive": true
+    },
+    {
+      "domain": "hotpot",
+      "id": "5a8c493e554299653c1aa020",
+      "kind": "bridge",
+      "missing_labels": 0,
+      "positive": true
+    },
+    {
+      "domain": "hotpot",
+      "id": "5a8ae0ae55429950cd6afbc2",
+      "kind": "bridge",
+      "missing_labels": 0,
+      "positive": true
+    },
+    {
+      "domain": "hotpot",
+      "id": "5a8da97c554299068b959d84",
+      "kind": "comparison",
+      "missing_labels": 0,
+      "positive": true
+    },
+    {
+      "domain": "hotpot",
+      "id": "5a88a42f554299206df2b317",
+      "kind": "bridge",
+      "missing_labels": 0,
+      "positive": true
+    },
+    {
+      "domain": "finqa",
+      "id": "ABMD/2007/page_78.pdf-3",
+      "kind": "numerical",
+      "missing_labels": 0,
+      "positive": true
+    },
+    {
+      "domain": "finqa",
+      "id": "AAL/2014/page_15.pdf-4",
+      "kind": "numerical",
+      "missing_labels": 0,
+      "positive": true
+    },
+    {
+      "domain": "finqa",
+      "id": "NCLH/2018/page_64.pdf-4",
+      "kind": "numerical",
+      "missing_labels": 0,
+      "positive": true
+    },
+    {
+      "domain": "finqa",
+      "id": "SNA/2012/page_110.pdf-2",
+      "kind": "numerical",
+      "missing_labels": 0,
+      "positive": true
+    },
+    {
+      "domain": "finqa",
+      "id": "PM/2017/page_32.pdf-2",
+      "kind": "numerical",
+      "missing_labels": 0,
+      "positive": true
+    },
+    {
+      "domain": "finqa",
+      "id": "JPM/2008/page_117.pdf-2",
+      "kind": "numerical",
+      "missing_labels": 0,
+      "positive": true
+    },
+    {
+      "domain": "finqa",
+      "id": "CE/2013/page_16.pdf-1",
+      "kind": "numerical",
+      "missing_labels": 0,
+      "positive": true
+    },
+    {
+      "domain": "finqa",
+      "id": "PNC/2012/page_174.pdf-5",
+      "kind": "numerical",
+      "missing_labels": 0,
+      "positive": true
+    },
+    {
+      "domain": "finqa",
+      "id": "CE/2016/page_19.pdf-2",
+      "kind": "numerical",
+      "missing_labels": 0,
+      "positive": true
+    },
+    {
+      "domain": "finqa",
+      "id": "AWK/2012/page_117.pdf-1",
+      "kind": "numerical",
+      "missing_labels": 0,
+      "positive": true
+    },
+    {
+      "domain": "finqa",
+      "id": "AMT/2005/page_102.pdf-1",
+      "kind": "numerical",
+      "missing_labels": 0,
+      "positive": true
+    },
+    {
+      "domain": "finqa",
+      "id": "AON/2015/page_96.pdf-1",
+      "kind": "numerical",
+      "missing_labels": 0,
+      "positive": true
+    },
+    {
+      "domain": "finqa",
+      "id": "JPM/2010/page_273.pdf-2",
+      "kind": "numerical",
+      "missing_labels": 0,
+      "positive": true
+    },
+    {
+      "domain": "finqa",
+      "id": "GS/2013/page_149.pdf-2",
+      "kind": "numerical",
+      "missing_labels": 0,
+      "positive": true
+    },
+    {
+      "domain": "finqa",
+      "id": "DVN/2012/page_77.pdf-3",
+      "kind": "numerical",
+      "missing_labels": 0,
+      "positive": true
+    },
+    {
+      "domain": "finqa",
+      "id": "JPM/2003/page_106.pdf-4",
+      "kind": "numerical",
+      "missing_labels": 0,
+      "positive": true
+    }
+  ],
+  "counts": {
+    "finqa": 16,
+    "hotpot": 16,
+    "squad": 48
+  },
+  "exact_checks": {},
+  "scope": "SQuAD train, inspected Hotpot dev24 and FinQA dev. Unknown pretrained model exposure.",
+  "signature": "e94aab9d469807de1894cf3d7a3e92ac49b7511d176326577cedb3cfcf2ebc96",
+  "source_hashes": {
+    "finqa-test.json": "831dbfb2e785dbc227f895ce3f24046433467aec67b09db2bd6ac7692a8a30dc",
+    "hotpot-dev.parquet": "c20b638ca82b21d04fe12e14ff417ad05153d4d215a65de54497fca4e972f7c6",
+    "squad-dev.json": "80a5225e94905956a6446d296ca1093975c4d3b3260f1d6c8f68bc2ab77182d8",
+    "squad-train.json": "68dcfbb971bd3e96d5b46c7177b16c1a4e7d4bdef19fb204502738552dede002"
+  }
+}
