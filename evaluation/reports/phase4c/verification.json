@@ -1,0 +1,23 @@
+{
+  "dependency_audit": "security-osv.json",
+  "local_pytest": {
+    "failed": 0,
+    "log_sha256": "85be8f208e8c35a010b624889635843e99bcd442df02c72bf62d97fa8a1669fd",
+    "passed": 185,
+    "seconds": 18.45,
+    "skipped": 0,
+    "warnings": 2
+  },
+  "operating_model": "private loopback and trusted uploads",
+  "ruff": {
+    "select": "E9,F63,F7,F82",
+    "status": "passed"
+  },
+  "security_regression": [
+    "authentication and workspace isolation",
+    "request and queue bounds",
+    "cancellation and snapshot retirement",
+    "citation validation",
+    "container restart in CI"
+  ]
+}

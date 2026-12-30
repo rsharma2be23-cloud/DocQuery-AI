@@ -12,7 +12,10 @@ QA evaluation complete. Eighty annotated questions were retrieved against locall
 QA and provenance push verified at `081bfdd5200e01c5dc31c328a2dd76a84a24d85e`, [CI passed](https://github.com/rsharma2be23-cloud/DocQuery-AI/actions/runs/52757208407).
 
 QA scoring audit complete. Three retrieved and two oracle decodes had malformed JSON. The first scorer credited one malformed negative in each arm as an abstention. Rescored the same cached generations with schema failures counted as errors. Final retrieved/oracle exact matches are 20/80 and 19/80, with zero valid abstentions in either. Fallback remains 23/80. Four focused tests passed. Added the runtime provenance file. A full suite before this scoring correction passed 184 tests. Rerun after the final validation changes.
+Schema-audit push verified at `f83ffbcf2dd57fb9fc677a57fe547f0fa455ba7e`, [CI passed](https://github.com/rsharma2be23-cloud/DocQuery-AI/actions/runs/52758444950).
+
+Retrieval and serving complete. CPU and CUDA each completed 1,271 test queries with zero degraded responses. Original B1 completed the fixed 48-query subset. Pooled nDCG@10 was .4156 CPU and .4426 CUDA. Legacy/CPU/CUDA nDCG@10 on the matched slice was .4962/.4285/.5011. The prepared 57,638-passage FiQA index built in 75.36 s and occupies 642.32 MB. Serial runtime p95 was 3,015.81/459.14/63.58 ms. At four clients over the 10k fixture, CPU/CUDA successful throughput was 3.77/29.88 requests/s. Rejections at 16 clients were 24/32 and 23/32 respectively. Full regression passed 185 tests in 18.45 s, with two existing warnings. Five focused tests passed and Ruff passed. Existing raw outputs, source data and older reports were preserved.
 
 ## Next
 
-Finish FiQA from existing 256-document vector blocks. The forward builder and two optional reverse shards use the same pinned encoder. CPU and CUDA science/nutrition and the legacy matched subsets for both are complete. Use `python -m evaluation.phase4c.rank ARM fiqa` for all three arms once the generation is ready. Then run isolated profiling, regenerate charts, run full tests and verify final CI.
+Publish the technical report, dashboard and engineering handoff. Verify the closeout push and its GitHub offline and container jobs.

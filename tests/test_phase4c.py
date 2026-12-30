@@ -24,6 +24,19 @@ def test_paired_binary_accuracy():
     assert paired([True, False], [True, True])["delta"] == 0.5
 
 
+def test_graded_metrics_match_ir_measures():
+    from ir_measures import AP, P, RR, calc_aggregate, nDCG
+
+    gold = {"q": {"a": 3, "b": 1, "c": 2}}
+    run = {"q": {"b": 3, "a": 2, "x": 1}}
+    names = ("ndcg@5", "precision@5", "rr@5", "ap@5")
+    measures = (nDCG @ 5, P @ 5, RR @ 5, AP @ 5)
+    ours = rank_metrics(list(run["q"]), gold["q"])
+    reference = calc_aggregate(measures, gold, run)
+    for key, measure in zip(names, measures, strict=True):
+        assert ours[key] == pytest.approx(reference[measure], abs=1.0e-12)
+
+
 def test_span_support_requires_full_coverage_and_known_citations():
     from evaluation.phase4c.qa_report import numeric, score
 

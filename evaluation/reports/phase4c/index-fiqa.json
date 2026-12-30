@@ -1,0 +1,10 @@
+{
+  "dense_s": 67.89490579999983,
+  "documents": 57638,
+  "index_bytes": 642319678,
+  "index_s": 75.3625017000013,
+  "peak_bytes": 1516740608,
+  "reused_vectors": 5334,
+  "signature": "69dcb1163fdda58a681acba9fa2717165b3e72ea47a1390cca8925a79348e8a7",
+  "vector_preparation_s": 3001.8071692998346
+}
