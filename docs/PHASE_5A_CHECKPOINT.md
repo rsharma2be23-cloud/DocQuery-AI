@@ -23,7 +23,12 @@ Reliability push verified at `050f13971e9a85dbaf209fe9ddc4ea681b422e9b`.
 ## Security
 
 Reject ambiguous citation lookups and early oversized declared bodies while keeping streamed byte limits. Fixed evidence-integrity probe rejected seven invalid cases and accepted two legitimate controls, with the ambiguous API lookup rejected separately. Existing authentication, upload and citation safety tests ran with the new cases. Twenty-eight focused tests passed. OSV rechecked 111 runtime packages. The three affected pins were still the latest PyPI versions at the check, so no compatible upgrades were selected. `python -m evaluation.phase5a.security` reproduces the sample. Keep private service and trusted uploads.
+Security push verified at `8fc17345bb6862fb06c7537130e2aec617d7510d`.
+
+## Container verification
+
+Expanded the GitHub container smoke to full PDF ingestion, ranking, checked extraction, restart, evidence and deletion under non-root Compose-equivalent restrictions. The fixture encoder/ranker lives outside the runtime image and verifies the real persistence, parser and answer path. Syntax and format checks passed. The GitHub run supplies Docker evidence because local Docker is unavailable. It publishes container size and startup timings.
 
 ## Next
 
-Complete the already-started paced CPU/GPU workload. Then verify the model-free full container workflow through GitHub Actions. Local Docker is unavailable.
+Wait for this workflow and the CPU/CUDA paced runs. Initial CPU pilot at 3 offered/s hit queue admission on a concurrent job poll. The rerun is paced at 2/s and bounded retries apply only to read-only job polls.

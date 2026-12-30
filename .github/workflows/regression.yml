@@ -38,6 +38,7 @@ jobs:
           tests/test_retrieval_cache.py tests/test_metrics.py tests/test_rrf.py
           tests/test_corrective.py tests/test_table_qa.py tests/test_parser.py
           tests/test_observability.py tests/test_phase5a_gate.py
+          tests/test_phase5a_security.py tests/test_phase5a_recovery.py
   container:
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
@@ -45,19 +46,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: docker build --tag docquery-ci .
-      - name: Health, startup and volume restart
+      - name: Private container PDF lifecycle
         env:
           DOCQUERY_TOKENS: '{"ci":"ci-only-placeholder-token-for-container-test"}'
         run: |
           docker volume create docquery-ci-data
-          docker run -d --name docquery-ci -p 127.0.0.1:8000:8000 -e DOCQUERY_TOKENS -v docquery-ci-data:/var/lib/docquery docquery-ci
-          curl --fail --retry 20 --retry-all-errors --retry-delay 1 http://127.0.0.1:8000/health
-          docker exec docquery-ci python -c 'import fitz,sys; d=fitz.open(); d.new_page().insert_text((40,50),"CI persistence fixture."); sys.stdout.buffer.write(d.tobytes())' |
-            curl --fail-with-body --data-binary @- -H "Authorization: Bearer ci-only-placeholder-token-for-container-test" -H "Content-Type: application/pdf" -H "X-Filename: fixture.pdf" http://127.0.0.1:8000/v1/documents
-          docker restart docquery-ci
-          curl --fail --retry 20 --retry-all-errors --retry-delay 1 http://127.0.0.1:8000/health
-          docker exec docquery-ci test -f /var/lib/docquery/state.sqlite3
-          curl --fail -H "Authorization: Bearer ci-only-placeholder-token-for-container-test" http://127.0.0.1:8000/v1/documents | grep -F fixture.pdf
+          export DOCQUERY_CONTAINER_START_MS=$(date +%s%3N)
+          docker run -d --name docquery-ci --init --memory 2g --cpus 2 --read-only --tmpfs /tmp:rw,noexec,size=128m,mode=1777 --cap-drop ALL --security-opt no-new-privileges --stop-timeout 190 -p 127.0.0.1:8000:8000 -e DOCQUERY_TOKENS -v docquery-ci-data:/var/lib/docquery -v "$PWD/evaluation/phase5a/container_app.py:/smoke/container_app.py:ro" docquery-ci python -m uvicorn container_app:app --app-dir /smoke --host 0.0.0.0 --port 8000 --no-access-log --no-proxy-headers --limit-concurrency 24
+          python -m evaluation.phase5a.container_check
+          cat container-measurement.json >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: container-measurement
+          path: container-measurement.json
       - name: Container startup logs
         if: failure()
         run: docker logs docquery-ci
