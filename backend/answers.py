@@ -12,7 +12,7 @@ from langchain_core.documents import Document
 from .services import evidence, retrieval, table_qa
 from .services.scope import generation
 from .services.verification import NUMBER, check, parse, sources
-from .services import telemetry
+from .services import cancellation, telemetry
 from .workspaces import ServiceError
 
 
@@ -22,12 +22,14 @@ class Provider:
         self.lock = Lock()
         self.slot = BoundedSemaphore(1)
         self.until = 0
+        self.consecutive_failures = 0
         self.calls = 0
         self.budget = int(os.getenv("DOCQUERY_GROQ_CALLS", "12"))
         if not 1 <= self.budget <= 1000:
             raise ValueError("Invalid provider call budget")
 
     def answer(self, q, docs, allowed):
+        cancellation.checkpoint()
         key = os.getenv("GROQ_API_KEY")
         if not self.enabled or not key:
             raise ServiceError(503, "provider_unavailable")
@@ -41,9 +43,18 @@ class Provider:
                     raise ServiceError(503, "provider_budget")
                 self.calls += 1
             with telemetry.stage("generation"):
-                return self._answer(key, q, docs, allowed)
+                result = self._answer(key, q, docs, allowed)
+            with self.lock:
+                self.consecutive_failures = 0
+            return result
         finally:
             self.slot.release()
+
+    def backoff(self, minimum):
+        with self.lock:
+            self.consecutive_failures = min(5, self.consecutive_failures + 1)
+            delay = min(120, minimum * 2 ** (self.consecutive_failures - 1))
+            self.until = monotonic() + delay
 
     def _answer(self, key, q, docs, allowed):
         from groq import Groq, RateLimitError, APIError
@@ -83,6 +94,7 @@ class Provider:
                 )
                 with response as stream:
                     for i, chunk in enumerate(stream, 1):
+                        cancellation.checkpoint()
                         if i > 512 or monotonic() >= deadline:
                             raise ServiceError(504, "provider_deadline")
                         if chunk.choices:
@@ -98,12 +110,10 @@ class Provider:
                                 if isinstance(value, int) and value >= 0:
                                     telemetry.observe(name, items=value)
         except RateLimitError as exc:
-            with self.lock:
-                self.until = monotonic() + 60
+            self.backoff(60)
             raise ServiceError(503, "provider_quota") from exc
         except APIError as exc:
-            with self.lock:
-                self.until = monotonic() + 10
+            self.backoff(10)
             raise ServiceError(503, "provider_unavailable") from exc
         with telemetry.stage("verification"):
             claims = parse("".join(chunks), refs)
@@ -227,6 +237,7 @@ def extracted_fields(claims):
 
 
 def query_workspace(store, workspace, body, operation, provider):
+    cancellation.checkpoint()
     options = {"retrieval_only": True} if operation == "retrieve" else {}
     with store.snapshot(workspace, **options) as (generation_id, snapshot):
         allowed = scoped_documents(snapshot, body.documents)
@@ -284,7 +295,8 @@ def query_workspace(store, workspace, body, operation, provider):
                 and d.metadata.get("document_id") in allowed
             ]
             warning = retrieval.retrieval_warning(info)
-            if warning and (not docs or operation == "compare"):
+            cancellation.checkpoint()
+            if warning and (not docs or operation != "retrieve"):
                 raise ServiceError(503, "retrieval_unavailable")
             passages = [
                 dict(text=d.page_content, **citation(d)) for d in docs[: body.limit]
@@ -298,8 +310,6 @@ def query_workspace(store, workspace, body, operation, provider):
             if operation == "retrieve":
                 return result
             if body.external:
-                if warning:
-                    raise ServiceError(503, "retrieval_unavailable")
                 claims, tokens = provider.answer(q, docs, allowed)
                 result.update(
                     answer=evidence.render(claims),
@@ -313,16 +323,10 @@ def query_workspace(store, workspace, body, operation, provider):
                 output = evidence.preview(
                     q, docs, allowed, info, compare=operation == "compare"
                 )
-            if warning and output == evidence.render([]):
-                raise ServiceError(503, "retrieval_unavailable")
             result.update(
                 answer=output,
                 source="extractive",
-                status="degraded"
-                if warning
-                else "insufficient"
-                if output == evidence.render([])
-                else "answered",
+                status="insufficient" if output == evidence.render([]) else "answered",
             )
             if operation == "extract":
                 result["fields"] = extracted_fields(

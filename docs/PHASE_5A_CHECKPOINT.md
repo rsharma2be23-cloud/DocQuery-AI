@@ -13,7 +13,12 @@ Observability push verified at `1336c12d929c1ee70ec51c7dadf41a7b71d35ee6`.
 ## Evaluation and MLOps
 
 Development-only gate exercises real fusion and citation checking against fixed branch fixtures. Champion MRR@10 and verification were 1.0. Deliberate challenger scored 0.5 and 0.0 and was rejected on both. CI runs the deterministic tests. Local latency threshold arithmetic was tested on labeled synthetic values. Dataset, lock, retrieval options, verification code and available model artifacts are fingerprinted. Two local SQLite MLflow run IDs are in the report. Reproduce with `python -m evaluation.phase5a.gate --publish --track` using the prepared MLflow overlay. Six focused tests passed.
+Gate push verified at `2fe5dc38a0c66b12d6045f54cecd33922255a294`.
+
+## Reliability
+
+Request deadlines signal running cooperative stages while retaining executor and snapshot leases until native work drains. Answer endpoints fail closed when retrieval reports branch or ranker degradation. Hosted failures use capped exponential cooldown without replaying a billable request. Seventeen focused tests passed. `python -m evaluation.phase5a.recovery` recovered all five local faults and lifecycle operations with exact answer payload checks. The first probe polled too quickly for the existing rate limit. Slower polling passed without changing quotas. See `evaluation/reports/phase5a/recovery.json`.
 
 ## Next
 
-Implement cooperative cancellation, fail closed on incomplete answer retrieval, and run local recovery probes.
+Finish the defensive security milestone. OSV and PyPI artifacts are available locally. Then run paced CPU and CUDA loads and the expanded container workflow.

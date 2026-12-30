@@ -4,7 +4,7 @@ from typing import List, Tuple
 
 from langchain_core.documents import Document
 
-from . import cache, semantic_cache
+from . import cache, cancellation, semantic_cache
 from .config import FINAL_TOP_K, debug_log
 from .vector_store import search_vector_db
 from .bm25 import search_bm25, failure
@@ -28,6 +28,7 @@ def _run_pipeline(
     when DEBUG_MODE is enabled — see frontend/app.py.
     """
     options = options or SearchOptions.from_env()
+    cancellation.checkpoint()
     diagnostics: dict = {"query": query, "fusion": options.fusion}
 
     def sparse():
@@ -42,7 +43,9 @@ def _run_pipeline(
     dense_docs, bm25_meta_scores, info = dispatch(
         lambda: search_vector_db(query, k=options.dense_k) if options.dense_k else [],
         sparse,
+        cancel=cancellation.request.get(),
     )
+    cancellation.checkpoint()
     diagnostics.update(info)
     for branch in ("dense", "bm25"):
         observe(
@@ -157,6 +160,7 @@ def _run_pipeline(
             debug_log("RERANKER", f"Failed with {e}. Falling back to RRF results.")
             diagnostics["reranker_error"] = str(e)
 
+    cancellation.checkpoint()
     documents: List[Document] = expand(
         [
             Document(page_content=text, metadata=meta)

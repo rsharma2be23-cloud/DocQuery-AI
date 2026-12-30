@@ -25,7 +25,7 @@ from starlette.exceptions import HTTPException
 
 from .answers import Provider, query_workspace
 from .observability import Recorder, resources
-from .services import config, telemetry
+from .services import cancellation, config, telemetry
 from .workspaces import ServiceError, Workspaces
 
 LOG = logging.getLogger("docquery.api")
@@ -140,7 +140,11 @@ class Executor:
             telemetry.observe("request_queue", elapsed)
             if elapsed >= timeout:
                 raise ServiceError(504, "request_deadline")
-            return fn(*args)
+            token = cancellation.request.set(abandoned)
+            try:
+                return fn(*args)
+            finally:
+                cancellation.request.reset(token)
 
         def release(_=None):
             with self.lock:
