@@ -33,3 +33,15 @@ def delta(a, b):
 
 def sample(rows, n):
     return sorted(rows, key=lambda r: digest(r["id"]))[:n]
+
+
+def false_negatives(batch):
+    """Mask known positives from other slots, retaining each diagonal target."""
+    candidates = [(r["domain"], r[k]) for k in ("p", "h") for r in batch]
+    return [
+        [
+            i != j and d == r["domain"] and k in r["gold"]
+            for j, (d, k) in enumerate(candidates)
+        ]
+        for i, r in enumerate(batch)
+    ]

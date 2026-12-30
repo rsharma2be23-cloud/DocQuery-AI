@@ -102,3 +102,18 @@ def test_retrieval_view_boundaries(tmp_path):
         assert alpha not in store.retrieval_views
     finally:
         store.close()
+
+
+def test_mask_other_positive_slots_and_weak_negatives():
+    from evaluation.phase4y.common import false_negatives
+
+    batch = [
+        dict(domain="a", p="1", h="3", gold=["1", "2"]),
+        dict(domain="a", p="1", h="2", gold=["1"]),
+        dict(domain="b", p="2", h="1", gold=["2"]),
+    ]
+    assert false_negatives(batch) == [
+        [False, True, False, False, True, False],
+        [True, False, False, False, False, False],
+        [False] * 6,
+    ]

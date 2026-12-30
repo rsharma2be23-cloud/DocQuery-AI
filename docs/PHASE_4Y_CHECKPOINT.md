@@ -26,6 +26,10 @@ GitHub main verified at `bb9645b084fa793cf62acdb86c1f5f2486015d57` for the prece
 
 5. Scale complete. `python -m evaluation.phase4y.store N` for 1000 and 10000, then `serve N cpu` with DOCQUERY_RETRIEVAL_VIEW=off and `serve N view` with it on, then `updates N` in the same module family. `scale N` also supports 50000 and 100000. Preserve existing stores. A fixture registration bug retired the first orphan 1k generation on startup. Rebuilt and registered it before the HTTP trials. At 10k real passages the compact view reduced four-client exact-hit p95 197 → 16 ms. All HTTP order digests matched. 16 clients overloaded the queue. 100k FAISS synthetic mix had .716 exact overlap@10. 20 focused tests passed. QA CI passed.
 
+GitHub main verified at `8e97276a95a26e7f1407899ea44b15c1d1223f46` for the preceding milestone.
+
+6. Encoder training complete on isolated Torch 2.6.0+cu124. Run `mine`, `panel` on CPU then `train` under the CUDA overlay with CUBLAS_WORKSPACE_CONFIG=:4096:8. Seven focused tests passed. Each of three trained arms updated 3,548,928 parameters for 32 steps. Mixed nDCG changed +.0103 science, +.0013 nutrition and −.0030 finance against frozen FP32 at the same length. Do not reindex. Scale CI passed.
+
 ## Next
 
-Finish CUDA adaptation and L4 FP16 comparison. Local pending files include the training, panel, mining and GPU runners, backend CUDA integration and research matrix. Before starting CUDA check the isolated wheel under `.phase1/4y/cuda`. Never publish weights.
+Complete optional CUDA ranking, measured HTTP transfer and safety checks. Preserve the existing `gpu.json` and all encoder weights under the private cache. Finish reports, tracking, complete regression and CI.
