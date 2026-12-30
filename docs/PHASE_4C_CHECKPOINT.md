@@ -15,7 +15,10 @@ QA scoring audit complete. Three retrieved and two oracle decodes had malformed 
 Schema-audit push verified at `f83ffbcf2dd57fb9fc677a57fe547f0fa455ba7e`, [CI passed](https://github.com/rsharma2be23-cloud/DocQuery-AI/actions/runs/52758444950).
 
 Retrieval and serving complete. CPU and CUDA each completed 1,271 test queries with zero degraded responses. Original B1 completed the fixed 48-query subset. Pooled nDCG@10 was .4156 CPU and .4426 CUDA. Legacy/CPU/CUDA nDCG@10 on the matched slice was .4962/.4285/.5011. The prepared 57,638-passage FiQA index built in 75.36 s and occupies 642.32 MB. Serial runtime p95 was 3,015.81/459.14/63.58 ms. At four clients over the 10k fixture, CPU/CUDA successful throughput was 3.77/29.88 requests/s. Rejections at 16 clients were 24/32 and 23/32 respectively. Full regression passed 185 tests in 18.45 s, with two existing warnings. Five focused tests passed and Ruff passed. Existing raw outputs, source data and older reports were preserved.
+Retrieval and serving push verified at `add27ce54ab35db7ca084369bf06d09b206d3324`, [CI passed](https://github.com/rsharma2be23-cloud/DocQuery-AI/actions/runs/52760272579).
+
+Published the [technical evaluation report](PHASE_4C_EVALUATION_REPORT.md), [benchmark dashboard](phase4c-dashboard.html), two SVG charts and the [engineering handoff](PHASE_4C_HANDOFF.md). Verified the report links, dashboards, counts and 15 JSON artifacts. The report includes nine ranked résumé candidates and lists opportunities reserved for another phase.
 
 ## Next
 
-Publish the technical report, dashboard and engineering handoff. Verify the closeout push and its GitHub offline and container jobs.
+Phase 4C is complete. Verify this closeout SHA with `git log -1 --format=%H -- docs/PHASE_4C_HANDOFF.md` and `git ls-remote origin HEAD refs/heads/main`. The final push has its own CI run. Preserve the private caches and all scored data. No tuning or deployment work is pending in this phase.

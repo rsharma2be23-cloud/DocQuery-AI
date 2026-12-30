@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="392" viewBox="0 0 960 392" role="img" aria-labelledby="title desc">
+<title id="title">Matched accuracy and latency on SciFact</title>
+<desc id="desc">16 hashed held-out queries. The horizontal axis uses logarithmic milliseconds.</desc>
+<rect width="960" height="392" fill="#f8fafc"/>
+<g font-family="Segoe UI, system-ui, sans-serif" fill="#0f172a"><text x="24" y="38" font-weight="700" font-size="24">Matched accuracy and latency on SciFact</text>
+<text x="24" y="64" font-size="15">16 held-out queries · mean nDCG@10 against warm p95 · lower latency is better</text>
+<path d="M104 310.0H784" stroke="#cbd5e1"/><text x="45" y="315.0" font-size="14">0.0</text>
+<path d="M104 268.0H784" stroke="#cbd5e1"/><text x="45" y="273.0" font-size="14">0.2</text>
+<path d="M104 226.0H784" stroke="#cbd5e1"/><text x="45" y="231.0" font-size="14">0.4</text>
+<path d="M104 184.0H784" stroke="#cbd5e1"/><text x="45" y="189.0" font-size="14">0.6</text>
+<path d="M104 142.0H784" stroke="#cbd5e1"/><text x="45" y="147.0" font-size="14">0.8</text>
+<path d="M104 100.0H784" stroke="#cbd5e1"/><text x="45" y="105.0" font-size="14">1.0</text>
+<path d="M104.0 100V310" stroke="#cbd5e1"/><text x="104.0" y="335" font-size="14" text-anchor="middle">10 ms</text>
+<path d="M330.66666666666663 100V310" stroke="#cbd5e1"/><text x="330.66666666666663" y="335" font-size="14" text-anchor="middle">100 ms</text>
+<path d="M557.3333333333333 100V310" stroke="#cbd5e1"/><text x="557.3333333333333" y="335" font-size="14" text-anchor="middle">1,000 ms</text>
+<path d="M784.0 100V310" stroke="#cbd5e1"/><text x="784.0" y="335" font-size="14" text-anchor="middle">10,000 ms</text>
+<circle cx="666.00" cy="167.03" r="8" fill="#64748b"><title>Original B1 · 3015.8 ms · 0.681</title></circle>
+<circle cx="120" cy="369" r="5" fill="#64748b"/><text x="131" y="374" font-size="14">Original B1 · 3015.8 ms · 0.681</text>
+<circle cx="480.71" cy="192.98" r="8" fill="#075985"><title>Production CPU · 459.1 ms · 0.557</title></circle>
+<circle cx="372" cy="369" r="5" fill="#075985"/><text x="383" y="374" font-size="14">Production CPU · 459.1 ms · 0.557</text>
+<circle cx="286.09" cy="163.91" r="8" fill="#0f766e"><title>Optional CUDA · 63.6 ms · 0.696</title></circle>
+<circle cx="624" cy="369" r="5" fill="#0f766e"/><text x="635" y="374" font-size="14">Optional CUDA · 63.6 ms · 0.696</text>
+</g></svg>

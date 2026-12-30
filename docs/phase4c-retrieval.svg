@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="444" viewBox="0 0 960 444" role="img" aria-labelledby="title description">
+<title id="title">Independent retrieval quality</title><desc id="description">Full BEIR test splits · graded nDCG@10 · higher is better</desc>
+<rect width="960" height="444" fill="#f8fafc"/>
+<g fill="#0f172a" font-family="Segoe UI, system-ui, sans-serif">
+<text x="30" y="37" font-size="24" font-weight="700">Independent retrieval quality</text>
+<text x="30" y="64" font-size="15" fill="#334155">Full BEIR test splits · graded nDCG@10 · higher is better</text>
+<path d="M296.0 90V400" stroke="#cbd5e1"/>
+<text x="296.0" y="420" font-size="14" text-anchor="middle">0.000</text>
+<path d="M400.0 90V400" stroke="#cbd5e1"/>
+<text x="400.0" y="420" font-size="14" text-anchor="middle">0.200</text>
+<path d="M504.0 90V400" stroke="#cbd5e1"/>
+<text x="504.0" y="420" font-size="14" text-anchor="middle">0.400</text>
+<path d="M608.0 90V400" stroke="#cbd5e1"/>
+<text x="608.0" y="420" font-size="14" text-anchor="middle">0.600</text>
+<path d="M712.0 90V400" stroke="#cbd5e1"/>
+<text x="712.0" y="420" font-size="14" text-anchor="middle">0.800</text>
+<path d="M816.0 90V400" stroke="#cbd5e1"/>
+<text x="816.0" y="420" font-size="14" text-anchor="middle">1.000</text>
+<text x="30" y="118" font-size="16">SciFact · Production CPU</text>
+<rect x="296" y="99" width="341.45" height="24" rx="3" fill="#075985"/>
+<text x="922" y="118" font-size="16" text-anchor="end" font-weight="600">0.657</text>
+<text x="30" y="170" font-size="16">SciFact · Optional CUDA</text>
+<rect x="296" y="151" width="363.76" height="24" rx="3" fill="#0f766e"/>
+<text x="922" y="170" font-size="16" text-anchor="end" font-weight="600">0.700</text>
+<text x="30" y="222" font-size="16">NFCorpus · Production CPU</text>
+<rect x="296" y="203" width="168.79" height="24" rx="3" fill="#075985"/>
+<text x="922" y="222" font-size="16" text-anchor="end" font-weight="600">0.325</text>
+<text x="30" y="274" font-size="16">NFCorpus · Optional CUDA</text>
+<rect x="296" y="255" width="177.14" height="24" rx="3" fill="#0f766e"/>
+<text x="922" y="274" font-size="16" text-anchor="end" font-weight="600">0.341</text>
+<text x="30" y="326" font-size="16">FiQA · Production CPU</text>
+<rect x="296" y="307" width="181.66" height="24" rx="3" fill="#075985"/>
+<text x="922" y="326" font-size="16" text-anchor="end" font-weight="600">0.349</text>
+<text x="30" y="378" font-size="16">FiQA · Optional CUDA</text>
+<rect x="296" y="359" width="194.74" height="24" rx="3" fill="#0f766e"/>
+<text x="922" y="378" font-size="16" text-anchor="end" font-weight="600">0.375</text>
+</g></svg>
