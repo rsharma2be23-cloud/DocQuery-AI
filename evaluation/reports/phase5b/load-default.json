@@ -1,0 +1,309 @@
+{
+  "after_burst_ms": 107.51979998894967,
+  "after_burst_recovery_ms": 107.6967999979388,
+  "after_burst_status": 200,
+  "burst": {
+    "accepted": 9,
+    "all_attempt_ms": {
+      "mean": 943.646937496851,
+      "n": 32,
+      "p50": 621.7722999863327,
+      "p95": 3525.9225849993527,
+      "p99": 3897.5239680075906
+    },
+    "completed": 32,
+    "goodput": 2.192013782599805,
+    "offered": 32,
+    "rejection": 23,
+    "seconds": 4.105813600006513,
+    "status": {
+      "200": 9,
+      "429": 23
+    },
+    "success": 9,
+    "successful_ms": {
+      "mean": 2531.7287888869437,
+      "n": 9,
+      "p50": 2821.112699981313,
+      "p95": 3869.069820008008,
+      "p99": 3970.240124006523
+    },
+    "timeouts": 0,
+    "transport_errors": 0
+  },
+  "default_cache": {
+    "currsize": 2,
+    "hits": 33,
+    "maxsize": 2,
+    "misses": 45
+  },
+  "duration_target_s": 65,
+  "engine": "L4-cuda",
+  "first_ms": 1474.3447999935597,
+  "fixture": "f4bb3bd9c4135c82c3993016223cde746eabc0f1d4ca02a040e425d95ef4b488",
+  "generation": {
+    "correct": 12,
+    "correct_ms": {
+      "mean": 1446.3120166619774,
+      "n": 12,
+      "p50": 1351.498799980618,
+      "p95": 1933.9766549994233,
+      "p99": 2139.0430110017774
+    },
+    "correct_per_second": 0.20088550699771954,
+    "elapsed_s": 59.735518900008174,
+    "rows": [
+      {
+        "ms": 1495.918900007382,
+        "started_s": 3.0048538999981247,
+        "status": "correct"
+      },
+      {
+        "ms": 1147.42659998592,
+        "started_s": 8.00749590000487,
+        "status": "correct"
+      },
+      {
+        "ms": 1308.1245999783278,
+        "started_s": 13.04377290001139,
+        "status": "correct"
+      },
+      {
+        "ms": 1275.9994999796618,
+        "started_s": 18.000830600009067,
+        "status": "correct"
+      },
+      {
+        "ms": 1201.9177000038326,
+        "started_s": 23.001591100008227,
+        "status": "correct"
+      },
+      {
+        "ms": 1403.805400012061,
+        "started_s": 28.057617399987066,
+        "status": "correct"
+      },
+      {
+        "ms": 1287.3082000005525,
+        "started_s": 33.01888879999751,
+        "status": "correct"
+      },
+      {
+        "ms": 1394.8729999829084,
+        "started_s": 38.00413670000853,
+        "status": "correct"
+      },
+      {
+        "ms": 1278.469299984863,
+        "started_s": 43.000506500015035,
+        "status": "correct"
+      },
+      {
+        "ms": 1647.3417000088375,
+        "started_s": 48.003768700000364,
+        "status": "correct"
+      },
+      {
+        "ms": 2190.309600002365,
+        "started_s": 53.01870809998945,
+        "status": "correct"
+      },
+      {
+        "ms": 1724.2496999970172,
+        "started_s": 58.01126669999212,
+        "status": "correct"
+      }
+    ]
+  },
+  "mixed_update": {
+    "completed": true,
+    "ms": 18996.374800015474
+  },
+  "model_setup_ms": 7253.866199986078,
+  "payloads": "a0cab72b2d271594294603af9bdc0b04b030bbabe1c2fac9fe423aa99fb57a1b",
+  "profile": "default",
+  "questions": "e533a3960cc5a713b910e9b68907839f6cc957bea14317f691dbca2931cf237c",
+  "resident": {
+    "entries": 0,
+    "estimated_bytes": 0,
+    "hits": 0,
+    "misses": 0
+  },
+  "resource_samples": [
+    {
+      "inflight": 1,
+      "resources": {
+        "cpu_seconds": 13.125,
+        "cuda_allocated_bytes": 72448000,
+        "cuda_reserved_bytes": 243269632,
+        "resident_bytes": 1907576832
+      },
+      "seconds": 0.007160300010582432
+    },
+    {
+      "inflight": 8,
+      "resources": {
+        "cpu_seconds": 16.484375,
+        "cuda_allocated_bytes": 202192896,
+        "cuda_reserved_bytes": 343932928,
+        "resident_bytes": 2016944128
+      },
+      "seconds": 5.362550899997586
+    },
+    {
+      "inflight": 6,
+      "resources": {
+        "cpu_seconds": 19.53125,
+        "cuda_allocated_bytes": 179587072,
+        "cuda_reserved_bytes": 343932928,
+        "resident_bytes": 2032807936
+      },
+      "seconds": 10.08708040000056
+    },
+    {
+      "inflight": 7,
+      "resources": {
+        "cpu_seconds": 23.0,
+        "cuda_allocated_bytes": 180796928,
+        "cuda_reserved_bytes": 343932928,
+        "resident_bytes": 2122698752
+      },
+      "seconds": 15.23770820000209
+    },
+    {
+      "inflight": 8,
+      "resources": {
+        "cpu_seconds": 26.140625,
+        "cuda_allocated_bytes": 173357568,
+        "cuda_reserved_bytes": 343932928,
+        "resident_bytes": 2140262400
+      },
+      "seconds": 20.03448619999108
+    },
+    {
+      "inflight": 7,
+      "resources": {
+        "cpu_seconds": 30.0,
+        "cuda_allocated_bytes": 210057216,
+        "cuda_reserved_bytes": 343932928,
+        "resident_bytes": 2103676928
+      },
+      "seconds": 25.152147299988428
+    },
+    {
+      "inflight": 8,
+      "resources": {
+        "cpu_seconds": 32.90625,
+        "cuda_allocated_bytes": 173296128,
+        "cuda_reserved_bytes": 343932928,
+        "resident_bytes": 2131492864
+      },
+      "seconds": 30.173296900000423
+    },
+    {
+      "inflight": 8,
+      "resources": {
+        "cpu_seconds": 35.6875,
+        "cuda_allocated_bytes": 215393792,
+        "cuda_reserved_bytes": 343932928,
+        "resident_bytes": 2159271936
+      },
+      "seconds": 35.138406899990514
+    },
+    {
+      "inflight": 8,
+      "resources": {
+        "cpu_seconds": 39.0,
+        "cuda_allocated_bytes": 194323968,
+        "cuda_reserved_bytes": 343932928,
+        "resident_bytes": 2172801024
+      },
+      "seconds": 40.20125640000333
+    },
+    {
+      "inflight": 7,
+      "resources": {
+        "cpu_seconds": 41.9375,
+        "cuda_allocated_bytes": 194328576,
+        "cuda_reserved_bytes": 343932928,
+        "resident_bytes": 2171076608
+      },
+      "seconds": 45.086672300007194
+    },
+    {
+      "inflight": 7,
+      "resources": {
+        "cpu_seconds": 45.359375,
+        "cuda_allocated_bytes": 173111296,
+        "cuda_reserved_bytes": 343932928,
+        "resident_bytes": 2178338816
+      },
+      "seconds": 50.02813339998829
+    },
+    {
+      "inflight": 8,
+      "resources": {
+        "cpu_seconds": 48.671875,
+        "cuda_allocated_bytes": 177283072,
+        "cuda_reserved_bytes": 343932928,
+        "resident_bytes": 2179358720
+      },
+      "seconds": 55.503108200005954
+    },
+    {
+      "inflight": 8,
+      "resources": {
+        "cpu_seconds": 51.796875,
+        "cuda_allocated_bytes": 206794240,
+        "cuda_reserved_bytes": 343932928,
+        "resident_bytes": 2199777280
+      },
+      "seconds": 60.31530740001472
+    }
+  ],
+  "resources_end": {
+    "cpu_seconds": 55.46875,
+    "cuda_allocated_bytes": 173111296,
+    "cuda_reserved_bytes": 343932928,
+    "resident_bytes": 2194575360
+  },
+  "resources_start": {
+    "cpu_seconds": 13.125,
+    "cuda_allocated_bytes": 72448000,
+    "cuda_reserved_bytes": 243269632,
+    "resident_bytes": 1907478528
+  },
+  "steady": {
+    "accepted": 188,
+    "all_attempt_ms": {
+      "mean": 1327.4426194866044,
+      "n": 390,
+      "p50": 479.7346999839647,
+      "p95": 4314.657844984321,
+      "p99": 4950.753110015651
+    },
+    "client_unsent": 0,
+    "completed": 390,
+    "goodput": 2.846388974654413,
+    "offered": 390,
+    "queue_mean_ms": 1166.1429803025017,
+    "rejection": 202,
+    "seconds": 66.0485975999909,
+    "status": {
+      "200": 188,
+      "429": 202
+    },
+    "success": 188,
+    "successful_ms": {
+      "mean": 2625.1730106376544,
+      "n": 188,
+      "p50": 2429.6284000156447,
+      "p95": 4754.9920699893855,
+      "p99": 5310.5791349938945
+    },
+    "timeouts": 0,
+    "transport_errors": 0
+  },
+  "target_offered_per_second": 6,
+  "workspaces": 4
+}

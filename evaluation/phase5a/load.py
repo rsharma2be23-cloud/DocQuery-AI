@@ -20,7 +20,7 @@ from evaluation.repro import save, digest
 from . import ROOT, REPORT, read
 
 
-def main(rate=None):
+def main(rate=None, *, trial=None):
     engine = os.environ["RAG_RANKER"]
     assert os.environ["RAG_CACHE"] == "off"
     default = {"L2-int8": 2, "L4-cuda": 6}[engine]
@@ -80,6 +80,8 @@ def main(rate=None):
                     and body["status"] == "ok"
                     and body["passages"]
                 )
+                if trial:
+                    trial.verify(i, body)
             return r.status_code, elapsed
 
         def observed():
@@ -168,6 +170,8 @@ def main(rate=None):
         # Keep each authenticated workspace below its existing 240/min quota.
         with ThreadPoolExecutor(16) as workers:
             started = perf_counter()
+            if trial:
+                decoding = workers.submit(trial.decode, started)
             future = []
             update_job = None
             for i in range(rate * 65):
@@ -200,6 +204,8 @@ def main(rate=None):
                 }
             except Exception as exc:
                 mixed = {"completed": False, "error": type(exc).__name__}
+            if trial:
+                decoding.result()
         end, queue_end = observed()
         steady["client_unsent"] = steady["offered"] - steady["completed"]
         steady["queue_mean_ms"] = (
@@ -224,7 +230,9 @@ def main(rate=None):
         )
         profile = "cuda" if engine.endswith("cuda") else "cpu"
         save(
-            REPORT
+            trial.path
+            if trial
+            else REPORT
             / ("load-" + profile + (f"-{rate}" if rate != default else "") + ".json"),
             dict(
                 engine=engine,
@@ -244,6 +252,7 @@ def main(rate=None):
                 resources_start=prior,
                 resources_end=end,
                 resource_samples=measurements,
+                **(trial.report() if trial else {}),
             ),
         )
         print(

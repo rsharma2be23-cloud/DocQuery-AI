@@ -3,6 +3,7 @@
 import json
 import os
 from . import sparse
+from .cache import Cache
 from pathlib import Path
 from contextvars import ContextVar
 from functools import lru_cache
@@ -15,6 +16,9 @@ CORPUS_PATH, CHUNKS_PATH, METADATA_PATH, MANIFEST_PATH = [
     for name in ("corpus", "chunks", "metadata", "manifest")
 ]
 failure = ContextVar("bm25_error", default=None)
+# Opt-in host profile. Charge the complete on-disk generation, including
+# memory-mapped arrays. This budget does not measure Python object overhead.
+_resident = Cache(5, 256 * 1024**2, 900)
 
 
 def paths():
@@ -94,6 +98,9 @@ def _cached_bm25(files, stamps):
 
 def _invalidate_cache():
     _cached_bm25.cache_clear()
+    with _resident.lock:
+        for key in tuple(_resident.data):
+            _resident._remove(key)
 
 
 def _load_index():
@@ -101,7 +108,16 @@ def _load_index():
     folder = files[0].parent
     if (folder / "data.npy").exists():
         files = files[:-1] + tuple(sparse.files(folder)) + files[-1:]
-    return _cached_bm25(files, tuple(p.stat().st_mtime_ns for p in files))
+    stats = [p.stat() for p in files]
+    stamps = tuple((s.st_ino, s.st_size, s.st_mtime_ns) for s in stats)
+    if os.getenv("RAG_LEXICAL_RESIDENCY") != "multi":
+        return _cached_bm25(files, stamps)
+    key = files, stamps
+    value = _resident.get(key)
+    if value is None:
+        value = _cached_bm25.__wrapped__(files, stamps)
+        _resident.put(key, value, sum(s.st_size for s in stats))
+    return value
 
 
 def search_bm25(query, top_k=10):
