@@ -218,7 +218,8 @@ def extracted_fields(claims):
 
 
 def query_workspace(store, workspace, body, operation, provider):
-    with store.snapshot(workspace) as (generation_id, snapshot):
+    options = {"retrieval_only": True} if operation == "retrieve" else {}
+    with store.snapshot(workspace, **options) as (generation_id, snapshot):
         allowed = scoped_documents(snapshot, body.documents)
         q = body.query
         if operation == "compare" and len(allowed) < 2:

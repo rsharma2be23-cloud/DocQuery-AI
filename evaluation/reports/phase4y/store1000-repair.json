@@ -1,0 +1,10 @@
+{
+  "bytes": 28251552,
+  "dense": 3951.8263,
+  "ms": 4222.7719,
+  "n": 1000,
+  "passages_s": 236.811275551019,
+  "peak_bytes": 366325760,
+  "signature": "135013e9f35c9ddbfd4fc5da18e416ea71c1df7ed5cf2e4afe1fc905851c0a75",
+  "sparse": 263.337
+}

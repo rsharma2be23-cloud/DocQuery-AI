@@ -1,0 +1,13 @@
+{
+  "fingerprint": "f9f487d014f833b5e7529d86f9633c332c5d81b970d8d06650500d3193eba05d",
+  "records": [
+    {
+      "batch": 256,
+      "chunks": 10016,
+      "embedded_texts": 16,
+      "ms": 13254.2728,
+      "peak_bytes": 430264320,
+      "reused_vectors": 10000
+    }
+  ]
+}

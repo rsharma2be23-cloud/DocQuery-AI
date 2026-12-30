@@ -67,3 +67,38 @@ def test_citation_checks_and_abstentions():
     missed = assess(c, ("", []))
     assert metrics([missed | dict(ms=1)])["risk"] is None
     assert not assess(c, ("13 mg", ["E2"]))["supported"]
+
+
+def test_retrieval_view_boundaries(tmp_path):
+    import json
+    from backend.workspaces import Workspaces, ServiceError
+
+    store = Workspaces(tmp_path)
+    try:
+        index = "a" * 32
+        for name in ("alpha", "beta"):
+            path = store.location(name, index)
+            path.mkdir(parents=True)
+            meta = dict(document_id="same", document_name=name)
+            (path / "snapshot.json").write_text(
+                json.dumps(
+                    dict(all_metadatas=[meta, meta], all_chunks=["private", "body"])
+                )
+            )
+            with store.db() as db:
+                db.execute("INSERT INTO live VALUES (?,?)", (name, index))
+        for name in ("alpha", "beta", "alpha"):
+            with store.snapshot(name, retrieval_only=True) as (_, data):
+                assert "all_chunks" not in data and len(data["all_metadatas"]) == 1
+                assert data["all_metadatas"][0].pop("document_name") == name
+        with store.snapshot("alpha") as (_, data):
+            assert data["all_chunks"][0] == "private"
+        alpha = store.location("alpha", index)
+        (alpha / "snapshot.json").write_text("bad")
+        with pytest.raises(ServiceError):
+            with store.snapshot("alpha", retrieval_only=True):
+                pass
+        store.purge(alpha)
+        assert alpha not in store.retrieval_views
+    finally:
+        store.close()

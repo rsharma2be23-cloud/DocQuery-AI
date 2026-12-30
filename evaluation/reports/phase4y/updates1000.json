@@ -1,0 +1,37 @@
+{
+  "fingerprint": "23eb23cb6a3b3adda1912642b515f3fde44c79e2c004e4490865fbf58d27d756",
+  "records": [
+    {
+      "batch": 256,
+      "chunks": 1016,
+      "embedded_texts": 16,
+      "ms": 1649.4072,
+      "peak_bytes": 364175360,
+      "reused_vectors": 1000
+    },
+    {
+      "batch": 768,
+      "chunks": 1016,
+      "embedded_texts": 16,
+      "ms": 1107.3469,
+      "peak_bytes": 375803904,
+      "reused_vectors": 1000
+    },
+    {
+      "batch": 768,
+      "chunks": 1016,
+      "embedded_texts": 16,
+      "ms": 1100.7193,
+      "peak_bytes": 379088896,
+      "reused_vectors": 1000
+    },
+    {
+      "batch": 256,
+      "chunks": 1016,
+      "embedded_texts": 16,
+      "ms": 1136.8231,
+      "peak_bytes": 379088896,
+      "reused_vectors": 1000
+    }
+  ]
+}

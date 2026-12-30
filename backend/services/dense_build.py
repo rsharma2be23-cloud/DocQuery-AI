@@ -12,7 +12,9 @@ from .hnsw import configuration
 from .scope import scoped
 
 
-def build(evidence, metadata, index_texts, previous_path=None, *, precomputed=None):
+def build(evidence, metadata, index_texts, previous_path=None, *, precomputed=None, batch_size=256):
+    if not 1 <= batch_size <= 1024:
+        raise ValueError("Invalid write batch")
     if not (len(evidence) == len(metadata) == len(index_texts)):
         raise ValueError("Misaligned vector inputs")
     if precomputed is not None and len(precomputed) != len(evidence):
@@ -38,7 +40,7 @@ def build(evidence, metadata, index_texts, previous_path=None, *, precomputed=No
             except chromadb.errors.NotFoundError:
                 pass
 
-        size = min(256, client.get_max_batch_size())
+        size = min(batch_size, client.get_max_batch_size())
         for start in range(0, len(evidence), size):
             stop = start + size
             keys = [m["chunk_id"] for m in metadata[start:stop]]

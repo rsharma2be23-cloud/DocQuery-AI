@@ -1,5 +1,6 @@
 """Persistent workspace state and single-owner, bounded indexing."""
 
+from collections import OrderedDict
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
 from io import BytesIO
@@ -37,6 +38,7 @@ class Workspaces:
         self.max_documents = max_documents
         self.lock = RLock()
         self.workspace_locks = {}
+        self.retrieval_views = OrderedDict()
         self.shared = os.getenv("DOCQUERY_READERS", "shared") != "serial"
         self.clients = snapshots.Clients() if self.shared else None
         self.stop = Event()
@@ -159,8 +161,34 @@ class Workspaces:
         except (OSError, ValueError, TypeError) as exc:
             raise ServiceError(503, "index_unavailable") from exc
 
+    def retrieval_state(self, workspace, index):
+        """Only /retrieve needs this view. Store no passage text or query data."""
+        directory = self.location(workspace, index)
+        try:
+            stat = (directory / "snapshot.json").stat()
+        except OSError as exc:
+            raise ServiceError(503, "index_unavailable") from exc
+        stamp = (stat.st_ino, stat.st_size, stat.st_mtime_ns)
+        with self.lock:
+            entry = self.retrieval_views.get(directory)
+        if entry is None or entry[0] != stamp:
+            data = self.state(workspace, index)
+            allowed = {m["document_id"]: m["document_name"] for m in data["all_metadatas"]}
+            entry = (stamp, tuple(allowed.items()))
+            if len(allowed) <= self.max_documents:
+                with self.lock:
+                    self.retrieval_views[directory] = entry
+                    if len(self.retrieval_views) > 8:
+                        self.retrieval_views.popitem(last=False)
+        return {
+            "index_directory": str(directory),
+            "all_metadatas": [
+                dict(document_id=key, document_name=name) for key, name in entry[1]
+            ],
+        }
+
     @contextmanager
-    def snapshot(self, workspace):
+    def snapshot(self, workspace, *, retrieval_only=False):
         started = perf_counter()
         gate = self.guard(workspace)
         with gate.read(self.clients):
@@ -170,7 +198,10 @@ class Workspaces:
             if index is None:
                 raise ServiceError(409, "index_required")
             with telemetry.stage("snapshot_load"):
-                snapshot = self.state(workspace, index)
+                if retrieval_only and os.getenv("DOCQUERY_RETRIEVAL_VIEW", "on") == "on":
+                    snapshot = self.retrieval_state(workspace, index)
+                else:
+                    snapshot = self.state(workspace, index)
             yield index, snapshot
 
     def job(self, workspace, job_id):
@@ -239,6 +270,8 @@ class Workspaces:
         return result
 
     def purge(self, path):
+        with self.lock:
+            self.retrieval_views.pop(path, None)
         if path.exists():
             from .services import bm25, cache
 
