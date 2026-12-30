@@ -28,7 +28,8 @@ Security push verified at `8fc17345bb6862fb06c7537130e2aec617d7510d`.
 ## Container verification
 
 Expanded the GitHub container smoke to full PDF ingestion, ranking, checked extraction, restart, evidence and deletion under non-root Compose-equivalent restrictions. The fixture encoder/ranker lives outside the runtime image and verifies the real persistence, parser and answer path. Syntax and format checks passed. The GitHub run supplies Docker evidence because local Docker is unavailable. It publishes container size and startup timings.
+Container smoke push at `f79845d676925f78c85b85696890530ae8754acf` was verified. Its CI built and started the image, then failed during indexing. The minimal runtime lock omitted SciPy even though BM25S construction imports `scipy.sparse`. Added the already locally validated SciPy 1.18.1 version and included sparse regression in CI. Focused sparse and reliability tests passed. Indexing logs record only exception types.
 
 ## Next
 
-Wait for this workflow and the CPU/CUDA paced runs. Initial CPU pilot at 3 offered/s hit queue admission on a concurrent job poll. The rerun is paced at 2/s and bounded retries apply only to read-only job polls.
+Verify the corrected container workflow and retain the size and startup artifact. Paced load rerun now records connection errors as failed attempts, with closed client connections to avoid stale Windows pooled sockets.

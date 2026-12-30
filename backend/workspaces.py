@@ -5,6 +5,7 @@ from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
 from io import BytesIO
 import json
+import logging
 import os
 from pathlib import Path
 import re
@@ -18,6 +19,8 @@ from filelock import FileLock
 
 from .services import ingest, config, telemetry, snapshots
 from contextvars import copy_context
+
+LOG = logging.getLogger("docquery.index")
 
 
 class ServiceError(Exception):
@@ -420,6 +423,8 @@ class Workspaces:
             telemetry.observe("index_success", perf_counter() - started, 1)
         except Exception as exc:
             code = exc.code if isinstance(exc, ServiceError) else "indexing_failed"
+            if code == "indexing_failed":
+                LOG.warning("index_failed type=%s", type(exc).__name__)
             state = "cancelled" if code == "cancelled" else "failed"
             if not published:
                 self.purge(directory)

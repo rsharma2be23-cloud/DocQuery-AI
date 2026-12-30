@@ -240,6 +240,7 @@ numpy==2.5.5
     #   langchain-chroma
     #   onnxruntime
     #   rank-bm25
+    #   scipy
 oauthlib==4.0.1
     # via
     #   -c .phase1/api-constraints.txt
@@ -418,6 +419,8 @@ rpds-py==2026.12.2
     #   -c .phase1/api-constraints.txt
     #   jsonschema
     #   referencing
+scipy==1.18.1
+    # via -r requirements-api.in
 shellingham==1.5.4
     # via
     #   -c .phase1/api-constraints.txt
