@@ -1,0 +1,196 @@
+{
+  "evidence": {
+    "external": {
+      "at80": {
+        "accepted": 30,
+        "coverage": 0.09287925696594428,
+        "false_accept": 0.022857142857142857,
+        "risk": 0.1333333333333333
+      },
+      "auprc": 0.6914623446663677,
+      "auroc": 0.7178378378378379,
+      "brier": 0.23812713963410287,
+      "curve": [
+        {
+          "accepted": 32,
+          "coverage": 0.09907120743034056,
+          "false_accept": 0.02857142857142857,
+          "risk": 0.15625
+        },
+        {
+          "accepted": 81,
+          "coverage": 0.25077399380804954,
+          "false_accept": 0.14857142857142858,
+          "risk": 0.32098765432098764
+        },
+        {
+          "accepted": 162,
+          "coverage": 0.5015479876160991,
+          "false_accept": 0.3657142857142857,
+          "risk": 0.3950617283950617
+        },
+        {
+          "accepted": 242,
+          "coverage": 0.7492260061919505,
+          "false_accept": 0.6342857142857142,
+          "risk": 0.45867768595041325
+        },
+        {
+          "accepted": 323,
+          "coverage": 1.0,
+          "false_accept": 1.0,
+          "risk": 0.541795665634675
+        }
+      ],
+      "ece": 0.1668560647435023,
+      "n": 323,
+      "prevalence": 0.4582043343653251
+    },
+    "held": {
+      "at80": {
+        "accepted": 43,
+        "coverage": 0.23626373626373626,
+        "false_accept": 0.0125,
+        "risk": 0.023255813953488413
+      },
+      "auprc": 0.8959608621123935,
+      "auroc": 0.8477941176470588,
+      "brier": 0.1615778984738449,
+      "curve": [
+        {
+          "accepted": 18,
+          "coverage": 0.0989010989010989,
+          "false_accept": 0.0,
+          "risk": 0.0
+        },
+        {
+          "accepted": 46,
+          "coverage": 0.25274725274725274,
+          "false_accept": 0.0125,
+          "risk": 0.021739130434782594
+        },
+        {
+          "accepted": 91,
+          "coverage": 0.5,
+          "false_accept": 0.2,
+          "risk": 0.17582417582417587
+        },
+        {
+          "accepted": 136,
+          "coverage": 0.7472527472527473,
+          "false_accept": 0.55,
+          "risk": 0.32352941176470584
+        },
+        {
+          "accepted": 182,
+          "coverage": 1.0,
+          "false_accept": 1.0,
+          "risk": 0.43956043956043955
+        }
+      ],
+      "ece": 0.07565074961961646,
+      "n": 182,
+      "prevalence": 0.5604395604395604
+    }
+  },
+  "fingerprints": {
+    "external": "df0fe9cee8904313f5aac503a7171088c8c2af7b861ce341eb8d6421b4b767ea",
+    "fit": "efaf9e99374ac73fa58cb22cdd9075d9e34ab97fa1c7d2958784f6346c98da64",
+    "held": "425886f7410788bfd575b4f3fa6d347fdf50fdeed5e8c1125b5ed70e6f9e2706",
+    "validation": "dac85c4de67882e5605872b107c6127683025f10e14304b60170c8bf09a776c6"
+  },
+  "logit": {
+    "external": {
+      "at80": {
+        "accepted": 0,
+        "coverage": 0.0,
+        "false_accept": 0.0,
+        "risk": null
+      },
+      "auprc": 0.6846841546566232,
+      "auroc": 0.7574903474903476,
+      "brier": 0.2162053456682274,
+      "curve": [
+        {
+          "accepted": 32,
+          "coverage": 0.09907120743034056,
+          "false_accept": 0.04,
+          "risk": 0.21875
+        },
+        {
+          "accepted": 81,
+          "coverage": 0.25077399380804954,
+          "false_accept": 0.11428571428571428,
+          "risk": 0.24691358024691357
+        },
+        {
+          "accepted": 162,
+          "coverage": 0.5015479876160991,
+          "false_accept": 0.32,
+          "risk": 0.345679012345679
+        },
+        {
+          "accepted": 242,
+          "coverage": 0.7492260061919505,
+          "false_accept": 0.6,
+          "risk": 0.43388429752066116
+        },
+        {
+          "accepted": 323,
+          "coverage": 1.0,
+          "false_accept": 1.0,
+          "risk": 0.541795665634675
+        }
+      ],
+      "ece": 0.10792444697478148,
+      "n": 323,
+      "prevalence": 0.4582043343653251
+    },
+    "held": {
+      "at80": {
+        "accepted": 0,
+        "coverage": 0.0,
+        "false_accept": 0.0,
+        "risk": null
+      },
+      "auprc": 0.7373192063057405,
+      "auroc": 0.6721813725490197,
+      "brier": 0.24336495392751026,
+      "curve": [
+        {
+          "accepted": 18,
+          "coverage": 0.0989010989010989,
+          "false_accept": 0.025,
+          "risk": 0.11111111111111116
+        },
+        {
+          "accepted": 46,
+          "coverage": 0.25274725274725274,
+          "false_accept": 0.1,
+          "risk": 0.17391304347826086
+        },
+        {
+          "accepted": 91,
+          "coverage": 0.5,
+          "false_accept": 0.3625,
+          "risk": 0.31868131868131866
+        },
+        {
+          "accepted": 136,
+          "coverage": 0.7472527472527473,
+          "false_accept": 0.65,
+          "risk": 0.38235294117647056
+        },
+        {
+          "accepted": 182,
+          "coverage": 1.0,
+          "false_accept": 1.0,
+          "risk": 0.43956043956043955
+        }
+      ],
+      "ece": 0.11976200705926049,
+      "n": 182,
+      "prevalence": 0.5604395604395604
+    }
+  }
+}

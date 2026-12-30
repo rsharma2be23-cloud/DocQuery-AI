@@ -14,6 +14,10 @@ GitHub main verified at `8d781408d02226b8e1a70d289f8fddf769ca454e` for the prece
 
 2. Candidate screen complete. Run `python -m evaluation.phase4y.candidates NAME` for nfcorpus, scifact and finance. With `RAG_FUSION=agreement` run `python -m evaluation.phase4y.agreement`, then unset. Full nutrition dense + FP32 sparse improved .3086 → .3296 nDCG@10. Agreement improved finance .4795 → .5323 in the exact screen, but live Chroma science/nutrition Recall@20 intervals include zero. Experimental opt-in only. Eight focused tests passed.
 
+GitHub main verified at `35c0a1c0fc9e1cc9b3b6c9b0d3b43f598c092811` for the preceding milestone.
+
+3. Ranking and calibration complete. Run `python -m evaluation.phase4y.late`, repeat with argument `finance`, then `python -m evaluation.phase4y.confidence`. Exact matched pools only (46 nutrition, 48 science, 64 finance). Cached MaxSim p95 5.08/7.04/6.34 ms, excludes indexing. Reject automatic gating at .8 despite improvement in held science AUROC .672 → .848. Four focused tests passed. Candidate CI passed.
+
 ## Next
 
-Run encoder adaptation from the cached `mine` and `panel` outputs when isolated CUDA is ready. While downloading, precompute bounded token rankings, QA and confidence experiments. Baseline CI passed.
+Run grounded QA on local Qwen models, then CUDA encoder and serving checks. Cached triples and panel outputs are ready locally. The training source files are pending the training milestone.

@@ -39,3 +39,16 @@ def test_agreement_profile(monkeypatch):
     )
     assert fuse("", [a], [c], opt.fusion, 10)[1][1] == pytest.approx(0.35 / 11)
     assert fuse("", [], [c], opt.fusion, 10)[0][1] == pytest.approx(1 / 11)
+
+
+def test_segmented_maxsim_and_calibration():
+    import numpy as np
+    from evaluation.phase4y.late import maxsim, pack
+    from evaluation.phase4y.confidence import report
+
+    q = np.eye(2, dtype="f")
+    docs = [pack(q), pack(-q[:1]), pack(q[1:])]
+    np.testing.assert_allclose(maxsim(q, docs), [2, -1, 1])
+    r = report(np.array([1, 0, 1, 0]), np.array([1.0, 0, 0.9, 0.8]))
+    assert r["at80"]["risk"] == pytest.approx(1 / 3)
+    assert r["at80"]["false_accept"] == 0.5 and r["at80"]["coverage"] == 0.75
