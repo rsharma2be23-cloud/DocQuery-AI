@@ -52,3 +52,18 @@ def test_segmented_maxsim_and_calibration():
     r = report(np.array([1, 0, 1, 0]), np.array([1.0, 0, 0.9, 0.8]))
     assert r["at80"]["risk"] == pytest.approx(1 / 3)
     assert r["at80"]["false_accept"] == 0.5 and r["at80"]["coverage"] == 0.75
+
+
+def test_citation_checks_and_abstentions():
+    from evaluation.phase4y.judge import assess, extract, metrics, verify
+
+    lines = {"E1": "Delta audit. The recorded dose was 13 mg."}
+    q = "What dose did Delta record?"
+    assert extract(q, lines) == ("13 mg", ["E1"])
+    for answer in ("13 kg", "31 mg"):
+        assert not verify(q, lines, (answer, ["E1"]))[0]
+    assert not extract(q.replace("Delta", "Gamma"), lines)[0]
+    c = dict(gold=["Delta"], answer="13 mg", lines=lines, titles=["Delta"])
+    missed = assess(c, ("", []))
+    assert metrics([missed | dict(ms=1)])["risk"] is None
+    assert not assess(c, ("13 mg", ["E2"]))["supported"]

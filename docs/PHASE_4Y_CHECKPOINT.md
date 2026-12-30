@@ -18,6 +18,10 @@ GitHub main verified at `35c0a1c0fc9e1cc9b3b6c9b0d3b43f598c092811` for the prece
 
 3. Ranking and calibration complete. Run `python -m evaluation.phase4y.late`, repeat with argument `finance`, then `python -m evaluation.phase4y.confidence`. Exact matched pools only (46 nutrition, 48 science, 64 finance). Cached MaxSim p95 5.08/7.04/6.34 ms, excludes indexing. Reject automatic gating at .8 despite improvement in held science AUROC .672 → .848. Four focused tests passed. Candidate CI passed.
 
+GitHub main verified at `adabcf1577f660fed434f89bb77b5005561e6ace` for the preceding milestone.
+
+4. QA complete. Run `python -m evaluation.phase4y.qa` with prepare, large and small separately, then `python -m evaluation.phase4y.judge`. On 36 retrieved prompts raw EM improved 11 → 15 with 1.5B, yet all four missing fields drew answers. Verified fallback reached 17 correct including abstentions at 56.25% answerable coverage. Keep offline. Five focused tests passed. Ranking CI passed.
+
 ## Next
 
-Run grounded QA on local Qwen models, then CUDA encoder and serving checks. Cached triples and panel outputs are ready locally. The training source files are pending the training milestone.
+Complete scaling and training. The local 1k/10k Chroma fixtures are populated. CUDA wheel still installing separately, do not restart it. Run `python -m evaluation.phase4y.train` only on the isolated CUDA path after confirming hardware.

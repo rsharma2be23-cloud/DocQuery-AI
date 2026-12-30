@@ -21,7 +21,7 @@ from . import ROOT, stats, publish
 
 
 @contextmanager
-def server(model):
+def server(model, log_path=None):
     with socket.socket() as s:
         s.bind(("127.0.0.1", 0))
         port = str(s.getsockname()[1])
@@ -47,7 +47,7 @@ def server(model):
     ]
     start = perf_counter()
     with (
-        (ROOT / "llama.log").open("w") as log,
+        (log_path or ROOT / "llama.log").open("w") as log,
         httpx.Client(
             base_url="http://127.0.0.1:" + port,
             headers={"Authorization": "Bearer " + secret},
