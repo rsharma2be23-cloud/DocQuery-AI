@@ -6,6 +6,8 @@ Run from the root with the 4Y offline CPU environment and the CUDA overlay for t
 
 ## Progress
 
+- Previous main verified at e02b62d5f8d935361e09a820756890004d699a05. Scoped resident-cache invalidation passed 19 focused tests. Follow-up on 17 rejections during unrelated builds achieved 390/390 steady, 24/32 burst rejections. Preserve load-multi.json from de599e9 alongside load-scoped.json. Finish documentation and verify latest full suite and CI.
+
 - Previous main verified at a9dc54a5a0787ca26899d22f829f916f9a3c4209. GitHub job 163466431263 passed all 10 native/Docker checks. RESULT5B saved to real-model.json. Fresh challenge 10/12 semantic, 6/6 operational controls and 5/5 recovery probes. 12 focused tests passed. Next full local suite, documentation, final CI.
 
 - Previous main verified at 5b8819b91f947127c9e326b981c1643cb6015549. Container harness passes on Windows host, 24/24 real retrieval requests with stage checks. Local Docker CLI unavailable. Use GitHub Actions container job, collect RESULT5B and verify restore before claiming parity. Then complete the challenge suite and release review.

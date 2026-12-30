@@ -61,7 +61,7 @@ def build_bm25_index(chunks, metadatas, backend=None, *, index_texts=None):
         checksums={p.name: sparse.checksum(p) for p in assets},
     )
     paths()[-1].write_text(json.dumps(manifest), encoding="utf8")
-    _invalidate_cache()
+    _invalidate_cache(folder)
 
 
 @lru_cache(maxsize=2)
@@ -96,11 +96,14 @@ def _cached_bm25(files, stamps):
     return model, metadata, chunks
 
 
-def _invalidate_cache():
+def _invalidate_cache(folder=None):
+    """A publication in one workspace must not flush other resident generations."""
     _cached_bm25.cache_clear()
     with _resident.lock:
         for key in tuple(_resident.data):
-            _resident._remove(key)
+            files, _ = key
+            if folder is None or files[0].parent == folder:
+                _resident._remove(key)
 
 
 def _load_index():

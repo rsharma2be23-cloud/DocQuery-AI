@@ -14,6 +14,13 @@ def test_residency_bounded_and_scoped(tmp_path, monkeypatch):
             for _ in range(2):
                 assert bm25.search_bm25("test")[0][2] == f"test {i}"
     assert bm25._resident.stats()["entries"] == 5
+    with generation(tmp_path / "4"):
+        bm25._invalidate_cache(bm25.paths()[0].parent)
+    assert bm25._resident.stats()["entries"] == 4
+    with generation(tmp_path / "5"):
+        hits = bm25._resident.stats()["hits"]
+        assert bm25.search_bm25("test")[0][2] == "test 5"
+        assert bm25._resident.stats()["hits"] == hits + 1
     with generation(tmp_path / "5"):
         bm25.paths()[-1].write_text("{}", encoding="utf8")
         assert not bm25.search_bm25("test")

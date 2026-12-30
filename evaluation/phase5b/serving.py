@@ -68,8 +68,8 @@ class Trial:
 
 if __name__ == "__main__":
     profile = sys.argv[1]
-    assert profile in ("default", "multi") and os.environ["RAG_RANKER"] == "L4-cuda"
-    os.environ["RAG_LEXICAL_RESIDENCY"] = profile
+    assert profile in ("default", "scoped") and os.environ["RAG_RANKER"] == "L4-cuda"
+    os.environ["RAG_LEXICAL_RESIDENCY"] = "multi" if profile == "scoped" else "default"
     with server(
         next((ROOT.parent / "4y/large").glob("*.gguf")), ROOT / "decoder.log"
     ) as (client, _, __):

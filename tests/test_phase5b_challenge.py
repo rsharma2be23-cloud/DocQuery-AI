@@ -23,7 +23,7 @@ def test_challenge_controls():
 
 
 def test_matched_load_accounts_for_failures():
-    a, b = [read("load-" + k) for k in ("default", "multi")]
+    a, b, c = [read("load-" + k) for k in ("default", "multi", "scoped")]
     for field in (
         "questions",
         "fixture",
@@ -32,8 +32,8 @@ def test_matched_load_accounts_for_failures():
         "duration_target_s",
         "target_offered_per_second",
     ):
-        assert a[field] == b[field]
-    for row in (a, b):
+        assert a[field] == b[field] == c[field]
+    for row in (a, b, c):
         for stage in ("steady", "burst"):
             r = row[stage]
             assert sum(r["status"].values()) == r["completed"]

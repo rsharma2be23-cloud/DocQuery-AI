@@ -290,7 +290,7 @@ class Workspaces:
             cache.evict_generation(path)
             if self.clients:
                 self.clients.close(str(path / Path(config.DB_DIR).name))
-            bm25._invalidate_cache()
+            bm25._invalidate_cache(path / Path(config.BM25_INDEX_DIR).name)
             try:
                 rmtree(path)
             except OSError:
