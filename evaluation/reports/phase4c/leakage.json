@@ -1,0 +1,45 @@
+{
+  "limitations": [
+    "Candidate corpora intentionally share indexed document collections with prior declared public splits.",
+    "Identifier, normalized text and Jaccard checks do not detect all paraphrase or source leakage.",
+    "QA excludes exact prior examples in available project comparisons, with no full Hotpot or FinQA training audit.",
+    "Training-corpus exposure of upstream pretrained embedding, reranker and decoder weights is unknown."
+  ],
+  "project_fixture": {
+    "counts": {
+      "synthetic": 9
+    },
+    "human_reviewed": 0,
+    "sha256": "7b6ef8336d2f61f125088d1103d4495bd00588ebad6f0db91813d58c8e5265f0",
+    "target": 1000
+  },
+  "project_training_fingerprint": "d99eb222955ba9dcb48d08c41992fb20f1b82b44ade12fef293d7d6ac4b88be9",
+  "project_training_rows": 192,
+  "qa_exact_duplicates": 0,
+  "qa_project_training_exact": [],
+  "qa_source_types": {
+    "finqa": 16,
+    "hotpot": 16,
+    "squad": 48
+  },
+  "retrieval": {
+    "fiqa": {
+      "identical_document_texts_after_first": 39,
+      "project_training_exact": [],
+      "repeated_normalized_queries": 0
+    },
+    "nfcorpus": {
+      "identical_document_texts_after_first": 40,
+      "project_training_exact": [
+        "PLAIN-2630",
+        "PLAIN-3251"
+      ],
+      "repeated_normalized_queries": 0
+    },
+    "scifact": {
+      "identical_document_texts_after_first": 0,
+      "project_training_exact": [],
+      "repeated_normalized_queries": 0
+    }
+  }
+}

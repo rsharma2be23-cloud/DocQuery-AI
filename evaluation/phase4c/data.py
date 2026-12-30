@@ -7,7 +7,7 @@ from collections import defaultdict
 from zipfile import ZipFile
 from evaluation.metrics import norm
 from evaluation.repro import digest, save
-from . import ROOT, REPORT, checksum, key
+from . import REPORT, checksum, key
 
 ARCHIVES = {
     "scifact": (

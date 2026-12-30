@@ -18,3 +18,27 @@ def test_paired_effects_include_ties():
     assert result["delta"] == pytest.approx(0.1)
     assert result["ci95"] == pytest.approx([0, 0.2])
     assert (result["wins"], result["ties"], result["losses"]) == (1, 1, 0)
+
+
+def test_paired_binary_accuracy():
+    assert paired([True, False], [True, True])["delta"] == 0.5
+
+
+def test_span_support_requires_full_coverage_and_known_citations():
+    from evaluation.phase4c.qa_report import numeric, score
+
+    row = {
+        "id": "q",
+        "domain": "squad",
+        "references": ["12"],
+        "support": [["one", "overlap"], ["two"]],
+    }
+    assert score(row, "12", ["one", "two"], 0, True)["supported"]
+    partial = score(row, "12", ["one", "unknown"], 0, True)
+    assert partial["em"] and not partial["supported"] and partial["matched"] == 1
+    assert numeric("12.0%", ["12%"])
+    assert not numeric("12%", ["12"])
+    assert not numeric("Infinity", ["12"])
+    numeric_row = dict(row, domain="finqa", references=["33"])
+    wrong_unit = score(numeric_row, "-33%", ["one"], 0, True)
+    assert wrong_unit["text_exact"] and not wrong_unit["em"]
