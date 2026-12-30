@@ -101,6 +101,27 @@ def latency_gate(baseline_p95, candidate_p95):
     return candidate_p95 <= baseline_p95 * 1.25 + 10
 
 
+def compare_load(baseline, candidate):
+    fields = (
+        "engine",
+        "fixture",
+        "questions",
+        "target_offered_per_second",
+        "duration_target_s",
+        "workspaces",
+    )
+    if not all(baseline[k] == candidate[k] for k in fields):
+        raise ValueError("Use a matched hardware, fixture and load profile")
+    old, new = baseline["steady"], candidate["steady"]
+    if old["offered"] != new["offered"]:
+        raise ValueError("Use the same number of scheduled requests")
+    if new["offered"] - new["success"] > old["offered"] - old["success"]:
+        return False
+    if not old["successful_ms"] or not new["successful_ms"]:
+        return False
+    return latency_gate(old["successful_ms"]["p95"], new["successful_ms"]["p95"])
+
+
 def fingerprint(path):
     with path.open("rb") as source:
         return file_digest(source, "sha256").hexdigest()
@@ -163,7 +184,14 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--publish", action="store_true")
     parser.add_argument("--track", action="store_true")
+    parser.add_argument(
+        "--compare-load", nargs=2, type=Path, metavar=("BASELINE", "CANDIDATE")
+    )
     args = parser.parse_args()
+    if args.compare_load:
+        accepted = compare_load(*(read(path) for path in args.compare_load))
+        print("Matched load gate:", "passed" if accepted else "failed")
+        raise SystemExit(0 if accepted else 1)
     data = run(args.track)
     if args.publish:
         save(REPORT / "regression-gate.json", data)

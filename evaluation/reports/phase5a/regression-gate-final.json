@@ -1,0 +1,66 @@
+{
+  "challenger": {
+    "mrr@10": 0.5,
+    "recall@5": 1.0,
+    "unsafe_outputs": 0,
+    "verified": 0.0
+  },
+  "challenger_rejected": [
+    "mrr@10",
+    "verified"
+  ],
+  "champion": {
+    "mrr@10": 1.0,
+    "recall@5": 1.0,
+    "unsafe_outputs": 0,
+    "verified": 1.0
+  },
+  "configuration_sha256": "20ac46424aeb2814bab932848b934635ad5466548d816085e6ea19c249114d6a",
+  "latency_demo": {
+    "acceptable_ms": 120,
+    "baseline_ms": 100,
+    "pass_acceptable": true,
+    "pass_regression": false,
+    "regressed_ms": 150
+  },
+  "limits": {
+    "mrr@10": 0.95,
+    "recall@5": 1.0,
+    "unsafe_outputs": 0,
+    "verified": 1.0
+  },
+  "manifest": {
+    "dataset": "b3b7208e5f2ce2d9acb29f66385e69eb95330240b48abde67fe2ca52e0e23a21",
+    "dataset_version": "synthetic-development-v1",
+    "local_onnx": {
+      "L2": {
+        "int8.onnx": "c59496615f43975f310bf624320d4558f6e5c758be1fe2d29e26762ff4ea4fb5",
+        "tokenizer.json": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66"
+      },
+      "L4": {
+        "tokenizer.json": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66"
+      }
+    },
+    "lock_sha256": "bc4629c39f936a754731e6d54f619ce1be65b1fd9a03e6c0c5fb10efbee95301",
+    "optional_cuda_model": "cross-encoder/ms-marco-MiniLM-L4-v2@777b2f369bc1c2f850df8bd367ed1654dba4497b",
+    "options": {
+      "candidates": 20,
+      "damping": 60,
+      "dense_k": 15,
+      "diversity": 1,
+      "fusion": "rrf",
+      "policy": "",
+      "sparse_k": 15,
+      "weight": 0.5
+    },
+    "profiles": {
+      "cpu": "L2-int8",
+      "gpu": "L4-cuda"
+    },
+    "qa_policy_sha256": "ccd9dd7c74bc9500f31cd4f2db8194a5e55a73edf8102e64c7724ac2030636ea"
+  },
+  "mlflow_run_ids": {
+    "challenger": "9b4b880016ec4d9594c5449332a6916f",
+    "champion": "b54bc218cc2946048b15113ffec5092a"
+  }
+}

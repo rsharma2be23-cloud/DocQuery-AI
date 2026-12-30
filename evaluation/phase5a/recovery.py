@@ -1,6 +1,5 @@
 """Local fault and recovery probe on disposable synthetic PDF storage."""
 
-from pathlib import Path
 from shutil import copytree
 from time import monotonic, perf_counter, sleep
 from unittest.mock import patch

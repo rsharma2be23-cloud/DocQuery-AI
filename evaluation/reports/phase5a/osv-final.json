@@ -1,0 +1,41 @@
+{
+  "affected": [
+    {
+      "advisories": [
+        "GHSA-2wm9-hf6c-p5cr",
+        "GHSA-36p7-vc44-83pf",
+        "GHSA-f4j7-r4q5-qw2c",
+        "GHSA-xph7-9rjv-w5fr",
+        "PYSEC-2026-311",
+        "PYSEC-2026-3813",
+        "PYSEC-2026-3814",
+        "PYSEC-2026-3815"
+      ],
+      "package": "chromadb",
+      "version": "1.5.9"
+    },
+    {
+      "advisories": [
+        "GHSA-8w9h-qcf8-jg86",
+        "GHSA-gxwc-9pfr-x84p",
+        "GHSA-x24x-6cph-g679",
+        "GHSA-xx49-6mph-j9xm",
+        "PYSEC-2026-4403",
+        "PYSEC-2026-4404",
+        "PYSEC-2026-4405",
+        "PYSEC-2026-4406"
+      ],
+      "package": "orjson",
+      "version": "3.13.0"
+    },
+    {
+      "advisories": [
+        "GHSA-rr9w-vmjp-9cg9"
+      ],
+      "package": "pillow",
+      "version": "13.0.0"
+    }
+  ],
+  "packages": 112,
+  "source": "OSV PyPI querybatch"
+}

@@ -29,7 +29,12 @@ Security push verified at `8fc17345bb6862fb06c7537130e2aec617d7510d`.
 
 Expanded the GitHub container smoke to full PDF ingestion, ranking, checked extraction, restart, evidence and deletion under non-root Compose-equivalent restrictions. The fixture encoder/ranker lives outside the runtime image and verifies the real persistence, parser and answer path. Syntax and format checks passed. The GitHub run supplies Docker evidence because local Docker is unavailable. It publishes container size and startup timings.
 Container smoke push at `f79845d676925f78c85b85696890530ae8754acf` was verified. Its CI built and started the image, then failed during indexing. The minimal runtime lock omitted SciPy even though BM25S construction imports `scipy.sparse`. Added the already locally validated SciPy 1.18.1 version and included sparse regression in CI. Focused sparse and reliability tests passed. Indexing logs record only exception types.
+Runtime fix push verified at `11e6189e842f4462b65a2b07636082a23b3ee77d`. [CI passed](https://github.com/rsharma2be23-cloud/DocQuery-AI/actions/runs/52802460972). Container fixture verified seven lifecycle checks. Image size 264.7 MB, cold health 5.75 s, restart health 1.93 s. Real models were exercised in the local probes, with fixture models in Docker.
+
+## Load and final local tests
+
+At the matched 2 offered/s pace over four workspaces, CPU served 124/130 and CUDA served 130/130. Successful p95 was 4,216 and 2,558 ms. CPU served 65/65 at 1/s (948 ms p95). CUDA served 211/390 at 6/s and the mixed update returned an HTTP error. All outcomes and burst 429s are recorded. Local full suite passed 195 tests with two pre-existing warnings, plus Ruff. OSV rechecked 112 final runtime pins and found the same three affected packages. The public SQuAD 2.0 training sample exposed 9/16 false answers on known negatives. Final gate runs with the corrected lock are recorded in SQLite MLflow.
 
 ## Next
 
-Verify the corrected container workflow and retain the size and startup artifact. Paced load rerun now records connection errors as failed attempts, with closed client connections to avoid stale Windows pooled sockets.
+Publish the engineering report and handoff, independently verify final remote main and CI, then stop before Phase 5B.

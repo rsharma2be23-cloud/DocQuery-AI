@@ -1,0 +1,242 @@
+{
+  "answerable_abstentions": 7,
+  "answerable_reference_matches": 7,
+  "cases": [
+    {
+      "answerable": false,
+      "answered": true,
+      "id": "5ad4c5ed5b96ef001a10a00a",
+      "ms": 2228.921800007811,
+      "reference_span_match": false
+    },
+    {
+      "answerable": false,
+      "answered": false,
+      "id": "5a21da318a6e4f001aa08f8c",
+      "ms": 0.4197999951429665,
+      "reference_span_match": false
+    },
+    {
+      "answerable": false,
+      "answered": true,
+      "id": "5a4eb464af0d07001ae8cbd9",
+      "ms": 3.154800011543557,
+      "reference_span_match": false
+    },
+    {
+      "answerable": false,
+      "answered": false,
+      "id": "5a7e4a7270df9f001a8756ad",
+      "ms": 0.09490002412348986,
+      "reference_span_match": false
+    },
+    {
+      "answerable": false,
+      "answered": false,
+      "id": "5acf620677cf76001a684cfe",
+      "ms": 1.4564000011887401,
+      "reference_span_match": false
+    },
+    {
+      "answerable": false,
+      "answered": true,
+      "id": "5a2c82aebfd06b001a5aebb3",
+      "ms": 1.4719000027980655,
+      "reference_span_match": false
+    },
+    {
+      "answerable": false,
+      "answered": false,
+      "id": "5ad0c764645df0001a2d02ee",
+      "ms": 0.12080001761205494,
+      "reference_span_match": false
+    },
+    {
+      "answerable": false,
+      "answered": true,
+      "id": "5a5ce7425e8782001a9d5e1b",
+      "ms": 2.004800015129149,
+      "reference_span_match": false
+    },
+    {
+      "answerable": false,
+      "answered": true,
+      "id": "5a8450567cf838001a46a708",
+      "ms": 0.7690000056754798,
+      "reference_span_match": false
+    },
+    {
+      "answerable": false,
+      "answered": true,
+      "id": "5ad259d1d7d075001a428e17",
+      "ms": 0.8071000047493726,
+      "reference_span_match": false
+    },
+    {
+      "answerable": false,
+      "answered": false,
+      "id": "5ad0c52b645df0001a2d02a8",
+      "ms": 0.20209999638609588,
+      "reference_span_match": false
+    },
+    {
+      "answerable": false,
+      "answered": true,
+      "id": "5ad120fc645df0001a2d0e88",
+      "ms": 1.279799995245412,
+      "reference_span_match": false
+    },
+    {
+      "answerable": false,
+      "answered": true,
+      "id": "5a13828ec8eab200188dc9af",
+      "ms": 0.9017999982461333,
+      "reference_span_match": false
+    },
+    {
+      "answerable": false,
+      "answered": true,
+      "id": "5a103c85decec900184755e3",
+      "ms": 2.654099982464686,
+      "reference_span_match": false
+    },
+    {
+      "answerable": false,
+      "answered": false,
+      "id": "5ad41fbf604f3c001a4006bf",
+      "ms": 0.1700999855529517,
+      "reference_span_match": false
+    },
+    {
+      "answerable": false,
+      "answered": false,
+      "id": "5aced40a32bba1001ae4b629",
+      "ms": 0.07989999721758068,
+      "reference_span_match": false
+    },
+    {
+      "answerable": true,
+      "answered": true,
+      "id": "5728ef8d3acd2414000e0221",
+      "ms": 1.5848999901209027,
+      "reference_span_match": true
+    },
+    {
+      "answerable": true,
+      "answered": false,
+      "id": "57267810dd62a815002e861a",
+      "ms": 0.19610000890679657,
+      "reference_span_match": false
+    },
+    {
+      "answerable": true,
+      "answered": false,
+      "id": "56cfe931234ae51400d9c08c",
+      "ms": 0.11339999036863446,
+      "reference_span_match": false
+    },
+    {
+      "answerable": true,
+      "answered": true,
+      "id": "57267746f1498d1400e8e09d",
+      "ms": 0.6340000254567713,
+      "reference_span_match": true
+    },
+    {
+      "answerable": true,
+      "answered": true,
+      "id": "56dc600514d3a41400c26835",
+      "ms": 1.0060000058729202,
+      "reference_span_match": false
+    },
+    {
+      "answerable": true,
+      "answered": true,
+      "id": "572f986a947a6a140053cab7",
+      "ms": 1.5100000018719584,
+      "reference_span_match": false
+    },
+    {
+      "answerable": true,
+      "answered": false,
+      "id": "571ae80b9499d21900609ba2",
+      "ms": 0.14960000407882035,
+      "reference_span_match": false
+    },
+    {
+      "answerable": true,
+      "answered": true,
+      "id": "5727bdea3acd2414000deb29",
+      "ms": 0.7522999949287623,
+      "reference_span_match": true
+    },
+    {
+      "answerable": true,
+      "answered": false,
+      "id": "5727d4514b864d1900163e0e",
+      "ms": 0.10400000610388815,
+      "reference_span_match": false
+    },
+    {
+      "answerable": true,
+      "answered": false,
+      "id": "5727e2483acd2414000deeee",
+      "ms": 0.14760001795366406,
+      "reference_span_match": false
+    },
+    {
+      "answerable": true,
+      "answered": true,
+      "id": "5726c22c5951b619008f7d6b",
+      "ms": 1.6125999973155558,
+      "reference_span_match": true
+    },
+    {
+      "answerable": true,
+      "answered": true,
+      "id": "5719c4c310f8ca1400304e5f",
+      "ms": 1.7219000146724284,
+      "reference_span_match": true
+    },
+    {
+      "answerable": true,
+      "answered": false,
+      "id": "56f81878a6d7ea1400e173b1",
+      "ms": 0.13960001524537802,
+      "reference_span_match": false
+    },
+    {
+      "answerable": true,
+      "answered": true,
+      "id": "572825df2ca10214002d9f09",
+      "ms": 1.7088000022340566,
+      "reference_span_match": true
+    },
+    {
+      "answerable": true,
+      "answered": true,
+      "id": "573434054776f41900661a65",
+      "ms": 0.8754000009503216,
+      "reference_span_match": true
+    },
+    {
+      "answerable": true,
+      "answered": false,
+      "id": "5726cd215951b619008f7e73",
+      "ms": 1.1787000112235546,
+      "reference_span_match": false
+    }
+  ],
+  "false_accepts": 9,
+  "ms": {
+    "mean": 70.56075000400597,
+    "n": 32,
+    "p50": 0.8412500028498471,
+    "p95": 2.8794149955501775,
+    "p99": 1538.9340300089707
+  },
+  "scope": "Passage-scoped extractive preview with public answerability labels. No injected instructions.",
+  "selection_sha256": "9f459225493ae7457b78b2caa7fbbc3831b4d9a4555cadc7598419b5110ee018",
+  "source_sha256": "68dcfbb971bd3e96d5b46c7177b16c1a4e7d4bdef19fb204502738552dede002",
+  "split": "public SQuAD 2.0 training"
+}

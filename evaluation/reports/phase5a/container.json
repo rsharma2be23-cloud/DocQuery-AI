@@ -1,0 +1,18 @@
+{
+  "image_bytes": 264662945,
+  "start_to_health_ms": 5753.3,
+  "post_run_health_poll_ms": 1521.41,
+  "restart_command_to_health_ms": 1929.66,
+  "checks": [
+    "upload",
+    "index",
+    "retrieval",
+    "extractive_answer",
+    "evidence_lookup",
+    "restart_payload_parity",
+    "deletion"
+  ],
+  "model_scope": "fixture encoder/reranker, real PyMuPDF, Chroma, BM25S and answer verification",
+  "workflow_run": 52802460972,
+  "commit": "11e6189e842f4462b65a2b07636082a23b3ee77d"
+}

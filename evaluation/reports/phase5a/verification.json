@@ -1,0 +1,8 @@
+{
+  "container_ci_run": 52802460972,
+  "mode": "offline Windows model environment and GitHub Linux fixture smoke",
+  "pytest_failed": 0,
+  "pytest_passed": 195,
+  "pytest_warnings": 2,
+  "ruff": "passed"
+}

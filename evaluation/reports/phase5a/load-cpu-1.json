@@ -1,0 +1,190 @@
+{
+  "after_burst_ms": 745.6648999941535,
+  "after_burst_recovery_ms": 745.7371999917086,
+  "after_burst_status": 200,
+  "burst": {
+    "accepted": 9,
+    "all_attempt_ms": {
+      "mean": 1124.990803124092,
+      "n": 32,
+      "p50": 462.8800000064075,
+      "p95": 4380.438690018491,
+      "p99": 4593.598009010893
+    },
+    "completed": 32,
+    "goodput": 1.9378820938247612,
+    "offered": 32,
+    "rejection": 23,
+    "seconds": 4.644245400006184,
+    "status": {
+      "200": 9,
+      "429": 23
+    },
+    "success": 9,
+    "successful_ms": {
+      "mean": 3265.097111114301,
+      "n": 9,
+      "p50": 3340.960500005167,
+      "p95": 4580.528560013045,
+      "p99": 4626.997712005395
+    },
+    "timeouts": 0,
+    "transport_errors": 0
+  },
+  "duration_target_s": 65,
+  "engine": "L2-int8",
+  "first_ms": 1566.618400014704,
+  "fixture": "f4bb3bd9c4135c82c3993016223cde746eabc0f1d4ca02a040e425d95ef4b488",
+  "mixed_update": {
+    "completed": true,
+    "ms": 14934.182899974985
+  },
+  "model_setup_ms": null,
+  "questions": "e533a3960cc5a713b910e9b68907839f6cc957bea14317f691dbca2931cf237c",
+  "resource_samples": [
+    {
+      "inflight": 0,
+      "resources": {
+        "cpu_seconds": 13.921875,
+        "resident_bytes": 1055883264
+      },
+      "seconds": 0.005528099980438128
+    },
+    {
+      "inflight": 0,
+      "resources": {
+        "cpu_seconds": 17.4375,
+        "resident_bytes": 1070125056
+      },
+      "seconds": 5.007910399988759
+    },
+    {
+      "inflight": 0,
+      "resources": {
+        "cpu_seconds": 21.515625,
+        "resident_bytes": 1112653824
+      },
+      "seconds": 10.00880209999741
+    },
+    {
+      "inflight": 0,
+      "resources": {
+        "cpu_seconds": 25.375,
+        "resident_bytes": 1121992704
+      },
+      "seconds": 15.007501599990064
+    },
+    {
+      "inflight": 0,
+      "resources": {
+        "cpu_seconds": 29.359375,
+        "resident_bytes": 1125507072
+      },
+      "seconds": 20.007239300000947
+    },
+    {
+      "inflight": 0,
+      "resources": {
+        "cpu_seconds": 33.15625,
+        "resident_bytes": 1129914368
+      },
+      "seconds": 25.013576999976067
+    },
+    {
+      "inflight": 0,
+      "resources": {
+        "cpu_seconds": 37.90625,
+        "resident_bytes": 1260109824
+      },
+      "seconds": 30.00740069997846
+    },
+    {
+      "inflight": 2,
+      "resources": {
+        "cpu_seconds": 41.796875,
+        "resident_bytes": 1359028224
+      },
+      "seconds": 35.033503499988
+    },
+    {
+      "inflight": 0,
+      "resources": {
+        "cpu_seconds": 46.046875,
+        "resident_bytes": 1309483008
+      },
+      "seconds": 40.212344899977325
+    },
+    {
+      "inflight": 0,
+      "resources": {
+        "cpu_seconds": 49.765625,
+        "resident_bytes": 1405165568
+      },
+      "seconds": 45.007568200002424
+    },
+    {
+      "inflight": 0,
+      "resources": {
+        "cpu_seconds": 54.296875,
+        "resident_bytes": 1412628480
+      },
+      "seconds": 50.026427399978274
+    },
+    {
+      "inflight": 0,
+      "resources": {
+        "cpu_seconds": 58.234375,
+        "resident_bytes": 1422974976
+      },
+      "seconds": 55.0306600999902
+    },
+    {
+      "inflight": 1,
+      "resources": {
+        "cpu_seconds": 61.984375,
+        "resident_bytes": 1439830016
+      },
+      "seconds": 60.18006919999607
+    }
+  ],
+  "resources_end": {
+    "cpu_seconds": 65.890625,
+    "resident_bytes": 1419743232
+  },
+  "resources_start": {
+    "cpu_seconds": 13.921875,
+    "resident_bytes": 1055780864
+  },
+  "steady": {
+    "accepted": 65,
+    "all_attempt_ms": {
+      "mean": 789.585113848667,
+      "n": 65,
+      "p50": 783.4532000124454,
+      "p95": 947.8331799851728,
+      "p99": 1188.2296239968855
+    },
+    "client_unsent": 0,
+    "completed": 65,
+    "goodput": 1.0040391320330362,
+    "offered": 65,
+    "queue_mean_ms": 0.6535316242350855,
+    "rejection": 0,
+    "seconds": 64.73851259998628,
+    "status": {
+      "200": 65
+    },
+    "success": 65,
+    "successful_ms": {
+      "mean": 789.585113848667,
+      "n": 65,
+      "p50": 783.4532000124454,
+      "p95": 947.8331799851728,
+      "p99": 1188.2296239968855
+    },
+    "timeouts": 0,
+    "transport_errors": 0
+  },
+  "target_offered_per_second": 1,
+  "workspaces": 4
+}
