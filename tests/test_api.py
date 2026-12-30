@@ -240,6 +240,40 @@ def test_evidence_scope_sse_and_provider(tmp_path, monkeypatch):
         assert c.post("/v1/answer", json=body, headers=headers()).status_code == 503
 
 
+def test_retrieve_respects_depth_without_expanding_answer_context(
+    tmp_path, monkeypatch
+):
+    monkeypatch.setattr(workspaces.ingest, "prepare", build)
+    with TestClient(app(tmp_path)) as c:
+        key = upload(c).json()["id"]
+        wait(c, c.post("/v1/index", headers=headers()).json()["id"])
+        depths = []
+
+        def search(query, k):
+            depths.append(k)
+            return [
+                Document(
+                    page_content=f"Row {i}.",
+                    metadata=dict(
+                        document_id=key,
+                        document_name="Study.pdf",
+                        page_number=1,
+                        chunk_id=str(i),
+                        evidence_id=f"{key}:{i}",
+                    ),
+                )
+                for i in range(k)
+            ], {}
+
+        monkeypatch.setattr(answers.retrieval, "hybrid_search_with_diagnostics", search)
+        body = {"query": "Which row?", "limit": 10}
+        for scoped in ({}, {"documents": [key]}):
+            r = c.post("/v1/retrieve", json=body | scoped, headers=headers())
+            assert r.status_code == 200 and len(r.json()["passages"]) == 10
+        assert c.post("/v1/answer", json=body, headers=headers()).status_code == 200
+        assert depths == [10, 10, 5]
+
+
 def test_interrupted_jobs_and_readiness(tmp_path):
     store = workspaces.Workspaces(tmp_path)
     with store.db() as db:

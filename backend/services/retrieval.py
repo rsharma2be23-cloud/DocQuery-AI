@@ -240,7 +240,7 @@ def hybrid_search_with_diagnostics(
     return docs, info
 
 
-def evidence_search(query, allowed, required=()):
+def evidence_search(query, allowed, required=(), *, limit=FINAL_TOP_K):
     """Apply the experimental gate only to previews in the active collection."""
     from .sufficiency import assess
 
@@ -251,9 +251,11 @@ def evidence_search(query, allowed, required=()):
         options = replace(
             SearchOptions.from_env(), policy=os.getenv("RAG_EVIDENCE_ROUTER", "rule")
         )
-        docs, info = hybrid_search_with_diagnostics(query, k=5, options=options)
+        docs, info = hybrid_search_with_diagnostics(
+            query, k=max(5, limit), options=options
+        )
     else:
-        docs, info = hybrid_search_with_diagnostics(query)
+        docs, info = hybrid_search_with_diagnostics(query, k=limit)
     docs = [
         d
         for d in docs
@@ -261,7 +263,7 @@ def evidence_search(query, allowed, required=()):
         and d.metadata.get("document_name") == allowed[d.metadata["document_id"]]
     ]
     if enabled:
-        decision = assess(query, docs, info, required)
+        decision = assess(query, docs[:5], info, required)
         if retrieval_warning(info) and decision["action"] == "answer":
             decision["action"] = "qualify"
         info["sufficiency"] = decision
@@ -270,8 +272,8 @@ def evidence_search(query, allowed, required=()):
     return docs, info
 
 
-def comparison_search(query, document_ids):
-    docs, info = hybrid_search_with_diagnostics(query)
+def comparison_search(query, document_ids, *, limit=FINAL_TOP_K):
+    docs, info = hybrid_search_with_diagnostics(query, k=limit)
     selected = []
     missing = []
     for doc_id in dict.fromkeys(document_ids):
@@ -288,9 +290,7 @@ def comparison_search(query, document_ids):
         else:
             selected.append(match)
     info["missing_documents"] = missing
-    selected.extend(
-        d for d in docs if d not in selected and len(selected) < FINAL_TOP_K
-    )
+    selected.extend(d for d in docs if d not in selected and len(selected) < limit)
     info["comparison_chunks"] = [d.metadata.get("chunk_id") for d in selected]
     return selected, info
 

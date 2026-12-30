@@ -261,10 +261,11 @@ def query_workspace(store, workspace, body, operation, provider):
                 claims=[asdict(c) for c in claims],
             )
         with generation(snapshot["index_directory"]):
+            depth = {"limit": body.limit} if operation == "retrieve" else {}
             if operation == "compare" or body.documents:
-                docs, info = retrieval.comparison_search(q, allowed)
+                docs, info = retrieval.comparison_search(q, allowed, **depth)
             else:
-                docs, info = retrieval.evidence_search(q, allowed)
+                docs, info = retrieval.evidence_search(q, allowed, **depth)
             docs = [
                 d
                 for d in docs

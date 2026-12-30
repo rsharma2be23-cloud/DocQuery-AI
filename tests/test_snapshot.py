@@ -63,7 +63,7 @@ def test_comparison_and_failures(monkeypatch):
         for n in "ab"
     ]
     monkeypatch.setattr(
-        retrieval, "hybrid_search_with_diagnostics", lambda q: ([a], {})
+        retrieval, "hybrid_search_with_diagnostics", lambda q, k: ([a][:k], {})
     )
     monkeypatch.setattr(retrieval, "search_vector_db", lambda q, k, document_id: [b])
     docs, info = retrieval.comparison_search("x", ["a", "b"])
