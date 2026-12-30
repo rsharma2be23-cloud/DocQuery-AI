@@ -36,7 +36,10 @@ GitHub main verified at `e3a9405045da0b51c859ebdff814a4e8d381ce20` for the prece
 GitHub main verified at `f457815f4c884f90f2cf79e945a87229de73f6fa`. CUDA milestone [CI passed](https://github.com/rsharma2be23-cloud/DocQuery-AI/actions/runs/52702942404).
 
 8. Queue ablation complete. Relative to four waiting slots, twelve waiting slots admitted 384/384 versus 39/384 requests over three 128-attempt runs at 16 clients and four workers. Median successful throughput was 30.17 versus 21.53 requests/s. Compare successful latency and 429 counts separately in `evaluation/reports/phase4y/admission-10000.json`. The 12-slot profile is opt-in via `DOCQUERY_REQUEST_QUEUE=12`. Expired queued tasks hold their admission slot until dequeued and skip application work. Twelve focused tests and Ruff passed.
+GitHub main verified at `17d19ec81d923583a399f948a1d0820aa28d5a90`. Queue milestone [CI passed](https://github.com/rsharma2be23-cloud/DocQuery-AI/actions/runs/52747043539).
+
+9. Closeout complete. The final local run passed 180 tests, with two upstream deprecation warnings. Ruff passed. MLflow read back 2,916 metrics across 26 reports. The [handoff](PHASE_4Y_HANDOFF.md) records the commands and verified milestones. Inspect the closeout commit and its push workflow to confirm the latest remote state.
 
 ## Next
 
-Run final CPU regression, verify tracked outputs and complete the report, research matrix and handoff. No new model or index experiments are pending.
+Phase 4Y is complete. There are no remaining Phase 4Y actions. Phase 4C has separate authorization and remains pending.

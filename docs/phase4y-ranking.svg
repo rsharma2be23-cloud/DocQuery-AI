@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="880" role="img" aria-label="Ranking only, with document tokens precomputed">
+<rect width="100%" height="100%" fill="#f8fafc"/><g font-family="Segoe UI, sans-serif" fill="#172554">
+<text x="24" y="32" font-size="22" font-weight="bold">Ranking only, with document tokens precomputed</text>
+<text x="24" y="58" font-size="14">Higher nDCG@10 and lower p95 are better. Teal marks the measured frontier. Latency uses a log axis.</text>
+<g transform="translate(0 78)" font-size="14">
+<text x="24" y="19" font-weight="bold">external  /  46 queries</text>
+<path d="M85 192.0h430" stroke="#cbd5e1"/><text x="24" y="197.0">0.337</text>
+<text x="90.0" y="218" text-anchor="middle">4.2 ms</text>
+<path d="M85 143.33333333333334h430" stroke="#cbd5e1"/><text x="24" y="148.33333333333334">0.349</text>
+<text x="228.33333333333334" y="218" text-anchor="middle">21.0 ms</text>
+<path d="M85 94.66666666666667h430" stroke="#cbd5e1"/><text x="24" y="99.66666666666667">0.361</text>
+<text x="366.6666666666667" y="218" text-anchor="middle">104.3 ms</text>
+<path d="M85 46.0h430" stroke="#cbd5e1"/><text x="24" y="51.0">0.373</text>
+<text x="505.0" y="218" text-anchor="middle">518.1 ms</text>
+<polyline points="105.895,70.2957" stroke="#0d9488" stroke-width="2" fill="none"/>
+<text x="555" y="23" font-weight="bold">Configuration</text><text x="734" y="23">p95 ms</text><text x="812" y="23">nDCG</text>
+<circle cx="449.42378701409007" cy="120.41360970101316" r="5" fill="#64748b"><title>cascade</title></circle><g fill="#64748b" transform="translate(0 53)"><text x="555">cascade</text><text x="734">272.06</text><text x="812">0.3544</text></g>
+<circle cx="448.228931864012" cy="133.14706937415394" r="5" fill="#64748b"><title>gpu4</title></circle><g fill="#64748b" transform="translate(0 79)"><text x="555">gpu4</text><text x="734">268.32</text><text x="812">0.3513</text></g>
+<circle cx="105.89478569630732" cy="70.29570905190612" r="5" fill="#0f766e"><title>maxsim</title></circle><g fill="#0f766e" transform="translate(0 105)"><text x="555">maxsim</text><text x="734">5.08</text><text x="812">0.3668</text></g>
+<circle cx="489.10521430369266" cy="167.7042909480939" r="5" fill="#64748b"><title>tuned4</title></circle><g fill="#64748b" transform="translate(0 131)"><text x="555">tuned4</text><text x="734">430.91</text><text x="812">0.3428</text></g>
+</g>
+<g transform="translate(0 338)" font-size="14">
+<text x="24" y="19" font-weight="bold">validation  /  48 queries</text>
+<path d="M85 192.0h430" stroke="#cbd5e1"/><text x="24" y="197.0">0.526</text>
+<text x="90.0" y="218" text-anchor="middle">5.9 ms</text>
+<path d="M85 143.33333333333334h430" stroke="#cbd5e1"/><text x="24" y="148.33333333333334">0.554</text>
+<text x="228.33333333333334" y="218" text-anchor="middle">26.5 ms</text>
+<path d="M85 94.66666666666667h430" stroke="#cbd5e1"/><text x="24" y="99.66666666666667">0.583</text>
+<text x="366.6666666666667" y="218" text-anchor="middle">119.6 ms</text>
+<path d="M85 46.0h430" stroke="#cbd5e1"/><text x="24" y="51.0">0.611</text>
+<text x="505.0" y="218" text-anchor="middle">540.1 ms</text>
+<polyline points="106.899,108.11 297.531,56.2373" stroke="#0d9488" stroke-width="2" fill="none"/>
+<text x="555" y="23" font-weight="bold">Configuration</text><text x="734" y="23">p95 ms</text><text x="812" y="23">nDCG</text>
+<circle cx="442.61858976731827" cy="56.23725706845619" r="5" fill="#64748b"><title>cascade</title></circle><g fill="#64748b" transform="translate(0 53)"><text x="555">cascade</text><text x="734">273.64</text><text x="812">0.6053</text></g>
+<circle cx="441.59046338795906" cy="56.23725706845619" r="5" fill="#64748b"><title>gpu4</title></circle><g fill="#64748b" transform="translate(0 79)"><text x="555">gpu4</text><text x="734">270.59</text><text x="812">0.6053</text></g>
+<circle cx="106.89896581262947" cy="108.11032262488222" r="5" fill="#0f766e"><title>maxsim</title></circle><g fill="#0f766e" transform="translate(0 105)"><text x="555">maxsim</text><text x="734">7.04</text><text x="812">0.5749</text></g>
+<circle cx="488.1010341873705" cy="181.7627429315438" r="5" fill="#64748b"><title>tuned4</title></circle><g fill="#64748b" transform="translate(0 131)"><text x="555">tuned4</text><text x="734">449.25</text><text x="812">0.5318</text></g>
+<circle cx="297.5311908346374" cy="56.23725706845619" r="5" fill="#0f766e"><title>CUDA FP16</title></circle><g fill="#0f766e" transform="translate(0 157)"><text x="555">CUDA FP16</text><text x="734">56.28</text><text x="812">0.6053</text></g>
+</g>
+<g transform="translate(0 598)" font-size="14">
+<text x="24" y="19" font-weight="bold">finance  /  64 queries</text>
+<path d="M85 192.0h430" stroke="#cbd5e1"/><text x="24" y="197.0">0.475</text>
+<text x="90.0" y="218" text-anchor="middle">5.3 ms</text>
+<path d="M85 143.33333333333334h430" stroke="#cbd5e1"/><text x="24" y="148.33333333333334">0.489</text>
+<text x="228.33333333333334" y="218" text-anchor="middle">23.5 ms</text>
+<path d="M85 94.66666666666667h430" stroke="#cbd5e1"/><text x="24" y="99.66666666666667">0.502</text>
+<text x="366.6666666666667" y="218" text-anchor="middle">104.3 ms</text>
+<path d="M85 46.0h430" stroke="#cbd5e1"/><text x="24" y="51.0">0.516</text>
+<text x="505.0" y="218" text-anchor="middle">463.9 ms</text>
+<polyline points="107.076,67.5367" stroke="#0d9488" stroke-width="2" fill="none"/>
+<text x="555" y="23" font-weight="bold">Configuration</text><text x="734" y="23">p95 ms</text><text x="812" y="23">nDCG</text>
+<circle cx="473.02951007849055" cy="129.71882445564165" r="5" fill="#64748b"><title>cascade</title></circle><g fill="#64748b" transform="translate(0 53)"><text x="555">cascade</text><text x="734">328.57</text><text x="812">0.4927</text></g>
+<circle cx="472.4069847794075" cy="114.90854640412856" r="5" fill="#64748b"><title>gpu4</title></circle><g fill="#64748b" transform="translate(0 79)"><text x="555">gpu4</text><text x="734">326.37</text><text x="812">0.4968</text></g>
+<circle cx="107.07649041951696" cy="67.53666529824191" r="5" fill="#0f766e"><title>maxsim</title></circle><g fill="#0f766e" transform="translate(0 105)"><text x="555">maxsim</text><text x="734">6.34</text><text x="812">0.5100</text></g>
+<circle cx="487.92350958048297" cy="170.46333470175807" r="5" fill="#64748b"><title>tuned4</title></circle><g fill="#64748b" transform="translate(0 131)"><text x="555">tuned4</text><text x="734">385.84</text><text x="812">0.4813</text></g>
+<circle cx="274.4731058567137" cy="114.90854640412856" r="5" fill="#64748b"><title>CUDA FP16</title></circle><g fill="#64748b" transform="translate(0 157)"><text x="555">CUDA FP16</text><text x="734">38.59</text><text x="812">0.4968</text></g>
+</g>
+</g></svg>
