@@ -1,4 +1,4 @@
-"""Local CPU and optional Windows DirectML pair scorers."""
+"""Local CPU and optional DirectML and CUDA pair scorers."""
 
 import os
 import json
@@ -18,12 +18,16 @@ class PairScorer:
         from tokenizers import Tokenizer
 
         depth, engine = backend.split("-")
-        if depth not in {"L6", "L4", "L2"} or engine not in {
-            "fp32",
-            "int8",
-            "openvino",
-            "dml",
-        }:
+        if backend != "L4-cuda" and (
+            depth not in {"L6", "L4", "L2"}
+            or engine
+            not in {
+                "fp32",
+                "int8",
+                "openvino",
+                "dml",
+            }
+        ):
             raise ValueError(backend)
         folder = ROOT / depth
         config = json.loads((folder / "export.json").read_text())
@@ -38,9 +42,35 @@ class PairScorer:
         if self.limit < 4:
             raise ValueError("Pair limit must cover special tokens")
         self.tokenizer.enable_truncation(max_length=self.limit)
-        self.batch = bounded("RAG_PAIR_BATCH", 4, 32)
+        self.batch = bounded("RAG_PAIR_BATCH", 20 if engine == "cuda" else 4, 32)
         self.lock = Lock()
-        if engine == "openvino":
+        self.backend = backend
+        if engine == "cuda":
+            import torch
+            from transformers import BertForSequenceClassification
+
+            if not torch.cuda.is_available():
+                raise RuntimeError("CUDA unavailable")
+            model = (
+                BertForSequenceClassification.from_pretrained(
+                    "cross-encoder/ms-marco-MiniLM-L4-v2",
+                    revision="777b2f369bc1c2f850df8bd367ed1654bda4497b",
+                    local_files_only=True,
+                    use_safetensors=True,
+                )
+                .eval()
+                .half()
+                .to("cuda")
+            )
+            self.size = sum(p.numel() * p.element_size() for p in model.parameters())
+
+            @torch.inference_mode()
+            def cuda_run(inputs):
+                batch = {k: torch.from_numpy(v).to("cuda") for k, v in inputs.items()}
+                return model(**batch).logits.float().cpu().numpy()
+
+            self.run = cuda_run
+        elif engine == "openvino":
             import openvino as ov
 
             core = ov.Core()

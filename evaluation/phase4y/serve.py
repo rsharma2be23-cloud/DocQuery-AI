@@ -28,6 +28,14 @@ def main(n, label):
     out = dict(
         engine=engine, signature=digest([ready["signature"], questions]), n=n, cases={}
     )
+    if engine.endswith(("cuda", "dml")):
+        from backend.services.reranker import _get_model
+
+        # Keep optional backend import outside the API request deadline.
+        model, out["model_setup_ms"] = timed(_get_model)
+        assert model.backend == engine
+        if engine.endswith("dml"):
+            assert model.session.get_providers()[0]=="DmlExecutionProvider"
     spans = defaultdict(list)
     prior = telemetry.observe
 

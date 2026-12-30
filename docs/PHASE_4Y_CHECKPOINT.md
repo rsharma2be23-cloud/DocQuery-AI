@@ -30,6 +30,10 @@ GitHub main verified at `8e97276a95a26e7f1407899ea44b15c1d1223f46` for the prece
 
 6. Encoder training complete on isolated Torch 2.6.0+cu124. Run `mine`, `panel` on CPU then `train` under the CUDA overlay with CUBLAS_WORKSPACE_CONFIG=:4096:8. Seven focused tests passed. Each of three trained arms updated 3,548,928 parameters for 32 steps. Mixed nDCG changed +.0103 science, +.0013 nutrition and −.0030 finance against frozen FP32 at the same length. Do not reindex. Scale CI passed.
 
+GitHub main verified at `e3a9405045da0b51c859ebdff814a4e8d381ce20` for the preceding milestone.
+
+7. CUDA profile complete. Under the isolated CUDA overlay run `python -m evaluation.phase4y.gpu` then `serve N cuda` with RAG_RANKER=L4-cuda. Repeat 10k on the separate DirectML overlay with L4-dml and label dml. Same L4, same 10k HTTP fixture and compact view. Single-client p95 253.32 → 67.61 ms and four-client 5.25 → 31.36 QPS. Matching returned evidence orders at levels 1–8. Sixteen focused tests and Ruff passed. Training CI passed.
+
 ## Next
 
-Complete optional CUDA ranking, measured HTTP transfer and safety checks. Preserve the existing `gpu.json` and all encoder weights under the private cache. Finish reports, tracking, complete regression and CI.
+Run complete offline regression, verify artifacts and local MLflow readback, finish the charts and report, then push and check CI. No Phase 4C work.

@@ -1,6 +1,6 @@
 """Cross-encoder reranking for hybrid retrieval candidates.
 
-Prefers a local L2 INT8 export. Explicit DirectML profiles fall back to
+Prefers a local L2 INT8 export. Explicit DirectML and CUDA profiles fall back to
 that export if initialization fails. Auto mode also supports PyTorch L6.
 The model is loaded lazily and cached in memory (module-level singleton,
 matching the existing FastEmbed caching pattern in vector_store.py) so it
@@ -39,10 +39,13 @@ def _get_model():
             _cached_model = PairScorer("L2-int8" if engine == "auto" else engine)
             return _cached_model
         except Exception as exc:
-            if engine in {"L2-dml", "L4-dml", "L6-dml"}:
+            if engine in {"L2-dml", "L4-dml", "L6-dml", "L4-cuda"}:
                 from .telemetry import observe
 
-                observe("directml_fallback", items=1)
+                observe(
+                    "cuda_fallback" if engine == "L4-cuda" else "directml_fallback",
+                    items=1,
+                )
                 _cached_model = PairScorer("L2-int8")
                 return _cached_model
             if engine != "auto":
