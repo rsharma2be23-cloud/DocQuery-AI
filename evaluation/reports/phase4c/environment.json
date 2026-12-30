@@ -1,0 +1,29 @@
+{
+  "api_lock_sha256": "6645e91cd252c3a4bf4ed4adaad907c5969edad442641e731fb3991b4a59358e",
+  "app_commit": "59a2d290e5f366707c485d83fe77bd5e212dbfbb",
+  "cuda_overlay": [
+    "torch-2.6.0+cu124.dist-info"
+  ],
+  "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU, 566.07, 4096 MiB",
+  "logical_cpus": 16,
+  "packages": {
+    "bm25s": "0.3.17",
+    "chromadb": "1.5.9",
+    "fastapi": "0.141.1",
+    "fastembed": "0.10.0",
+    "numpy": "2.5.5",
+    "onnxruntime": "1.32.0",
+    "psutil": "7.2.2",
+    "pyarrow": "24.0.0",
+    "ruff": "0.17.8",
+    "scipy": "1.18.1",
+    "sentence-transformers": "6.0.0",
+    "torch": "2.16.0+cpu",
+    "transformers": "5.24.1"
+  },
+  "physical_cpus": 8,
+  "platform": "Windows-11-10.0.22631-SP0",
+  "processor": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+  "python": "3.12.4",
+  "ram_bytes": 16541675520
+}

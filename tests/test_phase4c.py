@@ -42,3 +42,7 @@ def test_span_support_requires_full_coverage_and_known_citations():
     numeric_row = dict(row, domain="finqa", references=["33"])
     wrong_unit = score(numeric_row, "-33%", ["one"], 0, True)
     assert wrong_unit["text_exact"] and not wrong_unit["em"]
+    negative = dict(row, references=[""], support=[])
+    truncated = score(negative, "", [], 0, False, format_valid=False)
+    assert not truncated["em"] and not truncated["abstained"]
+    assert score(negative, "", [], 0, False)["abstained"]

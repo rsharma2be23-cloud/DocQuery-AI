@@ -1,9 +1,10 @@
 """Evaluate independently annotated references, grounding proxies and abstention."""
 
 from decimal import Decimal, InvalidOperation
+import json
 from statistics import mean
 from evaluation.metrics import generation
-from evaluation.phase4y.judge import metrics
+from evaluation.phase4y.judge import metrics, ratio
 from evaluation.repro import save
 from . import ROOT, REPORT, read
 from .qa import file
@@ -33,15 +34,19 @@ def numeric(answer, references):
     return False
 
 
-def score(row, answer, citations, ms, verbatim):
+def score(row, answer, citations, ms, verbatim, *, format_valid=True):
     gold = row["support"]
     refs = row["references"]
     positive = any(a.strip() for a in refs)
     result = generation(dict(answer=answer, references=refs))
-    text_exact = bool(result["exact_match"] and bool(answer) == positive)
+    text_exact = bool(
+        format_valid and result["exact_match"] and bool(answer) == positive
+    )
     numeric_correct = numeric(answer, refs) if row["domain"] == "finqa" else None
     # Generic word normalization erases signs and percentage symbols.
-    exact = text_exact if numeric_correct is None else numeric_correct
+    exact = format_valid and (
+        text_exact if numeric_correct is None else numeric_correct
+    )
     matched = sum(bool(set(citations) & set(g)) for g in gold) if answer else 0
     valid = sum(any(c in g for g in gold) for c in citations) if answer else 0
     complete = bool(answer and gold and matched == len(gold))
@@ -51,9 +56,11 @@ def score(row, answer, citations, ms, verbatim):
         ms=ms,
         em=exact,
         text_exact=text_exact,
-        f1=result["token_f1"],
+        f1=result["token_f1"] if format_valid else 0.0,
         positive=positive,
         answered=bool(answer),
+        abstained=format_valid and not answer,
+        format_valid=format_valid,
         gold=len(gold),
         cited=len(citations) if answer else 0,
         matched=matched,
@@ -67,6 +74,16 @@ def score(row, answer, citations, ms, verbatim):
 def aggregate(rows):
     summary = metrics(rows)
     summary["text_normalized_em"] = mean(r["text_exact"] for r in rows)
+    total_abstentions = sum(r["abstained"] for r in rows)
+    negative = sum(not r["positive"] for r in rows)
+    correct_abstentions = sum(r["abstained"] and not r["positive"] for r in rows)
+    summary.update(
+        schema_failures=sum(not r["format_valid"] for r in rows),
+        valid_abstentions=total_abstentions,
+        abstain_precision=ratio(correct_abstentions, total_abstentions),
+        abstain_recall=ratio(correct_abstentions, negative),
+        abstain_f1=ratio(2 * correct_abstentions, total_abstentions + negative),
+    )
     cited = sum(r["cited"] for r in rows)
     summary["citation_precision"] = (
         sum(r["valid"] for r in rows) / cited if cited else None
@@ -83,6 +100,21 @@ def aggregate(rows):
     )
     summary["human_entailment_review"] = None
     return summary
+
+
+def valid_structure(result):
+    try:
+        value = json.loads(result["raw"])
+        return (
+            isinstance(value, dict)
+            and set(value) == {"answer", "sources"}
+            and isinstance(value["answer"], str)
+            and isinstance(value["sources"], list)
+            and len(value["sources"]) <= 2
+            and all(key in ("E1", "E2") for key in value["sources"])
+        )
+    except (KeyError, TypeError, ValueError):
+        return False
 
 
 def report():
@@ -105,14 +137,20 @@ def report():
             public["cites"],
             public["ms"] + shared["retrieval_ms"],
             public["verified"],
+            format_valid=valid_structure(public),
         )
         upper = score(
-            row, oracle["answer"], oracle["cites"], oracle["ms"], oracle["verified"]
+            row,
+            oracle["answer"],
+            oracle["cites"],
+            oracle["ms"],
+            oracle["verified"],
+            format_valid=valid_structure(oracle),
         )
-        fallback = (generated if public["verified"] else extraction) | {
-            "ms": generated["ms"]
-            + (0.0 if public["verified"] else shared["extract_ms"]),
-            "used_extraction": not public["verified"],
+        use_generated = public["verified"] and generated["format_valid"]
+        fallback = (generated if use_generated else extraction) | {
+            "ms": generated["ms"] + (0.0 if use_generated else shared["extract_ms"]),
+            "used_extraction": not use_generated,
         }
         for label, record in zip(
             values, (generated, upper, extraction, fallback), strict=True
