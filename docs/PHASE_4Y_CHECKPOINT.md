@@ -10,6 +10,10 @@ Diagnose → candidate ablation → genuine single/mixed encoder training → in
 
 1. Baseline complete. Run `python -m evaluation.phase4y.diagnosis`. On 48 archived L2 queries each, nutrition/science missing all gold in 20 was 16/10, then all gold lost in reranking to ten was 1/2. Deeper 100+100 RRF recall@100 was .283/.896. The 12-query uncached trace includes citation construction and JSON encoding. Setup and indexing activity overlapped, use for attribution only. One focused test passed.
 
+GitHub main verified at `8d781408d02226b8e1a70d289f8fddf769ca454e` for the preceding milestone.
+
+2. Candidate screen complete. Run `python -m evaluation.phase4y.candidates NAME` for nfcorpus, scifact and finance. With `RAG_FUSION=agreement` run `python -m evaluation.phase4y.agreement`, then unset. Full nutrition dense + FP32 sparse improved .3086 → .3296 nDCG@10. Agreement improved finance .4795 → .5323 in the exact screen, but live Chroma science/nutrition Recall@20 intervals include zero. Experimental opt-in only. Eight focused tests passed.
+
 ## Next
 
-Finish full NFCorpus FP32 SPLADE blocks and compare against a matched exact retrieval control. CUDA and model downloads may still be in progress. Check `.phase1/4y`, then `python -m evaluation.phase4y.assets` for missing artifacts only.
+Run encoder adaptation from the cached `mine` and `panel` outputs when isolated CUDA is ready. While downloading, precompute bounded token rankings, QA and confidence experiments. Baseline CI passed.

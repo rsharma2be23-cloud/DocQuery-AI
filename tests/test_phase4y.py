@@ -10,3 +10,32 @@ def test_oracle_depth_and_paired_delta():
     assert delta([r], [r])["recall@10"] == [0, 0, 0]
     with pytest.raises(ValueError):
         delta([r], [])
+
+
+def test_postings_and_adaptive_fusion():
+    import numpy as np
+    from scipy.sparse import csc_matrix, csr_matrix
+    from evaluation.phase4y.candidates import inverted, blend
+
+    x = csc_matrix([[1.0, 0, 2], [0, 9, 3]])
+    for q in (csr_matrix([[4.0, 0, 3]]), csr_matrix((1, 3))):
+        np.testing.assert_allclose(inverted(x, q), (x @ q.T).toarray().ravel())
+    assert blend([[1, 2], []]) == [1, 2]
+    assert blend([[1, 2], [2, 3]])[0] == 2
+
+
+def test_agreement_profile(monkeypatch):
+    from backend.services.rrf import fuse
+    from backend.services.search_options import SearchOptions
+
+    monkeypatch.setenv("RAG_FUSION", "agreement")
+    for key in ("RAG_DENSE_K", "RAG_SPARSE_K", "RAG_RRF_K"):
+        monkeypatch.delenv(key, raising=False)
+    opt = SearchOptions.from_env()
+    assert opt.dense_k == opt.sparse_k == 100 and opt.damping == 10
+    a, b, c = [({"chunk_id": k}, 0, k) for k in "abc"]
+    assert fuse("", [a, b], [b, c], opt.fusion, 10)[0][1] == pytest.approx(
+        1 / 12 + 0.8 / 11
+    )
+    assert fuse("", [a], [c], opt.fusion, 10)[1][1] == pytest.approx(0.35 / 11)
+    assert fuse("", [], [c], opt.fusion, 10)[0][1] == pytest.approx(1 / 11)

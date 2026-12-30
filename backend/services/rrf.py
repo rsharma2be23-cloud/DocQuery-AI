@@ -75,7 +75,7 @@ def settings(default_k=60):
     k = int(os.getenv("RAG_RRF_K", str(default_k)))
     weight = float(os.getenv("RAG_DENSE_WEIGHT", "0.5"))
     diversity = float(os.getenv("RAG_MMR_LAMBDA", "1"))
-    if mode not in {"rrf", "weighted", "score", "adaptive"} or k < 0:
+    if mode not in {"rrf", "weighted", "score", "adaptive", "agreement"} or k < 0:
         raise ValueError("Invalid fusion mode or damping")
     if not (0 <= weight <= 1 and 0 <= diversity <= 1):
         raise ValueError("Fusion weights must be in [0, 1]")
@@ -85,6 +85,10 @@ def settings(default_k=60):
 def fuse(query, dense, sparse, mode="rrf", k=60, dense_weight=0.5):
     if mode == "rrf" or not dense or not sparse:
         return rrf_merge(dense, sparse, k)
+    if mode == "agreement":
+        keys = {_chunk_key(m, t) for m, _, t in dense[:10]}
+        overlap = any(_chunk_key(m, t) in keys for m, _, t in sparse[:10])
+        return rrf_merge(dense, sparse, k, sparse_weight=0.8 if overlap else 0.35)
     if mode == "adaptive":
         # Identifiers and numbers are usually useful exact-match cues.
         dense_weight = (
