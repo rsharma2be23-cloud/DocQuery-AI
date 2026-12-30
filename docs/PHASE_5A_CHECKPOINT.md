@@ -34,7 +34,10 @@ Runtime fix push verified at `11e6189e842f4462b65a2b07636082a23b3ee77d`. [CI pas
 ## Load and final local tests
 
 At the matched 2 offered/s pace over four workspaces, CPU served 124/130 and CUDA served 130/130. Successful p95 was 4,216 and 2,558 ms. CPU served 65/65 at 1/s (948 ms p95). CUDA served 211/390 at 6/s and the mixed update returned an HTTP error. All outcomes and burst 429s are recorded. Local full suite passed 195 tests with two pre-existing warnings, plus Ruff. OSV rechecked 112 final runtime pins and found the same three affected packages. The public SQuAD 2.0 training sample exposed 9/16 false answers on known negatives. Final gate runs with the corrected lock are recorded in SQLite MLflow.
+Benchmark push verified at `d6491eb5cf69271e45978f63928e457c85a7081a`. [Both GitHub jobs passed](https://github.com/rsharma2be23-cloud/DocQuery-AI/actions/runs/52803844595).
+
+Published the [engineering report](PHASE_5A_ENGINEERING_REPORT.md), seven résumé candidates, [handoff](PHASE_5A_HANDOFF.md), two architecture diagrams and a [sanitized operations example](phase5a-ops-example.html). Verified links, all 15 JSON artifacts and the HTML. The report distinguishes short local trials, fixture-model Docker validation, unmeasured production behavior and unresolved security advisories.
 
 ## Next
 
-Publish the engineering report and handoff, independently verify final remote main and CI, then stop before Phase 5B.
+Phase 5A is complete. Verify the closeout with `git log -1 --format=%H -- docs/PHASE_5A_HANDOFF.md` and `git ls-remote origin HEAD refs/heads/main`. Check the closeout workflow. Preserve the private deployment boundary and leave Phase 5B pending.
