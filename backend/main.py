@@ -193,6 +193,13 @@ class BodyLimit:
         if scope["type"] != "http" or scope["method"] != "POST":
             return await self.app(scope, receive, send)
         limit = MAX_PDF if scope["path"] == "/v1/documents" else MAX_JSON
+        declared = [v for k, v in scope["headers"] if k == b"content-length"]
+        if declared:
+            if len(declared) != 1 or not declared[0].isdigit():
+                raise ServiceError(400, "invalid_content_length")
+            size = declared[0].lstrip(b"0") or b"0"
+            if len(size) > len(str(limit)) or int(size) > limit:
+                raise ServiceError(413, "body_too_large")
         total = 0
 
         async def bounded_receive():

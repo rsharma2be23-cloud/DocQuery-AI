@@ -170,12 +170,18 @@ def citation(doc):
 def evidence_record(store, workspace, reference):
     try:
         with store.snapshot(workspace) as (index, snapshot):
+            match = None
             for text, meta in zip(
                 snapshot["all_chunks"], snapshot["all_metadatas"], strict=True
             ):
                 if meta.get("evidence_id") == reference:
                     doc = Document(page_content=text, metadata=meta)
-                    return dict(generation=index, text=text, **citation(doc))
+                    candidate = dict(generation=index, text=text, **citation(doc))
+                    if match is not None and candidate != match:
+                        raise ServiceError(409, "ambiguous_evidence")
+                    match = candidate
+            if match is not None:
+                return match
     except ServiceError as exc:
         if exc.code != "index_required":
             raise

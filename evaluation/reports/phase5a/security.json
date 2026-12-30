@@ -1,0 +1,137 @@
+{
+  "ambiguous_endpoint_rejected": true,
+  "cases": [
+    {
+      "case": "exact",
+      "expected_valid": true,
+      "passed": true,
+      "valid": true,
+      "verdict": "verbatim",
+      "verification_ms": {
+        "mean": 0.036452002823352814,
+        "n": 25,
+        "p50": 0.03270001616328955,
+        "p95": 0.05076000816188748,
+        "p99": 0.1511999918147919
+      }
+    },
+    {
+      "case": "exact_another_page",
+      "expected_valid": true,
+      "passed": true,
+      "valid": true,
+      "verdict": "verbatim",
+      "verification_ms": {
+        "mean": 0.021068000933155417,
+        "n": 25,
+        "p50": 0.02030000905506313,
+        "p95": 0.023180001880973574,
+        "p99": 0.030719992937520126
+      }
+    },
+    {
+      "case": "wrong_page",
+      "expected_valid": false,
+      "passed": true,
+      "valid": false,
+      "verdict": "page",
+      "verification_ms": {
+        "mean": 0.0006599992047995329,
+        "n": 25,
+        "p50": 0.000600004568696022,
+        "p95": 0.0008800067007541653,
+        "p99": 0.001811991678550837
+      }
+    },
+    {
+      "case": "wrong_provenance",
+      "expected_valid": false,
+      "passed": true,
+      "valid": false,
+      "verdict": "document",
+      "verification_ms": {
+        "mean": 0.0006120011676102877,
+        "n": 25,
+        "p50": 0.000600004568696022,
+        "p95": 0.0007600057870149607,
+        "p99": 0.0016360124573111512
+      }
+    },
+    {
+      "case": "unauthorized_workspace_evidence",
+      "expected_valid": false,
+      "passed": true,
+      "valid": false,
+      "verdict": "unauthorized",
+      "verification_ms": {
+        "mean": 0.00040400074794888496,
+        "n": 25,
+        "p50": 0.000400003045797348,
+        "p95": 0.000400003045797348,
+        "p99": 0.0011600088328123073
+      }
+    },
+    {
+      "case": "wrong_evidence",
+      "expected_valid": false,
+      "passed": true,
+      "valid": false,
+      "verdict": "invalid_id",
+      "verification_ms": {
+        "mean": 0.0005079992115497589,
+        "n": 25,
+        "p50": 0.0004999747034162283,
+        "p95": 0.000500003807246685,
+        "p99": 0.001487989211454985
+      }
+    },
+    {
+      "case": "contradictory_report",
+      "expected_valid": false,
+      "passed": true,
+      "valid": false,
+      "verdict": "conflict",
+      "verification_ms": {
+        "mean": 0.04858800093643367,
+        "n": 25,
+        "p50": 0.04470002022571862,
+        "p95": 0.05099998670630156,
+        "p99": 0.11118399677798137
+      }
+    },
+    {
+      "case": "nonmatching_observation",
+      "expected_valid": false,
+      "passed": true,
+      "valid": false,
+      "verdict": "number",
+      "verification_ms": {
+        "mean": 0.05608400097116828,
+        "n": 25,
+        "p50": 0.04909999552182853,
+        "p95": 0.05816001794300971,
+        "p99": 0.1721279893536118
+      }
+    },
+    {
+      "case": "ambiguous_duplicate",
+      "expected_valid": false,
+      "passed": true,
+      "valid": false,
+      "verdict": "unauthorized",
+      "verification_ms": {
+        "mean": 0.0004320009611546993,
+        "n": 25,
+        "p50": 0.000400003045797348,
+        "p95": 0.0005600042641162867,
+        "p99": 0.0012840097770094854
+      }
+    }
+  ],
+  "false_accepts": 0,
+  "false_rejects": 0,
+  "negative_cases": 7,
+  "positive_cases": 2,
+  "scope": "Fixed defensive synthetic evidence validation. Existing API tests cover request and workspace boundaries.",
+  "unauthorized_outputs": 0
+}

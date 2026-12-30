@@ -18,7 +18,12 @@ Gate push verified at `2fe5dc38a0c66b12d6045f54cecd33922255a294`.
 ## Reliability
 
 Request deadlines signal running cooperative stages while retaining executor and snapshot leases until native work drains. Answer endpoints fail closed when retrieval reports branch or ranker degradation. Hosted failures use capped exponential cooldown without replaying a billable request. Seventeen focused tests passed. `python -m evaluation.phase5a.recovery` recovered all five local faults and lifecycle operations with exact answer payload checks. The first probe polled too quickly for the existing rate limit. Slower polling passed without changing quotas. See `evaluation/reports/phase5a/recovery.json`.
+Reliability push verified at `050f13971e9a85dbaf209fe9ddc4ea681b422e9b`.
+
+## Security
+
+Reject ambiguous citation lookups and early oversized declared bodies while keeping streamed byte limits. Fixed evidence-integrity probe rejected seven invalid cases and accepted two legitimate controls, with the ambiguous API lookup rejected separately. Existing authentication, upload and citation safety tests ran with the new cases. Twenty-eight focused tests passed. OSV rechecked 111 runtime packages. The three affected pins were still the latest PyPI versions at the check, so no compatible upgrades were selected. `python -m evaluation.phase5a.security` reproduces the sample. Keep private service and trusted uploads.
 
 ## Next
 
-Finish the defensive security milestone. OSV and PyPI artifacts are available locally. Then run paced CPU and CUDA loads and the expanded container workflow.
+Complete the already-started paced CPU/GPU workload. Then verify the model-free full container workflow through GitHub Actions. Local Docker is unavailable.
