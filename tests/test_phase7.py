@@ -40,3 +40,13 @@ def test_selective_residual_preserves_confident_order():
     assert residual(prior, mismatch, "selective").argmax() == 0
     for method in ("bounded", "logistic", "ranks", "selective"):
         assert np.isfinite(residual(prior, mismatch, method)).all()
+
+
+def test_semantic_windows_do_not_cross_parents():
+    import numpy as np
+    from evaluation.phase7.semantic import group
+
+    v = np.array([[1.0, 0], [1.0, 0], [1.0, 0], [0.0, 1.0]])
+    x, p = group(v, [0, 0, 1, 1])
+    assert p.tolist() == [0, 1, 1]
+    assert np.allclose(np.linalg.norm(x, axis=1), 1)

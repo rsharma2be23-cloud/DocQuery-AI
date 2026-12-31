@@ -21,3 +21,7 @@ Verified A `e666ba8ba2788cfc426939eeee8338bda1b90bae`. Run `evaluation.phase7.as
 ## C · Shared-pool reranking
 
 Verified B `337ac7d62ae25eda6a012f8b569ec55ea326b096`. Recovered all completed blocks, including BGE small (.7684/.2762). No confirmation labels opened. BGE base reranker, Ettin 150M, MiniLM L4 CUDA, CPU L2/L6, Ettin 32M and restricted precomputed ColBERT all ran. C-*.json includes the pool name to avoid collisions. Superseded draft exports retained privately. Run tournament and residual per report. The .65 Granite / .35 Ettin mixture reached .8004/.3177 development nDCG. L4 alone lost 13 correct SciFact first hits and gained 3. See rerank-loss.json. Four focused tests passed. Corpus-only SCIDOCS indexing in progress. D rewrite and chunk blocks cached. Next D semantic grouping, E training and F selection.
+
+## D · Representations
+
+Verified C `2bed34800c9099023eab2085e8fd297cb92cbc53`. Five tests passed. Qwen 0.5B Q4_K_M generated retrieval aids only. The first 24 per domain showed a HyDE gain (.7846→.8172 and .2788→.2873), so extend to 64 in F. Centroid feedback .7957/.3070, semantic window grouping .7094/.2783 with E5-small. Development indexes reused. See D-*.json. The CPU MiniLM and CUDA Granite SCIDOCS builds use corpus.jsonl only. No confirmation access. Run transform and semantic per report. Next E.
