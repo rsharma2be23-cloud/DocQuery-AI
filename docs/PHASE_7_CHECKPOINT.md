@@ -1,0 +1,15 @@
+# Phase 7 checkpoint
+
+Started from verified `21bfc7cdd4691b0a852430da119a639037fe42ac`. Windows, RTX 3050 Laptop 4096 MiB, 16.54 GB RAM, Python 3.12.4 with isolated Torch 2.6.0+cu124. Private deployment only. No changes to historical results, datasets or model defaults. Local caches under ignored `.phase1/7`.
+
+## Preregistration before experiments
+
+* A uses the 1,271 disclosed Phase 4C rows for retrospective attribution only. No tuning on those judgments. Use linear graded DCG and unique document IDs. Decompose ideal minus actual into candidate and ranking gaps. Oracle results are unattainable diagnostics. Exact search isolates ANN effects.
+* B–F use full SciFact and NFCorpus corpora. Use 64 hash-ordered unique queries per domain from the existing Phase 3 validation and external groups for development, then the next 32 for calibration. No confirmation access during selection. Training uses disjoint SciFact fit and FiQA train queries only, removing query matches to evaluation and positive-document overlap with development/calibration. No human gold claims. Public upstream contamination cannot be ruled out.
+* G reserves previously unused BEIR ArguAna and SCIDOCS. Full unfiltered corpora, first 100 positive-judged test queries per domain sorted by SHA256 of query ID (budget fixed before labels), report duplicates and prior matches. Apply standard BEIR self-match exclusion to every arm. No inspection of confirmation judgments until a committed configuration freeze. No tuning afterward. Keep results separate from Phase 4C.
+* Primary contrast is maximum accuracy versus fast L4 on pooled confirmation nDCG@10. Require paired 95% bootstrap lower bound above zero (2,000 resamples, seed 43), neither domain down more than .02 nDCG, no pooled Recall@10 regression, no failed requests and bounded resources for optional promotion. Other contrasts exploratory, report Holm-adjusted paired randomization tests across profiles. Secondary metrics include nDCG@1/5/20, MRR@10, MAP@20, P@K, Recall@K, candidate coverage and success. No default change. Prefer highest pooled development nDCG@10 subject to calibration transfer, select a lower-cost balanced profile, measure serial warm latency separately from throughput and setup.
+* H runs regression and integration checks, reports limitations and verifies GitHub CI. Every wave records the preceding verified SHA here. The latest checkpoint commit itself is available via `git log -1 -- docs/PHASE_7_CHECKPOINT.md`.
+
+## A · Diagnosis
+
+`python -m evaluation.phase7.diagnosis` with 4Y CPU settings reproduced 0.4426 nDCG@10 and .5012 candidate recall. Candidate vs ordering headroom .4030 vs .1544. Exact dense top-15 overlap .9889. Wider RRF @100 recall .6459, below dense alone .6575. Test score weighting, dense alternatives and learned sparse. Archived raw run JSON and vector blocks required. Per-query outputs and domain means in evaluation/reports/phase7/diagnosis*.json. Technical, short, missing-title and long-text flags are proxies. Document-level judgments cannot establish ambiguous intent or a causal chunk error. Next B. Confirmation unopened.
