@@ -5,24 +5,33 @@ import sys
 import streamlit as st
 
 # Force Python to find the backend
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
 from backend.services.ingest import prepare
 from backend.services.scope import generation
-from backend.services.generator import answer_document_question, answer_comparison_question
-from backend.services.retrieval import hybrid_search_with_diagnostics, comparison_search, retrieval_warning
+from backend.services.generator import (
+    answer_document_question,
+    answer_comparison_question,
+)
+from backend.services.retrieval import (
+    hybrid_search_with_diagnostics,
+    comparison_search,
+    retrieval_warning,
+)
 from backend.services.query_intent import detect_intent, Intent, INVENTORY_PHRASES
 from backend.services.query_rewrite import rewrite_query
 from backend.services.summarizer import summarize_document
 from backend.services.structured_extraction import extract_structured_data
 from backend.services.config import is_debug
+from backend.answers import offline_summary, extracted_fields
 
 DEBUG_MODE_ENABLED = is_debug()
 
 # --- 1. UI CONFIGURATION ---
 st.set_page_config(page_title="Document RAG Assistant", page_icon="📄", layout="wide")
 
-st.markdown("""
+st.markdown(
+    """
     <style>
     .main {background-color: #0E1117;}
     h1, h2, h3 {color: #00FFB2 !important; font-weight: 600;}
@@ -39,7 +48,9 @@ st.markdown("""
     }
     .css-1d391kg {background-color: #161A22;}
     </style>
-""", unsafe_allow_html=True)
+""",
+    unsafe_allow_html=True,
+)
 
 st.title("📄 Document RAG Assistant")
 st.markdown("*Upload a document, build a local memory, and chat with its contents.*")
@@ -55,7 +66,9 @@ st.session_state.setdefault("all_chunks", [])
 st.session_state.setdefault("all_metadatas", [])
 
 if DEBUG_MODE_ENABLED:
-    st.caption("🔧 DEBUG_MODE is on — retrieval diagnostics will be shown below each answer. Never share these logs; they are for local development only.")
+    st.caption(
+        "🔧 DEBUG_MODE is on — retrieval diagnostics will be shown below each answer. Never share these logs; they are for local development only."
+    )
 
 
 def _distinct_documents() -> dict:
@@ -67,7 +80,11 @@ def _distinct_documents() -> dict:
         if doc_id and doc_id not in seen:
             seen[doc_id] = m.get("document_name", doc_id[:8])
     selected = st.session_state.get("selected_documents")
-    return seen if selected is None else {key: name for key, name in seen.items() if key in selected}
+    return (
+        seen
+        if selected is None
+        else {key: name for key, name in seen.items() if key in selected}
+    )
 
 
 def _text_chunks_for_document(document_id: str) -> list[str]:
@@ -76,7 +93,8 @@ def _text_chunks_for_document(document_id: str) -> list[str]:
     return [
         c
         for c, m in zip(st.session_state.all_chunks, st.session_state.all_metadatas)
-        if m.get("document_id") == document_id and m.get("type") not in {"image", "figure_caption"}
+        if m.get("document_id") == document_id
+        and m.get("type") not in {"image", "figure_caption"}
     ]
 
 
@@ -91,7 +109,9 @@ def _handle_summary() -> str:
 
     sections = []
     for doc_id, doc_name in docs.items():
-        summary = summarize_document(doc_id, doc_name, _text_chunks_for_document(doc_id))
+        summary = summarize_document(
+            doc_id, doc_name, _text_chunks_for_document(doc_id)
+        )
         sections.append(f"### {doc_name}\n\n{summary}")
     return "\n\n---\n\n".join(sections)
 
@@ -100,7 +120,9 @@ def _handle_extraction(relevant_chunks: list, question: str) -> str:
     if not relevant_chunks:
         return "The provided document does not contain enough information to extract structured data for this request."
 
-    doc_ids = {getattr(doc, "metadata", {}).get("document_id") for doc in relevant_chunks}
+    doc_ids = {
+        getattr(doc, "metadata", {}).get("document_id") for doc in relevant_chunks
+    }
     doc_ids.discard(None)
     single_doc_id = next(iter(doc_ids)) if len(doc_ids) == 1 else None
 
@@ -144,7 +166,10 @@ def _handle_query(prompt: str, mode: str) -> tuple[str, dict | None]:
         )
         document_count = len(st.session_state.active_documents)
         document_label = "document" if document_count == 1 else "documents"
-        return f"You currently have {document_count} {document_label} available:\n\n{document_lines}", None
+        return (
+            f"You currently have {document_count} {document_label} available:\n\n{document_lines}",
+            None,
+        )
 
     # 2. Intent classification. The mode selector, when not "Ask", forces
     #    a specific intent; "Ask" (the default) auto-detects it.
@@ -159,42 +184,103 @@ def _handle_query(prompt: str, mode: str) -> tuple[str, dict | None]:
         if intent == Intent.INVENTORY:
             intent = Intent.NORMAL  # already handled above
 
-    history_for_context = st.session_state.chat_history[:-1]  # exclude the just-appended user turn
+    history_for_context = st.session_state.chat_history[
+        :-1
+    ]  # exclude the just-appended user turn
     if mode == "Evidence" or not st.session_state.get("allow_hosted_text", False):
-        from backend.services.evidence import preview
+        from backend.services.evidence import (
+            preview,
+            render as render_claims,
+            relevant_claims,
+        )
         from backend.services.retrieval import evidence_search
         from backend.services.table_qa import QUERY, evaluate, render
         from langchain_core.documents import Document
 
         allowed = _distinct_documents()
+        if not allowed:
+            return "Select at least one document.", None
+        if intent == Intent.COMPARISON and len(allowed) < 2:
+            return "Select at least two documents to compare.", None
+        if intent == Intent.SUMMARY and normalized_prompt.rstrip(".") in {
+            "summary",
+            "summarize",
+            "summarize the document",
+            "overview",
+        }:
+            return render_claims(
+                offline_summary(st.session_state, allowed, len(allowed))
+            ), None
         table_docs = [
             Document(page_content=t, metadata=m)
-            for t,m in zip(st.session_state.all_chunks,st.session_state.all_metadatas)
-            if m.get("type")=="table" and m.get("document_id") in allowed
-            and m.get("document_name")==allowed[m["document_id"]]
+            for t, m in zip(st.session_state.all_chunks, st.session_state.all_metadatas)
+            if m.get("type") == "table"
+            and m.get("document_id") in allowed
+            and m.get("document_name") == allowed[m["document_id"]]
         ]
         if table_docs and QUERY.fullmatch(prompt.strip()):
-            result = evaluate(prompt,table_docs)
+            result = evaluate(prompt, table_docs)
             if result:
                 return render(result), None
             if not prompt.lower().startswith(("sum ", "mean ")):
-                return "No unique table with matching rows, column and units was found.", None
+                return (
+                    "No unique table with matching rows, column and units was found.",
+                    None,
+                )
 
         if intent == Intent.FOLLOW_UP and history_for_context:
-            previous = next((m["content"] for m in reversed(history_for_context)
-                             if m["role"] == "user"), "")
+            previous = next(
+                (
+                    m["content"]
+                    for m in reversed(history_for_context)
+                    if m["role"] == "user"
+                ),
+                "",
+            )
             if previous:
                 docs, info = evidence_search(previous[:320] + " " + prompt, allowed)
-                return preview(prompt, docs, allowed, info), info
-        docs, info = evidence_search(prompt, allowed, allowed if intent == Intent.COMPARISON else ())
-        return preview(prompt, docs, allowed, info, compare=intent == Intent.COMPARISON), info
+                return retrieval_warning(info) or preview(
+                    prompt, docs, allowed, info
+                ), info
+        if (
+            st.session_state.get("selected_documents") is not None
+            or intent == Intent.COMPARISON
+        ):
+            docs, info = comparison_search(prompt, allowed)
+            docs = [
+                doc
+                for doc in docs
+                if allowed.get(doc.metadata["document_id"])
+                == doc.metadata["document_name"]
+            ]
+        else:
+            docs, info = evidence_search(prompt, allowed)
+        if warning := retrieval_warning(info):
+            return warning, info
+        answer = preview(
+            prompt, docs, allowed, info, compare=intent == Intent.COMPARISON
+        )
+        if intent == Intent.EXTRACT and answer != render_claims([]):
+            fields = extracted_fields(relevant_claims(prompt, docs))
+            if fields["quantities"]:
+                quantities = [
+                    " ".join(filter(None, (v["value"], v["unit"])))
+                    for v in fields["quantities"]
+                ]
+                answer += "\n\nQuantities in cited evidence\n" + "\n".join(quantities)
+        return answer, info
 
     # 3. Summarization does not need retrieval — it works from the full
     #    stored document text directly.
     if intent == Intent.SUMMARY:
-        if mode == "Summarize" and prompt.strip().lower() not in {"summarize", "summarize the document", "summary"}:
+        if mode == "Summarize" and prompt.strip().lower() not in {
+            "summarize",
+            "summarize the document",
+            "summary",
+        }:
             from backend.services.evidence import preview
             from backend.services.retrieval import evidence_search
+
             allowed = _distinct_documents()
             docs, info = evidence_search(prompt, allowed)
             return preview(prompt, docs, allowed, info), info
@@ -208,11 +294,15 @@ def _handle_query(prompt: str, mode: str) -> tuple[str, dict | None]:
 
     # 5. Hybrid retrieval: dense + BM25 -> RRF -> cross-encoder rerank.
     if intent == Intent.COMPARISON:
-        relevant_chunks, debug_info = comparison_search(retrieval_query, _distinct_documents())
+        relevant_chunks, debug_info = comparison_search(
+            retrieval_query, _distinct_documents()
+        )
     else:
         relevant_chunks, debug_info = hybrid_search_with_diagnostics(retrieval_query)
     allowed = _distinct_documents()
-    relevant_chunks = [doc for doc in relevant_chunks if doc.metadata.get("document_id") in allowed]
+    relevant_chunks = [
+        doc for doc in relevant_chunks if doc.metadata.get("document_id") in allowed
+    ]
     warning = retrieval_warning(debug_info)
     if warning and (not relevant_chunks or debug_info.get("missing_documents")):
         return warning, debug_info
@@ -224,13 +314,20 @@ def _handle_query(prompt: str, mode: str) -> tuple[str, dict | None]:
     if intent == Intent.EXTRACT:
         response = _handle_extraction(relevant_chunks, prompt)
         from backend.services.generator import _build_sources
+
         source_list = _build_sources(relevant_chunks)
         if source_list:
-            response += "\n\nPassages supplied for extraction\n\n" + "\n".join(f"- {source}" for source in source_list)
+            response += "\n\nPassages supplied for extraction\n\n" + "\n".join(
+                f"- {source}" for source in source_list
+            )
     elif intent == Intent.COMPARISON:
-        response = answer_comparison_question(prompt, relevant_chunks, history_for_context)
+        response = answer_comparison_question(
+            prompt, relevant_chunks, history_for_context
+        )
     else:
-        response = answer_document_question(prompt, relevant_chunks, history_for_context)
+        response = answer_document_question(
+            prompt, relevant_chunks, history_for_context
+        )
 
     return (warning + "\n\n" if warning else "") + response, debug_info
 
@@ -238,13 +335,21 @@ def _handle_query(prompt: str, mode: str) -> tuple[str, dict | None]:
 # --- 3. SIDEBAR & DOCUMENT UPLOAD ---
 with st.sidebar:
     st.header("📂 Document Vault")
-    uploaded_files = st.file_uploader("Upload Document PDFs", type="pdf", accept_multiple_files=True)
+    uploaded_files = st.file_uploader(
+        "Upload Document PDFs", type="pdf", accept_multiple_files=True
+    )
     with st.expander("External inference"):
-        st.checkbox("Send selected passages and questions to Groq for generation",
-                    value=False, key="allow_hosted_text")
+        st.checkbox(
+            "Send selected passages and questions to Groq for generation",
+            value=False,
+            key="allow_hosted_text",
+        )
         if os.getenv("RAG_ALLOW_VISION") == "on":
-            st.checkbox("Send extracted PDF images to OpenAI during indexing",
-                        value=False, key="allow_hosted_vision")
+            st.checkbox(
+                "Send extracted PDF images to OpenAI during indexing",
+                value=False,
+                key="allow_hosted_vision",
+            )
 
     if st.button("Process & Build Memory", use_container_width=True):
         if not uploaded_files:
@@ -253,26 +358,47 @@ with st.sidebar:
             with st.status("Building document memory...", expanded=True) as status:
                 try:
                     previous = st.session_state if st.session_state.db_ready else None
-                    snapshot = prepare(uploaded_files, st.text, previous=previous,
-                                       allow_vision=st.session_state.get("allow_hosted_vision", False))
+                    snapshot = prepare(
+                        uploaded_files,
+                        st.text,
+                        previous=previous,
+                        allow_vision=st.session_state.get("allow_hosted_vision", False),
+                    )
                 except Exception as exc:
-                    status.update(label="Build failed. Previous collection retained.", state="error")
-                    st.error(str(exc) if isinstance(exc, ValueError) else "Check file, model and storage availability.")
+                    status.update(
+                        label="Build failed. Previous collection retained.",
+                        state="error",
+                    )
+                    st.error(
+                        str(exc)
+                        if isinstance(exc, ValueError)
+                        else "Check file, model and storage availability."
+                    )
                 else:
                     st.session_state.update(snapshot)
                     st.session_state.pop("selected_documents", None)
-                    status.update(label="Document memory built successfully!", state="complete", expanded=False)
+                    status.update(
+                        label="Document memory built successfully!",
+                        state="complete",
+                        expanded=False,
+                    )
 
 # --- 4. MAIN CHAT EXPERIENCE ---
 if st.session_state.db_ready:
     st.subheader("Ask Questions About Your Document")
     documents = {
-        m["document_id"]: m["document_name"] for m in st.session_state.all_metadatas
+        m["document_id"]: m["document_name"]
+        for m in st.session_state.all_metadatas
         if m.get("document_id") and m.get("document_name")
     }
-    if len(documents)>1:
-        st.multiselect("Documents to query", documents, default=list(documents),
-                       format_func=documents.get, key="selected_documents")
+    if len(documents) > 1:
+        st.multiselect(
+            "Documents to query",
+            documents,
+            default=list(documents),
+            format_func=documents.get,
+            key="selected_documents",
+        )
     for name, issues in st.session_state.get("processing_warnings", {}).items():
         st.warning(name + "\n\n" + "\n".join(issues))
 
@@ -304,8 +430,11 @@ if st.session_state.db_ready:
             with st.spinner("Searching document context..."):
                 with generation(st.session_state.index_directory):
                     response, debug_info = _handle_query(prompt, mode)
-                verbatim = (mode == "Evidence" or not st.session_state.get("allow_hosted_text", False)
-                            or (mode == "Summarize" and debug_info is not None))
+                verbatim = (
+                    mode == "Evidence"
+                    or not st.session_state.get("allow_hosted_text", False)
+                    or (mode == "Summarize" and debug_info is not None)
+                )
                 if verbatim:
                     st.text(response)
                 else:
@@ -314,6 +443,10 @@ if st.session_state.db_ready:
                     with st.expander("🔍 Debug: Retrieval Diagnostics"):
                         st.json(debug_info)
 
-        st.session_state.chat_history.append({"role": "assistant", "content": response, "verbatim": verbatim})
+        st.session_state.chat_history.append(
+            {"role": "assistant", "content": response, "verbatim": verbatim}
+        )
 else:
-    st.info("👈 Please upload one or more PDFs in the sidebar and click 'Process & Build Memory' to activate the assistant.")
+    st.info(
+        "👈 Please upload one or more PDFs in the sidebar and click 'Process & Build Memory' to activate the assistant."
+    )
