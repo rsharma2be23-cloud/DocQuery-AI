@@ -86,6 +86,8 @@ The training stage creates private projection weights and reranker deltas. The p
 Commit the selected specification before accessing the test labels. Existing result files short-circuit the corresponding evaluation. For a repeat, use a clean output tree with the frozen specification, model manifests, matching projection receipt and corpus index receipts. Preserve the original. Use one profile at a time on an otherwise idle host.
 
 ```powershell
+$env:RAG_THREADS = "4"
+$env:DOCQUERY_RETRIEVAL_VIEW = "on"
 $env:RAG_RANKER = "L2-int8"
 & $p -m evaluation.phase7.confirm cpu arguana scidocs
 $env:RAG_RANKER = "L4-cuda"
@@ -93,6 +95,7 @@ foreach ($arm in "fast","balanced","maximum","bare","hybrid") {
   & $p -m evaluation.phase7.confirm $arm arguana scidocs
 }
 & $p -m evaluation.phase7.audit
+& $p -m evaluation.phase7.ablation
 & $p -m evaluation.phase7.results confirmation
 foreach ($arm in "balanced","maximum") {
   & $p -m evaluation.phase7.confirm $arm scifact nfcorpus fiqa

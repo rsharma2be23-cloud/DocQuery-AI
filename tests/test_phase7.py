@@ -142,3 +142,31 @@ def test_calibration_can_veto_but_cannot_reorder():
     assert choose(plan, scores) == ("b", "b")
     scores["a"] = [0.51, 0.51]
     assert choose(plan, scores) == ("b", "a")
+
+
+def test_committed_profile_fingerprints_and_pairs():
+    from evaluation.phase7 import OUT, key, read
+    from pathlib import Path
+
+    plan = read(OUT / "freeze.json")
+    for p, sha in plan["code"].items():
+        assert key(Path(p).read_text(encoding="utf8")) == sha
+    for d in ("arguana", "scidocs"):
+        manifest = read(OUT / f"split-{d}.json")
+        assert manifest["archive_sha256"] == plan["archives"][d]
+        for arm in ("cpu", "fast", "balanced", "maximum", "hybrid"):
+            result = read(OUT / f"G-{d}-{arm}.json")
+            assert manifest["ids"] == [r["id"] for r in result["rows"]]
+            assert manifest["documents"] == result["documents"]
+            assert result["failures"] == sum(bool(r["error"]) for r in result["rows"])
+            assert all("question" not in r and "text" not in r for r in result["rows"])
+
+
+def test_pareto_excludes_dominated_points():
+    from evaluation.phase7.chart import frontier
+
+    profiles = {
+        key: dict(quality={"metric": q}, latency_ms={"p95": cost})
+        for key, q, cost in [("a", 0.4, 1), ("b", 0.3, 2), ("c", 0.6, 2)]
+    }
+    assert frontier(profiles, "metric") == ["a", "c"]

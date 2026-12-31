@@ -57,7 +57,7 @@ def plot(group):
         else "Three full corpora. Earlier CPU and Fast timings are archival."
     )
     parts = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 548" role="img"><title>{title} ?? ranking quality and search cost</title><rect width="1040" height="548" rx="14" fill="#f8fafc"/>'
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 548" role="img"><title>{title} / ranking quality and search cost</title><rect width="1040" height="548" rx="14" fill="#f8fafc"/>'
     ]
 
     def label(x, y, t, fill="#193249", size=15, weight=400, anchor="start"):
@@ -71,7 +71,7 @@ def plot(group):
         )
 
     label(40, 48, f"{title}  /  {n:,} queries", size=27, weight=700)
-    label(40, 77, note + "  ??  Lower latency is better.", size=16)
+    label(40, 77, note + "  /  Lower latency is better.", size=16)
     low = min(log10(a["latency_ms"]["p95"]) for a in runs.values()) - 0.13
     high = max(log10(a["latency_ms"]["p95"]) for a in runs.values()) + 0.13
     fronts = {}
@@ -103,7 +103,7 @@ def plot(group):
         label(
             278 + offset,
             402,
-            "p95 milliseconds  ??  log scale",
+            "p95 milliseconds  /  log scale",
             size=14,
             anchor="middle",
         )

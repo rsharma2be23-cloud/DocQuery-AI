@@ -1,0 +1,34 @@
+{
+  "arguana": {
+    "dev_cal_query": 0,
+    "historical_document": 1,
+    "historical_query": 0,
+    "query_in_corpus": 0,
+    "self_ids": 89,
+    "self_removed": {
+      "balanced": 89,
+      "bare": 89,
+      "cpu": 89,
+      "fast": 89,
+      "maximum": 89
+    },
+    "train_document": 0,
+    "train_query": 0
+  },
+  "scidocs": {
+    "dev_cal_query": 0,
+    "historical_document": 11,
+    "historical_query": 0,
+    "query_in_corpus": 0,
+    "self_ids": 0,
+    "self_removed": {
+      "balanced": 0,
+      "bare": 0,
+      "cpu": 0,
+      "fast": 0,
+      "maximum": 0
+    },
+    "train_document": 0,
+    "train_query": 0
+  }
+}

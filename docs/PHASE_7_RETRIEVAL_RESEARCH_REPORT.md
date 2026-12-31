@@ -71,3 +71,46 @@ The prior MiniLM experiment optimized training loss without reliable transfer. T
 * Mine only train rows using dense and lexical neighbors. Remove known positives, normalized development/calibration evidence and duplicate queries. Require an L4 positive margin above .5. This reduces false-negative risk but cannot eliminate it. The single-domain run uses 96 SciFact examples. Mixed runs use 48 SciFact plus 48 FiQA. [Mining receipt](../evaluation/reports/phase7/mining.json)
 * Each adapter changed 49,152 parameters. Single-domain reached .7893/.3056, mixed .7931/.3118, hard negatives .7944/.3095, teacher-margin distillation .7933/.3076. Hard negatives led NFCorpus recall@20 at .2616 among those four. The E run batches query encoding. F replays single-query encoding and NumPy projection. Small numerical differences affect borderline ranks.
 * Pairwise logistic L4 training changed 1,922,658 values. First and last minibatch losses were .529 and .105, yet top-50 nDCG moved only from .7044/.2941 to .7048/.2938. Reject this replacement. Development-only supervised fusion used logistic pair loss weighted by the absolute DCG change of swapping candidates at their starting ranks. Training on one development domain and scoring the other gave .7871/.3166 with all five features and .7890/.3203 without sparse scores. This is a fixed swap-weight objective. [Training curves](../evaluation/reports/phase7/train-ranknet.json) · [Feature ablations](../evaluation/reports/phase7/ltr.json)
+
+## F · Selection before confirmation
+
+[Shortlist](../evaluation/reports/phase7/shortlist.json) · [Calibration](../evaluation/reports/phase7/calibration.json) · [Committed freeze](https://github.com/rsharma2be23-cloud/DocQuery-AI/commit/6ff27ab10c64e61a6cc9dc0d5ee1960de1b4e2f8)
+
+The grid considered 12 first stages plus 48 pool, depth and score-share combinations. We advanced the top two first stages and the best variant per pool and reranker. A finalist had to match the bare Granite calibration mean and stay within .02 of it on each domain. Development score decided order. The calibration veto was specified in code before viewing the calibration results. It is a selection heuristic, separate from the preregistered independent promotion test.
+
+|Configuration|Development pooled|SciFact calibration|NFCorpus calibration|Decision|
+|---|---:|---:|---:|---|
+|Granite|.5441|.7386|.2880|Balanced fallback|
+|Hard-negative adapter + hybrid + .15 Ettin|.5634|.7185|.3096|SciFact loss .020075, narrowly outside tolerance|
+|Hybrid + .15 L4, 50 pairs|.5628|.7256|.3046|Maximum profile|
+|Granite + .35 Ettin, 20 pairs|.5591|.7736|.3009|Passed calibration, lower development score|
+
+The top two differed by .0006 on development. The labels describe the intended resource profiles, without implying an independently demonstrated quality order. On the 128 development queries the selected maximum improved over Granite by .0188, exploratory paired 95% CI [.0018, .0366]. Its 27 wins, 73 ties and 28 losses illustrate the role of gain magnitude. The search across configurations makes this interval unsuitable as confirmation evidence.
+
+**Frozen profiles**
+
+* **Fast** is the original MiniLM document encoder and Chroma, whitespace Okapi, 15 per branch, RRF60 and 20 L4 CUDA candidates. The default CPU control uses L2 INT8. No service settings changed.
+* **Balanced** is exact cosine over normalized Granite English R2 vectors. The same 512-token cap and CLS pooling apply to queries and indexed texts. The bare ablation aliases this run.
+* **Maximum** adds an .8 query / .2 top-three centroid feedback vector. Normalize original and feedback scores over each top 200, weight them 1 and .6, divide by 1.6, then add .35 times normalized technical BM25. Normalize the resulting top 50 again and blend 85% of that prior with 15% of the min–max L4 logits. The hybrid ablation stops before reranking. Exact matrices fit in memory for these corpora. No trained adapters, generated text or public judgments are needed to operate either profile.
+
+Published development scores beyond a pool's actual length describe the exhausted list. Do not interpret Recall@500 on a 20-result list as a 500-candidate search. Only diagnosis and full-depth branches support depth attribution. Timings labelled replay use the cost of all computed pairs even when ranking only a prefix.
+
+## G · Independent project confirmation
+
+**The maximum profile passed the preregistered gate. Balanced is the lower-cost choice.** On 200 public queries, maximum gained .0974 nDCG@10 over fast L4, paired 95% CI [.0634, .1314], paired standardized effect .394. There were 92 wins, 72 ties and 36 losses. The two-sided Holm-adjusted randomization p-value was .0005. The maximum profile's advantage over balanced was inconclusive, CI [−.0078, .0217]. Balanced used 42.9 ms p95 versus 157.8 ms for maximum. Neither result warrants replacing the CPU default. [Profile metrics, tests and gate](../evaluation/reports/phase7/confirmation.json) · [Paired component analysis](../evaluation/reports/phase7/ablation.json)
+
+|Frozen arm|ArguAna nDCG@10|SCIDOCS nDCG@10|Pooled nDCG@10|Recall@10|Candidate R@20|p95 ms|
+|---|---:|---:|---:|---:|---:|---:|
+|CPU L2|.2293|.1603|.1948|.3155|.5533|552.4|
+|Fast L4|.4455|.1648|.3052|.4545|.5533|98.8|
+|Balanced, Granite|.5558|.2370|.3964|.5433|.6415|42.9|
+|Hybrid, no reranker|.5672|.2347|.4009|.5375|.6438|50.0|
+|Maximum|.5747|.2305|.4026|.5505|.6438|157.8|
+
+Five distinct arms completed 1,000 searches with zero recorded failures. The bare alias reused balanced. The table reports whole retrieval calls after one warmup, batch size one query, without HTTP, generation, PDF ingestion or user concurrency. Maximum peaked at 447,761,920 Torch-allocated GPU bytes on ArguAna. Load time, process working set, per-index size and local throughput are in the individual G receipts. These are bounded exact indexes. Performance beyond this scale is unknown.
+
+Most of the observed gain came from switching to Granite and exact search. Their effects are confounded here. Adding lexical and feedback signals to balanced gave +.0046, interval [−.0074, .0173]. Adding 50-pair reranking to the hybrid gave +.0016, interval [−.0083, .0119]. Maximum led on ArguAna. Its SCIDOCS score trailed balanced by .0065. Counterarguments can share many words with arguments, and related-paper relevance is incompletely judged. These are potential error mechanisms. This evaluation cannot establish intent from a low score.
+
+**Leakage and scope.** ArguAna has 8,674 documents, 1,406 eligible queries, 100 sampled positives and 53 repeated normalized document texts. SCIDOCS has 25,657 documents, 1,000 eligible queries, 491 sampled positives and one repeated normalized document text. The audit found no exact normalized query overlap with training, development, calibration or Phase 4C, and no exact overlap with selected training document texts. One ArguAna document and 11 SCIDOCS documents matched normalized historical texts. One ArguAna query repeated. Removing the later occurrence only for sensitivity yielded a 199-query gain of .0986 [.0640, .1332]. This audit does not exclude paraphrases, alternate editions or training by upstream model authors.
+
+All 89 ArguAna query IDs present as corpus IDs were excluded after search from every primary arm. Self-matches can consume one candidate slot, so the effective returned depth can be 19 at 20. No label-dependent backfilling, corpus filtering or domain routing occurred. The original 200 remain in the denominator. Results describe project-reserved public subsets, without a claim of model-level blindness, a full leaderboard run, or human-reviewed PDF quality. [Overlap audit](../evaluation/reports/phase7/audit.json) · [ArguAna](../evaluation/reports/phase7/split-arguana.json) · [SCIDOCS](../evaluation/reports/phase7/split-scidocs.json)
