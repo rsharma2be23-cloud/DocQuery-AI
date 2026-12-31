@@ -32,6 +32,7 @@ Each SHA was independently checked using the remote heads after push. A supersed
 |README and demo guide|`335ec05`|[Superseded](https://github.com/rsharma2be23-cloud/DocQuery-AI/actions/runs/52916034298)|
 |Résumé and technical interview guide|`a39cc1f`|[Workflow](https://github.com/rsharma2be23-cloud/DocQuery-AI/actions/runs/52916221664)|
 |Initial closeout and frontend CI coverage|`dabc7c5`|[Found a dependency conflict](https://github.com/rsharma2be23-cloud/DocQuery-AI/actions/runs/52916484778)|
+|Isolated UI lock|`70da737`|[Found an undeclared adapter import](https://github.com/rsharma2be23-cloud/DocQuery-AI/actions/runs/52916960909)|
 
 The closeout SHA is `git log -1 --format=%H -- docs/PHASE_6_HANDOFF.md`. Both `HEAD` and `refs/heads/main` from `git ls-remote origin HEAD refs/heads/main` should match at closeout. The associated Regression run must pass the offline and container jobs.
 

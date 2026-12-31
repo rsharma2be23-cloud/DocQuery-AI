@@ -8,7 +8,7 @@
     "frontend_smoke_passed": 3
   },
   "browser": {
-    "runner": "Edge Chromium / Node 22 CDP against loopback Streamlit 1.61.1 with compatible Pillow 12.3.0",
+    "runner": "Edge Chromium / Node 22 CDP against a clean Windows resolution of requirements-ui.in with Streamlit 1.61.1 and Pillow 12.3.0",
     "screenshots": [
       "docs/screenshots/cited-answer.png",
       "docs/screenshots/comparison.png",

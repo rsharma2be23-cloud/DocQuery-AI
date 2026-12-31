@@ -102,6 +102,7 @@
     }
   },
   "date": "2026-12-31",
-  "packages": 125,
+  "lock_sha256": "0dddd50c3a831984e02493f3a30590fad3bb4b1ca02c207c465daa9ed3d0d313",
+  "packages": 128,
   "source": "OSV PyPI querybatch"
 }

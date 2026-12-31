@@ -4,6 +4,8 @@ Start from verified `a972c778ab584a94da45486b089b898de61b5a48`. Both Phase 5B CI
 
 ## Milestones
 
+- Previous main verified at 70da737c1bda2d6134f19652af2d69b494ca44bf. Clean CI found the existing Streamlit path imports the LangChain Groq adapter. Added the Groq and optional OpenAI adapters to the separate UI lock. Installed a clean Windows resolution, checked dependencies with uv pip check, and reran the full browser demo with updated screenshots. Refreshed the 128-pin UI advisory receipt. API lock and app code are unchanged.
+
 - Previous main verified at dabc7c5c8851e1a0e714f1461873cdb498474cfb. Initial closeout CI identified the Pillow/Streamlit resolution conflict. Added isolated pinned Linux UI environment while leaving API lock intact. All three Streamlit smoke tests and the full real-browser demo passed with Pillow 12.3.0. UI audit covers 125 pins and flags four packages. Final CI includes the separate UI smoke. Verify both jobs on the latest SHA.
 
 - Previous main verified at a39cc1f63827622c002f6cf5dd8833d5a7a99008. Closeout checks: 204 local tests passed with two existing deprecation warnings. Restored actionable Upload wording after the full suite caught a smoke-test failure, and added those three tests to offline GitHub CI. Ruff, browser harness syntax, artifact links and provenance checked. Final CI and remote commit are discoverable through the handoff.
