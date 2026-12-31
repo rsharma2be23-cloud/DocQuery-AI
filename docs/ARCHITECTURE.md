@@ -1,0 +1,110 @@
+# DocQuery-AI architecture
+
+The private FastAPI service is the durable path. The Streamlit app shares parsing, indexing and retrieval services but keeps the active snapshot and conversation in the browser session. The API owns workspace credentials, durable job state, deletion, streaming and monitoring. Each data root has one API owner. [API entry point](../backend/main.py) · [Streamlit entry point](../frontend/app.py)
+
+## End-to-end pipeline
+
+```mermaid
+flowchart LR
+  P[Trusted local PDF] --> X[Extract page text and optional layout]
+  X --> C[Page-aware chunks and evidence IDs]
+  C --> I[Dense and lexical generation]
+  I --> S[Workspace snapshot]
+  Q[Scoped question] --> S
+  S --> R[Hybrid retrieval]
+  R --> V[Verify evidence]
+  V --> A[Cited extraction or abstention]
+```
+
+## Hybrid retrieval and reranking
+
+```mermaid
+flowchart LR
+  Q[Question] --> E[MiniLM query vector]
+  Q --> K[Query terms]
+  E --> D[Embedded Chroma HNSW]
+  K --> B[BM25S sparse index]
+  D --> F[Equal-weight reciprocal rank fusion]
+  B --> F
+  F --> R[Cross-encoder over bounded candidates]
+  R --> M[Ordered passages and diagnostics]
+```
+
+RRF uses ranks from branches with different score scales. The reranker can improve order only within the candidate set. A degraded branch can surface on retrieval-only endpoints. The private answer path fails closed on incomplete retrieval. [Retrieval orchestration](../backend/services/retrieval.py)
+
+## Evidence and answers
+
+```mermaid
+flowchart TD
+  Q[Question and scoped snapshot] --> T{Supported complete table query}
+  T -->|Yes| C[Decimal calculation and cell citations]
+  T -->|No| E[Retrieve authorized passages]
+  E --> A[Default verbatim sentence selection]
+  E --> H[Optional hosted answer with consent]
+  A --> V[Source identity and conflict checks]
+  H --> V
+  V -->|Accepted| P[Cited response]
+  V -->|No verified evidence| N[Insufficient evidence]
+```
+
+A source match establishes attribution. Semantic relevance, implicit negation and ambiguity still need separate checks. SSE conveys processing status and the final verified answer. The local Qwen and trained reader runs are evaluation paths. [Answer routes](../backend/answers.py) · [Verification](../backend/services/verification.py)
+
+## CPU and optional CUDA
+
+```mermaid
+flowchart LR
+  P[Query and candidate pairs] --> O[Length-ordered batches]
+  O --> CPU[L2 INT8 CPU reference]
+  O --> GPU[Optional L4 FP16 CUDA]
+  GPU -->|Initialization failure| CPU
+  CPU --> S[Rank scores]
+  GPU --> S
+```
+
+Embedding remains on CPU in both documented profiles. CUDA uses a local pinned checkpoint and separate environment. CPU fallback may change rankings because the models differ. [Inference implementation](../backend/services/inference.py) · [Profiles and rollback](PHASE_5B_HANDOFF.md#runtime-profiles)
+
+## Ingestion and publication
+
+```mermaid
+flowchart LR
+  U[Scoped PDF upload] --> J[Bounded indexing job]
+  J --> P[Parse and chunk]
+  P --> R[Identity check and optional reuse]
+  R --> D[New vector index]
+  R --> L[Fresh lexical statistics]
+  D --> W[Publication waits for leased readers]
+  L --> W
+  W --> A[Atomic active generation switch]
+  A --> C[Retire prior generation]
+```
+
+A failed build keeps the previous successful generation. Deletion rebuilds from retained inputs and invalidates stale evidence. Stop the owner to make a consistent backup. [Workspace lifecycle](../backend/workspaces.py)
+
+## Evaluation and MLOps
+
+```mermaid
+flowchart LR
+  F[Versioned fixture and pinned configuration] --> G[Offline quality gates]
+  C[Challenger] --> G
+  G --> A[JSON and optional local MLflow]
+  A --> R[Manual promotion decision]
+  H[Frozen held-out datasets] --> B[Independent evaluation]
+  B --> A
+```
+
+Deterministic fixtures catch regressions in CI. Public labeled cohorts and paired benchmarking quantify quality and speed separately. Development data drives candidate selection. [Gates and provenance](PHASE_5A_HANDOFF.md#reproduction) · [Held-out protocol](PHASE_4C_PROTOCOL.md)
+
+## Serving and observability
+
+```mermaid
+flowchart LR
+  A[Authenticated workspace] --> B[Bounded request admission]
+  B --> L[Snapshot lease]
+  L --> R[Retrieval and answer]
+  B --> J[Bounded indexing jobs]
+  R --> S[Stage telemetry]
+  J --> S
+  S --> M[Operator Prometheus and JSON]
+```
+
+The service counts queue rejections separately from successful requests. Telemetry carries stage names and generated request IDs and keeps a bounded trace ring. Cancellation is cooperative around native calls. [Operations](PHASE_5A_HANDOFF.md#operator-decisions-and-recovery)

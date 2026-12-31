@@ -1,0 +1,213 @@
+{
+  "affected": {
+    "chromadb": {
+      "advisories": {
+        "GHSA-2wm9-hf6c-p5cr": {
+          "aliases": [
+            "CVE-2026-45830",
+            "PYSEC-2026-3813"
+          ],
+          "fixed": [],
+          "modified": "2026-09-10T12:25:31.394776670Z",
+          "summary": "ChromaDB allows any authenticated users to arbitrarily read, write, update, or delete data in any tenant's collection",
+          "url": "https://osv.dev/vulnerability/GHSA-2wm9-hf6c-p5cr"
+        },
+        "GHSA-36p7-vc44-83pf": {
+          "aliases": [
+            "CVE-2026-45833",
+            "PYSEC-2026-3814"
+          ],
+          "fixed": [],
+          "modified": "2026-09-10T12:25:44.502926958Z",
+          "summary": "ChromaDB has a code injection vulnerability",
+          "url": "https://osv.dev/vulnerability/GHSA-36p7-vc44-83pf"
+        },
+        "GHSA-f4j7-r4q5-qw2c": {
+          "aliases": [
+            "CVE-2026-45829",
+            "PYSEC-2026-311"
+          ],
+          "fixed": [],
+          "modified": "2026-10-05T21:45:03.620198036Z",
+          "summary": "ChromaDB Python project has a pre-authentication code injection vulnerability",
+          "url": "https://osv.dev/vulnerability/GHSA-f4j7-r4q5-qw2c"
+        },
+        "GHSA-xph7-9rjv-w5fr": {
+          "aliases": [
+            "CVE-2026-45831",
+            "PYSEC-2026-3815"
+          ],
+          "fixed": [],
+          "modified": "2026-09-10T12:25:45.510140945Z",
+          "summary": "ChromaDB's SimpleRBACAuthorizationProvider doesn't check which tenant, database, or collection a permission applies to",
+          "url": "https://osv.dev/vulnerability/GHSA-xph7-9rjv-w5fr"
+        },
+        "PYSEC-2026-311": {
+          "aliases": [
+            "CVE-2026-45829",
+            "GHSA-f4j7-r4q5-qw2c"
+          ],
+          "fixed": [],
+          "modified": "2026-07-01T20:22:50.354214Z",
+          "summary": "ChromaDB Python project has a pre-authentication code injection vulnerability",
+          "url": "https://osv.dev/vulnerability/PYSEC-2026-311"
+        },
+        "PYSEC-2026-3813": {
+          "aliases": [
+            "CVE-2026-45830",
+            "GHSA-2wm9-hf6c-p5cr"
+          ],
+          "fixed": [],
+          "modified": "2026-09-10T12:15:06.103369504Z",
+          "summary": "ChromaDB allows any authenticated users to arbitrarily read, write, update, or delete data in any tenant's collection",
+          "url": "https://osv.dev/vulnerability/PYSEC-2026-3813"
+        },
+        "PYSEC-2026-3814": {
+          "aliases": [
+            "CVE-2026-45833",
+            "GHSA-36p7-vc44-83pf"
+          ],
+          "fixed": [],
+          "modified": "2026-09-10T12:15:04.042216507Z",
+          "summary": "ChromaDB has a code injection vulnerability",
+          "url": "https://osv.dev/vulnerability/PYSEC-2026-3814"
+        },
+        "PYSEC-2026-3815": {
+          "aliases": [
+            "CVE-2026-45831",
+            "GHSA-xph7-9rjv-w5fr"
+          ],
+          "fixed": [],
+          "modified": "2026-09-10T12:15:06.245023955Z",
+          "summary": "ChromaDB's SimpleRBACAuthorizationProvider doesn't check which tenant, database, or collection a permission applies to",
+          "url": "https://osv.dev/vulnerability/PYSEC-2026-3815"
+        }
+      },
+      "latest": "1.5.9",
+      "version": "1.5.9"
+    },
+    "orjson": {
+      "advisories": {
+        "GHSA-8w9h-qcf8-jg86": {
+          "aliases": [
+            "CVE-2026-111182",
+            "PYSEC-2026-4403"
+          ],
+          "fixed": [],
+          "modified": "2026-12-22T00:30:05.864421347Z",
+          "summary": "orjson can reuse the wrong JSON object key after a hash collision",
+          "url": "https://osv.dev/vulnerability/GHSA-8w9h-qcf8-jg86"
+        },
+        "GHSA-gxwc-9pfr-x84p": {
+          "aliases": [
+            "CVE-2026-111186",
+            "PYSEC-2026-4404"
+          ],
+          "fixed": [],
+          "modified": "2026-12-22T00:30:07.467237239Z",
+          "summary": "orjson: Heap buffer overflow in orjson.dumps() when serializing strings followed by numbers",
+          "url": "https://osv.dev/vulnerability/GHSA-gxwc-9pfr-x84p"
+        },
+        "GHSA-x24x-6cph-g679": {
+          "aliases": [
+            "CVE-2026-120506",
+            "PYSEC-2026-4406"
+          ],
+          "fixed": [],
+          "modified": "2026-12-22T00:30:07.206707863Z",
+          "summary": "orjson: compact serializer can write past the output buffer when closing nested arrays",
+          "url": "https://osv.dev/vulnerability/GHSA-x24x-6cph-g679"
+        },
+        "GHSA-xx49-6mph-j9xm": {
+          "aliases": [
+            "CVE-2026-111189",
+            "PYSEC-2026-4405"
+          ],
+          "fixed": [],
+          "modified": "2026-12-22T00:30:06.263898275Z",
+          "summary": "orjson: Use-after-free in orjson.loads() when decoding a released memoryview",
+          "url": "https://osv.dev/vulnerability/GHSA-xx49-6mph-j9xm"
+        },
+        "PYSEC-2026-4403": {
+          "aliases": [
+            "CVE-2026-111182",
+            "GHSA-8w9h-qcf8-jg86"
+          ],
+          "fixed": [],
+          "modified": "2026-12-14T22:30:03.313073692Z",
+          "summary": "Hash collisions in orjson.loads() can substitute one JSON object key for another",
+          "url": "https://osv.dev/vulnerability/PYSEC-2026-4403"
+        },
+        "PYSEC-2026-4404": {
+          "aliases": [
+            "CVE-2026-111186",
+            "GHSA-gxwc-9pfr-x84p"
+          ],
+          "fixed": [],
+          "modified": "2026-12-14T22:30:03.312305877Z",
+          "summary": "Heap buffer overflow in orjson.dumps() when serializing strings followed by numbers",
+          "url": "https://osv.dev/vulnerability/PYSEC-2026-4404"
+        },
+        "PYSEC-2026-4405": {
+          "aliases": [
+            "CVE-2026-111189",
+            "GHSA-xx49-6mph-j9xm"
+          ],
+          "fixed": [],
+          "modified": "2026-12-14T22:30:03.312698069Z",
+          "summary": "Use-after-free in orjson.loads() when decoding a released memoryview",
+          "url": "https://osv.dev/vulnerability/PYSEC-2026-4405"
+        },
+        "PYSEC-2026-4406": {
+          "aliases": [
+            "CVE-2026-120506",
+            "GHSA-x24x-6cph-g679"
+          ],
+          "fixed": [
+            "506b3fa44aee9c6e2eb09255270a7d40a5fd5e45"
+          ],
+          "modified": "2026-12-14T22:30:03.312195049Z",
+          "summary": "Heap buffer overflow in orjson.dumps() when closing nested arrays",
+          "url": "https://osv.dev/vulnerability/PYSEC-2026-4406"
+        }
+      },
+      "latest": "3.13.0",
+      "version": "3.13.0"
+    },
+    "pillow": {
+      "advisories": {
+        "GHSA-rr9w-vmjp-9cg9": {
+          "aliases": [
+            "CVE-2026-137940"
+          ],
+          "fixed": [],
+          "modified": "2026-12-22T00:45:13.627279936Z",
+          "summary": "Pillow: ImageMath integer division and modulo can trigger a hardware exception",
+          "url": "https://osv.dev/vulnerability/GHSA-rr9w-vmjp-9cg9"
+        }
+      },
+      "latest": "13.0.0",
+      "version": "13.0.0"
+    }
+  },
+  "date": "2026-12-31",
+  "distinct_cves": [
+    "CVE-2026-111182",
+    "CVE-2026-111186",
+    "CVE-2026-111189",
+    "CVE-2026-120506",
+    "CVE-2026-137940",
+    "CVE-2026-45829",
+    "CVE-2026-45830",
+    "CVE-2026-45831",
+    "CVE-2026-45833"
+  ],
+  "earlier_audit": "evaluation/reports/phase5b/audit.json",
+  "earlier_audit_sha256": "f00008410472fe241bbd0d072be4b72864ba16263b21610153413282fd096a5a",
+  "focused_tests_passed": 17,
+  "lock_scope": "Python API runtime pins",
+  "method": "OSV querybatch plus advisory details and latest stable PyPI release lookup",
+  "pins_sha256": "b8f55f780fd12beaaf15fe6b47bce2f7937273c8f0ece65ba1da30c027126b90",
+  "total": 112,
+  "unchanged": true
+}
