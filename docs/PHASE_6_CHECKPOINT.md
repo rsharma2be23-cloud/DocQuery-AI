@@ -4,6 +4,8 @@ Start from verified `a972c778ab584a94da45486b089b898de61b5a48`. Both Phase 5B CI
 
 ## Milestones
 
+- Previous main verified at 335ec05d29dee6f7972ae6d1542fe187759b404a. Portfolio milestone complete: 15 technical achievements, ranked recruiter shortlist, nine role-specific bullets, and project-specific interview answers. Verified all local artifact references.
+
 - Previous main verified at ae3e0090a99d3e8279d3c788ff40f9bf6e238d46. README and local demo walkthrough are complete. Reuse the recorded real-model API and browser checks. Verified Markdown links and browser harness syntax. The documentation links to the Phase 6 handoff completed at closeout.
 
 - Previous main verified at 86e50b2baaa8cde059e8d113dd9085906b639ba5. Metrics audit and defensive security review complete. Reconciled strict 20/80 raw QA score with the historical 21/80 text-normalized score. Fresh OSV/PyPI findings match Phase 5B (112 pins, nine CVEs), and 17 focused tests passed. Frozen datasets were not reopened.
