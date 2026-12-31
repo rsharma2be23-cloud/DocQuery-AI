@@ -25,3 +25,7 @@ Verified B `337ac7d62ae25eda6a012f8b569ec55ea326b096`. Recovered all completed b
 ## D · Representations
 
 Verified C `2bed34800c9099023eab2085e8fd297cb92cbc53`. Five tests passed. Qwen 0.5B Q4_K_M generated retrieval aids only. The first 24 per domain showed a HyDE gain (.7846→.8172 and .2788→.2873), so extend to 64 in F. Centroid feedback .7957/.3070, semantic window grouping .7094/.2783 with E5-small. Development indexes reused. See D-*.json. The CPU MiniLM and CUDA Granite SCIDOCS builds use corpus.jsonl only. No confirmation access. Run transform and semantic per report. Next E.
+
+## E · Supervision
+
+Verified D `014e9c5741eaf5e6b6641b99c59c3f2c6c14d383` and CI 52965846619. Run mine, train embed rerank, ltr. 96 SciFact fit and 48 FiQA train queries mined with MiniLM and BM25 then L4 filtered, cached privately. Frozen Granite plus trained 49,152-parameter residual adapter improved development on both domains, mixed .7931/.3118 vs frozen .7871/.3010. L4 last block, pooler and classifier fine-tuning changed 1,922,658 values, .7048/.2938 vs .7044/.2941. Reject standalone replacement. Auxiliary development fusion trained on one development domain at a time, transferred to the other with swap-weighted logistic loss. Seven tests passed. See E-*, train-*, mining.json, ltr.json. F will test combinations and calibration before freezing. Confirmation judgments still sealed.

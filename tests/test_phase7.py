@@ -50,3 +50,28 @@ def test_semantic_windows_do_not_cross_parents():
     x, p = group(v, [0, 0, 1, 1])
     assert p.tolist() == [0, 1, 1]
     assert np.allclose(np.linalg.norm(x, axis=1), 1)
+
+
+def test_swap_weighted_fit_prefers_relevant():
+    import numpy as np
+    from evaluation.phase7.ltr import fit
+
+    w, summary = fit(np.array([[[0.0], [1.0]]]), np.array([[0, 1]]))
+    assert summary["after"] < summary["before"]
+    assert w[0] > 0
+
+
+def test_training_positive_mask():
+    import pytest
+
+    pytest.importorskip("torch")
+    from evaluation.phase7.train import mask
+
+    a = dict(domain="a", p=1, h=2, gold=[1, 3])
+    b = dict(domain="a", p=3, h=4, gold=[3])
+    assert mask([a, b], True) == [
+        [False, True, False, False],
+        [False, False, False, False],
+    ]
+    b["domain"] = "b"
+    assert not mask([a, b], False)[0][1]
