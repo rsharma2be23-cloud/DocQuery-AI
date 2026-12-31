@@ -28,7 +28,7 @@ jobs:
           python-version: "3.12"
           cache: pip
           cache-dependency-path: requirements-api.txt
-      - run: python -m pip install -r requirements-api.txt pytest==9.2.0 ruff==0.17.8 ir-measures==0.4.3 pytrec-eval-terrier==0.5.11 streamlit==1.61.1
+      - run: python -m pip install -r requirements-api.txt pytest==9.2.0 ruff==0.17.8 ir-measures==0.4.3 pytrec-eval-terrier==0.5.11
       - run: python -m ruff check --select E9,F63,F7,F82 backend frontend tests evaluation
       - name: Offline API, citation and retrieval regression
         run: >-
@@ -39,7 +39,12 @@ jobs:
           tests/test_corrective.py tests/test_table_qa.py tests/test_parser.py
           tests/test_observability.py tests/test_phase5a_gate.py
           tests/test_phase5a_security.py tests/test_phase5a_recovery.py
-          tests/test_sparse.py tests/test_phase5b*.py tests/test_app_smoke.py
+          tests/test_sparse.py tests/test_phase5b*.py
+      - name: Streamlit smoke tests with isolated UI lock
+        run: |
+          python -m venv .ci-ui
+          .ci-ui/bin/python -m pip install -q -r requirements-ui.txt pytest==9.2.0
+          .ci-ui/bin/python -m pytest -q tests/test_app_smoke.py
   container:
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest

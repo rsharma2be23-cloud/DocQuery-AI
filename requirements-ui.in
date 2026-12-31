@@ -1,0 +1,19 @@
+# Streamlit is a separate local workflow. Its Pillow constraint differs
+# from the API container. Keep these direct dependencies compatible with
+# the private API where the two workflows share backend services.
+streamlit==1.61.1
+pillow==12.3.0
+fastapi==0.141.1
+uvicorn==0.58.0
+filelock==4.7.0
+fastembed==0.10.0
+langchain-chroma==1.1.0
+langchain-text-splitters==1.1.2
+PyMuPDF==1.28.0
+tiktoken==0.13.0
+rank-bm25==0.2.2
+bm25s==0.3.17
+scipy==1.18.1
+pydantic==2.13.4
+groq==0.37.1
+psutil==7.2.2

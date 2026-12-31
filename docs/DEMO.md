@@ -12,15 +12,17 @@ The script opens the real private ASGI app in an in-process HTTP test client wit
 
 ## Walk through the browser
 
-With the offline CPU environment active:
+Create a separate Streamlit environment on Linux x86-64. Streamlit uses a Pillow pin that differs from the private API lock. Keep the model environment variables from the README after switching environments. Use synthetic or trusted inputs and keep the UI on loopback. [UI advisory audit](../evaluation/reports/phase6/ui-security-review.json)
 
 ```bash
-python -m pip install -c requirements-api.txt streamlit==1.61.1
+python3.12 -m venv .phase1/ui
+source .phase1/ui/bin/activate
+python -m pip install -r requirements-ui.txt
 python -m evaluation.phase6.demo --samples .phase1/6/sample
 RAG_PDF=auto python -m streamlit run frontend/app.py --server.address 127.0.0.1 --server.port 8616 --server.headless true --browser.gatherUsageStats false
 ```
 
-In PowerShell, set `$env:RAG_PDF = "auto"` on a separate line before launching Streamlit. Open `http://127.0.0.1:8616`.
+On the prepared Windows workstation, use the existing compatible UI environment. Set `$env:RAG_PDF = "auto"` on a separate line before launching Streamlit. Open `http://127.0.0.1:8616`.
 
 1. Upload `Atlas results.pdf` and `Vega results.pdf` from `.phase1/6/sample`. Choose **Build index** and wait for **Index ready**.
 2. Ask **What accuracy did Atlas report?** Expand **Supporting passages** and check the report and page number.

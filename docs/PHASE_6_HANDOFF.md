@@ -6,7 +6,7 @@
 
 Use the CPU setup in the [README](../README.md#local-cpu-quickstart) for the private API and local demonstration. Its embedded Chroma, MiniLM encoder, BM25S and L2 INT8 reranker use cached public assets. Opt into L4 CUDA and generation-scoped lexical residency only with the documented host and environment. Keep decoder and trained reader experiments outside the API. [Runtime profiles](PHASE_5B_HANDOFF.md#runtime-profiles)
 
-The [Streamlit walkthrough](DEMO.md#walk-through-the-browser) uses synthetic PDFs and no hosted providers. Session state holds the conversation and selected snapshot. Closing the session may discard that conversation. Use the authenticated API for persistent workspace state, deletion, streaming and monitoring. The real model container exercises extraction after reranking. Hosted answer and vision calls were excluded from verification to keep the demo local and free.
+The [Streamlit walkthrough](DEMO.md#walk-through-the-browser) uses synthetic PDFs and no hosted providers. The dedicated Linux UI lock keeps Streamlit’s Pillow constraint separate from the API image. Session state holds the conversation and selected snapshot. Closing the session may discard that conversation. Use the authenticated API for persistent workspace state, deletion, streaming and monitoring. The real model container exercises extraction after reranking. Hosted answer and vision calls were excluded from verification to keep the demo local and free.
 
 Maintain the private deployment boundary. Nine CVEs remain in the Python lock. Bursts still reject requests, and the default guard still answers many questions with insufficient evidence. Consult the [risk register](PHASE_5B_SECURITY.md) and [operator procedures](PHASE_5A_HANDOFF.md#operator-decisions-and-recovery). No public deployment was performed.
 
@@ -31,6 +31,7 @@ Each SHA was independently checked using the remote heads after push. A supersed
 |Metrics and dependency review|`ae3e009`|[Superseded](https://github.com/rsharma2be23-cloud/DocQuery-AI/actions/runs/52915924325)|
 |README and demo guide|`335ec05`|[Superseded](https://github.com/rsharma2be23-cloud/DocQuery-AI/actions/runs/52916034298)|
 |Résumé and technical interview guide|`a39cc1f`|[Workflow](https://github.com/rsharma2be23-cloud/DocQuery-AI/actions/runs/52916221664)|
+|Initial closeout and frontend CI coverage|`dabc7c5`|[Found a dependency conflict](https://github.com/rsharma2be23-cloud/DocQuery-AI/actions/runs/52916484778)|
 
 The closeout SHA is `git log -1 --format=%H -- docs/PHASE_6_HANDOFF.md`. Both `HEAD` and `refs/heads/main` from `git ls-remote origin HEAD refs/heads/main` should match at closeout. The associated Regression run must pass the offline and container jobs.
 

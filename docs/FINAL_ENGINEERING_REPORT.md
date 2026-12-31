@@ -45,3 +45,5 @@ The local browser verified uploads, index completion, cited answers, expandable 
 |Nine open CVEs|A fresh OSV and PyPI review of **112** public package pins reproduced the earlier findings for ChromaDB 1.5.9, orjson 3.13.0 and Pillow 13.0.0. Keep loopback-only authenticated access, trusted inputs, embedded storage and private volumes. [Audit receipt](../evaluation/reports/phase6/security-review.json) · [Detailed risk register](PHASE_5B_SECURITY.md)|
 
 Full-corpus rankings, training results, benchmarks and frozen holdouts were preserved. Phase 6 verified behaviour and traceability using the checked-in evidence and new synthetic local controls.
+
+The browser has a separate dependency lock because Streamlit 1.61.1 requires Pillow below 13. The 125-pin UI audit flagged ChromaDB, orjson, Pillow 12.3.0 and PyArrow. Advisory identifiers can include aliases for the same issue. Use the UI for local trusted-input demos only. The nine-CVE count above applies to the unchanged API lock. [UI audit](../evaluation/reports/phase6/ui-security-review.json)
