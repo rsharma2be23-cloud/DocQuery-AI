@@ -1,0 +1,13 @@
+{
+  "files": {
+    "2_Dense/model.safetensors": "bc39a6bdfd371a47a08fbf84781bc7224b846ec0e15213b560d2abbbfb323b75",
+    "3_LayerNorm/model.safetensors": "a119c63bd3b89934c89f2394e2278014e663e01625dc322c603ddbf24b10325c",
+    "4_Dense/model.safetensors": "cececab2925f12c9c7541d5d438202a6eec4b503658e0e64790f2d0414ede6a8",
+    "config.json": "7d07fa9d897bd62fe1faaed7a6f162dc7ac24c61",
+    "model.safetensors": "0dd04496917f100307bc37e0fc7acb8750bb8781badfdb21a368b0e965a0d981",
+    "tokenizer.json": "632c265ee1546855a20a5cf80b0fe0f90ab3d032",
+    "tokenizer_config.json": "0abfc51c1faf6445651565714b64a833f2f4d252"
+  },
+  "repo": "cross-encoder/ettin-reranker-150m-v1",
+  "revision": "025501c4e0f9bbeb4c5b198318e0089ff061cc14"
+}

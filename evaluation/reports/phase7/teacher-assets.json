@@ -1,0 +1,10 @@
+{
+  "files": {
+    "config.json": "ff248a5f7d76e27b10778b3c593c9fba1df4c448",
+    "model.safetensors": "ced967c45fd1902eb92716c9ceeca7c95a936770ea9db611f5a841b926e33fbd",
+    "tokenizer.json": "9eb652ac4e40cc093272bbbe0f55d521cf67570060227109b5cdc20945a4489e",
+    "tokenizer_config.json": "059214673d9d6d2ee319411e2ffec8c024b816d5"
+  },
+  "repo": "BAAI/bge-reranker-base",
+  "revision": "2cfc18c9415c912f9d8155881c133215df768a70"
+}

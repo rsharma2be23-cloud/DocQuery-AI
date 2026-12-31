@@ -29,3 +29,14 @@ def test_confirmation_labels_need_freeze(monkeypatch, tmp_path):
     monkeypatch.setattr(data, "OUT", tmp_path)
     with pytest.raises(FileNotFoundError, match="freeze"):
         data.archive("scidocs", "test")
+
+
+def test_selective_residual_preserves_confident_order():
+    from evaluation.phase7.residual import residual
+    import numpy as np
+
+    prior = np.array([0.9, 0.6, 0.5])
+    mismatch = np.array([-5.0, 3.0, 1.0])
+    assert residual(prior, mismatch, "selective").argmax() == 0
+    for method in ("bounded", "logistic", "ranks", "selective"):
+        assert np.isfinite(residual(prior, mismatch, method)).all()
