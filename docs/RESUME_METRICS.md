@@ -2,7 +2,19 @@
 
 Use bullets you can explain, and retain their workload qualifiers. The system is a private engineering project. GPU acceleration and multi-workspace lexical residency are optional. The trained reader and the FAISS scale experiment remain research results.
 
-## Fifteen technical achievements
+## Phase 7 candidates ranked by technical significance
+
+Pick one or two complementary bullets. The 200-query public confirmation and 1,271-query disclosed regression are separate cohorts. These retrieval results do not measure answer correctness.
+
+1. **Improved nDCG@10 by 31.9%** over the CUDA L4 baseline on 200 reserved ArguAna and SCIDOCS queries using Granite R2, technical BM25, centroid feedback and residual reranking. Paired 95% gain CI [+0.0634, +0.1314]. [Confirmation](../evaluation/reports/phase7/confirmation.json)
+2. **Raised pooled nDCG@10 from .4426 to .5228** on 1,271 previously disclosed queries across SciFact, NFCorpus and FiQA, improving every domain and winning 519 paired comparisons. [Historical comparison](../evaluation/reports/phase7/historical.json)
+3. **Built a single-encoder CUDA retrieval profile** that delivered .3964 nDCG@10 at 42.9 ms warm p95 versus .3052 at 98.8 ms for fast L4 on 200 matched serial searches. [Latency and quality](../evaluation/reports/phase7/confirmation.json)
+4. **Increased candidate Recall@20 from .5533 to .6438** and final Recall@10 from .4545 to .5505 across full corpora of 8,674 and 25,657 documents using an optional hybrid profile. [Summary](../evaluation/reports/phase7/confirmation.json) · [ArguAna](../evaluation/reports/phase7/G-arguana-maximum.json) · [SCIDOCS](../evaluation/reports/phase7/G-scidocs-maximum.json)
+5. **Designed a preregistered evaluation covering 1,000 serial searches** across five distinct profiles, with zero recorded failures, paired bootstrap intervals and a 199-query deduplication sensitivity analysis. [Frozen plan](../evaluation/reports/phase7/freeze.json) · [Per-arm results](../evaluation/reports/phase7/confirmation.json) · [Sensitivity](../evaluation/reports/phase7/ablation.json)
+6. **Diagnosed candidate-generation losses on 1,271 queries**, measuring 98.89% ANN overlap at 15 and a .5970 oracle nDCG@10 ceiling for the original candidate pool to prioritize retriever changes. [Diagnosis](../evaluation/reports/phase7/diagnosis.json)
+7. **Trained 49,152-parameter retrieval adapters and fine-tuned 1.92M cross-encoder parameters**, then rejected a development-leading combination when its SciFact calibration loss exceeded .02. [Adapter](../evaluation/reports/phase7/train-hard.json) · [RankNet](../evaluation/reports/phase7/train-ranknet.json) · [Calibration](../evaluation/reports/phase7/calibration.json)
+
+## Fifteen earlier technical achievements
 
 1. **Served four isolated 10k-passage workspaces at 6 offered requests/s** for 65 seconds while ingesting in a fifth workspace and running a separate local decoder. Scoped lexical eviction improved goodput **2.85 → 6.01/s** and completions **188 → 390 of 390**. A separate burst still rejected **24/32**. [Baseline](../evaluation/reports/phase5b/load-default.json) · [Scoped](../evaluation/reports/phase5b/load-scoped.json)
 2. **Validated optional CUDA reranking on 1,271 held-out queries.** Pooled nDCG@10 improved **.4156 → .4426**, paired 95% CI **[.0195, .0345]** for the gain. Candidate recall stayed .5012. [Ranking](../evaluation/reports/phase4c/retrieval.json)

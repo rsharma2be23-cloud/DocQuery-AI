@@ -124,3 +124,7 @@ Across the same 1,271 disclosed queries the frozen maximum profile reached **.52
 The .60 nDCG@10 target remains unmet on the comparable pooled benchmark. Maximum nDCG@1 .5118, MRR@10 .6068 and Recall@10 .5376 also fell below their stretch ranges. The scorer has no access to relevance labels. There is no evidence of a gain in citation accuracy, answer reliability, multilingual performance or burst capacity. The 1,271-query comparison uses prior CPU and fast measurements. The timing differences there should not be quoted as matched speedups.
 
 Future work could test longer context for arguments, alternative learned sparse expansion for medical vocabulary and graded supervision for scientific similarity. It needs new development cohorts and a fresh confirmation set. Both public samples used here are now disclosed. No post-confirmation adjustments were made to the frozen ranking code.
+
+## H · Local integration
+
+Both profiles are available via the [trusted local PDF command](PHASE_7_HANDOFF.md). The production API and Streamlit defaults are unchanged. The private integration check indexed two distinct synthetic documents plus a duplicate, retained four unique hits and returned the correct page for each profile. The full regression suite passed 218 tests, with the existing Starlette and Chroma deprecation warnings. The CPU API demo also passed. [PDF checks](../evaluation/reports/phase7/pdf-integration.json) · [Verification](../evaluation/reports/phase7/verification.json) · [Architecture](ARCHITECTURE.md)

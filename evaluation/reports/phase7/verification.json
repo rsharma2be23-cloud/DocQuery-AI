@@ -1,0 +1,41 @@
+{
+  "local_suite": {
+    "command": "python -m pytest -q tests -ra",
+    "passed": 218,
+    "warnings": 2,
+    "seconds": 24.88,
+    "warning_sources": [
+      "Starlette AnyIO alias",
+      "Chroma legacy embedding config"
+    ]
+  },
+  "lint": {
+    "command": "python -m ruff check --select E9,F63,F7,F82 backend frontend tests evaluation",
+    "passed": true
+  },
+  "integration": {
+    "offline_profiles": "pdf-integration.json",
+    "api": "python -m evaluation.phase6.demo",
+    "passed": true,
+    "checks": [
+      "two PDFs",
+      "cited answer",
+      "comparison",
+      "summary",
+      "table calculation",
+      "abstention",
+      "streaming",
+      "isolation",
+      "telemetry",
+      "restart",
+      "deletion"
+    ]
+  },
+  "github_ci": {
+    "freeze": 52968492822,
+    "confirmation": 52969295341,
+    "conclusion": "success",
+    "final_lookup": "GitHub Actions for the handoff commit"
+  },
+  "paid_cost_inr": 0
+}

@@ -105,3 +105,7 @@ foreach ($arm in "balanced","maximum") {
 ```
 
 Only the historical CPU and L4 arms come from [the original archive](../evaluation/reports/phase4c/retrieval.json). Historical timing is descriptive. The runner warms once, times serial retrieval calls, then writes per-query checkpoints and joins judgments. An interrupted run resumes using the same profile, code and corpus signature. Failed requests receive empty rankings and remain in the quality and throughput denominators. Hardware contention and warm-up matter. Do not compare online service throughput with these serial offline calls.
+
+Regenerate the [Markdown comparison](PHASE_7_RESULTS.md) with `& $p -m evaluation.phase7.tables` after both summaries and the charts. The FiQA Granite index was prepared in advance with `evaluation.phase7.dense.index` on `evaluation.phase4c.data.load("fiqa")[0]` in archive order, using the same content-addressed blocks loaded by `confirm`. The comparison runner constructs missing blocks. The separate index receipt records accumulated initial construction time. The 4C fixtures remain untouched.
+
+See the [handoff](PHASE_7_HANDOFF.md) for integration and regression checks.

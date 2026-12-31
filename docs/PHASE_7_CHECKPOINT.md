@@ -41,3 +41,9 @@ Independently verified F `6ff27ab10c64e61a6cc9dc0d5ee1960de1b4e2f8` before openi
 ## G2 · Disclosed cohort
 
 Verified G1 `80f85df4660488f6924c0a48a44d2c67f637861c`. Completed historical regression on all 1,271 queries with no errors in either new profile. Balanced .5088, maximum .5228 vs .4426 archival L4. Four targeted tests passed. Both charts parsed as SVG. See PHASE_7_RESULTS.md, historical.json, frontiers.json. Next finish H, verify local and CI tests, documentation and handoff.
+
+## H · Local integration and closeout
+
+Verified G2 and PDF integration commit `aa8fc6973a44769c0a3539d465576868f2a6d8e6`. G1 CI 52969295341 succeeded. The temporary local command passed both real-model PDF checks. The original CPU API demo passed. All 218 local tests passed in 24.88 s with two existing deprecation warnings, lint passed, and all 14 focused Phase 7 tests passed. All 457 public JSON files parsed. All 198 checked relative documentation links resolved. The CI workflow now includes Phase 7 tests. No service default changes. Keep private and preserve the held-out archives. ₹0 paid spend.
+
+Use PHASE_7_HANDOFF.md and PHASE_7_RESULTS.md. The only remaining publication check after committing this entry is to compare `git rev-parse HEAD` to `git ls-remote origin HEAD refs/heads/main` and verify both GitHub jobs for that exact SHA. If resuming, inspect those checks before doing anything else. No benchmark, training or index reruns are needed. The workflow receipt on the final commit is the authoritative CI result.
