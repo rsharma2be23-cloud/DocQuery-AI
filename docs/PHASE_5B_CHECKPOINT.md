@@ -6,6 +6,8 @@ Run from the root with the 4Y offline CPU environment and the CUDA overlay for t
 
 ## Progress
 
+- Previous main verified at 2982220991690e9d482f50ebdeb7a5c89b480cf3. Implementation finished at verified 2982220991690e9d482f50ebdeb7a5c89b480cf3. Full local suite 204 passed with two deprecation warnings and Ruff passed. GitHub run 52810190638 passed. Final README, handoff and release report complete. Public release remains blocked by nine CVEs and answer acceptance on missing evidence. Keep the CUDA residency profile opt-in. For documentation closeout CI and remote receipt use the handoff commands.
+
 - Previous main verified at e02b62d5f8d935361e09a820756890004d699a05. Scoped resident-cache invalidation passed 19 focused tests. Follow-up on 17 rejections during unrelated builds achieved 390/390 steady, 24/32 burst rejections. Preserve load-multi.json from de599e9 alongside load-scoped.json. Finish documentation and verify latest full suite and CI.
 
 - Previous main verified at a9dc54a5a0787ca26899d22f829f916f9a3c4209. GitHub job 163466431263 passed all 10 native/Docker checks. RESULT5B saved to real-model.json. Fresh challenge 10/12 semantic, 6/6 operational controls and 5/5 recovery probes. 12 focused tests passed. Next full local suite, documentation, final CI.
