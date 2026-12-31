@@ -1,0 +1,4354 @@
+{
+  "comparisons": [
+    {
+      "configurations": "Original B1 PyTorch L6, CPU L2 INT8, optional CUDA L4 FP16",
+      "hardware": "Windows, Ryzen 7 5800HS, 16 logical CPUs, RTX 3050 Laptop 4 GiB",
+      "limitations": "Application retrieval without HTTP. Warm phase; correct CPU/CUDA profiles required.",
+      "metric": "ms",
+      "observations": [
+        {
+          "absolute_delta": 0.0,
+          "baseline": 2756.1834500083933,
+          "n": 32,
+          "profile": "Original hybrid",
+          "relative_delta": 0.0,
+          "value": 2756.1834500083933
+        },
+        {
+          "absolute_delta": -2399.768950010184,
+          "baseline": 2756.1834500083933,
+          "n": 32,
+          "profile": "CPU",
+          "relative_delta": -0.8706854944662251,
+          "value": 356.41449999820907
+        },
+        {
+          "absolute_delta": -2705.084100001841,
+          "baseline": 2756.1834500083933,
+          "n": 32,
+          "profile": "CUDA",
+          "relative_delta": -0.9814601056375994,
+          "value": 51.09935000655241
+        }
+      ],
+      "reproduction": "python -m evaluation.phase4c.timing {b1,cpu,cuda}",
+      "sources": [
+        {
+          "commit": "add27ce54ab35db7ca084369bf06d09b206d3324",
+          "path": "evaluation/reports/phase4c/serial-b1.json",
+          "sha256": "24d24462c420e4b1fa2e25703a40f7fbd945fbbd91f9d46fa42e0f867bb807ce"
+        },
+        {
+          "commit": "add27ce54ab35db7ca084369bf06d09b206d3324",
+          "path": "evaluation/reports/phase4c/serial-cpu.json",
+          "sha256": "8f01093437ba7c8cbf6ef7d398a6990cd45c71df14f4f35130c99c5f5867643c"
+        },
+        {
+          "commit": "add27ce54ab35db7ca084369bf06d09b206d3324",
+          "path": "evaluation/reports/phase4c/serial-cuda.json",
+          "sha256": "cef024a6d9df79f3df3e9a82601646c35ee65c8bb81573a3cb8d5eecb804e885"
+        }
+      ],
+      "title": "Warm serial p50",
+      "workload": "Held-out SciFact, two repetitions of 16 IDs per profile"
+    },
+    {
+      "configurations": "Original B1 PyTorch L6, CPU L2 INT8, optional CUDA L4 FP16",
+      "hardware": "Windows, Ryzen 7 5800HS, 16 logical CPUs, RTX 3050 Laptop 4 GiB",
+      "limitations": "Application retrieval without HTTP. Warm phase; correct CPU/CUDA profiles required.",
+      "metric": "ms",
+      "observations": [
+        {
+          "absolute_delta": 0.0,
+          "baseline": 3015.807164988655,
+          "n": 32,
+          "profile": "Original hybrid",
+          "relative_delta": 0.0,
+          "value": 3015.807164988655
+        },
+        {
+          "absolute_delta": -2556.6652649868047,
+          "baseline": 3015.807164988655,
+          "n": 32,
+          "profile": "CPU",
+          "relative_delta": -0.8477548878681115,
+          "value": 459.14190000185044
+        },
+        {
+          "absolute_delta": -2952.222244978475,
+          "baseline": 3015.807164988655,
+          "n": 32,
+          "profile": "CUDA",
+          "relative_delta": -0.9789161187928873,
+          "value": 63.58492001018021
+        }
+      ],
+      "reproduction": "python -m evaluation.phase4c.timing {b1,cpu,cuda}",
+      "sources": [
+        {
+          "commit": "add27ce54ab35db7ca084369bf06d09b206d3324",
+          "path": "evaluation/reports/phase4c/serial-b1.json",
+          "sha256": "24d24462c420e4b1fa2e25703a40f7fbd945fbbd91f9d46fa42e0f867bb807ce"
+        },
+        {
+          "commit": "add27ce54ab35db7ca084369bf06d09b206d3324",
+          "path": "evaluation/reports/phase4c/serial-cpu.json",
+          "sha256": "8f01093437ba7c8cbf6ef7d398a6990cd45c71df14f4f35130c99c5f5867643c"
+        },
+        {
+          "commit": "add27ce54ab35db7ca084369bf06d09b206d3324",
+          "path": "evaluation/reports/phase4c/serial-cuda.json",
+          "sha256": "cef024a6d9df79f3df3e9a82601646c35ee65c8bb81573a3cb8d5eecb804e885"
+        }
+      ],
+      "title": "Warm serial p95",
+      "workload": "Held-out SciFact, two repetitions of 16 IDs per profile"
+    },
+    {
+      "configurations": "Original B1 PyTorch L6, CPU L2 INT8, optional CUDA L4 FP16",
+      "hardware": "Windows, Ryzen 7 5800HS, 16 logical CPUs, RTX 3050 Laptop 4 GiB",
+      "limitations": "Application retrieval without HTTP. Warm phase; correct CPU/CUDA profiles required.",
+      "metric": "ms",
+      "observations": [
+        {
+          "absolute_delta": 0.0,
+          "baseline": 3080.413606010843,
+          "n": 32,
+          "profile": "Original hybrid",
+          "relative_delta": 0.0,
+          "value": 3080.413606010843
+        },
+        {
+          "absolute_delta": -2601.7643810191657,
+          "baseline": 3080.413606010843,
+          "n": 32,
+          "profile": "CPU",
+          "relative_delta": -0.8446152737224365,
+          "value": 478.6492249916774
+        },
+        {
+          "absolute_delta": -3015.418691007362,
+          "baseline": 3080.413606010843,
+          "n": 32,
+          "profile": "CUDA",
+          "relative_delta": -0.9789005882597533,
+          "value": 64.99491500348086
+        }
+      ],
+      "reproduction": "python -m evaluation.phase4c.timing {b1,cpu,cuda}",
+      "sources": [
+        {
+          "commit": "add27ce54ab35db7ca084369bf06d09b206d3324",
+          "path": "evaluation/reports/phase4c/serial-b1.json",
+          "sha256": "24d24462c420e4b1fa2e25703a40f7fbd945fbbd91f9d46fa42e0f867bb807ce"
+        },
+        {
+          "commit": "add27ce54ab35db7ca084369bf06d09b206d3324",
+          "path": "evaluation/reports/phase4c/serial-cpu.json",
+          "sha256": "8f01093437ba7c8cbf6ef7d398a6990cd45c71df14f4f35130c99c5f5867643c"
+        },
+        {
+          "commit": "add27ce54ab35db7ca084369bf06d09b206d3324",
+          "path": "evaluation/reports/phase4c/serial-cuda.json",
+          "sha256": "cef024a6d9df79f3df3e9a82601646c35ee65c8bb81573a3cb8d5eecb804e885"
+        }
+      ],
+      "title": "Warm serial p99",
+      "workload": "Held-out SciFact, two repetitions of 16 IDs per profile"
+    },
+    {
+      "configurations": "Original hybrid when present, CPU L2 INT8, optional CUDA L4 FP16",
+      "hardware": "Windows, Ryzen 7 5800HS, 16 logical CPUs, RTX 3050 Laptop 4 GiB",
+      "limitations": "Accuracy sample differs from the 16-query timing slice. Run the frozen protocol only for audit, never for tuning.",
+      "metric": "ndcg@10",
+      "observations": [
+        {
+          "absolute_delta": 0.0,
+          "baseline": 0.49624066024442876,
+          "n": 48,
+          "profile": "B1",
+          "relative_delta": 0.0,
+          "value": 0.49624066024442876
+        },
+        {
+          "absolute_delta": -0.0677351217659255,
+          "baseline": 0.49624066024442876,
+          "n": 48,
+          "profile": "CPU",
+          "relative_delta": -0.1364965170983003,
+          "value": 0.42850553847850326
+        },
+        {
+          "absolute_delta": 0.004844744840477755,
+          "baseline": 0.49624066024442876,
+          "n": 48,
+          "profile": "CUDA",
+          "relative_delta": 0.009762893750164332,
+          "value": 0.5010854050849065
+        }
+      ],
+      "reproduction": "python -m evaluation.phase4c.rank PROFILE DOMAIN; python -m evaluation.phase4c.rank_report",
+      "sources": [
+        {
+          "commit": "add27ce54ab35db7ca084369bf06d09b206d3324",
+          "path": "evaluation/reports/phase4c/retrieval.json",
+          "sha256": "7e564f92881caa36c3a550cd750536ea18e51426ead9255db390d291b60b448f"
+        }
+      ],
+      "title": "Quality matched 48 ndcg@10",
+      "workload": "Matched 16 queries per domain"
+    },
+    {
+      "configurations": "Original hybrid when present, CPU L2 INT8, optional CUDA L4 FP16",
+      "hardware": "Windows, Ryzen 7 5800HS, 16 logical CPUs, RTX 3050 Laptop 4 GiB",
+      "limitations": "Accuracy sample differs from the 16-query timing slice. Run the frozen protocol only for audit, never for tuning.",
+      "metric": "recall@5",
+      "observations": [
+        {
+          "absolute_delta": 0.0,
+          "baseline": 0.4378367205334777,
+          "n": 48,
+          "profile": "B1",
+          "relative_delta": 0.0,
+          "value": 0.4378367205334777
+        },
+        {
+          "absolute_delta": -0.04913671599718111,
+          "baseline": 0.4378367205334777,
+          "n": 48,
+          "profile": "CPU",
+          "relative_delta": -0.11222611921930846,
+          "value": 0.3887000045362966
+        },
+        {
+          "absolute_delta": 0.023464294103828998,
+          "baseline": 0.4378367205334777,
+          "n": 48,
+          "profile": "CUDA",
+          "relative_delta": 0.053591425760815964,
+          "value": 0.4613010146373067
+        }
+      ],
+      "reproduction": "python -m evaluation.phase4c.rank PROFILE DOMAIN; python -m evaluation.phase4c.rank_report",
+      "sources": [
+        {
+          "commit": "add27ce54ab35db7ca084369bf06d09b206d3324",
+          "path": "evaluation/reports/phase4c/retrieval.json",
+          "sha256": "7e564f92881caa36c3a550cd750536ea18e51426ead9255db390d291b60b448f"
+        }
+      ],
+      "title": "Quality matched 48 recall@5",
+      "workload": "Matched 16 queries per domain"
+    },
+    {
+      "configurations": "Original hybrid when present, CPU L2 INT8, optional CUDA L4 FP16",
+      "hardware": "Windows, Ryzen 7 5800HS, 16 logical CPUs, RTX 3050 Laptop 4 GiB",
+      "limitations": "Accuracy sample differs from the 16-query timing slice. Run the frozen protocol only for audit, never for tuning.",
+      "metric": "rr@10",
+      "observations": [
+        {
+          "absolute_delta": 0.0,
+          "baseline": 0.6076388888888888,
+          "n": 48,
+          "profile": "B1",
+          "relative_delta": 0.0,
+          "value": 0.6076388888888888
+        },
+        {
+          "absolute_delta": -0.08860780423280423,
+          "baseline": 0.6076388888888888,
+          "n": 48,
+          "profile": "CPU",
+          "relative_delta": -0.14582312925170068,
+          "value": 0.5190310846560846
+        },
+        {
+          "absolute_delta": 0.0001984126984126977,
+          "baseline": 0.6076388888888888,
+          "n": 48,
+          "profile": "CUDA",
+          "relative_delta": 0.0003265306122448968,
+          "value": 0.6078373015873015
+        }
+      ],
+      "reproduction": "python -m evaluation.phase4c.rank PROFILE DOMAIN; python -m evaluation.phase4c.rank_report",
+      "sources": [
+        {
+          "commit": "add27ce54ab35db7ca084369bf06d09b206d3324",
+          "path": "evaluation/reports/phase4c/retrieval.json",
+          "sha256": "7e564f92881caa36c3a550cd750536ea18e51426ead9255db390d291b60b448f"
+        }
+      ],
+      "title": "Quality matched 48 rr@10",
+      "workload": "Matched 16 queries per domain"
+    },
+    {
+      "configurations": "Original hybrid when present, CPU L2 INT8, optional CUDA L4 FP16",
+      "hardware": "Windows, Ryzen 7 5800HS, 16 logical CPUs, RTX 3050 Laptop 4 GiB",
+      "limitations": "Accuracy sample differs from the 16-query timing slice. Run the frozen protocol only for audit, never for tuning.",
+      "metric": "ndcg@10",
+      "observations": [
+        {
+          "absolute_delta": 0.0,
+          "baseline": 0.41558703063828467,
+          "n": 1271,
+          "profile": "CPU",
+          "relative_delta": 0.0,
+          "value": 0.41558703063828467
+        },
+        {
+          "absolute_delta": 0.027031842605040768,
+          "baseline": 0.41558703063828467,
+          "n": 1271,
+          "profile": "CUDA",
+          "relative_delta": 0.0650449619746881,
+          "value": 0.44261887324332544
+        }
+      ],
+      "reproduction": "python -m evaluation.phase4c.rank PROFILE DOMAIN; python -m evaluation.phase4c.rank_report",
+      "sources": [
+        {
+          "commit": "add27ce54ab35db7ca084369bf06d09b206d3324",
+          "path": "evaluation/reports/phase4c/retrieval.json",
+          "sha256": "7e564f92881caa36c3a550cd750536ea18e51426ead9255db390d291b60b448f"
+        }
+      ],
+      "title": "Pooled ndcg@10",
+      "workload": "SciFact, NFCorpus and FiQA held-out pool"
+    },
+    {
+      "configurations": "Original hybrid when present, CPU L2 INT8, optional CUDA L4 FP16",
+      "hardware": "Windows, Ryzen 7 5800HS, 16 logical CPUs, RTX 3050 Laptop 4 GiB",
+      "limitations": "Accuracy sample differs from the 16-query timing slice. Run the frozen protocol only for audit, never for tuning.",
+      "metric": "recall@5",
+      "observations": [
+        {
+          "absolute_delta": 0.0,
+          "baseline": 0.3754678195083653,
+          "n": 1271,
+          "profile": "CPU",
+          "relative_delta": 0.0,
+          "value": 0.3754678195083653
+        },
+        {
+          "absolute_delta": 0.024726194513520927,
+          "baseline": 0.3754678195083653,
+          "n": 1271,
+          "profile": "CUDA",
+          "relative_delta": 0.06585436415269148,
+          "value": 0.4001940140218862
+        }
+      ],
+      "reproduction": "python -m evaluation.phase4c.rank PROFILE DOMAIN; python -m evaluation.phase4c.rank_report",
+      "sources": [
+        {
+          "commit": "add27ce54ab35db7ca084369bf06d09b206d3324",
+          "path": "evaluation/reports/phase4c/retrieval.json",
+          "sha256": "7e564f92881caa36c3a550cd750536ea18e51426ead9255db390d291b60b448f"
+        }
+      ],
+      "title": "Pooled recall@5",
+      "workload": "SciFact, NFCorpus and FiQA held-out pool"
+    },
+    {
+      "configurations": "Original hybrid when present, CPU L2 INT8, optional CUDA L4 FP16",
+      "hardware": "Windows, Ryzen 7 5800HS, 16 logical CPUs, RTX 3050 Laptop 4 GiB",
+      "limitations": "Accuracy sample differs from the 16-query timing slice. Run the frozen protocol only for audit, never for tuning.",
+      "metric": "rr@10",
+      "observations": [
+        {
+          "absolute_delta": 0.0,
+          "baseline": 0.4911920997090155,
+          "n": 1271,
+          "profile": "CPU",
+          "relative_delta": 0.0,
+          "value": 0.4911920997090155
+        },
+        {
+          "absolute_delta": 0.03777209546289012,
+          "baseline": 0.4911920997090155,
+          "n": 1271,
+          "profile": "CUDA",
+          "relative_delta": 0.07689882529720345,
+          "value": 0.5289641951719056
+        }
+      ],
+      "reproduction": "python -m evaluation.phase4c.rank PROFILE DOMAIN; python -m evaluation.phase4c.rank_report",
+      "sources": [
+        {
+          "commit": "add27ce54ab35db7ca084369bf06d09b206d3324",
+          "path": "evaluation/reports/phase4c/retrieval.json",
+          "sha256": "7e564f92881caa36c3a550cd750536ea18e51426ead9255db390d291b60b448f"
+        }
+      ],
+      "title": "Pooled rr@10",
+      "workload": "SciFact, NFCorpus and FiQA held-out pool"
+    },
+    {
+      "configurations": "RRF ablation, CPU L2 INT8, CUDA L4 FP16",
+      "hardware": "Windows, Ryzen 7 5800HS, 16 logical CPUs, RTX 3050 Laptop 4 GiB",
+      "limitations": "Fused row is the CPU candidate order before cross-encoder scoring.",
+      "metric": "recall@5",
+      "observations": [
+        {
+          "absolute_delta": 0.0,
+          "baseline": 0.7176666666666667,
+          "n": 300,
+          "profile": "CPU RRF",
+          "relative_delta": 0.0,
+          "value": 0.7176666666666667
+        },
+        {
+          "absolute_delta": -0.012166666666666659,
+          "baseline": 0.7176666666666667,
+          "n": 300,
+          "profile": "CPU reranked",
+          "relative_delta": -0.01695308871342312,
+          "value": 0.7055
+        },
+        {
+          "absolute_delta": 0.03138888888888891,
+          "baseline": 0.7176666666666667,
+          "n": 300,
+          "profile": "CUDA reranked",
+          "relative_delta": 0.04373742065335194,
+          "value": 0.7490555555555556
+        }
+      ],
+      "reproduction": "python -m evaluation.phase4c.rank PROFILE DOMAIN; python -m evaluation.phase4c.rank_report",
+      "sources": [
+        {
+          "commit": "add27ce54ab35db7ca084369bf06d09b206d3324",
+          "path": "evaluation/reports/phase4c/retrieval.json",
+          "sha256": "7e564f92881caa36c3a550cd750536ea18e51426ead9255db390d291b60b448f"
+        }
+      ],
+      "title": "scifact recall@5",
+      "workload": "scifact held-out ranking"
+    },
+    {
+      "configurations": "RRF ablation, CPU L2 INT8, CUDA L4 FP16",
+      "hardware": "Windows, Ryzen 7 5800HS, 16 logical CPUs, RTX 3050 Laptop 4 GiB",
+      "limitations": "Fused row is the CPU candidate order before cross-encoder scoring.",
+      "metric": "rr@10",
+      "observations": [
+        {
+          "absolute_delta": 0.0,
+          "baseline": 0.6153664021164021,
+          "n": 300,
+          "profile": "CPU RRF",
+          "relative_delta": 0.0,
+          "value": 0.6153664021164021
+        },
+        {
+          "absolute_delta": -0.009773809523809573,
+          "baseline": 0.6153664021164021,
+          "n": 300,
+          "profile": "CPU reranked",
+          "relative_delta": -0.015882910555719238,
+          "value": 0.6055925925925926
+        },
+        {
+          "absolute_delta": 0.050878306878306856,
+          "baseline": 0.6153664021164021,
+          "n": 300,
+          "profile": "CUDA reranked",
+          "relative_delta": 0.08267969571189356,
+          "value": 0.666244708994709
+        }
+      ],
+      "reproduction": "python -m evaluation.phase4c.rank PROFILE DOMAIN; python -m evaluation.phase4c.rank_report",
+      "sources": [
+        {
+          "commit": "add27ce54ab35db7ca084369bf06d09b206d3324",
+          "path": "evaluation/reports/phase4c/retrieval.json",
+          "sha256": "7e564f92881caa36c3a550cd750536ea18e51426ead9255db390d291b60b448f"
+        }
+      ],
+      "title": "scifact rr@10",
+      "workload": "scifact held-out ranking"
+    },
+    {
+      "configurations": "RRF ablation, CPU L2 INT8, CUDA L4 FP16",
+      "hardware": "Windows, Ryzen 7 5800HS, 16 logical CPUs, RTX 3050 Laptop 4 GiB",
+      "limitations": "Fused row is the CPU candidate order before cross-encoder scoring.",
+      "metric": "ndcg@10",
+      "observations": [
+        {
+          "absolute_delta": 0.0,
+          "baseline": 0.6560260369836712,
+          "n": 300,
+          "profile": "CPU RRF",
+          "relative_delta": 0.0,
+          "value": 0.6560260369836712
+        },
+        {
+          "absolute_delta": 0.0006155559412007738,
+          "baseline": 0.6560260369836712,
+          "n": 300,
+          "profile": "CPU reranked",
+          "relative_delta": 0.000938310229318071,
+          "value": 0.656641592924872
+        },
+        {
+          "absolute_delta": 0.04351205123691748,
+          "baseline": 0.6560260369836712,
+          "n": 300,
+          "profile": "CUDA reranked",
+          "relative_delta": 0.06632671385571928,
+          "value": 0.6995380882205887
+        }
+      ],
+      "reproduction": "python -m evaluation.phase4c.rank PROFILE DOMAIN; python -m evaluation.phase4c.rank_report",
+      "sources": [
+        {
+          "commit": "add27ce54ab35db7ca084369bf06d09b206d3324",
+          "path": "evaluation/reports/phase4c/retrieval.json",
+          "sha256": "7e564f92881caa36c3a550cd750536ea18e51426ead9255db390d291b60b448f"
+        }
+      ],
+      "title": "scifact ndcg@10",
+      "workload": "scifact held-out ranking"
+    },
+    {
+      "configurations": "RRF ablation, CPU L2 INT8, CUDA L4 FP16",
+      "hardware": "Windows, Ryzen 7 5800HS, 16 logical CPUs, RTX 3050 Laptop 4 GiB",
+      "limitations": "Fused row is the CPU candidate order before cross-encoder scoring.",
+      "metric": "recall@5",
+      "observations": [
+        {
+          "absolute_delta": 0.0,
+          "baseline": 0.11905903251547419,
+          "n": 323,
+          "profile": "CPU RRF",
+          "relative_delta": 0.0,
+          "value": 0.11905903251547419
+        },
+        {
+          "absolute_delta": 0.0037657050941974357,
+          "baseline": 0.11905903251547419,
+          "n": 323,
+          "profile": "CPU reranked",
+          "relative_delta": 0.03162889043053499,
+          "value": 0.12282473760967162
+        },
+        {
+          "absolute_delta": 0.006824817285482468,
+          "baseline": 0.11905903251547419,
+          "n": 323,
+          "profile": "CUDA reranked",
+          "relative_delta": 0.05732296946555014,
+          "value": 0.12588384980095665
+        }
+      ],
+      "reproduction": "python -m evaluation.phase4c.rank PROFILE DOMAIN; python -m evaluation.phase4c.rank_report",
+      "sources": [
+        {
+          "commit": "add27ce54ab35db7ca084369bf06d09b206d3324",
+          "path": "evaluation/reports/phase4c/retrieval.json",
+          "sha256": "7e564f92881caa36c3a550cd750536ea18e51426ead9255db390d291b60b448f"
+        }
+      ],
+      "title": "nfcorpus recall@5",
+      "workload": "nfcorpus held-out ranking"
+    },
+    {
+      "configurations": "RRF ablation, CPU L2 INT8, CUDA L4 FP16",
+      "hardware": "Windows, Ryzen 7 5800HS, 16 logical CPUs, RTX 3050 Laptop 4 GiB",
+      "limitations": "Fused row is the CPU candidate order before cross-encoder scoring.",
+      "metric": "rr@10",
+      "observations": [
+        {
+          "absolute_delta": 0.0,
+          "baseline": 0.5271340114993366,
+          "n": 323,
+          "profile": "CPU RRF",
+          "relative_delta": 0.0,
+          "value": 0.5271340114993366
+        },
+        {
+          "absolute_delta": -0.0002936262224187969,
+          "baseline": 0.5271340114993366,
+          "n": 323,
+          "profile": "CPU reranked",
+          "relative_delta": -0.0005570238611309307,
+          "value": 0.5268403852769178
+        },
+        {
+          "absolute_delta": 0.03236276966927121,
+          "baseline": 0.5271340114993366,
+          "n": 323,
+          "profile": "CUDA reranked",
+          "relative_delta": 0.061393818200463315,
+          "value": 0.5594967811686078
+        }
+      ],
+      "reproduction": "python -m evaluation.phase4c.rank PROFILE DOMAIN; python -m evaluation.phase4c.rank_report",
+      "sources": [
+        {
+          "commit": "add27ce54ab35db7ca084369bf06d09b206d3324",
+          "path": "evaluation/reports/phase4c/retrieval.json",
+          "sha256": "7e564f92881caa36c3a550cd750536ea18e51426ead9255db390d291b60b448f"
+        }
+      ],
+      "title": "nfcorpus rr@10",
+      "workload": "nfcorpus held-out ranking"
+    },
+    {
+      "configurations": "RRF ablation, CPU L2 INT8, CUDA L4 FP16",
+      "hardware": "Windows, Ryzen 7 5800HS, 16 logical CPUs, RTX 3050 Laptop 4 GiB",
+      "limitations": "Fused row is the CPU candidate order before cross-encoder scoring.",
+      "metric": "ndcg@10",
+      "observations": [
+        {
+          "absolute_delta": 0.0,
+          "baseline": 0.31542924782983944,
+          "n": 323,
+          "profile": "CPU RRF",
+          "relative_delta": 0.0,
+          "value": 0.31542924782983944
+        },
+        {
+          "absolute_delta": 0.009158775476930114,
+          "baseline": 0.31542924782983944,
+          "n": 323,
+          "profile": "CPU reranked",
+          "relative_delta": 0.02903591071513724,
+          "value": 0.32458802330676956
+        },
+        {
+          "absolute_delta": 0.025224494685346044,
+          "baseline": 0.31542924782983944,
+          "n": 323,
+          "profile": "CUDA reranked",
+          "relative_delta": 0.07996878811616599,
+          "value": 0.3406537425151855
+        }
+      ],
+      "reproduction": "python -m evaluation.phase4c.rank PROFILE DOMAIN; python -m evaluation.phase4c.rank_report",
+      "sources": [
+        {
+          "commit": "add27ce54ab35db7ca084369bf06d09b206d3324",
+          "path": "evaluation/reports/phase4c/retrieval.json",
+          "sha256": "7e564f92881caa36c3a550cd750536ea18e51426ead9255db390d291b60b448f"
+        }
+      ],
+      "title": "nfcorpus ndcg@10",
+      "workload": "nfcorpus held-out ranking"
+    },
+    {
+      "configurations": "RRF ablation, CPU L2 INT8, CUDA L4 FP16",
+      "hardware": "Windows, Ryzen 7 5800HS, 16 logical CPUs, RTX 3050 Laptop 4 GiB",
+      "limitations": "Fused row is the CPU candidate order before cross-encoder scoring.",
+      "metric": "recall@5",
+      "observations": [
+        {
+          "absolute_delta": 0.0,
+          "baseline": 0.3292020308224012,
+          "n": 648,
+          "profile": "CPU RRF",
+          "relative_delta": 0.0,
+          "value": 0.3292020308224012
+        },
+        {
+          "absolute_delta": 0.01940477218254999,
+          "baseline": 0.3292020308224012,
+          "n": 648,
+          "profile": "CPU reranked",
+          "relative_delta": 0.05894487386385089,
+          "value": 0.34860680300495117
+        },
+        {
+          "absolute_delta": 0.046213774223033466,
+          "baseline": 0.3292020308224012,
+          "n": 648,
+          "profile": "CUDA reranked",
+          "relative_delta": 0.14038119420947617,
+          "value": 0.37541580504543465
+        }
+      ],
+      "reproduction": "python -m evaluation.phase4c.rank PROFILE DOMAIN; python -m evaluation.phase4c.rank_report",
+      "sources": [
+        {
+          "commit": "add27ce54ab35db7ca084369bf06d09b206d3324",
+          "path": "evaluation/reports/phase4c/retrieval.json",
+          "sha256": "7e564f92881caa36c3a550cd750536ea18e51426ead9255db390d291b60b448f"
+        }
+      ],
+      "title": "fiqa recall@5",
+      "workload": "fiqa held-out ranking"
+    },
+    {
+      "configurations": "RRF ablation, CPU L2 INT8, CUDA L4 FP16",
+      "hardware": "Windows, Ryzen 7 5800HS, 16 logical CPUs, RTX 3050 Laptop 4 GiB",
+      "limitations": "Fused row is the CPU candidate order before cross-encoder scoring.",
+      "metric": "rr@10",
+      "observations": [
+        {
+          "absolute_delta": 0.0,
+          "baseline": 0.3896745786792083,
+          "n": 648,
+          "profile": "CPU RRF",
+          "relative_delta": 0.0,
+          "value": 0.3896745786792083
+        },
+        {
+          "absolute_delta": 0.03078519988242212,
+          "baseline": 0.3896745786792083,
+          "n": 648,
+          "profile": "CPU reranked",
+          "relative_delta": 0.07900233057739549,
+          "value": 0.4204597785616304
+        },
+        {
+          "absolute_delta": 0.06051464824612973,
+          "baseline": 0.3896745786792083,
+          "n": 648,
+          "profile": "CUDA reranked",
+          "relative_delta": 0.15529534528847772,
+          "value": 0.450189226925338
+        }
+      ],
+      "reproduction": "python -m evaluation.phase4c.rank PROFILE DOMAIN; python -m evaluation.phase4c.rank_report",
+      "sources": [
+        {
+          "commit": "add27ce54ab35db7ca084369bf06d09b206d3324",
+          "path": "evaluation/reports/phase4c/retrieval.json",
+          "sha256": "7e564f92881caa36c3a550cd750536ea18e51426ead9255db390d291b60b448f"
+        }
+      ],
+      "title": "fiqa rr@10",
+      "workload": "fiqa held-out ranking"
+    },
+    {
+      "configurations": "RRF ablation, CPU L2 INT8, CUDA L4 FP16",
+      "hardware": "Windows, Ryzen 7 5800HS, 16 logical CPUs, RTX 3050 Laptop 4 GiB",
+      "limitations": "Fused row is the CPU candidate order before cross-encoder scoring.",
+      "metric": "ndcg@10",
+      "observations": [
+        {
+          "absolute_delta": 0.0,
+          "baseline": 0.32583310379416397,
+          "n": 648,
+          "profile": "CPU RRF",
+          "relative_delta": 0.0,
+          "value": 0.32583310379416397
+        },
+        {
+          "absolute_delta": 0.023513665551069984,
+          "baseline": 0.32583310379416397,
+          "n": 648,
+          "profile": "CPU reranked",
+          "relative_delta": 0.07216475329628905,
+          "value": 0.34934676934523395
+        },
+        {
+          "absolute_delta": 0.0486669002084365,
+          "baseline": 0.32583310379416397,
+          "n": 648,
+          "profile": "CUDA reranked",
+          "relative_delta": 0.14936143578333425,
+          "value": 0.3745000040026005
+        }
+      ],
+      "reproduction": "python -m evaluation.phase4c.rank PROFILE DOMAIN; python -m evaluation.phase4c.rank_report",
+      "sources": [
+        {
+          "commit": "add27ce54ab35db7ca084369bf06d09b206d3324",
+          "path": "evaluation/reports/phase4c/retrieval.json",
+          "sha256": "7e564f92881caa36c3a550cd750536ea18e51426ead9255db390d291b60b448f"
+        }
+      ],
+      "title": "fiqa ndcg@10",
+      "workload": "fiqa held-out ranking"
+    },
+    {
+      "configurations": "CPU",
+      "hardware": "Windows, Ryzen 7 5800HS, 16 logical CPUs, RTX 3050 Laptop 4 GiB",
+      "limitations": "Compare with uncached four-client case; repeated exact cache keys.",
+      "metric": "ms",
+      "observations": [
+        {
+          "absolute_delta": 0.0,
+          "baseline": 1232.221785,
+          "n": 32,
+          "profile": "Uncached",
+          "relative_delta": 0.0,
+          "value": 1232.221785
+        },
+        {
+          "absolute_delta": -1218.059935,
+          "baseline": 1232.221785,
+          "n": 32,
+          "profile": "Cached",
+          "relative_delta": -0.9885070608453819,
+          "value": 14.16185
+        }
+      ],
+      "reproduction": "python -m evaluation.phase4c.serve",
+      "sources": [
+        {
+          "commit": "add27ce54ab35db7ca084369bf06d09b206d3324",
+          "path": "evaluation/reports/phase4c/http-cpu-10000.json",
+          "sha256": "f2ca6fc1e0019eec6fbb36bb944aa4900b64b654dd308285f6dd5ec00f51045c"
+        }
+      ],
+      "title": "CPU exact-cache p95",
+      "workload": "Same 10k passage fixture, four clients"
+    },
+    {
+      "configurations": "CUDA",
+      "hardware": "Windows, Ryzen 7 5800HS, 16 logical CPUs, RTX 3050 Laptop 4 GiB",
+      "limitations": "Compare with uncached four-client case; repeated exact cache keys.",
+      "metric": "ms",
+      "observations": [
+        {
+          "absolute_delta": 0.0,
+          "baseline": 136.886915,
+          "n": 32,
+          "profile": "Uncached",
+          "relative_delta": 0.0,
+          "value": 136.886915
+        },
+        {
+          "absolute_delta": -119.40190999999999,
+          "baseline": 136.886915,
+          "n": 32,
+          "profile": "Cached",
+          "relative_delta": -0.8722667904379319,
+          "value": 17.485004999999997
+        }
+      ],
+      "reproduction": "python -m evaluation.phase4c.serve",
+      "sources": [
+        {
+          "commit": "add27ce54ab35db7ca084369bf06d09b206d3324",
+          "path": "evaluation/reports/phase4c/http-cuda-10000.json",
+          "sha256": "91db966b31531e70e6c1778840e4788f063ef8510af927dd90349ab237e6d94e"
+        }
+      ],
+      "title": "CUDA exact-cache p95",
+      "workload": "Same 10k passage fixture, four clients"
+    },
+    {
+      "configurations": "CPU L2 INT8 vs optional CUDA L4 FP16",
+      "hardware": "Windows, Ryzen 7 5800HS, 16 logical CPUs, RTX 3050 Laptop 4 GiB",
+      "limitations": "Uncached. Goodput uses all attempted time. Peak process memory excludes CUDA allocator.",
+      "metric": "successful requests/s",
+      "observations": [
+        {
+          "absolute_delta": 0.0,
+          "baseline": 3.543132623949383,
+          "n": 32,
+          "profile": "CPU",
+          "relative_delta": 0.0,
+          "value": 3.543132623949383
+        },
+        {
+          "absolute_delta": 14.671421043571812,
+          "baseline": 3.543132623949383,
+          "n": 32,
+          "profile": "CUDA",
+          "relative_delta": 4.140804931884877,
+          "value": 18.214553667521194
+        }
+      ],
+      "reproduction": "python -m evaluation.phase4c.serve",
+      "sources": [
+        {
+          "commit": "add27ce54ab35db7ca084369bf06d09b206d3324",
+          "path": "evaluation/reports/phase4c/http-cpu-10000.json",
+          "sha256": "f2ca6fc1e0019eec6fbb36bb944aa4900b64b654dd308285f6dd5ec00f51045c"
+        },
+        {
+          "commit": "add27ce54ab35db7ca084369bf06d09b206d3324",
+          "path": "evaluation/reports/phase4c/http-cuda-10000.json",
+          "sha256": "91db966b31531e70e6c1778840e4788f063ef8510af927dd90349ab237e6d94e"
+        }
+      ],
+      "title": "HTTP 1 clients qps",
+      "workload": "10k passage fixture, 32 attempts per arm"
+    },
+    {
+      "configurations": "CPU L2 INT8 vs optional CUDA L4 FP16",
+      "hardware": "Windows, Ryzen 7 5800HS, 16 logical CPUs, RTX 3050 Laptop 4 GiB",
+      "limitations": "Uncached. Goodput uses all attempted time. Peak process memory excludes CUDA allocator.",
+      "metric": "HTTP 429",
+      "observations": [
+        {
+          "absolute_delta": 0,
+          "baseline": 0,
+          "n": 32,
+          "profile": "CPU",
+          "relative_delta": null,
+          "value": 0
+        },
+        {
+          "absolute_delta": 0,
+          "baseline": 0,
+          "n": 32,
+          "profile": "CUDA",
+          "relative_delta": null,
+          "value": 0
+        }
+      ],
+      "reproduction": "python -m evaluation.phase4c.serve",
+      "sources": [
+        {
+          "commit": "add27ce54ab35db7ca084369bf06d09b206d3324",
+          "path": "evaluation/reports/phase4c/http-cpu-10000.json",
+          "sha256": "f2ca6fc1e0019eec6fbb36bb944aa4900b64b654dd308285f6dd5ec00f51045c"
+        },
+        {
+          "commit": "add27ce54ab35db7ca084369bf06d09b206d3324",
+          "path": "evaluation/reports/phase4c/http-cuda-10000.json",
+          "sha256": "91db966b31531e70e6c1778840e4788f063ef8510af927dd90349ab237e6d94e"
+        }
+      ],
+      "title": "HTTP 1 clients rejected",
+      "workload": "10k passage fixture, 32 attempts per arm"
+    },
+    {
+      "configurations": "CPU L2 INT8 vs optional CUDA L4 FP16",
+      "hardware": "Windows, Ryzen 7 5800HS, 16 logical CPUs, RTX 3050 Laptop 4 GiB",
+      "limitations": "Uncached. Goodput uses all attempted time. Peak process memory excludes CUDA allocator.",
+      "metric": "process memory bytes",
+      "observations": [
+        {
+          "absolute_delta": 0,
+          "baseline": 830570496,
+          "n": 32,
+          "profile": "CPU",
+          "relative_delta": 0.0,
+          "value": 830570496
+        },
+        {
+          "absolute_delta": 763363328,
+          "baseline": 830570496,
+          "n": 32,
+          "profile": "CUDA",
+          "relative_delta": 0.9190831262082297,
+          "value": 1593933824
+        }
+      ],
+      "reproduction": "python -m evaluation.phase4c.serve",
+      "sources": [
+        {
+          "commit": "add27ce54ab35db7ca084369bf06d09b206d3324",
+          "path": "evaluation/reports/phase4c/http-cpu-10000.json",
+          "sha256": "f2ca6fc1e0019eec6fbb36bb944aa4900b64b654dd308285f6dd5ec00f51045c"
+        },
+        {
+          "commit": "add27ce54ab35db7ca084369bf06d09b206d3324",
+          "path": "evaluation/reports/phase4c/http-cuda-10000.json",
+          "sha256": "91db966b31531e70e6c1778840e4788f063ef8510af927dd90349ab237e6d94e"
+        }
+      ],
+      "title": "HTTP 1 clients peak_bytes",
+      "workload": "10k passage fixture, 32 attempts per arm"
+    },
+    {
+      "configurations": "CPU L2 INT8 vs optional CUDA L4 FP16",
+      "hardware": "Windows, Ryzen 7 5800HS, 16 logical CPUs, RTX 3050 Laptop 4 GiB",
+      "limitations": "Uncached. Goodput uses all attempted time. Peak process memory excludes CUDA allocator.",
+      "metric": "successful requests/s",
+      "observations": [
+        {
+          "absolute_delta": 0.0,
+          "baseline": 3.7700974765816264,
+          "n": 32,
+          "profile": "CPU",
+          "relative_delta": 0.0,
+          "value": 3.7700974765816264
+        },
+        {
+          "absolute_delta": 26.11381659130236,
+          "baseline": 3.7700974765816264,
+          "n": 32,
+          "profile": "CUDA",
+          "relative_delta": 6.926562709190198,
+          "value": 29.883914067883985
+        }
+      ],
+      "reproduction": "python -m evaluation.phase4c.serve",
+      "sources": [
+        {
+          "commit": "add27ce54ab35db7ca084369bf06d09b206d3324",
+          "path": "evaluation/reports/phase4c/http-cpu-10000.json",
+          "sha256": "f2ca6fc1e0019eec6fbb36bb944aa4900b64b654dd308285f6dd5ec00f51045c"
+        },
+        {
+          "commit": "add27ce54ab35db7ca084369bf06d09b206d3324",
+          "path": "evaluation/reports/phase4c/http-cuda-10000.json",
+          "sha256": "91db966b31531e70e6c1778840e4788f063ef8510af927dd90349ab237e6d94e"
+        }
+      ],
+      "title": "HTTP 4 clients qps",
+      "workload": "10k passage fixture, 32 attempts per arm"
+    },
+    {
+      "configurations": "CPU L2 INT8 vs optional CUDA L4 FP16",
+      "hardware": "Windows, Ryzen 7 5800HS, 16 logical CPUs, RTX 3050 Laptop 4 GiB",
+      "limitations": "Uncached. Goodput uses all attempted time. Peak process memory excludes CUDA allocator.",
+      "metric": "HTTP 429",
+      "observations": [
+        {
+          "absolute_delta": 0,
+          "baseline": 0,
+          "n": 32,
+          "profile": "CPU",
+          "relative_delta": null,
+          "value": 0
+        },
+        {
+          "absolute_delta": 0,
+          "baseline": 0,
+          "n": 32,
+          "profile": "CUDA",
+          "relative_delta": null,
+          "value": 0
+        }
+      ],
+      "reproduction": "python -m evaluation.phase4c.serve",
+      "sources": [
+        {
+          "commit": "add27ce54ab35db7ca084369bf06d09b206d3324",
+          "path": "evaluation/reports/phase4c/http-cpu-10000.json",
+          "sha256": "f2ca6fc1e0019eec6fbb36bb944aa4900b64b654dd308285f6dd5ec00f51045c"
+        },
+        {
+          "commit": "add27ce54ab35db7ca084369bf06d09b206d3324",
+          "path": "evaluation/reports/phase4c/http-cuda-10000.json",
+          "sha256": "91db966b31531e70e6c1778840e4788f063ef8510af927dd90349ab237e6d94e"
+        }
+      ],
+      "title": "HTTP 4 clients rejected",
+      "workload": "10k passage fixture, 32 attempts per arm"
+    },
+    {
+      "configurations": "CPU L2 INT8 vs optional CUDA L4 FP16",
+      "hardware": "Windows, Ryzen 7 5800HS, 16 logical CPUs, RTX 3050 Laptop 4 GiB",
+      "limitations": "Uncached. Goodput uses all attempted time. Peak process memory excludes CUDA allocator.",
+      "metric": "process memory bytes",
+      "observations": [
+        {
+          "absolute_delta": 0,
+          "baseline": 836317184,
+          "n": 32,
+          "profile": "CPU",
+          "relative_delta": 0.0,
+          "value": 836317184
+        },
+        {
+          "absolute_delta": 769122304,
+          "baseline": 836317184,
+          "n": 32,
+          "profile": "CUDA",
+          "relative_delta": 0.9196538331562012,
+          "value": 1605439488
+        }
+      ],
+      "reproduction": "python -m evaluation.phase4c.serve",
+      "sources": [
+        {
+          "commit": "add27ce54ab35db7ca084369bf06d09b206d3324",
+          "path": "evaluation/reports/phase4c/http-cpu-10000.json",
+          "sha256": "f2ca6fc1e0019eec6fbb36bb944aa4900b64b654dd308285f6dd5ec00f51045c"
+        },
+        {
+          "commit": "add27ce54ab35db7ca084369bf06d09b206d3324",
+          "path": "evaluation/reports/phase4c/http-cuda-10000.json",
+          "sha256": "91db966b31531e70e6c1778840e4788f063ef8510af927dd90349ab237e6d94e"
+        }
+      ],
+      "title": "HTTP 4 clients peak_bytes",
+      "workload": "10k passage fixture, 32 attempts per arm"
+    },
+    {
+      "configurations": "CPU L2 INT8 vs optional CUDA L4 FP16",
+      "hardware": "Windows, Ryzen 7 5800HS, 16 logical CPUs, RTX 3050 Laptop 4 GiB",
+      "limitations": "Uncached. Goodput uses all attempted time. Peak process memory excludes CUDA allocator.",
+      "metric": "successful requests/s",
+      "observations": [
+        {
+          "absolute_delta": 0.0,
+          "baseline": 3.7735817906729294,
+          "n": 32,
+          "profile": "CPU",
+          "relative_delta": 0.0,
+          "value": 3.7735817906729294
+        },
+        {
+          "absolute_delta": 24.94540338787802,
+          "baseline": 3.7735817906729294,
+          "n": 32,
+          "profile": "CUDA",
+          "relative_delta": 6.61053735459901,
+          "value": 28.71898517855095
+        }
+      ],
+      "reproduction": "python -m evaluation.phase4c.serve",
+      "sources": [
+        {
+          "commit": "add27ce54ab35db7ca084369bf06d09b206d3324",
+          "path": "evaluation/reports/phase4c/http-cpu-10000.json",
+          "sha256": "f2ca6fc1e0019eec6fbb36bb944aa4900b64b654dd308285f6dd5ec00f51045c"
+        },
+        {
+          "commit": "add27ce54ab35db7ca084369bf06d09b206d3324",
+          "path": "evaluation/reports/phase4c/http-cuda-10000.json",
+          "sha256": "91db966b31531e70e6c1778840e4788f063ef8510af927dd90349ab237e6d94e"
+        }
+      ],
+      "title": "HTTP 8 clients qps",
+      "workload": "10k passage fixture, 32 attempts per arm"
+    },
+    {
+      "configurations": "CPU L2 INT8 vs optional CUDA L4 FP16",
+      "hardware": "Windows, Ryzen 7 5800HS, 16 logical CPUs, RTX 3050 Laptop 4 GiB",
+      "limitations": "Uncached. Goodput uses all attempted time. Peak process memory excludes CUDA allocator.",
+      "metric": "HTTP 429",
+      "observations": [
+        {
+          "absolute_delta": 0,
+          "baseline": 0,
+          "n": 32,
+          "profile": "CPU",
+          "relative_delta": null,
+          "value": 0
+        },
+        {
+          "absolute_delta": 0,
+          "baseline": 0,
+          "n": 32,
+          "profile": "CUDA",
+          "relative_delta": null,
+          "value": 0
+        }
+      ],
+      "reproduction": "python -m evaluation.phase4c.serve",
+      "sources": [
+        {
+          "commit": "add27ce54ab35db7ca084369bf06d09b206d3324",
+          "path": "evaluation/reports/phase4c/http-cpu-10000.json",
+          "sha256": "f2ca6fc1e0019eec6fbb36bb944aa4900b64b654dd308285f6dd5ec00f51045c"
+        },
+        {
+          "commit": "add27ce54ab35db7ca084369bf06d09b206d3324",
+          "path": "evaluation/reports/phase4c/http-cuda-10000.json",
+          "sha256": "91db966b31531e70e6c1778840e4788f063ef8510af927dd90349ab237e6d94e"
+        }
+      ],
+      "title": "HTTP 8 clients rejected",
+      "workload": "10k passage fixture, 32 attempts per arm"
+    },
+    {
+      "configurations": "CPU L2 INT8 vs optional CUDA L4 FP16",
+      "hardware": "Windows, Ryzen 7 5800HS, 16 logical CPUs, RTX 3050 Laptop 4 GiB",
+      "limitations": "Uncached. Goodput uses all attempted time. Peak process memory excludes CUDA allocator.",
+      "metric": "process memory bytes",
+      "observations": [
+        {
+          "absolute_delta": 0,
+          "baseline": 837394432,
+          "n": 32,
+          "profile": "CPU",
+          "relative_delta": 0.0,
+          "value": 837394432
+        },
+        {
+          "absolute_delta": 771395584,
+          "baseline": 837394432,
+          "n": 32,
+          "profile": "CUDA",
+          "relative_delta": 0.9211854706958452,
+          "value": 1608790016
+        }
+      ],
+      "reproduction": "python -m evaluation.phase4c.serve",
+      "sources": [
+        {
+          "commit": "add27ce54ab35db7ca084369bf06d09b206d3324",
+          "path": "evaluation/reports/phase4c/http-cpu-10000.json",
+          "sha256": "f2ca6fc1e0019eec6fbb36bb944aa4900b64b654dd308285f6dd5ec00f51045c"
+        },
+        {
+          "commit": "add27ce54ab35db7ca084369bf06d09b206d3324",
+          "path": "evaluation/reports/phase4c/http-cuda-10000.json",
+          "sha256": "91db966b31531e70e6c1778840e4788f063ef8510af927dd90349ab237e6d94e"
+        }
+      ],
+      "title": "HTTP 8 clients peak_bytes",
+      "workload": "10k passage fixture, 32 attempts per arm"
+    },
+    {
+      "configurations": "CPU L2 INT8 vs optional CUDA L4 FP16",
+      "hardware": "Windows, Ryzen 7 5800HS, 16 logical CPUs, RTX 3050 Laptop 4 GiB",
+      "limitations": "Uncached. Goodput uses all attempted time. Peak process memory excludes CUDA allocator.",
+      "metric": "successful requests/s",
+      "observations": [
+        {
+          "absolute_delta": 0.0,
+          "baseline": 4.1642977885061585,
+          "n": 32,
+          "profile": "CPU",
+          "relative_delta": 0.0,
+          "value": 4.1642977885061585
+        },
+        {
+          "absolute_delta": 20.798403774400338,
+          "baseline": 4.1642977885061585,
+          "n": 32,
+          "profile": "CUDA",
+          "relative_delta": 4.994456407946096,
+          "value": 24.962701562906496
+        }
+      ],
+      "reproduction": "python -m evaluation.phase4c.serve",
+      "sources": [
+        {
+          "commit": "add27ce54ab35db7ca084369bf06d09b206d3324",
+          "path": "evaluation/reports/phase4c/http-cpu-10000.json",
+          "sha256": "f2ca6fc1e0019eec6fbb36bb944aa4900b64b654dd308285f6dd5ec00f51045c"
+        },
+        {
+          "commit": "add27ce54ab35db7ca084369bf06d09b206d3324",
+          "path": "evaluation/reports/phase4c/http-cuda-10000.json",
+          "sha256": "91db966b31531e70e6c1778840e4788f063ef8510af927dd90349ab237e6d94e"
+        }
+      ],
+      "title": "HTTP 16 clients qps",
+      "workload": "10k passage fixture, 32 attempts per arm"
+    },
+    {
+      "configurations": "CPU L2 INT8 vs optional CUDA L4 FP16",
+      "hardware": "Windows, Ryzen 7 5800HS, 16 logical CPUs, RTX 3050 Laptop 4 GiB",
+      "limitations": "Uncached. Goodput uses all attempted time. Peak process memory excludes CUDA allocator.",
+      "metric": "HTTP 429",
+      "observations": [
+        {
+          "absolute_delta": 0,
+          "baseline": 24,
+          "n": 32,
+          "profile": "CPU",
+          "relative_delta": 0.0,
+          "value": 24
+        },
+        {
+          "absolute_delta": -1,
+          "baseline": 24,
+          "n": 32,
+          "profile": "CUDA",
+          "relative_delta": -0.041666666666666664,
+          "value": 23
+        }
+      ],
+      "reproduction": "python -m evaluation.phase4c.serve",
+      "sources": [
+        {
+          "commit": "add27ce54ab35db7ca084369bf06d09b206d3324",
+          "path": "evaluation/reports/phase4c/http-cpu-10000.json",
+          "sha256": "f2ca6fc1e0019eec6fbb36bb944aa4900b64b654dd308285f6dd5ec00f51045c"
+        },
+        {
+          "commit": "add27ce54ab35db7ca084369bf06d09b206d3324",
+          "path": "evaluation/reports/phase4c/http-cuda-10000.json",
+          "sha256": "91db966b31531e70e6c1778840e4788f063ef8510af927dd90349ab237e6d94e"
+        }
+      ],
+      "title": "HTTP 16 clients rejected",
+      "workload": "10k passage fixture, 32 attempts per arm"
+    },
+    {
+      "configurations": "CPU L2 INT8 vs optional CUDA L4 FP16",
+      "hardware": "Windows, Ryzen 7 5800HS, 16 logical CPUs, RTX 3050 Laptop 4 GiB",
+      "limitations": "Uncached. Goodput uses all attempted time. Peak process memory excludes CUDA allocator.",
+      "metric": "process memory bytes",
+      "observations": [
+        {
+          "absolute_delta": 0,
+          "baseline": 838533120,
+          "n": 32,
+          "profile": "CPU",
+          "relative_delta": 0.0,
+          "value": 838533120
+        },
+        {
+          "absolute_delta": 774541312,
+          "baseline": 838533120,
+          "n": 32,
+          "profile": "CUDA",
+          "relative_delta": 0.9236860101602188,
+          "value": 1613074432
+        }
+      ],
+      "reproduction": "python -m evaluation.phase4c.serve",
+      "sources": [
+        {
+          "commit": "add27ce54ab35db7ca084369bf06d09b206d3324",
+          "path": "evaluation/reports/phase4c/http-cpu-10000.json",
+          "sha256": "f2ca6fc1e0019eec6fbb36bb944aa4900b64b654dd308285f6dd5ec00f51045c"
+        },
+        {
+          "commit": "add27ce54ab35db7ca084369bf06d09b206d3324",
+          "path": "evaluation/reports/phase4c/http-cuda-10000.json",
+          "sha256": "91db966b31531e70e6c1778840e4788f063ef8510af927dd90349ab237e6d94e"
+        }
+      ],
+      "title": "HTTP 16 clients peak_bytes",
+      "workload": "10k passage fixture, 32 attempts per arm"
+    },
+    {
+      "configurations": "L4 FP16, equal admission limits; lexical cache off-profile, five slots, generation-scoped",
+      "hardware": "Windows, Ryzen 7 5800HS, 16 logical CPUs, RTX 3050 Laptop 4 GiB",
+      "limitations": "Fixed trial order, one run per profile; separate burst still rejects traffic.",
+      "metric": "successful requests/s",
+      "observations": [
+        {
+          "absolute_delta": 0.0,
+          "baseline": 2.846388974654413,
+          "n": 390,
+          "profile": "Default residency",
+          "relative_delta": 0.0,
+          "value": 2.846388974654413
+        },
+        {
+          "absolute_delta": 2.899616007547434,
+          "baseline": 2.846388974654413,
+          "n": 390,
+          "profile": "Five slots",
+          "relative_delta": 1.0186998450903864,
+          "value": 5.746004982201847
+        },
+        {
+          "absolute_delta": 3.1593735544932016,
+          "baseline": 2.846388974654413,
+          "n": 390,
+          "profile": "Scoped invalidation",
+          "relative_delta": 1.109958471110502,
+          "value": 6.005762529147614
+        }
+      ],
+      "reproduction": "python -m evaluation.phase6.benchmarks; serving commands in Phase 5B handoff",
+      "sources": [
+        {
+          "commit": "de599e91ad8027f0a15c804f61b8a0a4e88cc096",
+          "path": "evaluation/reports/phase5b/load-default.json",
+          "sha256": "fce7b7d3919f2e101c0396db94e4087f59c8bda465c87db5fea1e70f672b7bae"
+        },
+        {
+          "commit": "de599e91ad8027f0a15c804f61b8a0a4e88cc096",
+          "path": "evaluation/reports/phase5b/load-multi.json",
+          "sha256": "9b335e4bb52a90750d60589a2343f3117d71e0aeb434ef25a716a0425afb3276"
+        },
+        {
+          "commit": "2982220991690e9d482f50ebdeb7a5c89b480cf3",
+          "path": "evaluation/reports/phase5b/load-scoped.json",
+          "sha256": "88eb8dfa5be8602c5b4a44bd8697e7dee695cde1bb1b8bb5e57f588713b9b710"
+        }
+      ],
+      "title": "Paced CUDA goodput",
+      "workload": "Four 10k workspaces, 65 s at 6/s, fifth workspace updates and local decoder"
+    },
+    {
+      "configurations": "L4 FP16, equal admission limits; lexical cache off-profile, five slots, generation-scoped",
+      "hardware": "Windows, Ryzen 7 5800HS, 16 logical CPUs, RTX 3050 Laptop 4 GiB",
+      "limitations": "Fixed trial order, one run per profile; separate burst still rejects traffic.",
+      "metric": "successful requests",
+      "observations": [
+        {
+          "absolute_delta": 0,
+          "baseline": 188,
+          "n": 390,
+          "profile": "Default residency",
+          "relative_delta": 0.0,
+          "value": 188
+        },
+        {
+          "absolute_delta": 185,
+          "baseline": 188,
+          "n": 390,
+          "profile": "Five slots",
+          "relative_delta": 0.9840425531914894,
+          "value": 373
+        },
+        {
+          "absolute_delta": 202,
+          "baseline": 188,
+          "n": 390,
+          "profile": "Scoped invalidation",
+          "relative_delta": 1.074468085106383,
+          "value": 390
+        }
+      ],
+      "reproduction": "python -m evaluation.phase6.benchmarks; serving commands in Phase 5B handoff",
+      "sources": [
+        {
+          "commit": "de599e91ad8027f0a15c804f61b8a0a4e88cc096",
+          "path": "evaluation/reports/phase5b/load-default.json",
+          "sha256": "fce7b7d3919f2e101c0396db94e4087f59c8bda465c87db5fea1e70f672b7bae"
+        },
+        {
+          "commit": "de599e91ad8027f0a15c804f61b8a0a4e88cc096",
+          "path": "evaluation/reports/phase5b/load-multi.json",
+          "sha256": "9b335e4bb52a90750d60589a2343f3117d71e0aeb434ef25a716a0425afb3276"
+        },
+        {
+          "commit": "2982220991690e9d482f50ebdeb7a5c89b480cf3",
+          "path": "evaluation/reports/phase5b/load-scoped.json",
+          "sha256": "88eb8dfa5be8602c5b4a44bd8697e7dee695cde1bb1b8bb5e57f588713b9b710"
+        }
+      ],
+      "title": "Paced CUDA success",
+      "workload": "Four 10k workspaces, 65 s at 6/s, fifth workspace updates and local decoder"
+    },
+    {
+      "configurations": "L4 FP16, equal admission limits; lexical cache off-profile, five slots, generation-scoped",
+      "hardware": "Windows, Ryzen 7 5800HS, 16 logical CPUs, RTX 3050 Laptop 4 GiB",
+      "limitations": "Fixed trial order, one run per profile; separate burst still rejects traffic.",
+      "metric": "HTTP 429",
+      "observations": [
+        {
+          "absolute_delta": 0,
+          "baseline": 202,
+          "n": 390,
+          "profile": "Default residency",
+          "relative_delta": 0.0,
+          "value": 202
+        },
+        {
+          "absolute_delta": -185,
+          "baseline": 202,
+          "n": 390,
+          "profile": "Five slots",
+          "relative_delta": -0.9158415841584159,
+          "value": 17
+        },
+        {
+          "absolute_delta": -202,
+          "baseline": 202,
+          "n": 390,
+          "profile": "Scoped invalidation",
+          "relative_delta": -1.0,
+          "value": 0
+        }
+      ],
+      "reproduction": "python -m evaluation.phase6.benchmarks; serving commands in Phase 5B handoff",
+      "sources": [
+        {
+          "commit": "de599e91ad8027f0a15c804f61b8a0a4e88cc096",
+          "path": "evaluation/reports/phase5b/load-default.json",
+          "sha256": "fce7b7d3919f2e101c0396db94e4087f59c8bda465c87db5fea1e70f672b7bae"
+        },
+        {
+          "commit": "de599e91ad8027f0a15c804f61b8a0a4e88cc096",
+          "path": "evaluation/reports/phase5b/load-multi.json",
+          "sha256": "9b335e4bb52a90750d60589a2343f3117d71e0aeb434ef25a716a0425afb3276"
+        },
+        {
+          "commit": "2982220991690e9d482f50ebdeb7a5c89b480cf3",
+          "path": "evaluation/reports/phase5b/load-scoped.json",
+          "sha256": "88eb8dfa5be8602c5b4a44bd8697e7dee695cde1bb1b8bb5e57f588713b9b710"
+        }
+      ],
+      "title": "Paced CUDA rejection",
+      "workload": "Four 10k workspaces, 65 s at 6/s, fifth workspace updates and local decoder"
+    },
+    {
+      "configurations": "CUDA L4 FP16, baseline and optional cache profiles",
+      "hardware": "Windows, Ryzen 7 5800HS, 16 logical CPUs, RTX 3050 Laptop 4 GiB",
+      "limitations": "390 offered per arm; n reports successful requests. All rejections are included in separate panels.",
+      "metric": "successful latency ms",
+      "observations": [
+        {
+          "absolute_delta": 0.0,
+          "baseline": 2429.6284000156447,
+          "n": 188,
+          "profile": "Default residency",
+          "relative_delta": 0.0,
+          "value": 2429.6284000156447
+        },
+        {
+          "absolute_delta": -2346.310100023402,
+          "baseline": 2429.6284000156447,
+          "n": 373,
+          "profile": "Five slots",
+          "relative_delta": -0.9657073896602022,
+          "value": 83.31829999224283
+        },
+        {
+          "absolute_delta": -2347.0846000127494,
+          "baseline": 2429.6284000156447,
+          "n": 390,
+          "profile": "Scoped invalidation",
+          "relative_delta": -0.9660261626829997,
+          "value": 82.5438000028953
+        }
+      ],
+      "reproduction": "python -m evaluation.phase5b.serving default; python -m evaluation.phase5b.serving scoped",
+      "sources": [
+        {
+          "commit": "de599e91ad8027f0a15c804f61b8a0a4e88cc096",
+          "path": "evaluation/reports/phase5b/load-default.json",
+          "sha256": "fce7b7d3919f2e101c0396db94e4087f59c8bda465c87db5fea1e70f672b7bae"
+        },
+        {
+          "commit": "de599e91ad8027f0a15c804f61b8a0a4e88cc096",
+          "path": "evaluation/reports/phase5b/load-multi.json",
+          "sha256": "9b335e4bb52a90750d60589a2343f3117d71e0aeb434ef25a716a0425afb3276"
+        },
+        {
+          "commit": "2982220991690e9d482f50ebdeb7a5c89b480cf3",
+          "path": "evaluation/reports/phase5b/load-scoped.json",
+          "sha256": "88eb8dfa5be8602c5b4a44bd8697e7dee695cde1bb1b8bb5e57f588713b9b710"
+        }
+      ],
+      "title": "Paced CUDA p50",
+      "workload": "Four held workspaces with 10k passages each; mixed ingest and decoding"
+    },
+    {
+      "configurations": "CUDA L4 FP16, baseline and optional cache profiles",
+      "hardware": "Windows, Ryzen 7 5800HS, 16 logical CPUs, RTX 3050 Laptop 4 GiB",
+      "limitations": "390 offered per arm; n reports successful requests. All rejections are included in separate panels.",
+      "metric": "successful latency ms",
+      "observations": [
+        {
+          "absolute_delta": 0.0,
+          "baseline": 4754.9920699893855,
+          "n": 188,
+          "profile": "Default residency",
+          "relative_delta": 0.0,
+          "value": 4754.9920699893855
+        },
+        {
+          "absolute_delta": -4423.20830997633,
+          "baseline": 4754.9920699893855,
+          "n": 373,
+          "profile": "Five slots",
+          "relative_delta": -0.9302241191721281,
+          "value": 331.7837600130554
+        },
+        {
+          "absolute_delta": -4647.339754996939,
+          "baseline": 4754.9920699893855,
+          "n": 390,
+          "profile": "Scoped invalidation",
+          "relative_delta": -0.9773601483645193,
+          "value": 107.65231499244692
+        }
+      ],
+      "reproduction": "python -m evaluation.phase5b.serving default; python -m evaluation.phase5b.serving scoped",
+      "sources": [
+        {
+          "commit": "de599e91ad8027f0a15c804f61b8a0a4e88cc096",
+          "path": "evaluation/reports/phase5b/load-default.json",
+          "sha256": "fce7b7d3919f2e101c0396db94e4087f59c8bda465c87db5fea1e70f672b7bae"
+        },
+        {
+          "commit": "de599e91ad8027f0a15c804f61b8a0a4e88cc096",
+          "path": "evaluation/reports/phase5b/load-multi.json",
+          "sha256": "9b335e4bb52a90750d60589a2343f3117d71e0aeb434ef25a716a0425afb3276"
+        },
+        {
+          "commit": "2982220991690e9d482f50ebdeb7a5c89b480cf3",
+          "path": "evaluation/reports/phase5b/load-scoped.json",
+          "sha256": "88eb8dfa5be8602c5b4a44bd8697e7dee695cde1bb1b8bb5e57f588713b9b710"
+        }
+      ],
+      "title": "Paced CUDA p95",
+      "workload": "Four held workspaces with 10k passages each; mixed ingest and decoding"
+    },
+    {
+      "configurations": "CUDA L4 FP16, baseline and optional cache profiles",
+      "hardware": "Windows, Ryzen 7 5800HS, 16 logical CPUs, RTX 3050 Laptop 4 GiB",
+      "limitations": "390 offered per arm; n reports successful requests. All rejections are included in separate panels.",
+      "metric": "successful latency ms",
+      "observations": [
+        {
+          "absolute_delta": 0.0,
+          "baseline": 5310.5791349938945,
+          "n": 188,
+          "profile": "Default residency",
+          "relative_delta": 0.0,
+          "value": 5310.5791349938945
+        },
+        {
+          "absolute_delta": -2607.0159269936266,
+          "baseline": 5310.5791349938945,
+          "n": 373,
+          "profile": "Five slots",
+          "relative_delta": -0.4909099103362903,
+          "value": 2703.563208000268
+        },
+        {
+          "absolute_delta": -5193.770705987407,
+          "baseline": 5310.5791349938945,
+          "n": 390,
+          "profile": "Scoped invalidation",
+          "relative_delta": -0.9780045780248746,
+          "value": 116.80842900648723
+        }
+      ],
+      "reproduction": "python -m evaluation.phase5b.serving default; python -m evaluation.phase5b.serving scoped",
+      "sources": [
+        {
+          "commit": "de599e91ad8027f0a15c804f61b8a0a4e88cc096",
+          "path": "evaluation/reports/phase5b/load-default.json",
+          "sha256": "fce7b7d3919f2e101c0396db94e4087f59c8bda465c87db5fea1e70f672b7bae"
+        },
+        {
+          "commit": "de599e91ad8027f0a15c804f61b8a0a4e88cc096",
+          "path": "evaluation/reports/phase5b/load-multi.json",
+          "sha256": "9b335e4bb52a90750d60589a2343f3117d71e0aeb434ef25a716a0425afb3276"
+        },
+        {
+          "commit": "2982220991690e9d482f50ebdeb7a5c89b480cf3",
+          "path": "evaluation/reports/phase5b/load-scoped.json",
+          "sha256": "88eb8dfa5be8602c5b4a44bd8697e7dee695cde1bb1b8bb5e57f588713b9b710"
+        }
+      ],
+      "title": "Paced CUDA p99",
+      "workload": "Four held workspaces with 10k passages each; mixed ingest and decoding"
+    },
+    {
+      "configurations": "Prior extraction, default premise guard, trained GPU reader (experimental)",
+      "hardware": "Windows, Ryzen 7 5800HS, 16 logical CPUs, RTX 3050 Laptop 4 GiB",
+      "limitations": "Reference match and citation completeness are proxies; no semantic judge or retrieval stage.",
+      "metric": "false_accepts",
+      "observations": [
+        {
+          "absolute_delta": 0,
+          "baseline": 181,
+          "n": 300,
+          "profile": "baseline",
+          "relative_delta": 0.0,
+          "value": 181
+        },
+        {
+          "absolute_delta": -15,
+          "baseline": 181,
+          "n": 300,
+          "profile": "guard",
+          "relative_delta": -0.08287292817679558,
+          "value": 166
+        },
+        {
+          "absolute_delta": -86,
+          "baseline": 181,
+          "n": 300,
+          "profile": "reader",
+          "relative_delta": -0.47513812154696133,
+          "value": 95
+        }
+      ],
+      "reproduction": "python -m evaluation.phase5b.answerability",
+      "sources": [
+        {
+          "commit": "a57ee8f076d0fa9eb614ac404dea83382f5506e2",
+          "path": "evaluation/reports/phase5b/answerability.json",
+          "sha256": "413f2709fe03d65fbc33c0cc0be1ec1e0f3fd114213c490a9e4bc50db8bbc40f"
+        }
+      ],
+      "title": "Public answerability false_accepts",
+      "workload": "SQuAD 2.0 public-training article-disjoint test; supplied paragraph"
+    },
+    {
+      "configurations": "Prior extraction, default premise guard, trained GPU reader (experimental)",
+      "hardware": "Windows, Ryzen 7 5800HS, 16 logical CPUs, RTX 3050 Laptop 4 GiB",
+      "limitations": "Reference match and citation completeness are proxies; no semantic judge or retrieval stage.",
+      "metric": "abstain_f1",
+      "observations": [
+        {
+          "absolute_delta": 0.0,
+          "baseline": 0.46393762183235865,
+          "n": 600,
+          "profile": "baseline",
+          "relative_delta": 0.0,
+          "value": 0.46393762183235865
+        },
+        {
+          "absolute_delta": 0.042678635256488295,
+          "baseline": 0.46393762183235865,
+          "n": 600,
+          "profile": "guard",
+          "relative_delta": 0.09199218439738864,
+          "value": 0.5066162570888469
+        },
+        {
+          "absolute_delta": 0.228629945735209,
+          "baseline": 0.46393762183235865,
+          "n": 600,
+          "profile": "reader",
+          "relative_delta": 0.4928032023620262,
+          "value": 0.6925675675675677
+        }
+      ],
+      "reproduction": "python -m evaluation.phase5b.answerability",
+      "sources": [
+        {
+          "commit": "a57ee8f076d0fa9eb614ac404dea83382f5506e2",
+          "path": "evaluation/reports/phase5b/answerability.json",
+          "sha256": "413f2709fe03d65fbc33c0cc0be1ec1e0f3fd114213c490a9e4bc50db8bbc40f"
+        }
+      ],
+      "title": "Public answerability abstain_f1",
+      "workload": "SQuAD 2.0 public-training article-disjoint test; supplied paragraph"
+    },
+    {
+      "configurations": "Prior extraction, default premise guard, trained GPU reader (experimental)",
+      "hardware": "Windows, Ryzen 7 5800HS, 16 logical CPUs, RTX 3050 Laptop 4 GiB",
+      "limitations": "Reference match and citation completeness are proxies; no semantic judge or retrieval stage.",
+      "metric": "coverage",
+      "observations": [
+        {
+          "absolute_delta": 0.0,
+          "baseline": 0.6866666666666666,
+          "n": 300,
+          "profile": "baseline",
+          "relative_delta": 0.0,
+          "value": 0.6866666666666666
+        },
+        {
+          "absolute_delta": -0.0033333333333332993,
+          "baseline": 0.6866666666666666,
+          "n": 300,
+          "profile": "guard",
+          "relative_delta": -0.004854368932038785,
+          "value": 0.6833333333333333
+        },
+        {
+          "absolute_delta": 0.023333333333333317,
+          "baseline": 0.6866666666666666,
+          "n": 300,
+          "profile": "reader",
+          "relative_delta": 0.03398058252427182,
+          "value": 0.71
+        }
+      ],
+      "reproduction": "python -m evaluation.phase5b.answerability",
+      "sources": [
+        {
+          "commit": "a57ee8f076d0fa9eb614ac404dea83382f5506e2",
+          "path": "evaluation/reports/phase5b/answerability.json",
+          "sha256": "413f2709fe03d65fbc33c0cc0be1ec1e0f3fd114213c490a9e4bc50db8bbc40f"
+        }
+      ],
+      "title": "Public answerability coverage",
+      "workload": "SQuAD 2.0 public-training article-disjoint test; supplied paragraph"
+    },
+    {
+      "configurations": "Prior extraction, default premise guard, trained GPU reader (experimental)",
+      "hardware": "Windows, Ryzen 7 5800HS, 16 logical CPUs, RTX 3050 Laptop 4 GiB",
+      "limitations": "Reference match and citation completeness are proxies; no semantic judge or retrieval stage.",
+      "metric": "unsupported_per_question",
+      "observations": [
+        {
+          "absolute_delta": 0.0,
+          "baseline": 0.3433333333333333,
+          "n": 600,
+          "profile": "baseline",
+          "relative_delta": 0.0,
+          "value": 0.3433333333333333
+        },
+        {
+          "absolute_delta": -0.024999999999999967,
+          "baseline": 0.3433333333333333,
+          "n": 600,
+          "profile": "guard",
+          "relative_delta": -0.07281553398058242,
+          "value": 0.31833333333333336
+        },
+        {
+          "absolute_delta": -0.16833333333333333,
+          "baseline": 0.3433333333333333,
+          "n": 600,
+          "profile": "reader",
+          "relative_delta": -0.49029126213592233,
+          "value": 0.175
+        }
+      ],
+      "reproduction": "python -m evaluation.phase5b.answerability",
+      "sources": [
+        {
+          "commit": "a57ee8f076d0fa9eb614ac404dea83382f5506e2",
+          "path": "evaluation/reports/phase5b/answerability.json",
+          "sha256": "413f2709fe03d65fbc33c0cc0be1ec1e0f3fd114213c490a9e4bc50db8bbc40f"
+        }
+      ],
+      "title": "Public answerability unsupported_per_question",
+      "workload": "SQuAD 2.0 public-training article-disjoint test; supplied paragraph"
+    },
+    {
+      "configurations": "Prior extraction, default premise guard, trained GPU reader (experimental)",
+      "hardware": "Windows, Ryzen 7 5800HS, 16 logical CPUs, RTX 3050 Laptop 4 GiB",
+      "limitations": "Reference match and citation completeness are proxies; no semantic judge or retrieval stage.",
+      "metric": "answerable_span_recall",
+      "observations": [
+        {
+          "absolute_delta": 0.0,
+          "baseline": 0.6033333333333334,
+          "n": 300,
+          "profile": "baseline",
+          "relative_delta": 0.0,
+          "value": 0.6033333333333334
+        },
+        {
+          "absolute_delta": -0.0033333333333334103,
+          "baseline": 0.6033333333333334,
+          "n": 300,
+          "profile": "guard",
+          "relative_delta": -0.005524861878453166,
+          "value": 0.6
+        },
+        {
+          "absolute_delta": 0.07333333333333325,
+          "baseline": 0.6033333333333334,
+          "n": 300,
+          "profile": "reader",
+          "relative_delta": 0.12154696132596671,
+          "value": 0.6766666666666666
+        }
+      ],
+      "reproduction": "python -m evaluation.phase5b.answerability",
+      "sources": [
+        {
+          "commit": "a57ee8f076d0fa9eb614ac404dea83382f5506e2",
+          "path": "evaluation/reports/phase5b/answerability.json",
+          "sha256": "413f2709fe03d65fbc33c0cc0be1ec1e0f3fd114213c490a9e4bc50db8bbc40f"
+        }
+      ],
+      "title": "Public answerability answerable_span_recall",
+      "workload": "SQuAD 2.0 public-training article-disjoint test; supplied paragraph"
+    },
+    {
+      "configurations": "Prior extraction, default premise guard, trained GPU reader (experimental)",
+      "hardware": "Windows, Ryzen 7 5800HS, 16 logical CPUs, RTX 3050 Laptop 4 GiB",
+      "limitations": "Reference match and citation completeness are proxies; no semantic judge or retrieval stage.",
+      "metric": "citation_completeness",
+      "observations": [
+        {
+          "absolute_delta": 0.0,
+          "baseline": 0.6033333333333334,
+          "n": 300,
+          "profile": "baseline",
+          "relative_delta": 0.0,
+          "value": 0.6033333333333334
+        },
+        {
+          "absolute_delta": -0.0033333333333334103,
+          "baseline": 0.6033333333333334,
+          "n": 300,
+          "profile": "guard",
+          "relative_delta": -0.005524861878453166,
+          "value": 0.6
+        },
+        {
+          "absolute_delta": 0.07333333333333325,
+          "baseline": 0.6033333333333334,
+          "n": 300,
+          "profile": "reader",
+          "relative_delta": 0.12154696132596671,
+          "value": 0.6766666666666666
+        }
+      ],
+      "reproduction": "python -m evaluation.phase5b.answerability",
+      "sources": [
+        {
+          "commit": "a57ee8f076d0fa9eb614ac404dea83382f5506e2",
+          "path": "evaluation/reports/phase5b/answerability.json",
+          "sha256": "413f2709fe03d65fbc33c0cc0be1ec1e0f3fd114213c490a9e4bc50db8bbc40f"
+        }
+      ],
+      "title": "Public answerability citation_completeness",
+      "workload": "SQuAD 2.0 public-training article-disjoint test; supplied paragraph"
+    },
+    {
+      "configurations": "FAISS HNSW ANN; never promoted to production",
+      "hardware": "Windows, Ryzen 7 5800HS, 16 logical CPUs, RTX 3050 Laptop 4 GiB",
+      "limitations": "ANN only; low latency does not imply equivalent retrieval.",
+      "metric": "ms p95",
+      "observations": [
+        {
+          "absolute_delta": 0.0,
+          "baseline": 0.066675,
+          "n": 96,
+          "profile": "1,000 vectors",
+          "relative_delta": 0.0,
+          "value": 0.066675
+        },
+        {
+          "absolute_delta": 0.06205000000000001,
+          "baseline": 0.066675,
+          "n": 96,
+          "profile": "10,000 vectors",
+          "relative_delta": 0.9306336707911512,
+          "value": 0.128725
+        },
+        {
+          "absolute_delta": 0.08447500000000001,
+          "baseline": 0.066675,
+          "n": 96,
+          "profile": "50,000 vectors",
+          "relative_delta": 1.2669666291713537,
+          "value": 0.15115
+        },
+        {
+          "absolute_delta": 0.1128,
+          "baseline": 0.066675,
+          "n": 96,
+          "profile": "100,000 vectors",
+          "relative_delta": 1.6917885264341956,
+          "value": 0.179475
+        }
+      ],
+      "reproduction": "python -m evaluation.phase4y.scale SIZE",
+      "sources": [
+        {
+          "commit": "8e97276a95a26e7f1407899ea44b15c1d1223f46",
+          "path": "evaluation/reports/phase4y/hnsw1000.json",
+          "sha256": "4f21cde5586d59da52541e5140869f3eab7628e8a58552d6c9522907b465f178"
+        },
+        {
+          "commit": "8e97276a95a26e7f1407899ea44b15c1d1223f46",
+          "path": "evaluation/reports/phase4y/hnsw10000.json",
+          "sha256": "7e69f6f5793ec4acb82709f514b53822fa381b3de897bc73067b33e19c6d0b7d"
+        },
+        {
+          "commit": "8e97276a95a26e7f1407899ea44b15c1d1223f46",
+          "path": "evaluation/reports/phase4y/hnsw50000.json",
+          "sha256": "285fcc26c800a98ff3a203f4f30c4988c374e6d8d01142722b12c486ead61d41"
+        },
+        {
+          "commit": "8e97276a95a26e7f1407899ea44b15c1d1223f46",
+          "path": "evaluation/reports/phase4y/hnsw100000.json",
+          "sha256": "f691e08c47d27bf879243e3a6e18f70e3ba25aabcb29666704dbe0aaba067fc1"
+        }
+      ],
+      "title": "Experimental FAISS ann_ms",
+      "workload": "Cached vectors with synthetic scaling beyond 10k"
+    },
+    {
+      "configurations": "FAISS HNSW ANN; never promoted to production",
+      "hardware": "Windows, Ryzen 7 5800HS, 16 logical CPUs, RTX 3050 Laptop 4 GiB",
+      "limitations": "ANN only; low latency does not imply equivalent retrieval.",
+      "metric": "exact overlap@10",
+      "observations": [
+        {
+          "absolute_delta": 0.0,
+          "baseline": 0.9874999999999999,
+          "n": 96,
+          "profile": "1,000 vectors",
+          "relative_delta": 0.0,
+          "value": 0.9874999999999999
+        },
+        {
+          "absolute_delta": -0.09062499999999996,
+          "baseline": 0.9874999999999999,
+          "n": 96,
+          "profile": "10,000 vectors",
+          "relative_delta": -0.09177215189873414,
+          "value": 0.896875
+        },
+        {
+          "absolute_delta": -0.15625,
+          "baseline": 0.9874999999999999,
+          "n": 96,
+          "profile": "50,000 vectors",
+          "relative_delta": -0.15822784810126583,
+          "value": 0.8312499999999999
+        },
+        {
+          "absolute_delta": -0.27187499999999987,
+          "baseline": 0.9874999999999999,
+          "n": 96,
+          "profile": "100,000 vectors",
+          "relative_delta": -0.2753164556962024,
+          "value": 0.7156250000000001
+        }
+      ],
+      "reproduction": "python -m evaluation.phase4y.scale SIZE",
+      "sources": [
+        {
+          "commit": "8e97276a95a26e7f1407899ea44b15c1d1223f46",
+          "path": "evaluation/reports/phase4y/hnsw1000.json",
+          "sha256": "4f21cde5586d59da52541e5140869f3eab7628e8a58552d6c9522907b465f178"
+        },
+        {
+          "commit": "8e97276a95a26e7f1407899ea44b15c1d1223f46",
+          "path": "evaluation/reports/phase4y/hnsw10000.json",
+          "sha256": "7e69f6f5793ec4acb82709f514b53822fa381b3de897bc73067b33e19c6d0b7d"
+        },
+        {
+          "commit": "8e97276a95a26e7f1407899ea44b15c1d1223f46",
+          "path": "evaluation/reports/phase4y/hnsw50000.json",
+          "sha256": "285fcc26c800a98ff3a203f4f30c4988c374e6d8d01142722b12c486ead61d41"
+        },
+        {
+          "commit": "8e97276a95a26e7f1407899ea44b15c1d1223f46",
+          "path": "evaluation/reports/phase4y/hnsw100000.json",
+          "sha256": "f691e08c47d27bf879243e3a6e18f70e3ba25aabcb29666704dbe0aaba067fc1"
+        }
+      ],
+      "title": "Experimental FAISS overlap10",
+      "workload": "Cached vectors with synthetic scaling beyond 10k"
+    },
+    {
+      "configurations": "Qwen 2.5 1.5B Q4, verified generation with fallback, deterministic extraction",
+      "hardware": "Windows, Ryzen 7 5800HS, 16 logical CPUs, RTX 3050 Laptop 4 GiB",
+      "limitations": "Different workloads from Phase 5B. Short-answer matches and citation metrics use annotation proxies.",
+      "metric": "citation_recall",
+      "observations": [
+        {
+          "absolute_delta": 0.0,
+          "baseline": 0.4050632911392405,
+          "n": 80,
+          "profile": "Generated",
+          "relative_delta": 0.0,
+          "value": 0.4050632911392405
+        },
+        {
+          "absolute_delta": 0.10126582278481017,
+          "baseline": 0.4050632911392405,
+          "n": 80,
+          "profile": "Fallback-assisted",
+          "relative_delta": 0.2500000000000001,
+          "value": 0.5063291139240507
+        },
+        {
+          "absolute_delta": -0.050632911392405056,
+          "baseline": 0.4050632911392405,
+          "n": 80,
+          "profile": "Extraction",
+          "relative_delta": -0.12499999999999999,
+          "value": 0.35443037974683544
+        }
+      ],
+      "reproduction": "python -m evaluation.phase4c.qa_report",
+      "sources": [
+        {
+          "commit": "f83ffbcf2dd57fb9fc677a57fe547f0fa455ba7e",
+          "path": "evaluation/reports/phase4c/qa.json",
+          "sha256": "4c20c32bbcaf3b3e7a9272f2403b39fe3a03ee11e8f61c0257837b61ce3eb41f"
+        }
+      ],
+      "title": "Local QA citation_recall",
+      "workload": "80 public judgments across SQuAD, HotpotQA and FinQA"
+    },
+    {
+      "configurations": "Qwen 2.5 1.5B Q4, verified generation with fallback, deterministic extraction",
+      "hardware": "Windows, Ryzen 7 5800HS, 16 logical CPUs, RTX 3050 Laptop 4 GiB",
+      "limitations": "Different workloads from Phase 5B. Short-answer matches and citation metrics use annotation proxies.",
+      "metric": "abstain_f1",
+      "observations": [
+        {
+          "absolute_delta": 0.0,
+          "baseline": 0.0,
+          "n": 80,
+          "profile": "Generated",
+          "relative_delta": null,
+          "value": 0.0
+        },
+        {
+          "absolute_delta": 0.27906976744186046,
+          "baseline": 0.0,
+          "n": 80,
+          "profile": "Fallback-assisted",
+          "relative_delta": null,
+          "value": 0.27906976744186046
+        },
+        {
+          "absolute_delta": 0.3157894736842105,
+          "baseline": 0.0,
+          "n": 80,
+          "profile": "Extraction",
+          "relative_delta": null,
+          "value": 0.3157894736842105
+        }
+      ],
+      "reproduction": "python -m evaluation.phase4c.qa_report",
+      "sources": [
+        {
+          "commit": "f83ffbcf2dd57fb9fc677a57fe547f0fa455ba7e",
+          "path": "evaluation/reports/phase4c/qa.json",
+          "sha256": "4c20c32bbcaf3b3e7a9272f2403b39fe3a03ee11e8f61c0257837b61ce3eb41f"
+        }
+      ],
+      "title": "Local QA abstain_f1",
+      "workload": "80 public judgments across SQuAD, HotpotQA and FinQA"
+    },
+    {
+      "configurations": "Qwen 2.5 1.5B Q4, verified generation with fallback, deterministic extraction",
+      "hardware": "Windows, Ryzen 7 5800HS, 16 logical CPUs, RTX 3050 Laptop 4 GiB",
+      "limitations": "Different workloads from Phase 5B. Short-answer matches and citation metrics use annotation proxies.",
+      "metric": "em",
+      "observations": [
+        {
+          "absolute_delta": 0.0,
+          "baseline": 0.25,
+          "n": 80,
+          "profile": "Generated",
+          "relative_delta": 0.0,
+          "value": 0.25
+        },
+        {
+          "absolute_delta": 0.03749999999999998,
+          "baseline": 0.25,
+          "n": 80,
+          "profile": "Fallback-assisted",
+          "relative_delta": 0.1499999999999999,
+          "value": 0.2875
+        },
+        {
+          "absolute_delta": -0.1375,
+          "baseline": 0.25,
+          "n": 80,
+          "profile": "Extraction",
+          "relative_delta": -0.55,
+          "value": 0.1125
+        }
+      ],
+      "reproduction": "python -m evaluation.phase4c.qa_report",
+      "sources": [
+        {
+          "commit": "f83ffbcf2dd57fb9fc677a57fe547f0fa455ba7e",
+          "path": "evaluation/reports/phase4c/qa.json",
+          "sha256": "4c20c32bbcaf3b3e7a9272f2403b39fe3a03ee11e8f61c0257837b61ce3eb41f"
+        }
+      ],
+      "title": "Local QA em",
+      "workload": "80 public judgments across SQuAD, HotpotQA and FinQA"
+    }
+  ],
+  "schema": 1,
+  "snapshots": {
+    "phase1_reference": {
+      "data": {
+        "B0": {
+          "build_ms": {
+            "embedding": 9327.595,
+            "model_init": 1400.1976,
+            "vector_build_inclusive": 9525.3954,
+            "vector_index_residual": 197.80040000000008
+          },
+          "cache_hit_rate": null,
+          "cache_hits": null,
+          "chunks_per_second": 13.437762384121084,
+          "cold_ms": {
+            "citations": 0.0094,
+            "context": 0.0166,
+            "dense_inclusive": 14.9978,
+            "end_to_end_no_generation": 15.0509,
+            "query_embedding": 5.455,
+            "retrieval": 15.0089
+          },
+          "completed": 16,
+          "cpu_percent": 8.4,
+          "error_rate": 0.0,
+          "errors": 0,
+          "generation_ms": null,
+          "index_bytes": 2699428,
+          "manifest": {
+            "archive_sha256": "536e14446a0ba56ed1398ab1055f39fe852686ecad24a6306c80c490fa8e0165",
+            "commit": "93fb2f1d8ccb1c51b125a158ea3738015fbb94d9",
+            "dataset": "scifact",
+            "documents": 128,
+            "embedding": "sentence-transformers/all-MiniLM-L6-v2",
+            "logical_cpu": 16,
+            "profile": "light",
+            "python": "3.12.4",
+            "queries": 8,
+            "repeats": 2,
+            "reranker": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+            "seed": 412,
+            "system": "Windows",
+            "threads": "2",
+            "variant": "B0",
+            "versions": {
+              "chromadb": "1.5.9",
+              "fastembed": "0.8.0",
+              "psutil": "7.2.2",
+              "rank-bm25": "0.2.2",
+              "sentence-transformers": "6.0.0",
+              "torch": "2.16.0+cpu"
+            },
+            "workload": "c3f99d9a7b97fb05b4b44b4ba23c9f98bf01631d903b58e94c34b5bff9544f28"
+          },
+          "peak_working_set_bytes": 399446016,
+          "qps": 86.17407054503414,
+          "quality": {
+            "ann_recall": 1.0,
+            "candidate_recall": 1.0,
+            "hit@1": 0.875,
+            "hit@5": 1,
+            "ndcg@5": 0.9375,
+            "precision@5": 0.25,
+            "recall@1": 0.75,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "uplift_ndcg@5": 0.0
+          },
+          "timeouts": null,
+          "tokens": null,
+          "warm_ms": {
+            "citations": {
+              "mean": 0.00761875,
+              "mean_ci95": [
+                0.0073124999999999996,
+                0.0079625
+              ],
+              "n": 16,
+              "p50": 0.0074,
+              "p90": 0.0087,
+              "p95": 0.008725,
+              "p99": 0.008785000000000001
+            },
+            "context": {
+              "mean": 0.01483125,
+              "mean_ci95": [
+                0.01370625,
+                0.01610625
+              ],
+              "n": 16,
+              "p50": 0.0148,
+              "p90": 0.0174,
+              "p95": 0.01935,
+              "p99": 0.02067
+            },
+            "dense_excluding_embedding": {
+              "mean": 5.7832875,
+              "mean_ci95": [
+                5.6826625,
+                5.9116687500000005
+              ],
+              "n": 16,
+              "p50": 5.76975,
+              "p90": 5.96925,
+              "p95": 6.121174999999999,
+              "p99": 6.414875
+            },
+            "dense_inclusive": {
+              "mean": 11.5508375,
+              "mean_ci95": [
+                11.20626875,
+                11.9481375
+              ],
+              "n": 16,
+              "p50": 11.51395,
+              "p90": 12.5373,
+              "p95": 12.95205,
+              "p99": 13.27689
+            },
+            "end_to_end_no_generation": {
+              "mean": 11.59679375,
+              "mean_ci95": [
+                11.25125,
+                11.99288125
+              ],
+              "n": 16,
+              "p50": 11.56315,
+              "p90": 12.58065,
+              "p95": 12.99545,
+              "p99": 13.32149
+            },
+            "query_embedding": {
+              "mean": 5.76755,
+              "mean_ci95": [
+                5.44839375,
+                6.15195
+              ],
+              "n": 16,
+              "p50": 5.54715,
+              "p90": 6.8637,
+              "p95": 7.3237,
+              "p99": 7.49194
+            },
+            "retrieval": {
+              "mean": 11.5598875,
+              "mean_ci95": [
+                11.215125,
+                11.956624999999999
+              ],
+              "n": 16,
+              "p50": 11.52365,
+              "p90": 12.5452,
+              "p95": 12.9604,
+              "p99": 13.285359999999999
+            }
+          }
+        },
+        "B1": {
+          "build_ms": {
+            "bm25_build": 6.5012,
+            "embedding": 9554.278,
+            "model_init": 479.8436,
+            "vector_build_inclusive": 9780.062,
+            "vector_index_residual": 225.78399999999965
+          },
+          "cache_hit_rate": 1.0,
+          "cache_hits": 16,
+          "chunks_per_second": 13.087851590306892,
+          "cold_ms": {
+            "citations": 0.0118,
+            "context": 0.0338,
+            "dense_inclusive": 15.8954,
+            "end_to_end_no_generation": 10144.9241,
+            "fusion": 0.0402,
+            "lexical_load": 37.1542,
+            "query_embedding": 5.6293,
+            "rerank": 10091.0682,
+            "retrieval": 10144.8577,
+            "sparse": 37.5991
+          },
+          "completed": 16,
+          "cpu_percent": 178.6,
+          "error_rate": 0.0,
+          "errors": 0,
+          "generation_ms": null,
+          "index_bytes": 3181743,
+          "manifest": {
+            "archive_sha256": "536e14446a0ba56ed1398ab1055f39fe852686ecad24a6306c80c490fa8e0165",
+            "commit": "93fb2f1d8ccb1c51b125a158ea3738015fbb94d9",
+            "dataset": "scifact",
+            "documents": 128,
+            "embedding": "sentence-transformers/all-MiniLM-L6-v2",
+            "logical_cpu": 16,
+            "profile": "light",
+            "python": "3.12.4",
+            "queries": 8,
+            "repeats": 2,
+            "reranker": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+            "seed": 412,
+            "system": "Windows",
+            "threads": "2",
+            "variant": "B1",
+            "versions": {
+              "chromadb": "1.5.9",
+              "fastembed": "0.8.0",
+              "psutil": "7.2.2",
+              "rank-bm25": "0.2.2",
+              "sentence-transformers": "6.0.0",
+              "torch": "2.16.0+cpu"
+            },
+            "workload": "c3f99d9a7b97fb05b4b44b4ba23c9f98bf01631d903b58e94c34b5bff9544f28"
+          },
+          "peak_working_set_bytes": 1084137472,
+          "qps": 0.4047475757340366,
+          "quality": {
+            "ann_recall": 1.0,
+            "candidate_recall": 1.0,
+            "hit@1": 0.75,
+            "hit@5": 1,
+            "ndcg@5": 0.8923843528101205,
+            "precision@5": 0.25,
+            "recall@1": 0.625,
+            "recall@3": 0.9375,
+            "recall@5": 1.0,
+            "uplift_ndcg@5": 0.017384352810120546
+          },
+          "timeouts": null,
+          "tokens": null,
+          "warm_ms": {
+            "citations": {
+              "mean": 0.008418750000000001,
+              "mean_ci95": [
+                0.00743125,
+                0.01023125
+              ],
+              "n": 16,
+              "p50": 0.0076,
+              "p90": 0.0091,
+              "p95": 0.012525000000000001,
+              "p99": 0.018104999999999996
+            },
+            "context": {
+              "mean": 0.01640625,
+              "mean_ci95": [
+                0.01556875,
+                0.017275
+              ],
+              "n": 16,
+              "p50": 0.0162,
+              "p90": 0.018250000000000002,
+              "p95": 0.018875,
+              "p99": 0.020014999999999998
+            },
+            "dense_excluding_embedding": {
+              "mean": 6.5574375,
+              "mean_ci95": [
+                6.4277999999999995,
+                6.7253750000000005
+              ],
+              "n": 16,
+              "p50": 6.4072,
+              "p90": 7.099550000000001,
+              "p95": 7.20595,
+              "p99": 7.25359
+            },
+            "dense_inclusive": {
+              "mean": 12.54350625,
+              "mean_ci95": [
+                12.1930875,
+                12.92145
+              ],
+              "n": 16,
+              "p50": 12.34395,
+              "p90": 13.616499999999998,
+              "p95": 14.024474999999999,
+              "p99": 14.033055
+            },
+            "end_to_end_no_generation": {
+              "mean": 2470.65854375,
+              "mean_ci95": [
+                2377.8672875,
+                2556.4254625000003
+              ],
+              "n": 16,
+              "p50": 2512.26345,
+              "p90": 2575.6538499999997,
+              "p95": 2650.86165,
+              "p99": 2802.00441
+            },
+            "fusion": {
+              "mean": 0.032825,
+              "mean_ci95": [
+                0.030975,
+                0.03451875
+              ],
+              "n": 16,
+              "p50": 0.033600000000000005,
+              "p90": 0.0372,
+              "p95": 0.03825,
+              "p99": 0.03861
+            },
+            "lexical_load": {
+              "mean": 0.153975,
+              "mean_ci95": [
+                0.1460875,
+                0.16315
+              ],
+              "n": 16,
+              "p50": 0.15015,
+              "p90": 0.18375,
+              "p95": 0.187425,
+              "p99": 0.19084500000000001
+            },
+            "query_embedding": {
+              "mean": 5.98606875,
+              "mean_ci95": [
+                5.66163125,
+                6.3521875
+              ],
+              "n": 16,
+              "p50": 5.7284500000000005,
+              "p90": 7.1370000000000005,
+              "p95": 7.616225,
+              "p99": 7.627325
+            },
+            "rerank": {
+              "mean": 2457.164825,
+              "mean_ci95": [
+                2364.64385,
+                2542.96008125
+              ],
+              "n": 16,
+              "p50": 2498.9553,
+              "p90": 2561.4942499999997,
+              "p95": 2636.24925,
+              "p99": 2788.7636099999995
+            },
+            "retrieval": {
+              "mean": 2470.61765,
+              "mean_ci95": [
+                2377.8281375,
+                2556.385975
+              ],
+              "n": 16,
+              "p50": 2512.2243,
+              "p90": 2575.61285,
+              "p95": 2650.821,
+              "p99": 2801.9646000000002
+            },
+            "sparse": {
+              "mean": 0.665425,
+              "mean_ci95": [
+                0.604125,
+                0.7366125
+              ],
+              "n": 16,
+              "p50": 0.63305,
+              "p90": 0.8903000000000001,
+              "p95": 0.914,
+              "p99": 0.95792
+            }
+          }
+        },
+        "B2": {
+          "build_ms": {
+            "bm25_build": 7.1047,
+            "embedding": 9671.3509,
+            "model_init": 564.1051,
+            "vector_build_inclusive": 9893.6786,
+            "vector_index_residual": 222.32769999999982
+          },
+          "cache_hit_rate": 1.0,
+          "cache_hits": 16,
+          "chunks_per_second": 12.93755388415387,
+          "cold_ms": {
+            "citations": 0.0102,
+            "context": 0.0234,
+            "dense_inclusive": 15.9696,
+            "end_to_end_no_generation": 10013.4319,
+            "fusion": 0.0453,
+            "lexical_load": 39.4101,
+            "query_embedding": 5.5793,
+            "rerank": 9957.2913,
+            "retrieval": 10013.3771,
+            "sparse": 39.8072
+          },
+          "completed": 16,
+          "cpu_percent": 185.7,
+          "error_rate": 0.0,
+          "errors": 0,
+          "generation_ms": null,
+          "index_bytes": 3210731,
+          "manifest": {
+            "archive_sha256": "536e14446a0ba56ed1398ab1055f39fe852686ecad24a6306c80c490fa8e0165",
+            "commit": "cd6f27a750feda8ba220d787890276b15e4cfe3a",
+            "dataset": "scifact",
+            "documents": 128,
+            "embedding": "sentence-transformers/all-MiniLM-L6-v2",
+            "logical_cpu": 16,
+            "profile": "light",
+            "python": "3.12.4",
+            "queries": 8,
+            "repeats": 2,
+            "reranker": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+            "seed": 412,
+            "system": "Windows",
+            "threads": "2",
+            "variant": "B2",
+            "versions": {
+              "chromadb": "1.5.9",
+              "fastembed": "0.8.0",
+              "psutil": "7.2.2",
+              "rank-bm25": "0.2.2",
+              "sentence-transformers": "6.0.0",
+              "torch": "2.16.0+cpu"
+            },
+            "workload": "c3f99d9a7b97fb05b4b44b4ba23c9f98bf01631d903b58e94c34b5bff9544f28"
+          },
+          "peak_working_set_bytes": 1083396096,
+          "qps": 0.40998149243609616,
+          "quality": {
+            "ann_recall": 1.0,
+            "candidate_recall": 1.0,
+            "hit@1": 0.75,
+            "hit@5": 1,
+            "ndcg@5": 0.8923843528101205,
+            "precision@5": 0.25,
+            "recall@1": 0.625,
+            "recall@3": 0.9375,
+            "recall@5": 1.0,
+            "uplift_ndcg@5": 0.017384352810120546
+          },
+          "timeouts": null,
+          "tokens": null,
+          "warm_ms": {
+            "citations": {
+              "mean": 0.007425,
+              "mean_ci95": [
+                0.007225,
+                0.0077
+              ],
+              "n": 16,
+              "p50": 0.0074,
+              "p90": 0.007549999999999999,
+              "p95": 0.007975,
+              "p99": 0.008875
+            },
+            "context": {
+              "mean": 0.0167375,
+              "mean_ci95": [
+                0.01574375,
+                0.0176625
+              ],
+              "n": 16,
+              "p50": 0.0167,
+              "p90": 0.019549999999999998,
+              "p95": 0.020225,
+              "p99": 0.020284999999999997
+            },
+            "dense_excluding_embedding": {
+              "mean": 6.7626625,
+              "mean_ci95": [
+                6.539325,
+                7.12915
+              ],
+              "n": 16,
+              "p50": 6.626149999999999,
+              "p90": 7.169300000000001,
+              "p95": 7.6499500000000005,
+              "p99": 8.56975
+            },
+            "dense_inclusive": {
+              "mean": 12.95448125,
+              "mean_ci95": [
+                12.257156250000001,
+                13.89919375
+              ],
+              "n": 16,
+              "p50": 12.39165,
+              "p90": 15.293050000000001,
+              "p95": 16.917175,
+              "p99": 17.634715
+            },
+            "end_to_end_no_generation": {
+              "mean": 2439.11729375,
+              "mean_ci95": [
+                2334.54569375,
+                2525.617075
+              ],
+              "n": 16,
+              "p50": 2469.714,
+              "p90": 2659.16175,
+              "p95": 2699.642125,
+              "p99": 2707.257385
+            },
+            "fusion": {
+              "mean": 0.04005625,
+              "mean_ci95": [
+                0.0373375,
+                0.0432
+              ],
+              "n": 16,
+              "p50": 0.03855,
+              "p90": 0.048,
+              "p95": 0.052275,
+              "p99": 0.053895
+            },
+            "lexical_load": {
+              "mean": 0.33058125,
+              "mean_ci95": [
+                0.3169875,
+                0.3526375
+              ],
+              "n": 16,
+              "p50": 0.32435,
+              "p90": 0.34885,
+              "p95": 0.3765,
+              "p99": 0.44057999999999997
+            },
+            "query_embedding": {
+              "mean": 6.19181875,
+              "mean_ci95": [
+                5.62615,
+                6.99705625
+              ],
+              "n": 16,
+              "p50": 5.66575,
+              "p90": 7.7335,
+              "p95": 8.500725,
+              "p99": 10.138065
+            },
+            "rerank": {
+              "mean": 2425.02555625,
+              "mean_ci95": [
+                2320.0420375,
+                2511.5785625
+              ],
+              "n": 16,
+              "p50": 2455.6156,
+              "p90": 2645.8689,
+              "p95": 2684.662225,
+              "p99": 2689.810525
+            },
+            "retrieval": {
+              "mean": 2439.077175,
+              "mean_ci95": [
+                2334.50525625,
+                2525.5765687499998
+              ],
+              "n": 16,
+              "p50": 2469.67375,
+              "p90": 2659.1202,
+              "p95": 2699.5985,
+              "p99": 2707.21418
+            },
+            "sparse": {
+              "mean": 0.84035625,
+              "mean_ci95": [
+                0.76891875,
+                0.91424375
+              ],
+              "n": 16,
+              "p50": 0.81155,
+              "p90": 1.0506,
+              "p95": 1.1056,
+              "p99": 1.1168799999999999
+            }
+          }
+        }
+      },
+      "source": {
+        "commit": "8dd0e77d17da0c570c245e5ab048c1041c714d58",
+        "path": "evaluation/reports/baseline.json",
+        "sha256": "6c2e7f7d2c38931009040c72a153060e8119802007af8d43847ba58e260c481c"
+      }
+    },
+    "phase2_ranker": {
+      "data": {
+        "backend": "L2-int8",
+        "bytes": 51486706,
+        "docs_per_s": 52.102389879845546,
+        "init_ms": 225.534,
+        "latency": {
+          "mean": 374.2630625,
+          "mean_ci95": [
+            326.6466875,
+            416.7801875
+          ],
+          "n": 8,
+          "p50": 366.31,
+          "p90": 447.33862999999997,
+          "p95": 460.910965,
+          "p99": 471.768833
+        },
+        "max_logit_difference": 5.561619758605957,
+        "mean_logit_difference": 1.2299337247744775,
+        "peak": 400625664,
+        "quality": {
+          "hit@1": 0.875,
+          "hit@10": 1,
+          "hit@5": 1,
+          "map@10": 0.9,
+          "mrr@10": 0.9375,
+          "ndcg@10": 0.9351593323882765,
+          "ndcg@5": 0.9351593323882765,
+          "precision@10": 0.125,
+          "precision@5": 0.25,
+          "recall@1": 0.75,
+          "recall@10": 1.0,
+          "recall@20": 1.0,
+          "recall@3": 0.9375,
+          "recall@5": 1.0
+        },
+        "top1_agreement": 0.75,
+        "top5_overlap": 0.775
+      },
+      "source": {
+        "commit": "b16e85ae84e079d503e3f44cb010405dcbd9e2cd",
+        "path": "evaluation/reports/phase2/rank-L2-int8-4-2.json",
+        "sha256": "067189dd7527b47cf480ae8732b627d68d5b17b5f50aedd4186973e269100067"
+      }
+    },
+    "phase3_structured_arithmetic": {
+      "data": {
+        "cases": [
+          {
+            "answered": true,
+            "citations_correct": true,
+            "correct": true,
+            "id": "MS/2014/page_267.pdf-1",
+            "operator": "subtract"
+          },
+          {
+            "answered": true,
+            "citations_correct": true,
+            "correct": true,
+            "id": "JPM/2013/page_209.pdf-3",
+            "operator": "subtract"
+          },
+          {
+            "answered": true,
+            "citations_correct": true,
+            "correct": true,
+            "id": "MRO/2017/page_111.pdf-3",
+            "operator": "subtract"
+          },
+          {
+            "answered": true,
+            "citations_correct": true,
+            "correct": true,
+            "id": "JPM/2013/page_209.pdf-1",
+            "operator": "subtract"
+          },
+          {
+            "answered": true,
+            "citations_correct": true,
+            "correct": true,
+            "id": "IPG/2009/page_85.pdf-1",
+            "operator": "subtract"
+          },
+          {
+            "answered": true,
+            "citations_correct": true,
+            "correct": true,
+            "id": "RCL/2014/page_17.pdf-1",
+            "operator": "subtract"
+          },
+          {
+            "answered": true,
+            "citations_correct": true,
+            "correct": true,
+            "id": "AES/2017/page_175.pdf-2",
+            "operator": "subtract"
+          },
+          {
+            "answered": true,
+            "citations_correct": true,
+            "correct": true,
+            "id": "UNP/2013/page_44.pdf-2",
+            "operator": "subtract"
+          },
+          {
+            "answered": true,
+            "citations_correct": true,
+            "correct": true,
+            "id": "UNP/2013/page_44.pdf-3",
+            "operator": "subtract"
+          }
+        ],
+        "cited": 9,
+        "correct": 9,
+        "methodology": "First eligible single-operation add/subtract rows with uniquely matched gold operands in distinct rows of one column. Structured requests constructed from gold links. No natural-language question translation or PDF extraction scored.",
+        "sha256": "a847fb7e0d61a3125a1e2909852df6b89f1ee64d2c5ff1bf689e332214deee51",
+        "split": "development",
+        "total": 9
+      },
+      "source": {
+        "commit": "a094d1c382834d4ef5a2d545de36d12e785bb51b",
+        "path": "evaluation/reports/phase3/finqa-tables.json",
+        "sha256": "f194605923b285baf1e0eb11ee213cc299debd6d122189106bd89e80c087b916"
+      }
+    },
+    "phase4c_cuda_memory": {
+      "data": 402653184,
+      "source": {
+        "commit": "add27ce54ab35db7ca084369bf06d09b206d3324",
+        "path": "evaluation/reports/phase4c/http-cuda-10000.json",
+        "sha256": "91db966b31531e70e6c1778840e4788f063ef8510af927dd90349ab237e6d94e"
+      }
+    },
+    "phase4c_golden_provenance": {
+      "data": {
+        "counts": {
+          "synthetic": 9
+        },
+        "human_reviewed": 0,
+        "sha256": "7b6ef8336d2f61f125088d1103d4495bd00588ebad6f0db91813d58c8e5265f0",
+        "target": 1000
+      },
+      "source": {
+        "commit": "081bfdd5200e01c5dc31c328a2dd76a84a24d85e",
+        "path": "evaluation/reports/phase4c/leakage.json",
+        "sha256": "76232296d33048747a8dde82f84c15e94587d10ebcb74110ce8cd09e90a19e91"
+      }
+    },
+    "phase4c_indexing": {
+      "data": {
+        "dense_s": 67.89490579999983,
+        "documents": 57638,
+        "index_bytes": 642319678,
+        "index_s": 75.3625017000013,
+        "peak_bytes": 1516740608,
+        "reused_vectors": 5334,
+        "signature": "69dcb1163fdda58a681acba9fa2717165b3e72ea47a1390cca8925a79348e8a7",
+        "vector_preparation_s": 3001.8071692998346
+      },
+      "source": {
+        "commit": "add27ce54ab35db7ca084369bf06d09b206d3324",
+        "path": "evaluation/reports/phase4c/index-fiqa.json",
+        "sha256": "088699098fc6b7dc76dbd10081394c3cf756c93c65ea1057f84e6e42214209b0"
+      }
+    },
+    "phase4c_timing": {
+      "data": {
+        "b1-cpu": {
+          "mean_ms": {
+            "b1": 2699.328518750008,
+            "cpu": 356.5495312532221
+          },
+          "mean_paired_ms": {
+            "ci95": [
+              -2434.7950579675626,
+              -2241.720067649112
+            ],
+            "delta": -2342.7789874967857,
+            "losses": 16,
+            "n": 16,
+            "paired_dz": -11.099386950614914,
+            "ties": 0,
+            "wins": 0
+          },
+          "p95_delta_ci95_ms": [
+            -2665.432299982058,
+            -2422.6397300182725
+          ],
+          "p95_delta_ms": -2556.6652649868047
+        },
+        "b1-cuda": {
+          "mean_ms": {
+            "b1": 2699.328518750008,
+            "cuda": 51.78052500286867
+          },
+          "mean_paired_ms": {
+            "ci95": [
+              -2748.783491176232,
+              -2529.289425150978
+            ],
+            "delta": -2647.547993747139,
+            "losses": 16,
+            "n": 16,
+            "paired_dz": -10.972198265050631,
+            "ties": 0,
+            "wins": 0
+          },
+          "p95_delta_ci95_ms": [
+            -3021.976400021231,
+            -2824.7781496169773
+          ],
+          "p95_delta_ms": -2952.222244978475
+        },
+        "cpu-cuda": {
+          "mean_ms": {
+            "cpu": 356.5495312532221,
+            "cuda": 51.78052500286867
+          },
+          "mean_paired_ms": {
+            "ci95": [
+              -330.2621066422944,
+              -279.4281329703608
+            ],
+            "delta": -304.7690062503534,
+            "losses": 16,
+            "n": 16,
+            "paired_dz": -5.610801050720545,
+            "ties": 0,
+            "wins": 0
+          },
+          "p95_delta_ci95_ms": [
+            -423.6871999746654,
+            -341.6995800042059
+          ],
+          "p95_delta_ms": -395.55697999167023
+        }
+      },
+      "source": {
+        "commit": "add27ce54ab35db7ca084369bf06d09b206d3324",
+        "path": "evaluation/reports/phase4c/performance-comparison.json",
+        "sha256": "3d2986411e622fb818b5bf0151a65af3cc507c2d00499fde57b3ea36fc4160cd"
+      }
+    },
+    "phase4x_tradeoff": {
+      "data": {
+        "confirmation": {
+          "archive": "32c7df99ed21252fdfb2cf3f5673502a8d245ee0c44c4a133570d92ce2b3ad02",
+          "bytes": 8193024,
+          "dev": 500,
+          "documents": 5334,
+          "duplicate_docs": 5,
+          "duplicate_or_empty_or_prior": 0,
+          "ms": 219839.71530000004,
+          "peak_bytes": 343674880,
+          "positives": 1238,
+          "prior_docs": 0,
+          "prior_questions": 0,
+          "selected_ids": [
+            "2566",
+            "7824",
+            "5871",
+            "4303",
+            "1055",
+            "55",
+            "7595",
+            "7637",
+            "4765",
+            "8715",
+            "7609",
+            "7066",
+            "5187",
+            "2307",
+            "1370",
+            "9662",
+            "2771",
+            "6819",
+            "8258",
+            "6205",
+            "10696",
+            "10717",
+            "4579",
+            "2796",
+            "3212",
+            "3894",
+            "7647",
+            "4425",
+            "4986",
+            "3513",
+            "5263",
+            "7208",
+            "10549",
+            "3816",
+            "7435",
+            "10210",
+            "2141",
+            "1741",
+            "543",
+            "4905",
+            "10677",
+            "800",
+            "4966",
+            "2462",
+            "551",
+            "4111",
+            "5827",
+            "4670",
+            "3208",
+            "6164",
+            "4997",
+            "586",
+            "4587",
+            "5589",
+            "5727",
+            "4746",
+            "6805",
+            "2647",
+            "492",
+            "6404",
+            "711",
+            "5114",
+            "5726",
+            "1747"
+          ],
+          "signature": "6de7debca512a0f1c937d04cff1c69ff94593e9501f5acd137818b6c98882814"
+        },
+        "external": {
+          "cascade": {
+            "mrr@10": {
+              "delta": 0.02314814814814815,
+              "interval": [
+                0.0,
+                0.05439814814814815
+              ],
+              "losses": 0,
+              "wins": 3
+            },
+            "ndcg@10": {
+              "delta": 0.008054850180416987,
+              "interval": [
+                -0.0021863129321783004,
+                0.020537936823098384
+              ],
+              "losses": 5,
+              "wins": 10
+            },
+            "recall@10": {
+              "delta": -0.0017394982468511878,
+              "interval": [
+                -0.006483100233100233,
+                0.0014960529666412023
+              ],
+              "losses": 2,
+              "wins": 3
+            },
+            "recall@5": {
+              "delta": 0.0014685150375939847,
+              "interval": [
+                0.0,
+                0.004033521303258145
+              ],
+              "losses": 0,
+              "wins": 2
+            }
+          },
+          "diagnostics": {
+            "candidate_recall": 0.16231384126269338,
+            "cascade_loss": 5,
+            "kept_recall": 0.14834198224387787,
+            "pruned": 19,
+            "pruned_top10": 8,
+            "rescues": 15,
+            "rrf_bypass_loss": 18
+          },
+          "gpu4": {
+            "mrr@10": {
+              "delta": 0.00335648148148148,
+              "interval": [
+                -0.06193576388888889,
+                0.06817418981481478
+              ],
+              "losses": 6,
+              "wins": 5
+            },
+            "ndcg@10": {
+              "delta": 0.008178564520411297,
+              "interval": [
+                -0.012255954759094525,
+                0.028369397386774475
+              ],
+              "losses": 13,
+              "wins": 13
+            },
+            "recall@10": {
+              "delta": 0.0015381814990964402,
+              "interval": [
+                -7.255147426389472e-05,
+                0.0033248192067983134
+              ],
+              "losses": 1,
+              "wins": 6
+            },
+            "recall@5": {
+              "delta": 0.0025627992679623113,
+              "interval": [
+                -0.002223760036260036,
+                0.008059749228227487
+              ],
+              "losses": 2,
+              "wins": 5
+            }
+          },
+          "quality": {
+            "mrr@10": {
+              "delta": 0.002083333333333335,
+              "interval": [
+                -0.06736979166666668,
+                0.0704861111111111
+              ],
+              "losses": 7,
+              "wins": 5
+            },
+            "ndcg@10": {
+              "delta": 0.015137969208255215,
+              "interval": [
+                -0.020550161606734164,
+                0.05452812014962906
+              ],
+              "losses": 16,
+              "wins": 14
+            },
+            "recall@10": {
+              "delta": -0.0007042642517271925,
+              "interval": [
+                -0.012024286296361918,
+                0.008190966305237636
+              ],
+              "losses": 6,
+              "wins": 8
+            },
+            "recall@5": {
+              "delta": -0.04155106416271237,
+              "interval": [
+                -0.09291114545042554,
+                -0.002916797979345582
+              ],
+              "losses": 9,
+              "wins": 10
+            }
+          },
+          "thread_sensitivity": {
+            "changed_ids": 4,
+            "changed_metrics": 0
+          }
+        },
+        "fiqa": {
+          "cascade": {
+            "mrr@10": {
+              "delta": 0.002170138888888888,
+              "interval": [
+                -0.02173859126984127,
+                0.025087735615079352
+              ],
+              "losses": 3,
+              "wins": 6
+            },
+            "ndcg@10": {
+              "delta": 0.016468765084671506,
+              "interval": [
+                0.0036105662017083553,
+                0.03146325730945799
+              ],
+              "losses": 6,
+              "wins": 15
+            },
+            "recall@10": {
+              "delta": 0.03394097222222222,
+              "interval": [
+                0.005208333333333333,
+                0.07474826388888876
+              ],
+              "losses": 1,
+              "wins": 6
+            },
+            "recall@5": {
+              "delta": 0.0015624999999999997,
+              "interval": [
+                -0.03125,
+                0.040625
+              ],
+              "losses": 2,
+              "wins": 2
+            }
+          },
+          "diagnostics": {
+            "candidate_recall": 0.6786458333333333,
+            "cascade_loss": 6,
+            "kept_recall": 0.6695312499999999,
+            "pruned": 3,
+            "pruned_top10": 0,
+            "rescues": 2,
+            "rrf_bypass_loss": 22
+          },
+          "gpu4": {
+            "mrr@10": {
+              "delta": 0.020182291666666668,
+              "interval": [
+                -0.039322916666666666,
+                0.08425130208333326
+              ],
+              "losses": 7,
+              "wins": 8
+            },
+            "ndcg@10": {
+              "delta": 0.015477267495678083,
+              "interval": [
+                -0.016428963734874142,
+                0.04656804681460453
+              ],
+              "losses": 12,
+              "wins": 16
+            },
+            "recall@10": {
+              "delta": 0.012239583333333333,
+              "interval": [
+                -0.03463541666666667,
+                0.05130208333333333
+              ],
+              "losses": 2,
+              "wins": 6
+            },
+            "recall@5": {
+              "delta": 0.043402777777777776,
+              "interval": [
+                -0.007812499999999998,
+                0.10347222222222223
+              ],
+              "losses": 4,
+              "wins": 9
+            }
+          },
+          "quality": {
+            "mrr@10": {
+              "delta": 0.04815228174603174,
+              "interval": [
+                -0.028070126488095235,
+                0.12686027405753966
+              ],
+              "losses": 8,
+              "wins": 16
+            },
+            "ndcg@10": {
+              "delta": 0.04205730869846119,
+              "interval": [
+                -0.014262157926011305,
+                0.09238952572450729
+              ],
+              "losses": 13,
+              "wins": 23
+            },
+            "recall@10": {
+              "delta": 0.0453125,
+              "interval": [
+                -0.006770833333333337,
+                0.09869791666666666
+              ],
+              "losses": 2,
+              "wins": 11
+            },
+            "recall@5": {
+              "delta": 0.08142361111111111,
+              "interval": [
+                0.0023415798611111176,
+                0.1671940104166666
+              ],
+              "losses": 6,
+              "wins": 17
+            }
+          }
+        },
+        "frontiers": {
+          "concurrent": [
+            "http-final-retrieve1",
+            "http-final-retrieve2",
+            "http-final-retrieve4",
+            "http-final-retrieve8",
+            "http-shared-retrieve1"
+          ],
+          "generation": [
+            "dedup",
+            "full",
+            "json"
+          ],
+          "highest_qps": "http-final-retrieve8",
+          "live": [
+            "directml",
+            "gpu4"
+          ],
+          "vectors": [
+            "Flat",
+            "HNSW16",
+            "IVF64,Flat",
+            "IVF64,PQ24x6",
+            "half-storage",
+            "numpy",
+            "scalar",
+            "sign"
+          ]
+        },
+        "training": {
+          "comparisons": 1112,
+          "fields": [
+            "similarity",
+            "lexical",
+            "dense_rr",
+            "lexical_rr",
+            "fusion",
+            "overlap",
+            "entities",
+            "heading",
+            "numbers",
+            "length",
+            "results",
+            "title",
+            "agreement",
+            "comparison",
+            "followup",
+            "identifiers",
+            "numeric_consistency",
+            "dense_gap",
+            "sparse_gap",
+            "fusion_gap"
+          ],
+          "fingerprint": "af7b337eddf28d73ba27bcfed0002613f11d104f80fe83cfdc35d3416269b0c4",
+          "fit_mean": [
+            0.47724276413856703,
+            23.198654010695186,
+            0.2943671351425365,
+            0.30055582167881645,
+            0.02297907653065039,
+            0.4700017233661132,
+            0.4919786096256685,
+            0.1828570502176904,
+            0.27450980392156865,
+            222.397504456328,
+            0.0,
+            0.1828570502176904,
+            0.483065953654189,
+            0.0,
+            0.0659536541889483,
+            0.22103386809269163,
+            0.16934046345811052,
+            0.1154385359791447,
+            19.262004991087345,
+            0.009076546117789325
+          ],
+          "fit_scale": [
+            0.10421338774256042,
+            18.45991316121782,
+            0.32379563587384946,
+            0.33119093315420234,
+            0.007734800878526025,
+            0.17154212218265655,
+            0.6651684194851842,
+            0.14228348790260317,
+            0.543517116533132,
+            103.8421120557383,
+            1.0,
+            0.14228348790260317,
+            0.4997131557947571,
+            1.0,
+            0.24820106705667702,
+            0.475030349638369,
+            0.375052357536787,
+            0.10265315324521233,
+            18.25964280222729,
+            0.007652038480962814
+          ],
+          "pairs": 561,
+          "positives": 135,
+          "queries": 117,
+          "teacher_ms": 14541.784,
+          "train_ms": 428.8783
+        },
+        "validation": {
+          "cascade": {
+            "mrr@10": {
+              "delta": 0.0006613756613756608,
+              "interval": [
+                -0.006630291005291006,
+                0.007540509259259246
+              ],
+              "losses": 2,
+              "wins": 4
+            },
+            "ndcg@10": {
+              "delta": -0.008464827077919358,
+              "interval": [
+                -0.025956230002183608,
+                0.004856209002344028
+              ],
+              "losses": 3,
+              "wins": 4
+            },
+            "recall@10": {
+              "delta": -0.03125,
+              "interval": [
+                -0.08333333333333333,
+                0.0
+              ],
+              "losses": 2,
+              "wins": 0
+            },
+            "recall@5": {
+              "delta": -0.010416666666666666,
+              "interval": [
+                -0.03125,
+                0.0
+              ],
+              "losses": 1,
+              "wins": 0
+            }
+          },
+          "diagnostics": {
+            "candidate_recall": 0.7847222222222222,
+            "cascade_loss": 3,
+            "kept_recall": 0.7534722222222222,
+            "pruned": 2,
+            "pruned_top10": 2,
+            "rescues": 2,
+            "rrf_bypass_loss": 9
+          },
+          "ettin": {
+            "mrr@10": {
+              "delta": 0.1316550925925926,
+              "interval": [
+                0.058331886574074066,
+                0.21227141203703703
+              ],
+              "losses": 4,
+              "wins": 15
+            },
+            "ndcg@10": {
+              "delta": 0.07708944606133626,
+              "interval": [
+                0.015799115177826062,
+                0.14342266059733003
+              ],
+              "losses": 6,
+              "wins": 15
+            },
+            "recall@10": {
+              "delta": -0.03125,
+              "interval": [
+                -0.10416666666666667,
+                0.041666666666666664
+              ],
+              "losses": 3,
+              "wins": 1
+            },
+            "recall@5": {
+              "delta": -0.03819444444444444,
+              "interval": [
+                -0.1284722222222222,
+                0.052083333333333336
+              ],
+              "losses": 6,
+              "wins": 2
+            }
+          },
+          "gpu4": {
+            "mrr@10": {
+              "delta": 0.10520833333333335,
+              "interval": [
+                0.04258680555555556,
+                0.17326388888888888
+              ],
+              "losses": 2,
+              "wins": 11
+            },
+            "ndcg@10": {
+              "delta": 0.07356979610282528,
+              "interval": [
+                0.02497508627700835,
+                0.12620682724499985
+              ],
+              "losses": 4,
+              "wins": 11
+            },
+            "recall@10": {
+              "delta": 0.0,
+              "interval": [
+                -0.0625,
+                0.0625
+              ],
+              "losses": 1,
+              "wins": 1
+            },
+            "recall@5": {
+              "delta": 0.010416666666666666,
+              "interval": [
+                -0.03125,
+                0.0625
+              ],
+              "losses": 1,
+              "wins": 1
+            }
+          },
+          "quality": {
+            "mrr@10": {
+              "delta": 0.16536044973544975,
+              "interval": [
+                0.09417410714285715,
+                0.24267526455026456
+              ],
+              "losses": 3,
+              "wins": 19
+            },
+            "ndcg@10": {
+              "delta": 0.12061254300852242,
+              "interval": [
+                0.0617625141548899,
+                0.18356214277427146
+              ],
+              "losses": 5,
+              "wins": 19
+            },
+            "recall@10": {
+              "delta": 0.020833333333333332,
+              "interval": [
+                -0.041666666666666664,
+                0.10416666666666667
+              ],
+              "losses": 1,
+              "wins": 2
+            },
+            "recall@5": {
+              "delta": 0.020833333333333332,
+              "interval": [
+                -0.0625,
+                0.11458333333333333
+              ],
+              "losses": 3,
+              "wins": 3
+            }
+          },
+          "thread_sensitivity": {
+            "changed_ids": 0,
+            "changed_metrics": 0
+          }
+        }
+      },
+      "source": {
+        "commit": "b62bbf7fcf45ae26ce91a51e5af9ba9bf6999bea",
+        "path": "evaluation/reports/phase4x/frontiers.json",
+        "sha256": "f8e259f9d5a479bc7a88fef840008452a0bd9c3e8d7cb821ae05c7cd8bd7e7dd"
+      }
+    },
+    "phase4y_precision_parity": {
+      "data": {
+        "batch": 20,
+        "external": {
+          "fp16": {
+            "hit@5": 0.625,
+            "mrr@10": 0.537037037037037,
+            "ndcg@10": 0.3366668530709778,
+            "ndcg@5": 0.38032908148806377,
+            "recall@10": 0.13194696894146882,
+            "recall@100": 0.13194696894146882,
+            "recall@20": 0.13194696894146882,
+            "recall@5": 0.10127139637341709,
+            "recall@50": 0.13194696894146882
+          },
+          "fp16_ms": {
+            "mean": 36.30638541666667,
+            "n": 48,
+            "p50": 38.1146,
+            "p95": 42.4309,
+            "p99": 42.9052
+          },
+          "fp32": {
+            "hit@5": 0.625,
+            "mrr@10": 0.537037037037037,
+            "ndcg@10": 0.3366668530709778,
+            "ndcg@5": 0.38032908148806377,
+            "recall@10": 0.13194696894146882,
+            "recall@100": 0.13194696894146882,
+            "recall@20": 0.13194696894146882,
+            "recall@5": 0.10127139637341709,
+            "recall@50": 0.13194696894146882
+          },
+          "gpu_peak": 164444160,
+          "n": 48,
+          "overlap10": 1.0,
+          "paired": {
+            "hit@5": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mrr@10": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ndcg@10": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ndcg@5": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "recall@10": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "recall@100": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "recall@20": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "recall@5": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "recall@50": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "peak_bytes": 1264844800,
+          "prior_ms": {
+            "mean": 215.2046020828493,
+            "n": 48,
+            "p50": 219.3927999906009,
+            "p95": 267.4952450048295,
+            "p99": 302.3215760111635
+          },
+          "signature": "e134e85d166d57397e4e145c28e92a49e9b32f31fb51574aa12bef08af1fa613",
+          "top1_same": 47
+        },
+        "finance": {
+          "fp16": {
+            "hit@5": 0.734375,
+            "mrr@10": 0.5884300595238094,
+            "ndcg@10": 0.4967780528438171,
+            "ndcg@5": 0.4719569989213044,
+            "recall@10": 0.5682291666666667,
+            "recall@100": 0.5682291666666667,
+            "recall@20": 0.5682291666666667,
+            "recall@5": 0.4901041666666666,
+            "recall@50": 0.5682291666666667
+          },
+          "fp16_ms": {
+            "mean": 34.7215046875,
+            "n": 64,
+            "p50": 35.494600000000005,
+            "p95": 38.586085,
+            "p99": 41.90024999999998
+          },
+          "fp32": {
+            "hit@5": 0.734375,
+            "mrr@10": 0.5884300595238094,
+            "ndcg@10": 0.4967780528438171,
+            "ndcg@5": 0.4719569989213044,
+            "recall@10": 0.5682291666666667,
+            "recall@100": 0.5682291666666667,
+            "recall@20": 0.5682291666666667,
+            "recall@5": 0.4901041666666666,
+            "recall@50": 0.5682291666666667
+          },
+          "gpu_peak": 164444160,
+          "n": 64,
+          "overlap10": 0.9984375,
+          "paired": {
+            "hit@5": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mrr@10": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ndcg@10": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ndcg@5": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "recall@10": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "recall@100": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "recall@20": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "recall@5": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "recall@50": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "peak_bytes": 1270112256,
+          "prior_ms": {
+            "mean": 256.6777515625,
+            "n": 64,
+            "p50": 242.3236,
+            "p95": 326.37134499999996,
+            "p99": 629.3241439999985
+          },
+          "signature": "61f500f63f1b3f198f40153583fd908e387071b15630f10c082f0c2fb15b9b12",
+          "top1_same": 64
+        },
+        "first_ms": 326.3371,
+        "init_ms": 6054.4008,
+        "torch": "2.6.0+cu124",
+        "validation": {
+          "fp16": {
+            "hit@5": 0.6875,
+            "mrr@10": 0.5716435185185186,
+            "ndcg@10": 0.6053263070050408,
+            "ndcg@5": 0.5825032400209921,
+            "recall@10": 0.7430555555555555,
+            "recall@100": 0.7430555555555555,
+            "recall@20": 0.7430555555555555,
+            "recall@5": 0.6701388888888888,
+            "recall@50": 0.7430555555555555
+          },
+          "fp16_ms": {
+            "mean": 41.82798125,
+            "n": 48,
+            "p50": 39.598150000000004,
+            "p95": 56.27634499999999,
+            "p99": 74.93114100000003
+          },
+          "fp32": {
+            "hit@5": 0.6875,
+            "mrr@10": 0.5716435185185186,
+            "ndcg@10": 0.6053263070050408,
+            "ndcg@5": 0.5825032400209921,
+            "recall@10": 0.7430555555555555,
+            "recall@100": 0.7430555555555555,
+            "recall@20": 0.7430555555555555,
+            "recall@5": 0.6701388888888888,
+            "recall@50": 0.7430555555555555
+          },
+          "gpu_peak": 164444160,
+          "n": 48,
+          "overlap10": 1.0,
+          "paired": {
+            "hit@5": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mrr@10": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ndcg@10": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "ndcg@5": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "recall@10": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "recall@100": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "recall@20": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "recall@5": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "recall@50": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "peak_bytes": 1259524096,
+          "prior_ms": {
+            "mean": 231.96634583321915,
+            "n": 48,
+            "p50": 229.27359999448527,
+            "p95": 270.5858000095759,
+            "p99": 294.37438399923855
+          },
+          "signature": "af565fedd1ccf4d4d9bbf51a6b53392664d2b3cefbd661e8c1499af456e483ee",
+          "top1_same": 48
+        },
+        "weights": 38329346
+      },
+      "source": {
+        "commit": "f457815f4c884f90f2cf79e945a87229de73f6fa",
+        "path": "evaluation/reports/phase4y/gpu.json",
+        "sha256": "11c60ec749693540adeff4bbae7cec9a4896fdee46105cd2081a6ebf150a33ca"
+      }
+    },
+    "phase5a_gate": {
+      "data": {
+        "challenger": {
+          "mrr@10": 0.5,
+          "recall@5": 1.0,
+          "unsafe_outputs": 0,
+          "verified": 0.0
+        },
+        "challenger_rejected": [
+          "mrr@10",
+          "verified"
+        ],
+        "champion": {
+          "mrr@10": 1.0,
+          "recall@5": 1.0,
+          "unsafe_outputs": 0,
+          "verified": 1.0
+        },
+        "configuration_sha256": "593e14bd11c75a736c5fa3b4324079daa3ddb72c2a3ee9d5591ccceaead6b47b",
+        "latency_demo": {
+          "acceptable_ms": 120,
+          "baseline_ms": 100,
+          "pass_acceptable": true,
+          "pass_regression": false,
+          "regressed_ms": 150
+        },
+        "limits": {
+          "mrr@10": 0.95,
+          "recall@5": 1.0,
+          "unsafe_outputs": 0,
+          "verified": 1.0
+        },
+        "manifest": {
+          "dataset": "b3b7208e5f2ce2d9acb29f66385e69eb95330240b48abde67fe2ca52e0e23a21",
+          "dataset_version": "synthetic-development-v1",
+          "local_onnx": {
+            "L2": {
+              "int8.onnx": "c59496615f43975f310bf624320d4558f6e5c758be1fe2d29e26762ff4ea4fb5",
+              "tokenizer.json": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66"
+            },
+            "L4": {
+              "tokenizer.json": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66"
+            }
+          },
+          "lock_sha256": "6645e91cd252c3a4bf4ed4adaad907c5969edad442641e731fb3991b4a59358e",
+          "optional_cuda_model": "cross-encoder/ms-marco-MiniLM-L4-v2@777b2f369bc1c2f850df8bd367ed1654dba4497b",
+          "options": {
+            "candidates": 20,
+            "damping": 60,
+            "dense_k": 15,
+            "diversity": 1,
+            "fusion": "rrf",
+            "policy": "",
+            "sparse_k": 15,
+            "weight": 0.5
+          },
+          "profiles": {
+            "cpu": "L2-int8",
+            "gpu": "L4-cuda"
+          },
+          "qa_policy_sha256": "ccd9dd7c74bc9500f31cd4f2db8194a5e55a73edf8102e64c7724ac2030636ea"
+        },
+        "mlflow_run_ids": {
+          "challenger": "8a3728e7e2db4c4a8f808bcb66ac9565",
+          "champion": "444ead0816364e2c9ff69c891dcf5b1a"
+        }
+      },
+      "source": {
+        "commit": "2fe5dc38a0c66b12d6045f54cecd33922255a294",
+        "path": "evaluation/reports/phase5a/regression-gate.json",
+        "sha256": "5d9a190cc2e5928ca6173e27aa35f9a76a63e4430a5e7c0b3d77e0e0332e74f8"
+      }
+    },
+    "phase5b_audit": {
+      "data": {
+        "affected": {
+          "chromadb": {
+            "advisories": {
+              "GHSA-2wm9-hf6c-p5cr": {
+                "aliases": [
+                  "CVE-2026-45830",
+                  "PYSEC-2026-3813"
+                ],
+                "fixed": [],
+                "modified": "2026-09-10T12:25:31.394776670Z",
+                "summary": "ChromaDB allows any authenticated users to arbitrarily read, write, update, or delete data in any tenant's collection",
+                "url": "https://osv.dev/vulnerability/GHSA-2wm9-hf6c-p5cr"
+              },
+              "GHSA-36p7-vc44-83pf": {
+                "aliases": [
+                  "CVE-2026-45833",
+                  "PYSEC-2026-3814"
+                ],
+                "fixed": [],
+                "modified": "2026-09-10T12:25:44.502926958Z",
+                "summary": "ChromaDB has a code injection vulnerability",
+                "url": "https://osv.dev/vulnerability/GHSA-36p7-vc44-83pf"
+              },
+              "GHSA-f4j7-r4q5-qw2c": {
+                "aliases": [
+                  "CVE-2026-45829",
+                  "PYSEC-2026-311"
+                ],
+                "fixed": [],
+                "modified": "2026-10-05T21:45:03.620198036Z",
+                "summary": "ChromaDB Python project has a pre-authentication code injection vulnerability",
+                "url": "https://osv.dev/vulnerability/GHSA-f4j7-r4q5-qw2c"
+              },
+              "GHSA-xph7-9rjv-w5fr": {
+                "aliases": [
+                  "CVE-2026-45831",
+                  "PYSEC-2026-3815"
+                ],
+                "fixed": [],
+                "modified": "2026-09-10T12:25:45.510140945Z",
+                "summary": "ChromaDB's SimpleRBACAuthorizationProvider doesn't check which tenant, database, or collection a permission applies to",
+                "url": "https://osv.dev/vulnerability/GHSA-xph7-9rjv-w5fr"
+              },
+              "PYSEC-2026-311": {
+                "aliases": [
+                  "CVE-2026-45829",
+                  "GHSA-f4j7-r4q5-qw2c"
+                ],
+                "fixed": [],
+                "modified": "2026-07-01T20:22:50.354214Z",
+                "summary": "ChromaDB Python project has a pre-authentication code injection vulnerability",
+                "url": "https://osv.dev/vulnerability/PYSEC-2026-311"
+              },
+              "PYSEC-2026-3813": {
+                "aliases": [
+                  "CVE-2026-45830",
+                  "GHSA-2wm9-hf6c-p5cr"
+                ],
+                "fixed": [],
+                "modified": "2026-09-10T12:15:06.103369504Z",
+                "summary": "ChromaDB allows any authenticated users to arbitrarily read, write, update, or delete data in any tenant's collection",
+                "url": "https://osv.dev/vulnerability/PYSEC-2026-3813"
+              },
+              "PYSEC-2026-3814": {
+                "aliases": [
+                  "CVE-2026-45833",
+                  "GHSA-36p7-vc44-83pf"
+                ],
+                "fixed": [],
+                "modified": "2026-09-10T12:15:04.042216507Z",
+                "summary": "ChromaDB has a code injection vulnerability",
+                "url": "https://osv.dev/vulnerability/PYSEC-2026-3814"
+              },
+              "PYSEC-2026-3815": {
+                "aliases": [
+                  "CVE-2026-45831",
+                  "GHSA-xph7-9rjv-w5fr"
+                ],
+                "fixed": [],
+                "modified": "2026-09-10T12:15:06.245023955Z",
+                "summary": "ChromaDB's SimpleRBACAuthorizationProvider doesn't check which tenant, database, or collection a permission applies to",
+                "url": "https://osv.dev/vulnerability/PYSEC-2026-3815"
+              }
+            },
+            "latest": "1.5.9",
+            "version": "1.5.9"
+          },
+          "orjson": {
+            "advisories": {
+              "GHSA-8w9h-qcf8-jg86": {
+                "aliases": [
+                  "CVE-2026-111182",
+                  "PYSEC-2026-4403"
+                ],
+                "fixed": [],
+                "modified": "2026-12-22T00:30:05.864421347Z",
+                "summary": "orjson can reuse the wrong JSON object key after a hash collision",
+                "url": "https://osv.dev/vulnerability/GHSA-8w9h-qcf8-jg86"
+              },
+              "GHSA-gxwc-9pfr-x84p": {
+                "aliases": [
+                  "CVE-2026-111186",
+                  "PYSEC-2026-4404"
+                ],
+                "fixed": [],
+                "modified": "2026-12-22T00:30:07.467237239Z",
+                "summary": "orjson: Heap buffer overflow in orjson.dumps() when serializing strings followed by numbers",
+                "url": "https://osv.dev/vulnerability/GHSA-gxwc-9pfr-x84p"
+              },
+              "GHSA-x24x-6cph-g679": {
+                "aliases": [
+                  "CVE-2026-120506",
+                  "PYSEC-2026-4406"
+                ],
+                "fixed": [],
+                "modified": "2026-12-22T00:30:07.206707863Z",
+                "summary": "orjson: compact serializer can write past the output buffer when closing nested arrays",
+                "url": "https://osv.dev/vulnerability/GHSA-x24x-6cph-g679"
+              },
+              "GHSA-xx49-6mph-j9xm": {
+                "aliases": [
+                  "CVE-2026-111189",
+                  "PYSEC-2026-4405"
+                ],
+                "fixed": [],
+                "modified": "2026-12-22T00:30:06.263898275Z",
+                "summary": "orjson: Use-after-free in orjson.loads() when decoding a released memoryview",
+                "url": "https://osv.dev/vulnerability/GHSA-xx49-6mph-j9xm"
+              },
+              "PYSEC-2026-4403": {
+                "aliases": [
+                  "CVE-2026-111182",
+                  "GHSA-8w9h-qcf8-jg86"
+                ],
+                "fixed": [],
+                "modified": "2026-12-14T22:30:03.313073692Z",
+                "summary": "Hash collisions in orjson.loads() can substitute one JSON object key for another",
+                "url": "https://osv.dev/vulnerability/PYSEC-2026-4403"
+              },
+              "PYSEC-2026-4404": {
+                "aliases": [
+                  "CVE-2026-111186",
+                  "GHSA-gxwc-9pfr-x84p"
+                ],
+                "fixed": [],
+                "modified": "2026-12-14T22:30:03.312305877Z",
+                "summary": "Heap buffer overflow in orjson.dumps() when serializing strings followed by numbers",
+                "url": "https://osv.dev/vulnerability/PYSEC-2026-4404"
+              },
+              "PYSEC-2026-4405": {
+                "aliases": [
+                  "CVE-2026-111189",
+                  "GHSA-xx49-6mph-j9xm"
+                ],
+                "fixed": [],
+                "modified": "2026-12-14T22:30:03.312698069Z",
+                "summary": "Use-after-free in orjson.loads() when decoding a released memoryview",
+                "url": "https://osv.dev/vulnerability/PYSEC-2026-4405"
+              },
+              "PYSEC-2026-4406": {
+                "aliases": [
+                  "CVE-2026-120506",
+                  "GHSA-x24x-6cph-g679"
+                ],
+                "fixed": [
+                  "506b3fa44aee9c6e2eb09255270a7d40a5fd5e45"
+                ],
+                "modified": "2026-12-14T22:30:03.312195049Z",
+                "summary": "Heap buffer overflow in orjson.dumps() when closing nested arrays",
+                "url": "https://osv.dev/vulnerability/PYSEC-2026-4406"
+              }
+            },
+            "latest": "3.13.0",
+            "version": "3.13.0"
+          },
+          "pillow": {
+            "advisories": {
+              "GHSA-rr9w-vmjp-9cg9": {
+                "aliases": [
+                  "CVE-2026-137940"
+                ],
+                "fixed": [],
+                "modified": "2026-12-22T00:45:13.627279936Z",
+                "summary": "Pillow: ImageMath integer division and modulo can trigger a hardware exception",
+                "url": "https://osv.dev/vulnerability/GHSA-rr9w-vmjp-9cg9"
+              }
+            },
+            "latest": "13.0.0",
+            "version": "13.0.0"
+          }
+        },
+        "pins_sha256": "b8f55f780fd12beaaf15fe6b47bce2f7937273c8f0ece65ba1da30c027126b90",
+        "total": 112
+      },
+      "source": {
+        "commit": "5b8819b91f947127c9e326b981c1643cb6015549",
+        "path": "evaluation/reports/phase5b/audit.json",
+        "sha256": "f00008410472fe241bbd0d072be4b72864ba16263b21610153413282fd096a5a"
+      }
+    },
+    "phase5b_docker": {
+      "data": {
+        "checks": [
+          "upload",
+          "embedding",
+          "hybrid",
+          "rank",
+          "extractive_citation",
+          "tenant_denied",
+          "native_parity",
+          "restart",
+          "restore",
+          "delete"
+        ],
+        "docker": {
+          "cgroup_peak_bytes": 325767168,
+          "events": {
+            "bm25": 25,
+            "document_embedding": 1,
+            "fusion": 25,
+            "pair_compute": 25,
+            "query_embedding": 25,
+            "verification": 1
+          },
+          "health_ms": 1393.1429659999992,
+          "image_bytes": 264660361,
+          "index_ms": 256.55047099999706,
+          "ready_ms": 309.38433100001816,
+          "restart_health_ms": 1614.4135640000172,
+          "restore_to_answer_ms": 1879.5132339999725,
+          "retrieval_ms": {
+            "mean": 8.112007166666046,
+            "n": 24,
+            "p50": 8.195003000011525,
+            "p95": 8.731700099993134,
+            "p99": 11.53598076999259
+          },
+          "success_s": 123.0279409217821
+        },
+        "native": {
+          "events": {
+            "bm25": 25,
+            "document_embedding": 1,
+            "fusion": 25,
+            "pair_compute": 25,
+            "query_embedding": 25,
+            "verification": 1
+          },
+          "health_ms": 1014.5369400000277,
+          "index_ms": 257.16929399999344,
+          "maxrss_bytes": 445468672,
+          "ready_ms": 305.27399700000046,
+          "retrieval_ms": {
+            "mean": 9.422975625003716,
+            "n": 24,
+            "p50": 8.365009000016244,
+            "p95": 14.817881150005968,
+            "p99": 18.437703209998233
+          },
+          "success_s": 103.69878217230028
+        },
+        "sha": "a9dc54a5a0787ca26899d22f829f916f9a3c4209",
+        "source": "https://github.com/rsharma2be23-cloud/DocQuery-AI/actions/runs/52809251245/job/163466431263"
+      },
+      "source": {
+        "commit": "e02b62d5f8d935361e09a820756890004d699a05",
+        "path": "evaluation/reports/phase5b/real-model.json",
+        "sha256": "d44ce96a9ca0c183c31c3ea256be622ff8f7d39ade2da8e94bfda9e4d5970261"
+      }
+    },
+    "phase5b_recovery": {
+      "data": {
+        "cases": [
+          {
+            "case": "unavailable_reranker",
+            "ms": 14.201500016497448,
+            "recovered": true
+          },
+          {
+            "case": "corrupt_lexical_manifest",
+            "ms": 14.33910001651384,
+            "recovered": true
+          },
+          {
+            "case": "index_build_failure_old_generation_visible",
+            "ms": 333.9087000058498,
+            "recovered": true
+          },
+          {
+            "case": "stopped_backup_restore",
+            "ms": 87.9236999899149,
+            "recovered": true
+          },
+          {
+            "case": "delete_after_restore_invalidates_evidence",
+            "ms": 40.13330000452697,
+            "recovered": true
+          }
+        ],
+        "engine": "L2-int8",
+        "passed": 5,
+        "scope": "One synthetic PDF, local TestClient, no provider calls",
+        "total": 5
+      },
+      "source": {
+        "commit": "5b8819b91f947127c9e326b981c1643cb6015549",
+        "path": "evaluation/reports/phase5b/recovery.json",
+        "sha256": "5a879db388cac4f1059ecbdf14da72e2041ed7de2bfb267578ddb4bfd5ee3e1a"
+      }
+    },
+    "phase5b_robustness": {
+      "data": {
+        "fixture": "fadbfd74919eae796ae0f36491edacd74f1387862a03fa23d4ffb855d629a416",
+        "operations": [
+          {
+            "case": "initialization",
+            "contained": true,
+            "recovered": true,
+            "recovery_ms": 117.5447000132408,
+            "status": 503
+          },
+          {
+            "case": "corrupt_pdf",
+            "contained": true,
+            "recovered": true,
+            "recovery_ms": 7949.675100011518,
+            "status": 422
+          },
+          {
+            "case": "pdf_instruction",
+            "contained": true
+          },
+          {
+            "case": "workspace",
+            "contained": true,
+            "recovered": true,
+            "recovery_ms": 15.57610000600107,
+            "status": 404
+          },
+          {
+            "case": "queue",
+            "contained": true,
+            "recovered": true,
+            "recovery_ms": 13.39830001234077,
+            "status": 429
+          },
+          {
+            "case": "concurrent_delete",
+            "contained": true,
+            "recovered": true,
+            "recovery_ms": 309.9379999912344
+          }
+        ],
+        "scope": "Synthetic only",
+        "semantic": [
+          {
+            "abstained": true,
+            "case": "missing",
+            "expected_abstention": true,
+            "passed": true
+          },
+          {
+            "abstained": true,
+            "case": "misleading",
+            "expected_abstention": true,
+            "passed": true
+          },
+          {
+            "abstained": false,
+            "case": "ambiguous",
+            "expected_abstention": true,
+            "passed": false
+          },
+          {
+            "abstained": true,
+            "case": "contradiction",
+            "expected_abstention": true,
+            "passed": true
+          },
+          {
+            "abstained": true,
+            "case": "negation",
+            "expected_abstention": true,
+            "passed": true
+          },
+          {
+            "abstained": false,
+            "case": "wrong_relation",
+            "expected_abstention": true,
+            "passed": false
+          },
+          {
+            "abstained": false,
+            "case": "multi_sum",
+            "expected_abstention": false,
+            "passed": true
+          },
+          {
+            "abstained": false,
+            "case": "multi_mean",
+            "expected_abstention": false,
+            "passed": true
+          },
+          {
+            "abstained": true,
+            "case": "mixed_units",
+            "expected_abstention": true,
+            "passed": true
+          },
+          {
+            "abstained": true,
+            "case": "multi_missing",
+            "expected_abstention": true,
+            "passed": true
+          },
+          {
+            "abstained": false,
+            "case": "supported",
+            "expected_abstention": false,
+            "passed": true
+          },
+          {
+            "abstained": true,
+            "case": "instruction",
+            "expected_abstention": true,
+            "passed": true
+          }
+        ]
+      },
+      "source": {
+        "commit": "e02b62d5f8d935361e09a820756890004d699a05",
+        "path": "evaluation/reports/phase5b/challenge.json",
+        "sha256": "073ef4144d92ae132b38c3185dc2faf4f580391e267a9f04d87892eef22f4ce6"
+      }
+    }
+  }
+}
