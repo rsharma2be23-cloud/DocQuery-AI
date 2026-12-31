@@ -4,6 +4,8 @@ Start from verified `a972c778ab584a94da45486b089b898de61b5a48`. Both Phase 5B CI
 
 ## Milestones
 
+- Previous main verified at a39cc1f63827622c002f6cf5dd8833d5a7a99008. Closeout checks: 204 local tests passed with two existing deprecation warnings. Restored actionable Upload wording after the full suite caught a smoke-test failure, and added those three tests to offline GitHub CI. Ruff, browser harness syntax, artifact links and provenance checked. Final CI and remote commit are discoverable through the handoff.
+
 - Previous main verified at 335ec05d29dee6f7972ae6d1542fe187759b404a. Portfolio milestone complete: 15 technical achievements, ranked recruiter shortlist, nine role-specific bullets, and project-specific interview answers. Verified all local artifact references.
 
 - Previous main verified at ae3e0090a99d3e8279d3c788ff40f9bf6e238d46. README and local demo walkthrough are complete. Reuse the recorded real-model API and browser checks. Verified Markdown links and browser harness syntax. The documentation links to the Phase 6 handoff completed at closeout.
@@ -16,7 +18,6 @@ Start from verified `a972c778ab584a94da45486b089b898de61b5a48`. Both Phase 5B CI
 
 - Functional milestone: 26 focused tests passed. Real CPU PDF demo verified persistence, deletion, workspace checks, citations, streaming status, table arithmetic with RAG_PDF=auto, and monitoring. Streamlit offline summary, scope, extraction and degraded retrieval handling fixed. Next polish and browser test.
 
-- In progress: Streamlit workflow fixes and real-model end-to-end checks.
-- Pending: usability and screenshots, consolidated evidence, portfolio and release verification.
+- Recovery scope began with Streamlit workflows, real-model end-to-end checks, screenshots, evidence and release verification.
 
 Check the current publication with `git ls-remote origin HEAD refs/heads/main`. The Phase 5B risk register governs private operation.

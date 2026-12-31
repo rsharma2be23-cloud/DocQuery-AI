@@ -1,0 +1,53 @@
+{
+  "base": "a972c778ab584a94da45486b089b898de61b5a48",
+  "local": {
+    "pytest_passed": 204,
+    "pytest_failed": 0,
+    "deprecation_warnings": 2,
+    "ruff": "passed",
+    "frontend_smoke_passed": 3
+  },
+  "browser": {
+    "runner": "Edge Chromium / Node 22 CDP against loopback Streamlit",
+    "screenshots": [
+      "docs/screenshots/cited-answer.png",
+      "docs/screenshots/comparison.png",
+      "docs/screenshots/mobile.png"
+    ],
+    "checks": [
+      "empty upload validation",
+      "two real PDF uploads and indexing",
+      "cited question and expanded page evidence",
+      "comparison",
+      "summary",
+      "table arithmetic",
+      "abstention",
+      "clear conversation",
+      "narrow viewport width"
+    ],
+    "data": "Synthetic generated PDFs"
+  },
+  "api": {
+    "runner": "python -m evaluation.phase6.demo",
+    "models": "MiniLM CPU embedding and L2 INT8 reranking",
+    "checks": [
+      "readiness",
+      "invalid PDF rejection",
+      "upload and indexing",
+      "scoped retrieval",
+      "cited extractive answer",
+      "page-level evidence",
+      "workspace authorization",
+      "comparison",
+      "summary",
+      "table arithmetic",
+      "abstention",
+      "SSE status and final answer",
+      "telemetry",
+      "persistence after restart",
+      "deletion and stale evidence invalidation"
+    ]
+  },
+  "budget_inr": 0,
+  "public_deployment": false
+}

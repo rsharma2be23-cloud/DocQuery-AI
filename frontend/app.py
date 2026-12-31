@@ -476,4 +476,4 @@ if st.session_state.db_ready:
 
         st.session_state.chat_history.append(message)
 else:
-    st.info("Add one or more trusted PDFs under Documents, then choose Build index.")
+    st.info("Upload one or more trusted PDFs under Documents, then choose Build index.")
