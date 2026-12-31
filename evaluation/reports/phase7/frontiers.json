@@ -1,0 +1,11 @@
+{
+  "ndcg@10": [
+    "balanced",
+    "hybrid",
+    "maximum"
+  ],
+  "recall@10": [
+    "balanced",
+    "maximum"
+  ]
+}

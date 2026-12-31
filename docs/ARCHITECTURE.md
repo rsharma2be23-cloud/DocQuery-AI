@@ -108,3 +108,15 @@ flowchart LR
 ```
 
 The service counts queue rejections separately from successful requests. Telemetry carries stage names and generated request IDs and keeps a bounded trace ring. Cancellation is cooperative around native calls. [Operations](PHASE_5A_HANDOFF.md#operator-decisions-and-recovery)
+
+## Optional offline PDF retrieval
+
+The [Phase 7 local command](../backend/quality.py) accepts only explicitly selected trusted PDFs. Use it from a repository checkout with the cached CUDA overlay and the [pinned models](PHASE_7_REPRODUCTION.md). It checks the published confirmation gate, runs the existing parser inside an isolated temporary generation, applies page-local chunking, deduplicates identical files by content hash and returns original chunks with document, page and chunk IDs. The command keeps the private text and vectors in memory. Intermediate parser files use the temporary directory. Terminal output contains document evidence and should stay private.
+
+|Mode|Retrieval and scoring|Deployment boundary|
+|---|---|---|
+|Existing fast service|MiniLM + Chroma + BM25 + RRF, then L2 INT8 or optional L4 FP16|Unchanged authenticated workspace service, caches and admission limits|
+|Balanced|Normalized Granite R2 vectors and exact cosine top 20|Explicit local command with CUDA|
+|Maximum|Granite and centroid feedback fused with technical BM25, then top 50 rescored with 15% L4|Explicit local command with CUDA|
+
+The [snapshot](../backend/services/quality_ranking.py) accepts one authorized corpus and rejects concurrent calls on that instance. It checks a 15-second deadline between stages. Native inference cannot be interrupted mid-kernel. Parsing and indexing are outside that search timer. The command caps input at 16 files, 32 MiB each and 4,096 chunks. Use small trusted files. It creates no network route, uses no hosted generation and makes no silent model substitution. The [measured BEIR profiles](PHASE_7_RESULTS.md) use a larger offline benchmark snapshot and rank whole documents. Their scores and timings do not measure private-PDF QA or workspace traffic.

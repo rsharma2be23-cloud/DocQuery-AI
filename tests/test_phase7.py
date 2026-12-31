@@ -170,3 +170,37 @@ def test_pareto_excludes_dominated_points():
         for key, q, cost in [("a", 0.4, 1), ("b", 0.3, 2), ("c", 0.6, 2)]
     }
     assert frontier(profiles, "metric") == ["a", "c"]
+
+
+def test_pdf_cli_refuses_invalid_profile_and_unvalidated_gate(monkeypatch):
+    import pytest
+    import evaluation.phase7 as phase
+    from backend.quality import retrieve
+
+    with pytest.raises(ValueError):
+        retrieve([], "q", profile="automatic")
+    monkeypatch.setattr(phase, "read", lambda path: {"gate": {"ci_positive": False}})
+    with pytest.raises(RuntimeError, match="gate"):
+        retrieve([], "q")
+
+
+def test_confirmation_score_receipts():
+    from evaluation.phase7 import read, OUT
+    import numpy as np
+
+    data = read(OUT / "confirmation.json")
+    for arm in ("balanced", "maximum", "fast", "cpu"):
+        rows = [
+            r
+            for domain in ("arguana", "scidocs")
+            for r in read(OUT / f"G-{domain}-{arm}.json")["rows"]
+        ]
+        pooled = data["pooled"]["profiles"][arm]
+        assert len(rows) == pooled["n"] == 200
+        assert np.isclose(
+            np.mean([r["scores"]["ndcg@10"] for r in rows]),
+            pooled["quality"]["ndcg@10"],
+        )
+    assert data["gate"]["ci_positive"] == (
+        data["pooled"]["against_fast"]["maximum"]["ndcg@10"]["ci95"][0] > 0
+    )

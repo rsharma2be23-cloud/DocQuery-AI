@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 548" role="img"><title>Public confirmation / ranking quality and search cost</title><rect width="1040" height="548" rx="14" fill="#f8fafc"/>
+<text x="40" y="48" fill="#193249" font-family="Arial,sans-serif" font-weight="700" font-size="27" text-anchor="start">Public confirmation  /  200 queries</text>
+<text x="40" y="77" fill="#193249" font-family="Arial,sans-serif" font-weight="400" font-size="16" text-anchor="start">Serial warm calls, two full corpora  /  Lower latency is better.</text>
+<text x="45" y="132" fill="#193249" font-family="Arial,sans-serif" font-weight="700" font-size="19" text-anchor="start">Ranking  /  nDCG@10</text>
+<text x="65" y="359" fill="#193249" font-family="Arial,sans-serif" font-weight="400" font-size="13" text-anchor="end">0.16</text>
+<path d="M75,354 L480,354" stroke="#d8e2ea" stroke-width="1"/>
+<text x="75.0" y="377" fill="#193249" font-family="Arial,sans-serif" font-weight="400" font-size="13" text-anchor="middle">32</text>
+<text x="65" y="313" fill="#193249" font-family="Arial,sans-serif" font-weight="400" font-size="13" text-anchor="end">0.23</text>
+<path d="M75,308 L480,308" stroke="#d8e2ea" stroke-width="1"/>
+<text x="176.25" y="377" fill="#193249" font-family="Arial,sans-serif" font-weight="400" font-size="13" text-anchor="middle">70</text>
+<text x="65" y="267" fill="#193249" font-family="Arial,sans-serif" font-weight="400" font-size="13" text-anchor="end">0.30</text>
+<path d="M75,262 L480,262" stroke="#d8e2ea" stroke-width="1"/>
+<text x="277.5" y="377" fill="#193249" font-family="Arial,sans-serif" font-weight="400" font-size="13" text-anchor="middle">154</text>
+<text x="65" y="221" fill="#193249" font-family="Arial,sans-serif" font-weight="400" font-size="13" text-anchor="end">0.37</text>
+<path d="M75,216 L480,216" stroke="#d8e2ea" stroke-width="1"/>
+<text x="378.75" y="377" fill="#193249" font-family="Arial,sans-serif" font-weight="400" font-size="13" text-anchor="middle">339</text>
+<text x="65" y="175" fill="#193249" font-family="Arial,sans-serif" font-weight="400" font-size="13" text-anchor="end">0.43</text>
+<path d="M75,170 L480,170" stroke="#d8e2ea" stroke-width="1"/>
+<text x="480.0" y="377" fill="#193249" font-family="Arial,sans-serif" font-weight="400" font-size="13" text-anchor="middle">745</text>
+<text x="278" y="402" fill="#193249" font-family="Arial,sans-serif" font-weight="400" font-size="14" text-anchor="middle">p95 milliseconds  /  log scale</text>
+<path d="M113.44955519657273,194.8754205787488 L132.89742294496648,191.74401792084757" stroke="#7b8997" stroke-width="2"/>
+<path d="M132.89742294496648,191.74401792084757 L280.5750233466829,190.6129656360446" stroke="#7b8997" stroke-width="2"/>
+<circle cx="113.44955519657273" cy="194.8754205787488" r="10" fill="#057768" stroke="white" stroke-width="2"/>
+<text x="113.44955519657273" y="198.8754205787488" fill="white" font-family="Arial,sans-serif" font-weight="700" font-size="12" text-anchor="middle">1</text>
+<circle cx="441.5504448034273" cy="333.3870343639554" r="10" fill="#64748b" stroke="white" stroke-width="2"/>
+<text x="441.5504448034273" y="337.3870343639554" fill="white" font-family="Arial,sans-serif" font-weight="700" font-size="12" text-anchor="middle">2</text>
+<circle cx="220.51869148673077" cy="257.5489045176911" r="10" fill="#0369a1" stroke="white" stroke-width="2"/>
+<text x="220.51869148673077" y="261.5489045176911" fill="white" font-family="Arial,sans-serif" font-weight="700" font-size="12" text-anchor="middle">3</text>
+<circle cx="132.89742294496648" cy="191.74401792084757" r="10" fill="#be256d" stroke="white" stroke-width="2"/>
+<text x="132.89742294496648" y="195.74401792084757" fill="white" font-family="Arial,sans-serif" font-weight="700" font-size="12" text-anchor="middle">4</text>
+<circle cx="280.5750233466829" cy="190.6129656360446" r="10" fill="#b54c19" stroke="white" stroke-width="2"/>
+<text x="280.5750233466829" y="194.6129656360446" fill="white" font-family="Arial,sans-serif" font-weight="700" font-size="12" text-anchor="middle">5</text>
+<text x="555" y="132" fill="#193249" font-family="Arial,sans-serif" font-weight="700" font-size="19" text-anchor="start">Coverage  /  Recall@10</text>
+<text x="575" y="359" fill="#193249" font-family="Arial,sans-serif" font-weight="400" font-size="13" text-anchor="end">0.29</text>
+<path d="M585,354 L990,354" stroke="#d8e2ea" stroke-width="1"/>
+<text x="585.0" y="377" fill="#193249" font-family="Arial,sans-serif" font-weight="400" font-size="13" text-anchor="middle">32</text>
+<text x="575" y="313" fill="#193249" font-family="Arial,sans-serif" font-weight="400" font-size="13" text-anchor="end">0.36</text>
+<path d="M585,308 L990,308" stroke="#d8e2ea" stroke-width="1"/>
+<text x="686.25" y="377" fill="#193249" font-family="Arial,sans-serif" font-weight="400" font-size="13" text-anchor="middle">70</text>
+<text x="575" y="267" fill="#193249" font-family="Arial,sans-serif" font-weight="400" font-size="13" text-anchor="end">0.43</text>
+<path d="M585,262 L990,262" stroke="#d8e2ea" stroke-width="1"/>
+<text x="787.5" y="377" fill="#193249" font-family="Arial,sans-serif" font-weight="400" font-size="13" text-anchor="middle">154</text>
+<text x="575" y="221" fill="#193249" font-family="Arial,sans-serif" font-weight="400" font-size="13" text-anchor="end">0.51</text>
+<path d="M585,216 L990,216" stroke="#d8e2ea" stroke-width="1"/>
+<text x="888.75" y="377" fill="#193249" font-family="Arial,sans-serif" font-weight="400" font-size="13" text-anchor="middle">339</text>
+<text x="575" y="175" fill="#193249" font-family="Arial,sans-serif" font-weight="400" font-size="13" text-anchor="end">0.58</text>
+<path d="M585,170 L990,170" stroke="#d8e2ea" stroke-width="1"/>
+<text x="990.0" y="377" fill="#193249" font-family="Arial,sans-serif" font-weight="400" font-size="13" text-anchor="middle">745</text>
+<text x="788" y="402" fill="#193249" font-family="Arial,sans-serif" font-weight="400" font-size="14" text-anchor="middle">p95 milliseconds  /  log scale</text>
+<path d="M623.4495551965728,193.23389830508475 L790.5750233466829,188.71186440677965" stroke="#7b8997" stroke-width="2"/>
+<circle cx="623.4495551965728" cy="193.23389830508475" r="10" fill="#057768" stroke="white" stroke-width="2"/>
+<text x="623.4495551965728" y="197.23389830508475" fill="white" font-family="Arial,sans-serif" font-weight="700" font-size="12" text-anchor="middle">1</text>
+<circle cx="951.5504448034274" cy="335.2881355932203" r="10" fill="#64748b" stroke="white" stroke-width="2"/>
+<text x="951.5504448034274" y="339.2881355932203" fill="white" font-family="Arial,sans-serif" font-weight="700" font-size="12" text-anchor="middle">2</text>
+<circle cx="730.5186914867307" cy="248.58983050847456" r="10" fill="#0369a1" stroke="white" stroke-width="2"/>
+<text x="730.5186914867307" y="252.58983050847456" fill="white" font-family="Arial,sans-serif" font-weight="700" font-size="12" text-anchor="middle">3</text>
+<circle cx="642.8974229449665" cy="196.82033898305087" r="10" fill="#be256d" stroke="white" stroke-width="2"/>
+<text x="642.8974229449665" y="200.82033898305087" fill="white" font-family="Arial,sans-serif" font-weight="700" font-size="12" text-anchor="middle">4</text>
+<circle cx="790.5750233466829" cy="188.71186440677965" r="10" fill="#b54c19" stroke="white" stroke-width="2"/>
+<text x="790.5750233466829" y="192.71186440677965" fill="white" font-family="Arial,sans-serif" font-weight="700" font-size="12" text-anchor="middle">5</text>
+<text x="36" y="448" fill="#057768" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="start">1  Balanced</text>
+<text x="36" y="474" fill="#193249" font-family="Arial,sans-serif" font-weight="400" font-size="15" text-anchor="start">0.3964  /  0.5433</text>
+<text x="36" y="498" fill="#193249" font-family="Arial,sans-serif" font-weight="400" font-size="14" text-anchor="start">42.9 ms</text>
+<text x="234" y="448" fill="#64748b" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="start">2  CPU L2</text>
+<text x="234" y="474" fill="#193249" font-family="Arial,sans-serif" font-weight="400" font-size="15" text-anchor="start">0.1948  /  0.3155</text>
+<text x="234" y="498" fill="#193249" font-family="Arial,sans-serif" font-weight="400" font-size="14" text-anchor="start">552.4 ms</text>
+<text x="432" y="448" fill="#0369a1" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="start">3  Fast L4</text>
+<text x="432" y="474" fill="#193249" font-family="Arial,sans-serif" font-weight="400" font-size="15" text-anchor="start">0.3052  /  0.4545</text>
+<text x="432" y="498" fill="#193249" font-family="Arial,sans-serif" font-weight="400" font-size="14" text-anchor="start">98.8 ms</text>
+<text x="630" y="448" fill="#be256d" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="start">4  Hybrid</text>
+<text x="630" y="474" fill="#193249" font-family="Arial,sans-serif" font-weight="400" font-size="15" text-anchor="start">0.4009  /  0.5375</text>
+<text x="630" y="498" fill="#193249" font-family="Arial,sans-serif" font-weight="400" font-size="14" text-anchor="start">50.0 ms</text>
+<text x="828" y="448" fill="#b54c19" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="start">5  Maximum</text>
+<text x="828" y="474" fill="#193249" font-family="Arial,sans-serif" font-weight="400" font-size="15" text-anchor="start">0.4026  /  0.5505</text>
+<text x="828" y="498" fill="#193249" font-family="Arial,sans-serif" font-weight="400" font-size="14" text-anchor="start">157.8 ms</text>
+<text x="40" y="530" fill="#193249" font-family="Arial,sans-serif" font-weight="400" font-size="14" text-anchor="start">Legend shows nDCG / Recall and p95. Lines connect non-dominated observations.</text>
+</svg>

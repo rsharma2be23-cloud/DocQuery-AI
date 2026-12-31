@@ -1,0 +1,18 @@
+{
+  "balanced": {
+    "correct_page": true,
+    "documents": 2,
+    "duplicate_input": true,
+    "evidence_preserved": true,
+    "unique_hits": 4,
+    "wall_s": 2.1631673999945633
+  },
+  "maximum": {
+    "correct_page": true,
+    "documents": 2,
+    "duplicate_input": true,
+    "evidence_preserved": true,
+    "unique_hits": 4,
+    "wall_s": 0.8134028000058606
+  }
+}

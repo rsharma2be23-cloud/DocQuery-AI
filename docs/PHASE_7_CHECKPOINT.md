@@ -37,3 +37,7 @@ Verified E `6693b8b1827a332052055c65122060f943eb876a` and CI 52966479531. 20 foc
 ## G1 · Public confirmation
 
 Independently verified F `6ff27ab10c64e61a6cc9dc0d5ee1960de1b4e2f8` before opening any reserved judgments. Its CI 52968492822 passed. Frozen configuration passed all five gates, nDCG .3052→.4026, paired gain CI [.0634,.1314], 1,000 completed searches with zero errors across five distinct arms. Balanced .3964, advantage of maximum inconclusive. See confirmation.json, ablation.json and audit.json. Three focused artifact/statistics tests passed. No tuning. Disclosed Phase 4C regression continues, resume with confirm balanced then maximum scifact nfcorpus fiqa. Full results short-circuit, partial runs resume by ID. Next historical report, PDF CLI integration, final docs and CI.
+
+## G2 · Disclosed cohort
+
+Verified G1 `80f85df4660488f6924c0a48a44d2c67f637861c`. Completed historical regression on all 1,271 queries with no errors in either new profile. Balanced .5088, maximum .5228 vs .4426 archival L4. Four targeted tests passed. Both charts parsed as SVG. See PHASE_7_RESULTS.md, historical.json, frontiers.json. Next finish H, verify local and CI tests, documentation and handoff.
