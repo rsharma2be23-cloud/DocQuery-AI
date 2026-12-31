@@ -28,32 +28,9 @@ from backend.answers import offline_summary, extracted_fields
 DEBUG_MODE_ENABLED = is_debug()
 
 # --- 1. UI CONFIGURATION ---
-st.set_page_config(page_title="Document RAG Assistant", page_icon="📄", layout="wide")
-
-st.markdown(
-    """
-    <style>
-    .main {background-color: #0E1117;}
-    h1, h2, h3 {color: #00FFB2 !important; font-weight: 600;}
-    .stButton>button {
-        background-color: #00FFB2;
-        color: #0E1117;
-        border-radius: 8px;
-        font-weight: bold;
-        transition: 0.3s;
-    }
-    .stButton>button:hover {
-        background-color: #00CC8E;
-        border-color: #00FFB2;
-    }
-    .css-1d391kg {background-color: #161A22;}
-    </style>
-""",
-    unsafe_allow_html=True,
-)
-
-st.title("📄 Document RAG Assistant")
-st.markdown("*Upload a document, build a local memory, and chat with its contents.*")
+st.set_page_config(page_title="DocQuery-AI", layout="centered")
+st.title("DocQuery-AI")
+st.caption("Search your PDFs and check answers against cited pages.")
 
 # --- 2. SESSION STATE INIT ---
 # All keys accessed anywhere below must be initialized here first. In
@@ -332,11 +309,41 @@ def _handle_query(prompt: str, mode: str) -> tuple[str, dict | None]:
     return (warning + "\n\n" if warning else "") + response, debug_info
 
 
+def show_message(message):
+    if message.get("verbatim") or message["role"] == "user":
+        st.text(message["content"])
+    else:
+        st.markdown(message["content"])
+    if message.get("evidence"):
+        with st.expander("Supporting passages"):
+            for label, passage in message["evidence"]:
+                st.text(label)
+                st.text(passage)
+
+
+def cited_passages(answer):
+    # Only expand cited excerpts from the currently selected snapshot.
+    allowed = _distinct_documents()
+    return [
+        (f"{meta['document_name']} \u00b7 page {meta['page_number']}", text)
+        for text, meta in zip(
+            st.session_state.all_chunks, st.session_state.all_metadatas, strict=True
+        )
+        if meta.get("document_id") in allowed
+        and allowed[meta["document_id"]] == meta.get("document_name")
+        and meta.get("evidence_id")
+        and f" \u00b7 {meta['evidence_id']}]" in answer
+    ]
+
+
 # --- 3. SIDEBAR & DOCUMENT UPLOAD ---
 with st.sidebar:
-    st.header("📂 Document Vault")
+    st.header("Documents")
     uploaded_files = st.file_uploader(
-        "Upload Document PDFs", type="pdf", accept_multiple_files=True
+        "Add trusted PDFs",
+        type="pdf",
+        accept_multiple_files=True,
+        help="Each build replaces the active collection with the selected files.",
     )
     with st.expander("External inference"):
         st.checkbox(
@@ -351,11 +358,11 @@ with st.sidebar:
                 key="allow_hosted_vision",
             )
 
-    if st.button("Process & Build Memory", use_container_width=True):
+    if st.button("Build index", type="primary", width="stretch"):
         if not uploaded_files:
             st.error("Please upload at least one PDF.")
         else:
-            with st.status("Building document memory...", expanded=True) as status:
+            with st.status("Building the workspace index", expanded=True) as status:
                 try:
                     previous = st.session_state if st.session_state.db_ready else None
                     snapshot = prepare(
@@ -378,19 +385,25 @@ with st.sidebar:
                     st.session_state.update(snapshot)
                     st.session_state.pop("selected_documents", None)
                     status.update(
-                        label="Document memory built successfully!",
+                        label="Index ready",
                         state="complete",
                         expanded=False,
                     )
 
 # --- 4. MAIN CHAT EXPERIENCE ---
 if st.session_state.db_ready:
-    st.subheader("Ask Questions About Your Document")
+    st.subheader("Ask your documents")
     documents = {
         m["document_id"]: m["document_name"]
         for m in st.session_state.all_metadatas
         if m.get("document_id") and m.get("document_name")
     }
+    st.caption(
+        f"{len(documents)} active "
+        + ("document" if len(documents) == 1 else "documents")
+    )
+    if len(documents) == 1:
+        st.text(next(iter(documents.values())))
     if len(documents) > 1:
         st.multiselect(
             "Documents to query",
@@ -414,39 +427,53 @@ if st.session_state.db_ready:
         ),
     )
 
+    if mode == "Summarize":
+        st.caption(
+            'Ask for a "summary" to extract a cited lead from each selected document.'
+        )
+    elif mode == "Compare":
+        st.caption(
+            "Select at least two documents and name the fact you want to compare."
+        )
+    if st.session_state.chat_history:
+        st.button(
+            "Clear conversation",
+            on_click=lambda: st.session_state.update(chat_history=[]),
+        )
+
     for msg in st.session_state.chat_history:
         with st.chat_message(msg["role"]):
-            if msg.get("verbatim"):
-                st.text(msg["content"])
-            else:
-                st.markdown(msg["content"])
+            show_message(msg)
 
-    if prompt := st.chat_input("Ask questions about your document..."):
+    if prompt := st.chat_input("Ask a question about the selected documents"):
         st.session_state.chat_history.append({"role": "user", "content": prompt})
         with st.chat_message("user"):
-            st.markdown(prompt)
+            st.text(prompt)
 
         with st.chat_message("assistant"):
-            with st.spinner("Searching document context..."):
-                with generation(st.session_state.index_directory):
-                    response, debug_info = _handle_query(prompt, mode)
+            with st.spinner("Searching the selected documents"):
+                try:
+                    with generation(st.session_state.index_directory):
+                        response, debug_info = _handle_query(prompt, mode)
+                except (OSError, RuntimeError, ValueError):
+                    response = "The request could not finish. Check the local models and index, then try again."
+                    debug_info = None
                 verbatim = (
                     mode == "Evidence"
                     or not st.session_state.get("allow_hosted_text", False)
                     or (mode == "Summarize" and debug_info is not None)
                 )
-                if verbatim:
-                    st.text(response)
-                else:
-                    st.markdown(response)
+                message = dict(
+                    role="assistant",
+                    content=response,
+                    verbatim=verbatim,
+                    evidence=cited_passages(response) if verbatim else [],
+                )
+                show_message(message)
                 if DEBUG_MODE_ENABLED and debug_info:
                     with st.expander("🔍 Debug: Retrieval Diagnostics"):
                         st.json(debug_info)
 
-        st.session_state.chat_history.append(
-            {"role": "assistant", "content": response, "verbatim": verbatim}
-        )
+        st.session_state.chat_history.append(message)
 else:
-    st.info(
-        "👈 Please upload one or more PDFs in the sidebar and click 'Process & Build Memory' to activate the assistant."
-    )
+    st.info("Add one or more trusted PDFs under Documents, then choose Build index.")
