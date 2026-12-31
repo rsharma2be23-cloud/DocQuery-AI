@@ -1,0 +1,70 @@
+{
+  "archives": {
+    "arguana": "cfdf79adce27a401b3cd3ea267903134dbfab2c6afeb95d7fe5724a00bf7557b",
+    "scidocs": "96640201687767c9b1fcc5af7a80b90fb325b37fa25329c2586c25edcfa17ef1"
+  },
+  "code": {
+    "backend/services/quality_ranking.py": "1c77e4a387865d6706e066f7130faac6933ef8e4f62b88f71dc56e34b7c47873",
+    "evaluation/phase4x/branches.py": "5401c56287a169b24ea057fa90a10a4ff9f098561c9d5ed28e84a1e983a846bf",
+    "evaluation/phase7/combine.py": "828293e743bf24b117ea07185fee9c08141ac7f06cbfca3cff6178ef4cb2948c",
+    "evaluation/phase7/confirm.py": "924d5ec7ad88c5c521c5b3eefcf64e5d525672e631773ef43dd88fb85ef514f1",
+    "evaluation/phase7/data.py": "19edf16f69c9d88788cb1251567350be4bc54b925da13bcc91a0700329562fb8",
+    "evaluation/phase7/dense.py": "e14e611d8cccb177afb98fef769f95997a1c34d2c3fe17ae0b3daf64267bf06a",
+    "evaluation/phase7/freeze.py": "a5a00290256b41316c1816cb08eaaeb6eb88816c69585d1683407fbd9ec3f970",
+    "evaluation/phase7/pipeline.py": "1110f66932eed2c9ba830f5ceaefcc906ce77413e5e9ff7e7d0b0d7b907b5d1e",
+    "evaluation/phase7/rankers.py": "6d5645002a58fe18487eb16f4dad57bf86a3a68739f0e57d234873c512399f49"
+  },
+  "cpu": "same, L2 INT8",
+  "fast": "MiniLM L6 v2 CPU ONNX embeddings / Chroma top 15 + BM25 top 15 / RRF60 / L4 CUDA 20",
+  "hardware": {
+    "cuda": "12.4",
+    "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "platform": "Windows-11-10.0.22631-SP0",
+    "python": "3.12.4",
+    "ram": 16541675520,
+    "torch": "2.6.0+cu124"
+  },
+  "labels": {
+    "balanced": "bare",
+    "bare": "bare",
+    "hybrid": "hybrid",
+    "maximum": "hybrid-L4-cuda-50-0.15"
+  },
+  "profiles": {
+    "balanced": {
+      "adapter": null,
+      "depth": 20,
+      "feedback": false,
+      "model": null,
+      "share": 0,
+      "weight": 0
+    },
+    "bare": {
+      "adapter": null,
+      "depth": 20,
+      "feedback": false,
+      "model": null,
+      "share": 0,
+      "weight": 0
+    },
+    "hybrid": {
+      "adapter": null,
+      "depth": 20,
+      "feedback": true,
+      "model": null,
+      "share": 0,
+      "weight": 0.35
+    },
+    "maximum": {
+      "adapter": null,
+      "depth": 50,
+      "feedback": true,
+      "model": "L4-cuda",
+      "share": 0.15,
+      "weight": 0.35
+    }
+  },
+  "protocol": "e666ba8",
+  "seed": 43,
+  "selection": "best development nDCG among finalists with calibration mean >= bare and each domain >= bare minus .02. Balanced excludes cross encoders."
+}

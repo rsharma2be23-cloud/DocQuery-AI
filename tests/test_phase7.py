@@ -75,3 +75,70 @@ def test_training_positive_mask():
     ]
     b["domain"] = "b"
     assert not mask([a, b], False)[0][1]
+
+
+def test_snapshot_caps_work_and_preserves_positions():
+    from backend.services.quality_ranking import Snapshot
+    import numpy as np
+    import pytest
+
+    texts = ["short", "long", "other"]
+    seen = []
+
+    def score(pairs):
+        seen.extend(pairs)
+        return [0.0, 1.0]
+
+    snap = Snapshot(
+        texts,
+        np.eye(3),
+        lambda q: np.array([0.9, 0.5, 0.1]),
+        None,
+        score,
+        weight=0,
+        feedback=False,
+        depth=2,
+        share=1,
+    )
+    assert snap.search("q") == ([0, 1], [1, 0])
+    assert seen == [("q", "short"), ("q", "long")]
+    with pytest.raises(ValueError):
+        snap.search("")
+    with snap.lock, pytest.raises(RuntimeError):
+        snap.search("busy")
+    snap.encode = lambda q: np.full(3, np.nan)
+    with pytest.raises(ValueError):
+        snap.search("invalid")
+    assert not snap.lock.locked()
+
+
+def test_holm_and_scoring():
+    from evaluation.phase7.results import adjusted
+    from evaluation.phase7.confirm import assess
+
+    assert adjusted({"a": 0.01, "b": 0.015, "c": 0.4}) == {
+        "a": 0.03,
+        "b": 0.03,
+        "c": 0.4,
+    }
+    v = assess(dict(candidates=["a", "b"], order=["a"]), {"b": 1})
+    assert v["candidate_recall"] == 1 and v["ndcg@10"] == 0
+    assert assess(dict(candidates=[], order=[]), {"b": 1})["ndcg@10"] == 0
+
+
+def test_calibration_can_veto_but_cannot_reorder():
+    from evaluation.phase7.freeze import choose
+
+    plan = {
+        "chosen": ["a", "b", "c"],
+        "values": {k: {"spec": [k, "rank" if k == "a" else None]} for k in "abc"},
+    }
+    scores = {
+        "a": [0.65, 0.4],
+        "b": [0.51, 0.51],
+        "c": [0.55, 0.55],
+        "bare": [0.5, 0.5],
+    }
+    assert choose(plan, scores) == ("b", "b")
+    scores["a"] = [0.51, 0.51]
+    assert choose(plan, scores) == ("b", "a")

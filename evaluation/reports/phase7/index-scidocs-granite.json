@@ -1,0 +1,12 @@
+{
+  "archive": "96640201687767c9b1fcc5af7a80b90fb325b37fa25329c2586c25edcfa17ef1",
+  "build_s": 344.8784103000071,
+  "bytes": 78818304,
+  "count": 25657,
+  "cuda_allocated": 466134528,
+  "docs_s": 74.39433502862987,
+  "peak_bytes": 1557905408,
+  "revision": "47ea694b257b703fee9253d75c2b1f2985180498",
+  "signature": "84b8a2fbc3287d8bd80bdf4abf78295d0b8ef8c547079796bf1ebd46b758a13c",
+  "wall_s": 357.95308219999424
+}

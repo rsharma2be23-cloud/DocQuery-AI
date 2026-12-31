@@ -1,0 +1,10 @@
+{
+  "build_s": 921.984290500026,
+  "bytes": 177063936,
+  "count": 57638,
+  "docs_s": 62.51516494791988,
+  "peak_cuda_allocated": 466134528,
+  "peak_process_bytes": 2013437952,
+  "revision": "47ea694b257b703fee9253d75c2b1f2985180498",
+  "signature": "48f5ba366af444204b7ef97283249250ce912f07f2eaa5d8052cefd6ddce32f5"
+}

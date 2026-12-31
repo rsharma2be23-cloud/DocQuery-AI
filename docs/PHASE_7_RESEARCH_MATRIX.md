@@ -27,3 +27,25 @@ The [BEIR study](https://arxiv.org/abs/2104.08663), [reference implementation](h
 |[HyDE](https://arxiv.org/abs/2212.10496), [Query2doc](https://arxiv.org/abs/2303.07678), [feedback](https://arxiv.org/abs/2108.13454), [ADORE](https://arxiv.org/abs/2606.13905) · methods|Short local [Qwen 0.5B](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF) Apache-2.0 CPU generation, alternate query or pseudo-document. Compare a top-three centroid and decomposition to diagnose drift.|D retains original query. Generated text stays in private research cache. Only real corpus IDs count. No iterative generative loop without a first-pass gain.|
 |[Late chunking](https://arxiv.org/abs/2409.04701), [semantic splitting](https://arxiv.org/abs/2410.13070), [contextual retrieval](https://www.anthropic.com/news/contextual-retrieval) · methods|Compare heading repetition and overlapping fixed or sentence windows with parent score aggregation. Avoid generative context per passage.|D tests local proxies. Document-level labels limit inference about PDF pages. No generative context or paid services.|
 |[Cross-architecture distillation](https://arxiv.org/abs/2010.02666) · method|A frozen teacher supplies margins to reduce instability from incomplete labels. Contrastive supervision may overspecialize.|E requires actual parameter deltas and cross-domain scores. A lower training loss alone cannot pass the gate.|
+
+## Decisions from local comparisons
+
+The [Granite technical report](https://arxiv.org/abs/2508.21085) lists BEIR evaluations. That exposure prevents a claim of model-level blindness. The [reranking depth study](https://arxiv.org/abs/2411.11767) motivates checking a degradation when a strong first stage is replaced. Our [loss accounting](../evaluation/reports/phase7/rerank-loss.json) shows top-ten losses even on a domain with more first-position wins. Additional implementation details and the negative outcomes below appear in the [development ledger](../evaluation/reports/phase7/development.json). Scores are SciFact / NFCorpus nDCG@10. Compare within each pilot.
+
+|Method|Observed result|Decision|
+|---|---|---|
+|Cached BGE small, 64 each|.7684 / .2762|Strong science control, weaker than Granite on both domains.|
+|Sparse-only, 64 each|.6229 / .2709|Valid FP expansion. Retain as evidence, omit from finalist ensemble.|
+|Four-way min–max, 64 each|.7583 / .3149|Extra indexes failed to justify their cost.|
+|Agreement routing, 64 each|.7589 / .3174|Weaker than the cheaper feedback hybrid.|
+|Granite L4 outright, 64 each|.7044 / .2941|Reject outright replacement. Test residual and calibration.|
+|Ettin 150M with .65 prior, 64 each|.8004 / .3177|Advance weighted blend.|
+|BGE reranker base, 24 each|.7384 / .2628|Stop after the shared-pool teacher pilot.|
+|Small ColBERT MaxSim, 12 each|.6978 / .3132|Domain-sensitive, insufficient evidence for a second token index.|
+|Generated document, 64 each|.7924 / .3050|Gain shrinks on extension. Omit generative latency.|
+|Semantic window aggregation, 64 each|.7094 / .2783|Better than E5-small in isolation, still below Granite.|
+|Mixed adapter, hard negatives, distillation|.7931 / .3118, .7944 / .3095, .7933 / .3076|Advance hard-negative combinations, retain curves.|
+|Pairwise L4, 64 each|.7048 / .2938|Insufficient transfer for promotion.|
+|Swap-weighted learned fusion|.7871 / .3166|No robust benefit over fixed blends trained on neither domain.|
+
+No model was discarded solely because another leaderboard entry ranked higher. Nomic, newer Jina listwise models and instruction decoders were screening candidates only. They are outside the set of tested weights. The [Jina listwise paper](https://arxiv.org/abs/2607.18152) changes both candidate interaction and serving requirements. No paid teacher or remote model code was used.
