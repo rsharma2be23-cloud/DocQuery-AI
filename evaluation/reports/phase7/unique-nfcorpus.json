@@ -1,0 +1,29 @@
+{
+  "20": {
+    "base": 14,
+    "bm25": 7,
+    "granite": 22,
+    "mini": 11,
+    "small": 8,
+    "splade": 14,
+    "tuned": 6
+  },
+  "100": {
+    "base": 33,
+    "bm25": 3,
+    "granite": 64,
+    "mini": 29,
+    "small": 18,
+    "splade": 29,
+    "tuned": 7
+  },
+  "200": {
+    "base": 37,
+    "bm25": 6,
+    "granite": 71,
+    "mini": 30,
+    "small": 21,
+    "splade": 38,
+    "tuned": 2
+  }
+}

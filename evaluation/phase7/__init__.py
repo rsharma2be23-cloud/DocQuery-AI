@@ -23,8 +23,6 @@ def oracle(order, grades):
 def metrics(order, grades):
     out = rank_metrics(order, grades)
     for k in DEPTHS:
-        if k > 20 and len(order) < k:
-            continue
         out[f"hit@{k}"] = int(bool(set(order[:k]) & grades.keys()))
         out[f"recall@{k}"] = coverage(order[:k], grades)
     return out

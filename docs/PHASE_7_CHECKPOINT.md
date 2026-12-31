@@ -13,3 +13,7 @@ Started from verified `21bfc7cdd4691b0a852430da119a639037fe42ac`. Windows, RTX 3
 ## A · Diagnosis
 
 `python -m evaluation.phase7.diagnosis` with 4Y CPU settings reproduced 0.4426 nDCG@10 and .5012 candidate recall. Candidate vs ordering headroom .4030 vs .1544. Exact dense top-15 overlap .9889. Wider RRF @100 recall .6459, below dense alone .6575. Test score weighting, dense alternatives and learned sparse. Archived raw run JSON and vector blocks required. Per-query outputs and domain means in evaluation/reports/phase7/diagnosis*.json. Technical, short, missing-title and long-text flags are proxies. Document-level judgments cannot establish ambiguous intent or a causal chunk error. Next B. Confirmation unopened.
+
+## B · Full development candidates
+
+Verified A `e666ba8ba2788cfc426939eeee8338bda1b90bae`. Run `evaluation.phase7.assets granite ettin teacher`, then `evaluation.phase7.candidates mini bm25 technical tuned title plus char small base granite splade` and `evaluation.phase7.fusion` with 4Y CUDA overlay. 3 focused tests passed. See B-*.json, split-*.json and unique-*.json. Granite + technical BM25 (duo) reached .7862/.3103 nDCG@10 and .9531/.2602 Recall@20, advancing alongside Granite alone. FP SPLADE helps NFCorpus more than SciFact. Development and calibration are query-disjoint, shared parents remain (8/326). CPU BGE-small control still building in parallel, collect before F. C shared pools are running. Cached corpus-only preparation started without opening confirmation queries or judgments. Costs under concurrent work are exploratory.
