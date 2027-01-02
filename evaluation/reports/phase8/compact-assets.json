@@ -1,0 +1,10 @@
+{
+  "files": {
+    "config.json": "8e739547c8ba5895d15a19e43b38e36dede8f1bf",
+    "model.safetensors": "dcbfaf2ee50d358763cbc0c08e5b045ecbf6aeb02dc0e86ffb910029bf9ebb5f",
+    "tokenizer.json": "2f4d8583e507b7466d2490e2d6c045647a822698",
+    "tokenizer_config.json": "d58c30c7a9f85b40896fd7973a11b24581ab60d7"
+  },
+  "repo": "ibm-granite/granite-embedding-small-english-r2",
+  "revision": "2ab6fa8ea2d674564defd37171ae19079b864b33"
+}

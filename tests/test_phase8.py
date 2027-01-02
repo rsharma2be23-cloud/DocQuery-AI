@@ -10,3 +10,10 @@ def test_cohorts():
         assert prev["archive_sha256"]==lock[name]["archive"]
     assert len(set(lock["qa"]["ids"]))==600
     assert set(lock["qa"]["ids"]).isdisjoint(x["id"] for x in read(OLD.parent/"phase4c/qa-manifest.json")["cases"])
+
+def test_candidate_metrics_before_reranking():
+    import numpy as np
+    from evaluation.phase8 import summary
+    s=np.arange(21)[None,:]
+    m=summary(s,list(range(21)),[dict(grades={20:1})],-s)
+    assert m["ndcg@10"]==1 and m["candidate20"]==0
