@@ -17,3 +17,9 @@ def test_candidate_metrics_before_reranking():
     s=np.arange(21)[None,:]
     m=summary(s,list(range(21)),[dict(grades={20:1})],-s)
     assert m["ndcg@10"]==1 and m["candidate20"]==0
+
+def test_segmented_maxsim():
+    import numpy as np
+    from evaluation.phase8.late import sim
+    x=np.array([[1,0],[0,1],[0,-1]])
+    np.testing.assert_array_equal(sim(np.eye(2),x,[2,1]),[[1,0],[1,-1]])
