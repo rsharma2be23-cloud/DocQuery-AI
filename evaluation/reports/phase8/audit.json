@@ -1,0 +1,24 @@
+{
+  "domains": {
+    "arguana": {
+      "documents": 8674,
+      "previous_document_overlap": 1,
+      "self_ids": 189
+    },
+    "scidocs": {
+      "documents": 25657,
+      "previous_document_overlap": 11,
+      "self_ids": 0
+    }
+  },
+  "max_prior": 0.9438210725784302,
+  "max_within": 0.934347927570343,
+  "near_prior": 0,
+  "near_within": 0,
+  "normalized_overlap": 0,
+  "prior": 1965,
+  "qa_articles": 10,
+  "qa_train_overlap": 0,
+  "qa_unique": 600,
+  "repeated": 0
+}
