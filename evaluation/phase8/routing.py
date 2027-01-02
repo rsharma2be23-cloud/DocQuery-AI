@@ -2,15 +2,14 @@
 from time import perf_counter
 import sys
 import numpy as np
-from sklearn.ensemble import ExtraTreesRegressor
 from backend.services.quality_ranking import order,scale
-from evaluation.phase4x.branches import tokens
 from evaluation.phase7.rankers import ranker
 from . import ROOT, DEV, cache, report, latency, rank_metrics
 from .protocol import dev
 
 
 def features(q,v,l,texts):
+    from evaluation.phase4x.branches import tokens
     a=order(v,20)
     b=order(l,20)
     words=set(tokens(q))
@@ -70,6 +69,7 @@ def prepare(d,model):
 
 
 def run():
+    from sklearn.ensemble import ExtraTreesRegressor
     data={d:dict(np.load(ROOT/f"{d}-C.npz")) for d in DEV}
     out={}
     for d,z in data.items():

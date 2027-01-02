@@ -29,3 +29,9 @@ def test_route_depth():
     from evaluation.phase8.routing import blend
     score=blend(np.array([1.,.8,.3]),np.array([0,1]),2,.8)
     assert np.argsort(-score).tolist()==[1,0,2]
+
+def test_student_receipts():
+    a,b=[read(OUT/f"D-{s}.json") for s in [43,97]]
+    assert a["trained"]==b["trained"]==24576
+    assert a["sha256"]!=b["sha256"]
+    assert len(a["history"])==len(b["history"])==4
