@@ -31,6 +31,8 @@ DEBUG_MODE_ENABLED = is_debug()
 st.set_page_config(page_title="DocQuery-AI", layout="centered")
 st.title("DocQuery-AI")
 st.caption("Search your PDFs and check answers against cited pages.")
+if os.getenv("RAG_RETRIEVAL_PROFILE") == "replay":
+    st.caption("Local Granite GPU search requested. Standard retrieval is available as a fallback.")
 
 # --- 2. SESSION STATE INIT ---
 # All keys accessed anywhere below must be initialized here first. In
@@ -283,6 +285,8 @@ def _handle_query(prompt: str, mode: str) -> tuple[str, dict | None]:
     warning = retrieval_warning(debug_info)
     if warning and (not relevant_chunks or debug_info.get("missing_documents")):
         return warning, debug_info
+    if debug_info.get("profile_fallback"):
+        st.caption("GPU search unavailable. Used standard retrieval.")
     debug_info["intent"] = intent.value
     debug_info["original_query"] = prompt
     debug_info["retrieval_query"] = retrieval_query

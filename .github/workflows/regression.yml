@@ -39,7 +39,7 @@ jobs:
           tests/test_corrective.py tests/test_table_qa.py tests/test_parser.py
           tests/test_observability.py tests/test_phase5a_gate.py
           tests/test_phase5a_security.py tests/test_phase5a_recovery.py
-          tests/test_sparse.py tests/test_phase5b*.py tests/test_phase7.py
+          tests/test_sparse.py tests/test_phase5b*.py tests/test_phase7.py tests/test_phase8.py
       - name: Streamlit smoke tests with isolated UI lock
         run: |
           python -m venv .ci-ui

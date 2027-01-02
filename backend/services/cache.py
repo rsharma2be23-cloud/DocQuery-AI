@@ -52,6 +52,7 @@ class Cache:
             }
 
 
+replay_cache = Cache(capacity=1, max_bytes=16 * 1024**2, ttl=900)
 retrieval_cache = Cache(capacity=128, max_bytes=8 * 1024**2, ttl=900)
 pair_cache = Cache(capacity=2048, max_bytes=8 * 1024**2, ttl=900)
 
@@ -66,6 +67,7 @@ def evict_generation(scope):
     for cache, position in (
         (retrieval_cache, lambda k: k[0][0]),
         (pair_cache, lambda k: k[0]),
+        (replay_cache, lambda k: k[0]),
         (semantic, lambda k: k[0][0]),
     ):
         with cache.lock:

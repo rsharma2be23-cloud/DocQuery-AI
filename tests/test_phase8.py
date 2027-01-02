@@ -82,19 +82,75 @@ def test_reader_fit_and_generation_separate():
         r["id"] for r in read(OUT / "H-generated.json")["rows"]
     )
 
+
 def test_locked_methods():
     from pathlib import Path
     from evaluation.phase8 import key
-    plan=read(OUT/"freeze.json")
-    assert plan["profiles"]["maximum"]==read(OLD/"freeze.json")["profiles"]["maximum"]
-    assert plan["profiles"]["challenger"]["depth"]==32
-    for p,h in plan["code"].items():
-        assert key(Path(p).read_text(encoding="utf8"))==h
+
+    plan = read(OUT / "freeze.json")
+    assert (
+        plan["profiles"]["maximum"] == read(OLD / "freeze.json")["profiles"]["maximum"]
+    )
+    assert plan["profiles"]["challenger"]["depth"] == 32
+    for p, h in plan["code"].items():
+        assert key(Path(p).read_text(encoding="utf8")) == h
+
 
 def test_all_reserved_queries_counted():
-    for d in ("arguana","scidocs"):
-        for a in ("balanced","maximum","challenger","hybrid","replay"):
-            rows=read(OUT/f"I-{d}-{a}.json")["rows"]
-            assert [r["id"] for r in rows]==read(OUT/"lock.json")[d]["ids"]
-            assert all(r["id"] not in r["order"] and len(set(r["order"]))==len(r["order"]) for r in rows)
-    assert read(OUT/"retrieval.json")["gates"]["efficiency"]
+    for d in ("arguana", "scidocs"):
+        for a in ("balanced", "maximum", "challenger", "hybrid", "replay"):
+            rows = read(OUT / f"I-{d}-{a}.json")["rows"]
+            assert [r["id"] for r in rows] == read(OUT / "lock.json")[d]["ids"]
+            assert all(
+                r["id"] not in r["order"] and len(set(r["order"])) == len(r["order"])
+                for r in rows
+            )
+    assert read(OUT / "retrieval.json")["gates"]["efficiency"]
+
+
+def test_replay_switch_isolation_and_eviction(monkeypatch, tmp_path):
+    import numpy as np
+    from backend.services import replay_search as rs, cache, retrieval
+    from backend.services.scope import generation
+
+    class Model:
+        revision = "test"
+
+        def encode(self, texts):
+            return np.array([[1.0, 0.0] if t == "north" else [0.0, 1.0] for t in texts])
+
+    monkeypatch.setattr(
+        rs, "_encoder", lambda: (Model(), lambda q: np.array([1.0, 0.0]))
+    )
+    monkeypatch.setattr(cache, "replay_cache", cache.Cache(1, 1024, 60))
+    chunks = ["north", "south"]
+    monkeypatch.setattr(
+        rs.bm25,
+        "_load_index",
+        lambda: (None, [dict(chunk_id=str(i)) for i in range(len(chunks))], chunks),
+    )
+    monkeypatch.setattr(
+        retrieval, "_run_pipeline", lambda *a, **kw: ([], dict(standard=True))
+    )
+    search = retrieval.hybrid_search_with_diagnostics
+    monkeypatch.setenv("RAG_RETRIEVAL_PROFILE", "replay")
+    with generation(tmp_path / "a"):
+        assert search("q")[0][0].page_content == "north"
+        assert search("q")[1]["matrix_hit"]
+        chunks.reverse()
+        docs, info = search("q")
+        assert not info["matrix_hit"] and docs[0].page_content == "north"
+        monkeypatch.setenv("RAG_RETRIEVAL_PROFILE", "standard")
+        assert search("q")[1]["standard"]
+    monkeypatch.setenv("RAG_RETRIEVAL_PROFILE", "replay")
+    with generation(tmp_path / "b"):
+        assert not search("q")[1]["matrix_hit"]
+        cache.evict_generation(tmp_path / "b")
+        assert cache.replay_cache.stats()["entries"] == 0
+
+        def missing():
+            raise ImportError("no GPU")
+
+        monkeypatch.setattr(rs, "_encoder", missing)
+        assert search("q")[1]["profile_fallback"]
+    assert search("q")[1]["standard"]

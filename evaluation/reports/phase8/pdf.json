@@ -1,0 +1,16 @@
+{
+  "auth": true,
+  "deleted": true,
+  "documents": 2,
+  "page": 2,
+  "profile_switch": true,
+  "replay_matrix_hits": [
+    false,
+    true,
+    true,
+    true,
+    false
+  ],
+  "restart": true,
+  "workspace_isolation": true
+}

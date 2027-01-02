@@ -199,6 +199,29 @@ def hybrid_search_with_diagnostics(
     """
     options = options or SearchOptions.from_env()
     scope = active_generation()
+    if (
+        scope
+        and os.getenv("RAG_RETRIEVAL_PROFILE") == "replay"
+        and rerank
+        and not options.policy
+    ):
+        from . import replay_search
+
+        try:
+            with stage("dense"):
+                return replay_search.retrieve(query, k)
+        except (
+            ImportError,
+            OSError,
+            RuntimeError,
+            ValueError,
+            KeyError,
+            AssertionError,
+            MemoryError,
+        ):
+            cancellation.checkpoint()
+            docs, info = _run_pipeline(query, k, rerank=rerank, options=options)
+            return docs, dict(info, profile="standard", profile_fallback=True)
     if options.policy or not scope or not cache.enabled():
         return _run_pipeline(query, k, rerank=rerank, options=options)
     identity = (
