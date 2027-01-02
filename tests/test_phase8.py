@@ -90,3 +90,11 @@ def test_locked_methods():
     assert plan["profiles"]["challenger"]["depth"]==32
     for p,h in plan["code"].items():
         assert key(Path(p).read_text(encoding="utf8"))==h
+
+def test_all_reserved_queries_counted():
+    for d in ("arguana","scidocs"):
+        for a in ("balanced","maximum","challenger","hybrid","replay"):
+            rows=read(OUT/f"I-{d}-{a}.json")["rows"]
+            assert [r["id"] for r in rows]==read(OUT/"lock.json")[d]["ids"]
+            assert all(r["id"] not in r["order"] and len(set(r["order"]))==len(r["order"]) for r in rows)
+    assert read(OUT/"retrieval.json")["gates"]["efficiency"]
