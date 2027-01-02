@@ -1,0 +1,11 @@
+# Phase 8 recovery
+
+Baseline main a59c2cef74232b8ce4e18b414f4e6b0c9d32a9a6. Recovered all 20 sections of the original brief. No previous Phase 8 experiments found. Preserve Phase 7 and 4C as disclosed history and keep new confirmation judgments closed until the Wave I freeze. All compute local, zero spend. Keep private artifacts in ignored .phase1/8.
+
+Order: cohort lock, frontier review, A embeddings, B token indexes, C routing, D student training, E ranking, F graph, G inference, H verification, I combination and blind evaluation, application and reporting. Resume from the first unfinished entry below. Use git log -- docs/PHASE_8_CHECKPOINT.md for checkpoint commits.
+
+## Protocol fixed before model selection
+
+[lock](../evaluation/reports/phase8/lock.json) from python -m evaluation.phase8.protocol. Development uses 64 SciFact validation after Phase 7, 64 NFCorpus train and 32 FiQA dev, public recycled sources. Split by query group before supervised fitting. HotpotQA dev distractors for graph exploration. Fresh project confirmation uses 200 ArguAna and 200 SCIDOCS queries in hash order per archive excluding Phase 7 IDs and normalized duplicates. Same full collections as Phase 7. Remove self after top 20 without backfill. No confirmation qrels opened in Phase 8. Prior parsers saw archives. SQuAD2 dev bundles labels, so the selector projects IDs and text only, excludes Phase 4C articles and normalized train matches, reserves 600 without class balancing. Use train articles for calibration. No upstream blindness claim.
+
+Primary superiority test compares one development-selected challenger to frozen Phase 7 maximum, pooled linear nDCG@10, bootstrap lower 95% bound above zero (2,000 paired resamples, seed 43), no domain down over .02 and candidate Recall@20 loss at most .01. Efficiency alternative against balanced needs at least 10% lower matched warm p95 and lower nDCG difference bound above −.01. QA compares false acceptance against the default passage guard, paired upper 95% bound below zero and answerable coverage loss at most 3 points with coverage >=60%. Use Holm .05 across attempted primary superiority tests, paired sign flipping, secondary metrics descriptive. Report all results regardless. No tuning on history or confirmation. Unjudged queries if any invalidate the planned comparison. Config and code lock precedes any scoring.
