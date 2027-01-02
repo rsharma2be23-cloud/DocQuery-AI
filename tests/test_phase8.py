@@ -35,3 +35,9 @@ def test_student_receipts():
     assert a["trained"]==b["trained"]==24576
     assert a["sha256"]!=b["sha256"]
     assert len(a["history"])==len(b["history"])==4
+
+def test_listwise_curves():
+    for fold in read(OUT/"E.json").values():
+        for arm in ("ranknet","lambda","listnet","approx"):
+            assert len(fold[arm]["curve"])==32
+            assert len(fold[arm]["weights"])==11
