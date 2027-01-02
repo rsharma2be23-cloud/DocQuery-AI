@@ -21,3 +21,5 @@ Verified previous push 1492d9669bd422188814071baa374bbf4e01420b. D complete. Stu
 Verified previous push 60d162a429f3de30a1a2fb1b4f17808d920ef842. E complete via python -m evaluation.phase8.ranking. Leave one domain out, fixed 50 candidates. Lambda improves all three slightly (+.0032/+.0035/+.0006). Sparse adds nutrition gain alone but unavailable on finance. Forward to I without mandatory sparse branch. Next F genuine multi-hop, G–I, decoder panel.
 
 Verified previous push 5d829eff8e92034d77fa90a83818e13d93f0ea78. F complete via python -m evaluation.phase8.graph. 96 fresh HotpotQA dev distractor questions. Both sources in top two 61/96 parent vs 77/96 title diffusion. No claim for unstructured PDFs. Sparse labels and citation graphs unavailable on general collections. Next G, H, I. Decoder running with resumable blocks.
+
+Verified previous push d049b54dc6d98031210392559ddae5259f5afac2. A2 complete. python -m evaluation.phase8.embeddings decoder. Verified downloads and all 18 private index blocks. Residual 1024 helps nutrition and finance, hurts science vs hybrid. 256 improves finance further, no robust winner. G/H in progress. No confirmation labels accessed.

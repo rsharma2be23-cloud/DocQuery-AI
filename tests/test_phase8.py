@@ -47,3 +47,8 @@ def test_two_hop_panel():
     assert len({r["id"] for r in rows})==96
     assert {r["kind"] for r in rows}=={"bridge","comparison"}
     assert all(v["both"]<=v["recall2"]<=1 for r in rows for v in r["metrics"].values())
+
+def test_decoder_reorders_same_pool():
+    for d in ("nfcorpus","fiqa","scifact"):
+        arms=read(OUT/f"A-{d}-decoder.json")["arms"]
+        assert len({v["candidate20"] for v in arms.values()})==1
