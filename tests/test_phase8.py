@@ -57,3 +57,9 @@ def test_replay_receipts():
     g=read(OUT/"G.json")
     assert g["parity"]["replay"]["cos_min"]>.9999
     assert all(v["failed"]==0 and v["attempts"]==128 for v in g["load"].values())
+
+def test_reader_fit_and_generation_separate():
+    h=read(OUT/"H.json")
+    assert h["fit"]+h["calibration"]==1000
+    assert 0<h["cfg"]["cut"]<1 and h["cfg"]["coef"]<0
+    assert set(read(OUT/"lock.json")["qa"]["ids"]).isdisjoint(r["id"] for r in read(OUT/"H-generated.json")["rows"])
