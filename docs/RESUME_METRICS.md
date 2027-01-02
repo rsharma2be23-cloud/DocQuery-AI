@@ -2,6 +2,21 @@
 
 Use bullets you can explain, and retain their workload qualifiers. The system is a private engineering project. GPU acceleration and multi-workspace lexical residency are optional. The trained reader and the FAISS scale experiment remain research results.
 
+## Phase 8 candidates ranked by technical significance
+
+Select a few relevant bullets. All results are local experiments. Retain the workload and qualification in each claim.
+
+1. Halved warm serial retrieval p95 from 50.63 to 25.42 ms with Granite CUDA graphs on an RTX 3050, preserving nDCG@10 within .001 over 400 reserved queries with no failures. [Matched retrieval](../evaluation/reports/phase8/retrieval.json)
+2. Reduced false acceptance from 167 to 73 of 305 impossible questions while raising answerable coverage from 73.2% to 89.2% with calibrated span verification on 600 SQuAD2 questions with supplied paragraphs. [Predictions](../evaluation/reports/phase8/I-qa.json)
+3. Built a bounded GPU batching prototype that scaled local retrieval from 159 to 319 requests/s at one versus eight clients over 3,633 documents, completing 384/384 attempts across three loads. [Queue experiment](../evaluation/reports/phase8/G.json)
+4. Increased retrieval of both supporting documents from 61/96 to 77/96 with title links and personalized diffusion on HotpotQA distractor sets. [Multi-hop evidence](../evaluation/reports/phase8/F.json)
+5. Built a 408,392-vector late-interaction index and reduced array storage from 157 to 39 MB with an absolute .0019 nDCG@10 loss on 64 NFCorpus development questions. [MaxSim](../evaluation/reports/phase8/B.json)
+6. Implemented a query-adaptive router that scheduled 800 versus 8,000 reranker pairs in held-domain replay, identifying quality regressions in all three domains before deployment. [Routing](../evaluation/reports/phase8/C.json)
+7. Evaluated five retrieval profiles on 400 locked queries with paired bootstrap tests, rejecting a 32-pair challenger after 30 wins, 311 ties and 59 losses against the prior maximum profile. [Independent evaluation](../evaluation/reports/phase8/confirmation.json)
+8. Trained 24,576 query-side LoRA parameters against a frozen retrieval teacher across two seeds and rejected the adapters after both reduced scientific retrieval quality. [Seed 43](../evaluation/reports/phase8/D-43.json) · [Seed 97](../evaluation/reports/phase8/D-97.json)
+9. Benchmarked exact and compressed CUDA retrieval over 57,638 finance documents, measuring .90 ms vector-search p95 and 98.44% top-ten overlap for FP16. [Vector probe](../evaluation/reports/phase8/G.json)
+10. Integrated optional GPU retrieval into the shared PDF search service, verified two-document isolation and deletion, and ran 231 passing regression tests. [PDF lifecycle](../evaluation/reports/phase8/pdf.json) · [Test receipt](../evaluation/reports/phase8/verification.json)
+
 ## Phase 7 candidates ranked by technical significance
 
 Pick one or two complementary bullets. The 200-query public confirmation and 1,271-query disclosed regression are separate cohorts. These retrieval results do not measure answer correctness.

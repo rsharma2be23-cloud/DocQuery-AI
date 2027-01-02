@@ -1,0 +1,46 @@
+{
+  "challenger": {
+    "faster": 399,
+    "p95_delta": -52.603195002666354,
+    "p95_delta_ci95": [
+      -57.74586962743341,
+      -47.21787537250742
+    ],
+    "reference": "maximum",
+    "relative_ci95": [
+      -0.3400572465022529,
+      -0.2915116438475182
+    ],
+    "slower": 1,
+    "ties": 0
+  },
+  "diagnostic": {
+    "guard": {
+      "accepted": 46,
+      "false_accept": 25
+    },
+    "raw": {
+      "copied_cited": 14,
+      "exact_cited": 3
+    },
+    "reader": {
+      "accepted": 32,
+      "false_accept": 11
+    }
+  },
+  "replay": {
+    "faster": 399,
+    "p95_delta": -25.202700000954792,
+    "p95_delta_ci95": [
+      -25.741605369967147,
+      -20.738495005571075
+    ],
+    "reference": "balanced",
+    "relative_ci95": [
+      -0.5037588614731813,
+      -0.4498274240693773
+    ],
+    "slower": 1,
+    "ties": 0
+  }
+}

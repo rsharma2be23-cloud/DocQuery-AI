@@ -7,13 +7,19 @@
 
 [Benchmarks](#key-benchmarks) · [Demo](#application-demo) · [Architecture](#architecture) · [Quick start](#local-cpu-quickstart) · [Evaluation](#evaluation-and-mlops) · [Private deployment status](#limitations-and-deployment-status)
 
+[Phase 8 engineering report](docs/PHASE_8_OPTIMIZATION_REPORT.md) · [Dashboard](docs/PHASE_8_RESULTS.md) · [Reproduce or enable replay](docs/PHASE_8_HANDOFF.md)
+
+**Release decision.** Keep the service private and CPU retrieval as the default. GPU replay passed its efficiency gate. The new 32-pair ranking challenger missed its independent quality gate. Its historical .5233 versus .5228 was inconclusive. The passage reader remains experimental.
+
 ## Key benchmarks
 
 Each row compares matched runs. The baselines differ across rows.
 
 | Metric | Baseline | Optimized | Improvement | Benchmark context |
 | --- | ---: | ---: | ---: | --- |
-| Public confirmation nDCG@10 | 0.3052 | **0.4026** | +31.9% | Fast L4 → optional maximum profile on 200 reserved ArguAna and SCIDOCS queries over both full corpora. Paired 95% gain CI [+0.0634, +0.1314]. [Results](evaluation/reports/phase7/confirmation.json) |
+| Warm serial retrieval p95 | 50.63 ms | **25.42 ms** | 49.8% lower | Phase 7 Balanced → optional Granite CUDA graph replay. 400 new ArguAna and SCIDOCS queries, zero failures, nDCG@10 .4411 → .4414. Prepared indexes, no HTTP. [Phase 8](docs/PHASE_8_RESULTS.md) |
+| False acceptance on supplied paragraphs | 167/305 | **73/305** | 30.8 percentage points lower | Guard → offline reader on 600 reserved SQuAD2 questions. Answerable coverage 73.2% → 89.2%. [Reliability limits](docs/PHASE_8_OPTIMIZATION_REPORT.md) |
+| Phase 7 public confirmation nDCG@10 | 0.3052 | **0.4026** | +31.9% | Fast L4 → optional maximum profile on 200 reserved ArguAna and SCIDOCS queries over both full corpora. Paired 95% gain CI [+0.0634, +0.1314]. [Results](evaluation/reports/phase7/confirmation.json) |
 | Historical regression nDCG@10 | 0.4426 | **0.5228** | +18.1% | Archived CUDA L4 → maximum on the same 1,271 disclosed SciFact, NFCorpus and FiQA queries. [Results](evaluation/reports/phase7/historical.json) |
 | Phase 4C held-out nDCG@10 | 0.4156 | **0.4426** | +0.0270 | CPU L2 INT8 → CUDA L4 FP16 in the original three-domain evaluation. [Results](evaluation/reports/phase4c/retrieval.json) |
 | Exact cache-hit HTTP p95 | 196.53 ms | **16.01 ms** | 91.9% lower | CPU L2 INT8 in both arms. Compact snapshot view, 10k passages, four clients, 32 confirmed hits per arm. [Before](evaluation/reports/phase4y/http-cpu-10000.json) · [After](evaluation/reports/phase4y/http-view-10000.json) |
@@ -24,7 +30,7 @@ Each row compares matched runs. The baselines differ across rows.
 
 **Which profile to use?** The private service still defaults to CPU. For offline CUDA retrieval on trusted PDFs, try **balanced** first. On the public confirmation queries, Granite R2 alone scored 0.3964 nDCG@10 at 42.9 ms warm p95. Adding feedback, technical BM25 and L4 reranking reached 0.4026 at 157.8 ms. That small extra gain was statistically inconclusive. These are serial document searches. [Ranking study](docs/PHASE_7_RETRIEVAL_RESEARCH_REPORT.md) · [Tables and charts](docs/PHASE_7_RESULTS.md) · [Local profiles](docs/PHASE_7_HANDOFF.md)
 
-GPU runs used a local RTX 3050 Laptop GPU with 4 GiB VRAM. The 65-second paced trial included indexing in a fifth workspace and a separate local decoder. A separate burst still rejected 24 of 32 requests. The local suite grew from **78 to 218 passing tests**. [Hardware](evaluation/reports/phase4c/environment.json) · [Original suite](docs/PHASE_1_HANDOFF.md#verification-and-open-work) · [Phase 7 verification](evaluation/reports/phase7/verification.json)
+GPU runs used a local RTX 3050 Laptop GPU with 4 GiB VRAM. The 65-second paced trial included indexing in a fifth workspace and a separate local decoder. A separate burst still rejected 24 of 32 requests. The local suite grew from **78 to 231 passing tests**. [Hardware](evaluation/reports/phase4c/environment.json) · [Original suite](docs/PHASE_1_HANDOFF.md#verification-and-open-work) · [Phase 8 verification](evaluation/reports/phase8/verification.json)
 
 ## Application demo
 

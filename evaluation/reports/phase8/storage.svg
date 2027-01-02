@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 450" font-family="Segoe UI, sans-serif" fill="#152b43">
+<rect width="1100" height="450" rx="12" fill="#f8fafc"/>
+<text x="40" y="46" font-size="27" font-weight="700" text-anchor="start" fill="#152b43">Token index size and retrieval quality</text>
+<text x="40" y="79" font-size="17" font-weight="400" text-anchor="start" fill="#152b43">NFCorpus development · 64 queries · 3,633 documents · token and offset arrays only</text>
+<text x="100" y="117" font-size="16" font-weight="600" text-anchor="start" fill="#152b43">nDCG@10</text>
+<path d="M100 362.0H750 M100.0 137V362" stroke="#d5dfe8"/>
+<text x="88" y="367.0" font-size="15" font-weight="400" text-anchor="end" fill="#152b43">0.377</text>
+<text x="100.0" y="389" font-size="15" font-weight="400" text-anchor="middle" fill="#152b43">28.4</text>
+<path d="M100 305.75000000000017H750 M262.5 137V362" stroke="#d5dfe8"/>
+<text x="88" y="310.75000000000017" font-size="15" font-weight="400" text-anchor="end" fill="#152b43">0.383</text>
+<text x="262.5" y="389" font-size="15" font-weight="400" text-anchor="middle" fill="#152b43">61.0</text>
+<path d="M100 249.49999999999977H750 M425.0000000000001 137V362" stroke="#d5dfe8"/>
+<text x="88" y="254.49999999999977" font-size="15" font-weight="400" text-anchor="end" fill="#152b43">0.388</text>
+<text x="425.0000000000001" y="389" font-size="15" font-weight="400" text-anchor="middle" fill="#152b43">93.5</text>
+<path d="M100 193.24999999999991H750 M587.5 137V362" stroke="#d5dfe8"/>
+<text x="88" y="198.24999999999991" font-size="15" font-weight="400" text-anchor="end" fill="#152b43">0.393</text>
+<text x="587.5" y="389" font-size="15" font-weight="400" text-anchor="middle" fill="#152b43">126.0</text>
+<path d="M100 137.00000000000014H750 M750.0 137V362" stroke="#d5dfe8"/>
+<text x="88" y="142.00000000000014" font-size="15" font-weight="400" text-anchor="end" fill="#152b43">0.398</text>
+<text x="750.0" y="389" font-size="15" font-weight="400" text-anchor="middle" fill="#152b43">158.6</text>
+<text x="425" y="425" font-size="16" font-weight="600" text-anchor="middle" fill="#152b43">Token index MiB</text>
+<polyline points="144.82758620689657,176.7360287573486 705.1724137931035,155.75000000000006" fill="none" stroke="#00776d" stroke-width="3"/>
+<text x="797" y="117" font-size="16" font-weight="600" text-anchor="start" fill="#00776d">Observed frontier</text>
+<circle cx="144.82758620689657" cy="176.7360287573486" r="7" fill="#00776d" stroke="white" stroke-width="1.5"><title>int8</title></circle>
+<text x="800" y="155" font-size="16" font-weight="600" text-anchor="start" fill="#00776d">int8    37.4  /  0.3942</text>
+<circle cx="151.47392194517641" cy="343.25000000000006" r="7" fill="#93512b" stroke="white" stroke-width="1.5"><title>centroid256</title></circle>
+<text x="800" y="200" font-size="16" font-weight="600" text-anchor="start" fill="#93512b">centroid256    38.7  /  0.3792</text>
+<circle cx="705.1724137931035" cy="155.75000000000006" r="7" fill="#00776d" stroke="white" stroke-width="1.5"><title>full</title></circle>
+<text x="800" y="245" font-size="16" font-weight="600" text-anchor="start" fill="#00776d">full    149.6  /  0.3961</text>
+</svg>

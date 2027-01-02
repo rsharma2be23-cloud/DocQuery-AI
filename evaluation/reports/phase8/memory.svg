@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 450" font-family="Segoe UI, sans-serif" fill="#152b43">
+<rect width="1100" height="450" rx="12" fill="#f8fafc"/>
+<text x="40" y="46" font-size="27" font-weight="700" text-anchor="start" fill="#152b43">Ranking and GPU allocation</text>
+<text x="40" y="79" font-size="17" font-weight="400" text-anchor="start" fill="#152b43">Peak Torch allocation across both domains includes loaded models and graph buffers.</text>
+<text x="100" y="117" font-size="16" font-weight="600" text-anchor="start" fill="#152b43">nDCG@10</text>
+<path d="M100 362.0H750 M100.0 137V362" stroke="#d5dfe8"/>
+<text x="88" y="367.0" font-size="15" font-weight="400" text-anchor="end" fill="#152b43">0.424</text>
+<text x="100.0" y="389" font-size="15" font-weight="400" text-anchor="middle" fill="#152b43">442.4</text>
+<path d="M100 305.7500000000002H750 M262.5 137V362" stroke="#d5dfe8"/>
+<text x="88" y="310.7500000000002" font-size="15" font-weight="400" text-anchor="end" fill="#152b43">0.428</text>
+<text x="262.5" y="389" font-size="15" font-weight="400" text-anchor="middle" fill="#152b43">466.8</text>
+<path d="M100 249.49999999999986H750 M425.0 137V362" stroke="#d5dfe8"/>
+<text x="88" y="254.49999999999986" font-size="15" font-weight="400" text-anchor="end" fill="#152b43">0.433</text>
+<text x="425.0" y="389" font-size="15" font-weight="400" text-anchor="middle" fill="#152b43">491.2</text>
+<path d="M100 193.2500000000001H750 M587.5000000000003 137V362" stroke="#d5dfe8"/>
+<text x="88" y="198.2500000000001" font-size="15" font-weight="400" text-anchor="end" fill="#152b43">0.438</text>
+<text x="587.5000000000003" y="389" font-size="15" font-weight="400" text-anchor="middle" fill="#152b43">515.5</text>
+<path d="M100 136.99999999999972H750 M750.0 137V362" stroke="#d5dfe8"/>
+<text x="88" y="141.99999999999972" font-size="15" font-weight="400" text-anchor="end" fill="#152b43">0.443</text>
+<text x="750.0" y="389" font-size="15" font-weight="400" text-anchor="middle" fill="#152b43">539.9</text>
+<text x="425" y="425" font-size="16" font-weight="600" text-anchor="middle" fill="#152b43">Peak allocated MiB</text>
+<polyline points="144.8275862068965,278.9755001355572 395.47887691206495,159.3732642637379 469.75195277060914,155.74999999999983" fill="none" stroke="#00776d" stroke-width="3"/>
+<text x="797" y="117" font-size="16" font-weight="600" text-anchor="start" fill="#00776d">Observed frontier</text>
+<circle cx="144.8275862068965" cy="278.9755001355572" r="7" fill="#00776d" stroke="white" stroke-width="1.5"><title>Hybrid</title></circle>
+<text x="800" y="155" font-size="16" font-weight="600" text-anchor="start" fill="#00776d">Hybrid    449.1  /  0.4307</text>
+<circle cx="395.47887691206495" cy="159.3732642637379" r="7" fill="#00776d" stroke="white" stroke-width="1.5"><title>Balanced</title></circle>
+<text x="800" y="200" font-size="16" font-weight="600" text-anchor="start" fill="#00776d">Balanced    486.7  /  0.4411</text>
+<circle cx="469.75195277060914" cy="155.74999999999983" r="7" fill="#00776d" stroke="white" stroke-width="1.5"><title>Replay</title></circle>
+<text x="800" y="245" font-size="16" font-weight="600" text-anchor="start" fill="#00776d">Replay    497.9  /  0.4414</text>
+<circle cx="625.6661810692303" cy="343.2499999999999" r="7" fill="#93512b" stroke="white" stroke-width="1.5"><title>Depth 32</title></circle>
+<text x="800" y="290" font-size="16" font-weight="600" text-anchor="start" fill="#93512b">Depth 32    521.3  /  0.4252</text>
+<circle cx="705.1724137931035" cy="290.7997569148082" r="7" fill="#93512b" stroke="white" stroke-width="1.5"><title>Maximum</title></circle>
+<text x="800" y="335" font-size="16" font-weight="600" text-anchor="start" fill="#93512b">Maximum    533.2  /  0.4297</text>
+</svg>

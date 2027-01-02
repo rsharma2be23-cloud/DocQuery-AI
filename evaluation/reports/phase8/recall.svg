@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 450" font-family="Segoe UI, sans-serif" fill="#152b43">
+<rect width="1100" height="450" rx="12" fill="#f8fafc"/>
+<text x="40" y="46" font-size="27" font-weight="700" text-anchor="start" fill="#152b43">Retrieval quality and response time</text>
+<text x="40" y="79" font-size="17" font-weight="400" text-anchor="start" fill="#152b43">400 reserved queries · serial warm calls · all attempts successful · lower cost and higher quality preferred</text>
+<text x="100" y="117" font-size="16" font-weight="600" text-anchor="start" fill="#152b43">recall@10</text>
+<path d="M100 362.0H750 M100.0 137V362" stroke="#d5dfe8"/>
+<text x="88" y="367.0" font-size="15" font-weight="400" text-anchor="end" fill="#152b43">0.558</text>
+<text x="100.0" y="389" font-size="15" font-weight="400" text-anchor="middle" fill="#152b43">14.2</text>
+<path d="M100 305.75H750 M262.5 137V362" stroke="#d5dfe8"/>
+<text x="88" y="310.75" font-size="15" font-weight="400" text-anchor="end" fill="#152b43">0.565</text>
+<text x="262.5" y="389" font-size="15" font-weight="400" text-anchor="middle" fill="#152b43">54.9</text>
+<path d="M100 249.5H750 M425.0 137V362" stroke="#d5dfe8"/>
+<text x="88" y="254.5" font-size="15" font-weight="400" text-anchor="end" fill="#152b43">0.573</text>
+<text x="425.0" y="389" font-size="15" font-weight="400" text-anchor="middle" fill="#152b43">95.6</text>
+<path d="M100 193.25H750 M587.5 137V362" stroke="#d5dfe8"/>
+<text x="88" y="198.25" font-size="15" font-weight="400" text-anchor="end" fill="#152b43">0.581</text>
+<text x="587.5" y="389" font-size="15" font-weight="400" text-anchor="middle" fill="#152b43">136.2</text>
+<path d="M100 136.99999999999997H750 M750.0 137V362" stroke="#d5dfe8"/>
+<text x="88" y="141.99999999999997" font-size="15" font-weight="400" text-anchor="end" fill="#152b43">0.588</text>
+<text x="750.0" y="389" font-size="15" font-weight="400" text-anchor="middle" fill="#152b43">176.9</text>
+<text x="425" y="425" font-size="16" font-weight="600" text-anchor="middle" fill="#152b43">Warm p95 (ms)</text>
+<polyline points="144.82758620689657,155.75" fill="none" stroke="#00776d" stroke-width="3"/>
+<text x="797" y="117" font-size="16" font-weight="600" text-anchor="start" fill="#00776d">Observed frontier</text>
+<circle cx="144.82758620689657" cy="155.75" r="7" fill="#00776d" stroke="white" stroke-width="1.5"><title>Replay</title></circle>
+<text x="800" y="155" font-size="16" font-weight="600" text-anchor="start" fill="#00776d">Replay    25.4  /  0.5856</text>
+<circle cx="174.74045812489055" cy="200.30445544554462" r="7" fill="#93512b" stroke="white" stroke-width="1.5"><title>Hybrid</title></circle>
+<text x="800" y="200" font-size="16" font-weight="600" text-anchor="start" fill="#93512b">Hybrid    32.9  /  0.5796</text>
+<circle cx="245.51301073844695" cy="155.75" r="7" fill="#93512b" stroke="white" stroke-width="1.5"><title>Balanced</title></circle>
+<text x="800" y="245" font-size="16" font-weight="600" text-anchor="start" fill="#93512b">Balanced    50.6  /  0.5856</text>
+<circle cx="495.02131806293414" cy="343.25" r="7" fill="#93512b" stroke="white" stroke-width="1.5"><title>Depth 32</title></circle>
+<text x="800" y="290" font-size="16" font-weight="600" text-anchor="start" fill="#93512b">Depth 32    113.1  /  0.5603</text>
+<circle cx="705.1724137931036" cy="238.36138613861425" r="7" fill="#93512b" stroke="white" stroke-width="1.5"><title>Maximum</title></circle>
+<text x="800" y="335" font-size="16" font-weight="600" text-anchor="start" fill="#93512b">Maximum    165.7  /  0.5745</text>
+</svg>

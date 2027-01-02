@@ -1,0 +1,17 @@
+{
+  "application": "0336afadb0485d54c59622bb21520abdcdb171a2",
+  "suite": "python -m pytest -q tests -ra",
+  "local_passed": 231,
+  "warnings": [
+    "Starlette deprecation",
+    "Chroma legacy embedding configuration",
+    "pytest cache directory unavailable"
+  ],
+  "focused_passed": 25,
+  "real_pdf": "pdf.json",
+  "lint": "ruff check --select E9,F63,F7,F82 backend frontend tests evaluation",
+  "ci": "https://github.com/rsharma2be23-cloud/DocQuery-AI/actions/runs/53263191316",
+  "offline": "success",
+  "container": "success",
+  "financial_spend_inr": 0
+}

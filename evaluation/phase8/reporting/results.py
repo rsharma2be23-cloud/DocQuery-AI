@@ -60,6 +60,7 @@ def collect(domains):
             ("challenger", "maximum"),
             ("challenger", "balanced"),
             ("replay", "balanced"),
+            ("replay", "maximum"),
             ("hybrid", "replay"),
             ("challenger", "hybrid"),
         ]:
