@@ -23,3 +23,5 @@ Verified previous push 60d162a429f3de30a1a2fb1b4f17808d920ef842. E complete via 
 Verified previous push 5d829eff8e92034d77fa90a83818e13d93f0ea78. F complete via python -m evaluation.phase8.graph. 96 fresh HotpotQA dev distractor questions. Both sources in top two 61/96 parent vs 77/96 title diffusion. No claim for unstructured PDFs. Sparse labels and citation graphs unavailable on general collections. Next G, H, I. Decoder running with resumable blocks.
 
 Verified previous push d049b54dc6d98031210392559ddae5259f5afac2. A2 complete. python -m evaluation.phase8.embeddings decoder. Verified downloads and all 18 private index blocks. Residual 1024 helps nutrition and finance, hurts science vs hybrid. 256 improves finance further, no robust winner. G/H in progress. No confirmation labels accessed.
+
+Verified previous push 08ee3c67479e9e033d347be235d846347ec0696a. G complete via python -m evaluation.phase8.speed. NFCorpus replay .41208 vs eager .41203. Local 1/4/8 clients 159/279/319 qps over 128 attempts each with no failures. CPU calibration was active. FiQA 57,638 rows, compressed and coarse top-ten overlap losses. Keep full document precision. H then I pending.

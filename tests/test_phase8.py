@@ -52,3 +52,8 @@ def test_decoder_reorders_same_pool():
     for d in ("nfcorpus","fiqa","scifact"):
         arms=read(OUT/f"A-{d}-decoder.json")["arms"]
         assert len({v["candidate20"] for v in arms.values()})==1
+
+def test_replay_receipts():
+    g=read(OUT/"G.json")
+    assert g["parity"]["replay"]["cos_min"]>.9999
+    assert all(v["failed"]==0 and v["attempts"]==128 for v in g["load"].values())
