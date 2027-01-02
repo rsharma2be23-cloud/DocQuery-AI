@@ -1,0 +1,109 @@
+{
+  "code": {
+    "backend/services/evidence.py": "83cd5d7e909811b0de7753c8af893aa63b2339825350e18248dc993ad443a20c",
+    "backend/services/quality_ranking.py": "1c77e4a387865d6706e066f7130faac6933ef8e4f62b88f71dc56e34b7c47873",
+    "backend/services/verification.py": "ccd9dd7c74bc9500f31cd4f2db8194a5e55a73edf8102e64c7724ac2030636ea",
+    "evaluation/phase4c/metrics.py": "5e6c4bb046216665aeb0d6dce9b6b3bf2d582cdd517f36dec4ee7ccb4ffc70c5",
+    "evaluation/phase4x/branches.py": "5401c56287a169b24ea057fa90a10a4ff9f098561c9d5ed28e84a1e983a846bf",
+    "evaluation/phase4x/generate.py": "fa88912590e4bb8a019a2281dd8b7a8db6a7e4f78e31d1394f1c2031eb0b1688",
+    "evaluation/phase5b/answerability.py": "962cdefba0173d9f00a67329bec80505e769a6a9cfd5bd82aa618e2e94e5bb84",
+    "evaluation/phase7/combine.py": "828293e743bf24b117ea07185fee9c08141ac7f06cbfca3cff6178ef4cb2948c",
+    "evaluation/phase7/confirm.py": "924d5ec7ad88c5c521c5b3eefcf64e5d525672e631773ef43dd88fb85ef514f1",
+    "evaluation/phase7/data.py": "19edf16f69c9d88788cb1251567350be4bc54b925da13bcc91a0700329562fb8",
+    "evaluation/phase7/dense.py": "e14e611d8cccb177afb98fef769f95997a1c34d2c3fe17ae0b3daf64267bf06a",
+    "evaluation/phase7/freeze.py": "a5a00290256b41316c1816cb08eaaeb6eb88816c69585d1683407fbd9ec3f970",
+    "evaluation/phase7/pipeline.py": "1110f66932eed2c9ba830f5ceaefcc906ce77413e5e9ff7e7d0b0d7b907b5d1e",
+    "evaluation/phase7/rankers.py": "6d5645002a58fe18487eb16f4dad57bf86a3a68739f0e57d234873c512399f49",
+    "evaluation/phase8/__init__.py": "ef85afb1faf35b2cd05105744cbf3099bbe0be551e3ad739caf293bd4f934675",
+    "evaluation/phase8/assets.py": "a03b968f908242eca17de7754f562b0f9bab7da7c2fadb597e9e677293d15e6d",
+    "evaluation/phase8/confirm.py": "eedfb690761b994a2a0dfff4fd8385629e87b37cba69035ab8429414e2a3fe3c",
+    "evaluation/phase8/embeddings.py": "aed7b72f150deb5af76644e55b030d8b62c20103b0ba6654d032dd235af3f7c1",
+    "evaluation/phase8/finalists.py": "d1ec563d5a1b8a360087152f62276f6876aff7e27a27ffac7f9730dfdb5ac77e",
+    "evaluation/phase8/generated.py": "36565398bd169e6ff2473b779e6163a2416a67ef122de6a295cbfecdb5f25bc8",
+    "evaluation/phase8/graph.py": "5fcf90b259f765ff1d019645135db6cb627f00cd103aa824b51ef9821979a8be",
+    "evaluation/phase8/late.py": "c2de23fdacecf6bcc2ca563edcee323c3f0d6f1b3d17c067316893279782bff4",
+    "evaluation/phase8/protocol.py": "82bd47bb578c17571168d1c3b69c35bc791466abc9d246813273da888bbdca52",
+    "evaluation/phase8/ranking.py": "722363f7438d70c93ef155b74ee172474bc33785d6f7c3b73dfc333fbc6f5943",
+    "evaluation/phase8/replay.py": "a0fbe345e716017814a78dc86234efd71f679259e644285dff3dbbe0fb06613c",
+    "evaluation/phase8/routing.py": "40240475d5410fb325c2f5bbcf436e867cc74136d000bdb13ff093d0e1b3cd48",
+    "evaluation/phase8/selection.py": "23873a25d78d4bf63cfe75d30469498a40a097e2eaf8479bed0882eb89c422a9",
+    "evaluation/phase8/speed.py": "f0b1f50b3891513f4d6ef3b840e2c0f52e38aba2c79b4f71df84b04ed9913da6",
+    "evaluation/phase8/student.py": "4fd9a229cdc6294c704037b1338eef89d727683931a2d5da2ab8458f12964d6e",
+    "evaluation/phase8/tokens.py": "030accfef28fbeea3443c86edeb0cb409250551ba068f68ea94bd434e7697b78",
+    "evaluation/phase8/verify.py": "968c7f16fd89ccc69f9ed79697411c4c098792753c224e39a368b7cefbed45d5",
+    "evaluation/reports/phase8/H.json": "96aee9799bbeef4cd44848d72e93d15f450f1468aa1300e91af73642c1816101",
+    "evaluation/reports/phase8/lock.json": "25aefd7e395f2f76cda9ae2a5eda01dc0632f6f27ae8d4a4520f63380ccc2584",
+    "evaluation/reports/phase8/reader-assets.json": "63fe0ed606782736ad703965588af2e38e5813dac5c0f8d6a762bb241841a461",
+    "evaluation/reports/phase8/selection.json": "6d01c17eb78180b0df77db13b5d6256cb604a0c89030111289d45238bfd03d87"
+  },
+  "diagnostic": "raw generation on first 64 reserved QA IDs, no fallback",
+  "efficiency": "replay - balanced nDCG@10 noninferiority and warm p95 ratio",
+  "granite": {
+    "files": {
+      "config.json": "98a843e0b951639db6075f8933b667c793b0e5ea",
+      "model.safetensors": "23bd9625b32680f180703408ed9d8d7b3a9c1efe4c950111e3ae9d9695b21b29",
+      "tokenizer.json": "2f4d8583e507b7466d2490e2d6c045647a822698",
+      "tokenizer_config.json": "d58c30c7a9f85b40896fd7973a11b24581ab60d7"
+    },
+    "repo": "ibm-granite/granite-embedding-english-r2",
+    "revision": "47ea694b257b703fee9253d75c2b1f2985180498"
+  },
+  "profiles": {
+    "balanced": {
+      "adapter": null,
+      "depth": 20,
+      "feedback": false,
+      "model": null,
+      "share": 0,
+      "weight": 0
+    },
+    "challenger": {
+      "adapter": null,
+      "depth": 32,
+      "feedback": true,
+      "model": "L4-cuda",
+      "share": 0.25,
+      "weight": 0.35
+    },
+    "hybrid": {
+      "adapter": null,
+      "depth": 20,
+      "feedback": true,
+      "model": null,
+      "share": 0,
+      "weight": 0.35
+    },
+    "maximum": {
+      "adapter": null,
+      "depth": 50,
+      "feedback": true,
+      "model": "L4-cuda",
+      "share": 0.15,
+      "weight": 0.35
+    },
+    "replay": {
+      "adapter": null,
+      "depth": 20,
+      "feedback": false,
+      "model": null,
+      "share": 0,
+      "weight": 0
+    }
+  },
+  "qa": {
+    "bias": -0.18355432167084013,
+    "coef": -0.32212745451979524,
+    "cut": 0.53
+  },
+  "qwen": {
+    "files": {
+      "qwen2.5-0.5b-instruct-q4_k_m.gguf": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db"
+    },
+    "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+    "revision": "9217f5db79a29953eb74d5343926648285ec7e67"
+  },
+  "tests": [
+    "challenger - maximum nDCG@10",
+    "reader - guard false acceptance"
+  ]
+}
