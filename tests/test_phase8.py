@@ -23,3 +23,9 @@ def test_segmented_maxsim():
     from evaluation.phase8.late import sim
     x=np.array([[1,0],[0,1],[0,-1]])
     np.testing.assert_array_equal(sim(np.eye(2),x,[2,1]),[[1,0],[1,-1]])
+
+def test_route_depth():
+    import numpy as np
+    from evaluation.phase8.routing import blend
+    score=blend(np.array([1.,.8,.3]),np.array([0,1]),2,.8)
+    assert np.argsort(-score).tolist()==[1,0,2]
