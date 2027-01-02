@@ -1,0 +1,2964 @@
+{
+  "runs": [
+    {
+      "id": "5a72dcb45542992359bc31af",
+      "kind": "bridge",
+      "metrics": {
+        "hybrid": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "late": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "links": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "mixed": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "parent": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "semantic": {
+          "both": 1,
+          "recall2": 1.0
+        }
+      }
+    },
+    {
+      "id": "5a83108d55429966c78a6b1e",
+      "kind": "comparison",
+      "metrics": {
+        "hybrid": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "late": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "links": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "mixed": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "parent": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "semantic": {
+          "both": 1,
+          "recall2": 1.0
+        }
+      }
+    },
+    {
+      "id": "5ab9631a55429970cfb8eaad",
+      "kind": "bridge",
+      "metrics": {
+        "hybrid": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "late": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "links": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "mixed": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "parent": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "semantic": {
+          "both": 0,
+          "recall2": 0.5
+        }
+      }
+    },
+    {
+      "id": "5a828c3355429940e5e1a8f0",
+      "kind": "bridge",
+      "metrics": {
+        "hybrid": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "late": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "links": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "mixed": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "parent": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "semantic": {
+          "both": 1,
+          "recall2": 1.0
+        }
+      }
+    },
+    {
+      "id": "5ae5621655429908b63265fc",
+      "kind": "bridge",
+      "metrics": {
+        "hybrid": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "late": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "links": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "mixed": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "parent": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "semantic": {
+          "both": 1,
+          "recall2": 1.0
+        }
+      }
+    },
+    {
+      "id": "5ab98608554299131ca42362",
+      "kind": "bridge",
+      "metrics": {
+        "hybrid": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "late": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "links": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "mixed": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "parent": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "semantic": {
+          "both": 0,
+          "recall2": 0.5
+        }
+      }
+    },
+    {
+      "id": "5adcfebe5542992c1e3a24f3",
+      "kind": "bridge",
+      "metrics": {
+        "hybrid": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "late": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "links": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "mixed": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "parent": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "semantic": {
+          "both": 0,
+          "recall2": 0.5
+        }
+      }
+    },
+    {
+      "id": "5ae7308d5542991e8301cbb8",
+      "kind": "bridge",
+      "metrics": {
+        "hybrid": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "late": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "links": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "mixed": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "parent": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "semantic": {
+          "both": 0,
+          "recall2": 0.5
+        }
+      }
+    },
+    {
+      "id": "5a8fa20555429918e830d298",
+      "kind": "bridge",
+      "metrics": {
+        "hybrid": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "late": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "links": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "mixed": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "parent": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "semantic": {
+          "both": 1,
+          "recall2": 1.0
+        }
+      }
+    },
+    {
+      "id": "5a74a26a55429979e28829d6",
+      "kind": "comparison",
+      "metrics": {
+        "hybrid": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "late": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "links": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "mixed": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "parent": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "semantic": {
+          "both": 1,
+          "recall2": 1.0
+        }
+      }
+    },
+    {
+      "id": "5a7a562355429941d65f25ba",
+      "kind": "bridge",
+      "metrics": {
+        "hybrid": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "late": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "links": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "mixed": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "parent": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "semantic": {
+          "both": 0,
+          "recall2": 0.5
+        }
+      }
+    },
+    {
+      "id": "5adea9ea55429939a52fe934",
+      "kind": "bridge",
+      "metrics": {
+        "hybrid": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "late": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "links": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "mixed": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "parent": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "semantic": {
+          "both": 1,
+          "recall2": 1.0
+        }
+      }
+    },
+    {
+      "id": "5a8fb3af5542997ba9cb32ee",
+      "kind": "comparison",
+      "metrics": {
+        "hybrid": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "late": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "links": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "mixed": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "parent": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "semantic": {
+          "both": 1,
+          "recall2": 1.0
+        }
+      }
+    },
+    {
+      "id": "5a77c09555429967ab105262",
+      "kind": "bridge",
+      "metrics": {
+        "hybrid": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "late": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "links": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "mixed": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "parent": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "semantic": {
+          "both": 1,
+          "recall2": 1.0
+        }
+      }
+    },
+    {
+      "id": "5ae24b165542996483e64962",
+      "kind": "bridge",
+      "metrics": {
+        "hybrid": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "late": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "links": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "mixed": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "parent": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "semantic": {
+          "both": 0,
+          "recall2": 0.5
+        }
+      }
+    },
+    {
+      "id": "5ae13bca55429901ffe4ae17",
+      "kind": "bridge",
+      "metrics": {
+        "hybrid": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "late": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "links": {
+          "both": 0,
+          "recall2": 0.0
+        },
+        "mixed": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "parent": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "semantic": {
+          "both": 0,
+          "recall2": 0.5
+        }
+      }
+    },
+    {
+      "id": "5a77101d5542994aec3b71d7",
+      "kind": "bridge",
+      "metrics": {
+        "hybrid": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "late": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "links": {
+          "both": 0,
+          "recall2": 0.0
+        },
+        "mixed": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "parent": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "semantic": {
+          "both": 0,
+          "recall2": 0.5
+        }
+      }
+    },
+    {
+      "id": "5add4d8f5542997545bbbd25",
+      "kind": "bridge",
+      "metrics": {
+        "hybrid": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "late": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "links": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "mixed": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "parent": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "semantic": {
+          "both": 1,
+          "recall2": 1.0
+        }
+      }
+    },
+    {
+      "id": "5a762d53554299109176e6a7",
+      "kind": "bridge",
+      "metrics": {
+        "hybrid": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "late": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "links": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "mixed": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "parent": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "semantic": {
+          "both": 0,
+          "recall2": 0.5
+        }
+      }
+    },
+    {
+      "id": "5a79186f55429907847277af",
+      "kind": "bridge",
+      "metrics": {
+        "hybrid": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "late": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "links": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "mixed": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "parent": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "semantic": {
+          "both": 1,
+          "recall2": 1.0
+        }
+      }
+    },
+    {
+      "id": "5a876a4a5542993e715abf30",
+      "kind": "bridge",
+      "metrics": {
+        "hybrid": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "late": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "links": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "mixed": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "parent": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "semantic": {
+          "both": 1,
+          "recall2": 1.0
+        }
+      }
+    },
+    {
+      "id": "5ae61dce5542992663a4f262",
+      "kind": "bridge",
+      "metrics": {
+        "hybrid": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "late": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "links": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "mixed": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "parent": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "semantic": {
+          "both": 1,
+          "recall2": 1.0
+        }
+      }
+    },
+    {
+      "id": "5a8b6ee255429950cd6afcfd",
+      "kind": "comparison",
+      "metrics": {
+        "hybrid": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "late": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "links": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "mixed": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "parent": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "semantic": {
+          "both": 1,
+          "recall2": 1.0
+        }
+      }
+    },
+    {
+      "id": "5ae05c9f55429945ae959348",
+      "kind": "bridge",
+      "metrics": {
+        "hybrid": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "late": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "links": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "mixed": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "parent": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "semantic": {
+          "both": 0,
+          "recall2": 0.5
+        }
+      }
+    },
+    {
+      "id": "5a735c3a55429901807daff7",
+      "kind": "comparison",
+      "metrics": {
+        "hybrid": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "late": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "links": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "mixed": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "parent": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "semantic": {
+          "both": 0,
+          "recall2": 0.5
+        }
+      }
+    },
+    {
+      "id": "5a74512b55429974ef308bd5",
+      "kind": "bridge",
+      "metrics": {
+        "hybrid": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "late": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "links": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "mixed": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "parent": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "semantic": {
+          "both": 1,
+          "recall2": 1.0
+        }
+      }
+    },
+    {
+      "id": "5a8732505542991e77181713",
+      "kind": "bridge",
+      "metrics": {
+        "hybrid": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "late": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "links": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "mixed": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "parent": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "semantic": {
+          "both": 1,
+          "recall2": 1.0
+        }
+      }
+    },
+    {
+      "id": "5a8a803b55429930ff3c0e04",
+      "kind": "bridge",
+      "metrics": {
+        "hybrid": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "late": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "links": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "mixed": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "parent": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "semantic": {
+          "both": 1,
+          "recall2": 1.0
+        }
+      }
+    },
+    {
+      "id": "5ae1fa2b5542997f29b3c1df",
+      "kind": "bridge",
+      "metrics": {
+        "hybrid": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "late": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "links": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "mixed": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "parent": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "semantic": {
+          "both": 1,
+          "recall2": 1.0
+        }
+      }
+    },
+    {
+      "id": "5abfce075542994516f454f7",
+      "kind": "bridge",
+      "metrics": {
+        "hybrid": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "late": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "links": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "mixed": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "parent": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "semantic": {
+          "both": 0,
+          "recall2": 0.5
+        }
+      }
+    },
+    {
+      "id": "5a792ad055429907847277d1",
+      "kind": "bridge",
+      "metrics": {
+        "hybrid": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "late": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "links": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "mixed": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "parent": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "semantic": {
+          "both": 1,
+          "recall2": 1.0
+        }
+      }
+    },
+    {
+      "id": "5adf5e285542992d7e9f9323",
+      "kind": "bridge",
+      "metrics": {
+        "hybrid": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "late": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "links": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "mixed": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "parent": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "semantic": {
+          "both": 1,
+          "recall2": 1.0
+        }
+      }
+    },
+    {
+      "id": "5ab97a315542996be2020517",
+      "kind": "bridge",
+      "metrics": {
+        "hybrid": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "late": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "links": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "mixed": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "parent": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "semantic": {
+          "both": 0,
+          "recall2": 0.5
+        }
+      }
+    },
+    {
+      "id": "5abee75f5542993fe9a41d8e",
+      "kind": "bridge",
+      "metrics": {
+        "hybrid": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "late": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "links": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "mixed": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "parent": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "semantic": {
+          "both": 1,
+          "recall2": 1.0
+        }
+      }
+    },
+    {
+      "id": "5a8e463a5542995a26add4b7",
+      "kind": "comparison",
+      "metrics": {
+        "hybrid": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "late": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "links": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "mixed": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "parent": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "semantic": {
+          "both": 1,
+          "recall2": 1.0
+        }
+      }
+    },
+    {
+      "id": "5a7a47be5542994f819ef1b2",
+      "kind": "bridge",
+      "metrics": {
+        "hybrid": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "late": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "links": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "mixed": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "parent": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "semantic": {
+          "both": 1,
+          "recall2": 1.0
+        }
+      }
+    },
+    {
+      "id": "5ae35b035542992e3233c3ae",
+      "kind": "bridge",
+      "metrics": {
+        "hybrid": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "late": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "links": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "mixed": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "parent": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "semantic": {
+          "both": 1,
+          "recall2": 1.0
+        }
+      }
+    },
+    {
+      "id": "5adcd2435542992c1e3a241b",
+      "kind": "bridge",
+      "metrics": {
+        "hybrid": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "late": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "links": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "mixed": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "parent": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "semantic": {
+          "both": 0,
+          "recall2": 0.5
+        }
+      }
+    },
+    {
+      "id": "5a83305d55429966c78a6b4a",
+      "kind": "comparison",
+      "metrics": {
+        "hybrid": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "late": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "links": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "mixed": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "parent": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "semantic": {
+          "both": 0,
+          "recall2": 0.5
+        }
+      }
+    },
+    {
+      "id": "5ab97c0255429970cfb8eb1f",
+      "kind": "bridge",
+      "metrics": {
+        "hybrid": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "late": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "links": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "mixed": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "parent": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "semantic": {
+          "both": 0,
+          "recall2": 0.5
+        }
+      }
+    },
+    {
+      "id": "5ae49f2c5542995ad6573dc1",
+      "kind": "bridge",
+      "metrics": {
+        "hybrid": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "late": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "links": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "mixed": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "parent": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "semantic": {
+          "both": 1,
+          "recall2": 1.0
+        }
+      }
+    },
+    {
+      "id": "5a8b81bc55429949d91db5b8",
+      "kind": "comparison",
+      "metrics": {
+        "hybrid": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "late": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "links": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "mixed": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "parent": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "semantic": {
+          "both": 0,
+          "recall2": 0.5
+        }
+      }
+    },
+    {
+      "id": "5ab5ceb65542997d4ad1f1e2",
+      "kind": "bridge",
+      "metrics": {
+        "hybrid": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "late": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "links": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "mixed": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "parent": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "semantic": {
+          "both": 0,
+          "recall2": 0.5
+        }
+      }
+    },
+    {
+      "id": "5a7759fc5542993569682d60",
+      "kind": "comparison",
+      "metrics": {
+        "hybrid": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "late": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "links": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "mixed": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "parent": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "semantic": {
+          "both": 1,
+          "recall2": 1.0
+        }
+      }
+    },
+    {
+      "id": "5ae306115542992decbdcdc4",
+      "kind": "bridge",
+      "metrics": {
+        "hybrid": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "late": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "links": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "mixed": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "parent": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "semantic": {
+          "both": 0,
+          "recall2": 0.5
+        }
+      }
+    },
+    {
+      "id": "5a84b7db5542991dd0999db0",
+      "kind": "comparison",
+      "metrics": {
+        "hybrid": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "late": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "links": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "mixed": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "parent": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "semantic": {
+          "both": 0,
+          "recall2": 0.5
+        }
+      }
+    },
+    {
+      "id": "5a72120e55429971e9dc923f",
+      "kind": "bridge",
+      "metrics": {
+        "hybrid": {
+          "both": 0,
+          "recall2": 0.0
+        },
+        "late": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "links": {
+          "both": 0,
+          "recall2": 0.0
+        },
+        "mixed": {
+          "both": 0,
+          "recall2": 0.0
+        },
+        "parent": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "semantic": {
+          "both": 0,
+          "recall2": 0.0
+        }
+      }
+    },
+    {
+      "id": "5a83a2a15542993344746063",
+      "kind": "bridge",
+      "metrics": {
+        "hybrid": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "late": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "links": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "mixed": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "parent": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "semantic": {
+          "both": 1,
+          "recall2": 1.0
+        }
+      }
+    },
+    {
+      "id": "5a89019a5542995153361259",
+      "kind": "bridge",
+      "metrics": {
+        "hybrid": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "late": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "links": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "mixed": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "parent": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "semantic": {
+          "both": 0,
+          "recall2": 0.5
+        }
+      }
+    },
+    {
+      "id": "5aba7e2c55429955dce3ee5a",
+      "kind": "comparison",
+      "metrics": {
+        "hybrid": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "late": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "links": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "mixed": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "parent": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "semantic": {
+          "both": 1,
+          "recall2": 1.0
+        }
+      }
+    },
+    {
+      "id": "5abe765a55429976d4830b1f",
+      "kind": "comparison",
+      "metrics": {
+        "hybrid": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "late": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "links": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "mixed": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "parent": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "semantic": {
+          "both": 0,
+          "recall2": 0.5
+        }
+      }
+    },
+    {
+      "id": "5a7c0dab5542997c3ec972d2",
+      "kind": "bridge",
+      "metrics": {
+        "hybrid": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "late": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "links": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "mixed": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "parent": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "semantic": {
+          "both": 1,
+          "recall2": 1.0
+        }
+      }
+    },
+    {
+      "id": "5a87b93c5542996e4f3088ec",
+      "kind": "bridge",
+      "metrics": {
+        "hybrid": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "late": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "links": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "mixed": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "parent": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "semantic": {
+          "both": 1,
+          "recall2": 1.0
+        }
+      }
+    },
+    {
+      "id": "5adf4a275542993a75d26498",
+      "kind": "bridge",
+      "metrics": {
+        "hybrid": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "late": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "links": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "mixed": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "parent": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "semantic": {
+          "both": 1,
+          "recall2": 1.0
+        }
+      }
+    },
+    {
+      "id": "5a7562045542992db947364f",
+      "kind": "comparison",
+      "metrics": {
+        "hybrid": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "late": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "links": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "mixed": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "parent": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "semantic": {
+          "both": 1,
+          "recall2": 1.0
+        }
+      }
+    },
+    {
+      "id": "5ac308135542990b17b154f4",
+      "kind": "bridge",
+      "metrics": {
+        "hybrid": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "late": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "links": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "mixed": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "parent": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "semantic": {
+          "both": 1,
+          "recall2": 1.0
+        }
+      }
+    },
+    {
+      "id": "5ab916e155429919ba4e23a4",
+      "kind": "bridge",
+      "metrics": {
+        "hybrid": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "late": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "links": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "mixed": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "parent": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "semantic": {
+          "both": 0,
+          "recall2": 0.5
+        }
+      }
+    },
+    {
+      "id": "5ac1b8cd55429963665198fc",
+      "kind": "comparison",
+      "metrics": {
+        "hybrid": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "late": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "links": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "mixed": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "parent": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "semantic": {
+          "both": 1,
+          "recall2": 1.0
+        }
+      }
+    },
+    {
+      "id": "5a7758895542994aec3b729c",
+      "kind": "comparison",
+      "metrics": {
+        "hybrid": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "late": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "links": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "mixed": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "parent": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "semantic": {
+          "both": 1,
+          "recall2": 1.0
+        }
+      }
+    },
+    {
+      "id": "5a8242c155429940e5e1a81d",
+      "kind": "bridge",
+      "metrics": {
+        "hybrid": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "late": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "links": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "mixed": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "parent": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "semantic": {
+          "both": 1,
+          "recall2": 1.0
+        }
+      }
+    },
+    {
+      "id": "5aba768c55429901930fa7e0",
+      "kind": "bridge",
+      "metrics": {
+        "hybrid": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "late": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "links": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "mixed": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "parent": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "semantic": {
+          "both": 0,
+          "recall2": 0.5
+        }
+      }
+    },
+    {
+      "id": "5a8799c55542996e4f308877",
+      "kind": "bridge",
+      "metrics": {
+        "hybrid": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "late": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "links": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "mixed": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "parent": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "semantic": {
+          "both": 1,
+          "recall2": 1.0
+        }
+      }
+    },
+    {
+      "id": "5adeffa85542992d7e9f926f",
+      "kind": "comparison",
+      "metrics": {
+        "hybrid": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "late": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "links": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "mixed": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "parent": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "semantic": {
+          "both": 1,
+          "recall2": 1.0
+        }
+      }
+    },
+    {
+      "id": "5a89a82c5542993b751ca973",
+      "kind": "comparison",
+      "metrics": {
+        "hybrid": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "late": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "links": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "mixed": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "parent": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "semantic": {
+          "both": 1,
+          "recall2": 1.0
+        }
+      }
+    },
+    {
+      "id": "5ab85d6c55429919ba4e22cb",
+      "kind": "bridge",
+      "metrics": {
+        "hybrid": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "late": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "links": {
+          "both": 0,
+          "recall2": 0.0
+        },
+        "mixed": {
+          "both": 0,
+          "recall2": 0.0
+        },
+        "parent": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "semantic": {
+          "both": 0,
+          "recall2": 0.5
+        }
+      }
+    },
+    {
+      "id": "5ae0a09a5542993d6555ebc9",
+      "kind": "comparison",
+      "metrics": {
+        "hybrid": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "late": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "links": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "mixed": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "parent": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "semantic": {
+          "both": 1,
+          "recall2": 1.0
+        }
+      }
+    },
+    {
+      "id": "5ab48f245542990594ba9c66",
+      "kind": "comparison",
+      "metrics": {
+        "hybrid": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "late": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "links": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "mixed": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "parent": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "semantic": {
+          "both": 1,
+          "recall2": 1.0
+        }
+      }
+    },
+    {
+      "id": "5ae2979a554299495565dade",
+      "kind": "comparison",
+      "metrics": {
+        "hybrid": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "late": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "links": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "mixed": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "parent": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "semantic": {
+          "both": 1,
+          "recall2": 1.0
+        }
+      }
+    },
+    {
+      "id": "5ae1d1a55542997f29b3c138",
+      "kind": "bridge",
+      "metrics": {
+        "hybrid": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "late": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "links": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "mixed": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "parent": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "semantic": {
+          "both": 1,
+          "recall2": 1.0
+        }
+      }
+    },
+    {
+      "id": "5a7c96765542990527d554d8",
+      "kind": "comparison",
+      "metrics": {
+        "hybrid": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "late": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "links": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "mixed": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "parent": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "semantic": {
+          "both": 1,
+          "recall2": 1.0
+        }
+      }
+    },
+    {
+      "id": "5a8838635542997e5c09a5a9",
+      "kind": "bridge",
+      "metrics": {
+        "hybrid": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "late": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "links": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "mixed": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "parent": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "semantic": {
+          "both": 0,
+          "recall2": 0.5
+        }
+      }
+    },
+    {
+      "id": "5a728f3c5542992359bc30f4",
+      "kind": "bridge",
+      "metrics": {
+        "hybrid": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "late": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "links": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "mixed": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "parent": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "semantic": {
+          "both": 0,
+          "recall2": 0.5
+        }
+      }
+    },
+    {
+      "id": "5ab2b863554299295394685a",
+      "kind": "bridge",
+      "metrics": {
+        "hybrid": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "late": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "links": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "mixed": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "parent": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "semantic": {
+          "both": 1,
+          "recall2": 1.0
+        }
+      }
+    },
+    {
+      "id": "5ab2421555429970612095cc",
+      "kind": "bridge",
+      "metrics": {
+        "hybrid": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "late": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "links": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "mixed": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "parent": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "semantic": {
+          "both": 1,
+          "recall2": 1.0
+        }
+      }
+    },
+    {
+      "id": "5abc19705542993a06baf86e",
+      "kind": "bridge",
+      "metrics": {
+        "hybrid": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "late": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "links": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "mixed": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "parent": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "semantic": {
+          "both": 0,
+          "recall2": 0.5
+        }
+      }
+    },
+    {
+      "id": "5abbe188554299642a094ba0",
+      "kind": "bridge",
+      "metrics": {
+        "hybrid": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "late": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "links": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "mixed": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "parent": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "semantic": {
+          "both": 1,
+          "recall2": 1.0
+        }
+      }
+    },
+    {
+      "id": "5adf9d135542995534e8c817",
+      "kind": "comparison",
+      "metrics": {
+        "hybrid": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "late": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "links": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "mixed": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "parent": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "semantic": {
+          "both": 1,
+          "recall2": 1.0
+        }
+      }
+    },
+    {
+      "id": "5ab72a035542993667793f5c",
+      "kind": "bridge",
+      "metrics": {
+        "hybrid": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "late": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "links": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "mixed": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "parent": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "semantic": {
+          "both": 1,
+          "recall2": 1.0
+        }
+      }
+    },
+    {
+      "id": "5adfb78f5542995ec70e9081",
+      "kind": "bridge",
+      "metrics": {
+        "hybrid": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "late": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "links": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "mixed": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "parent": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "semantic": {
+          "both": 0,
+          "recall2": 0.5
+        }
+      }
+    },
+    {
+      "id": "5ae733dc5542991e8301cbd1",
+      "kind": "bridge",
+      "metrics": {
+        "hybrid": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "late": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "links": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "mixed": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "parent": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "semantic": {
+          "both": 1,
+          "recall2": 1.0
+        }
+      }
+    },
+    {
+      "id": "5adbd68155429947ff173842",
+      "kind": "bridge",
+      "metrics": {
+        "hybrid": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "late": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "links": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "mixed": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "parent": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "semantic": {
+          "both": 1,
+          "recall2": 1.0
+        }
+      }
+    },
+    {
+      "id": "5ae527945542993aec5ec167",
+      "kind": "bridge",
+      "metrics": {
+        "hybrid": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "late": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "links": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "mixed": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "parent": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "semantic": {
+          "both": 1,
+          "recall2": 1.0
+        }
+      }
+    },
+    {
+      "id": "5a7739e255429972597f14ad",
+      "kind": "comparison",
+      "metrics": {
+        "hybrid": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "late": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "links": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "mixed": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "parent": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "semantic": {
+          "both": 1,
+          "recall2": 1.0
+        }
+      }
+    },
+    {
+      "id": "5ae277575542996483e649b2",
+      "kind": "bridge",
+      "metrics": {
+        "hybrid": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "late": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "links": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "mixed": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "parent": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "semantic": {
+          "both": 1,
+          "recall2": 1.0
+        }
+      }
+    },
+    {
+      "id": "5adcc6765542994d58a2f6c9",
+      "kind": "bridge",
+      "metrics": {
+        "hybrid": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "late": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "links": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "mixed": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "parent": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "semantic": {
+          "both": 0,
+          "recall2": 0.5
+        }
+      }
+    },
+    {
+      "id": "5a70f9335542994082a3e46a",
+      "kind": "comparison",
+      "metrics": {
+        "hybrid": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "late": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "links": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "mixed": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "parent": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "semantic": {
+          "both": 1,
+          "recall2": 1.0
+        }
+      }
+    },
+    {
+      "id": "5abd552555429933744ab776",
+      "kind": "bridge",
+      "metrics": {
+        "hybrid": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "late": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "links": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "mixed": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "parent": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "semantic": {
+          "both": 0,
+          "recall2": 0.5
+        }
+      }
+    },
+    {
+      "id": "5a7eb22655429930675135cb",
+      "kind": "bridge",
+      "metrics": {
+        "hybrid": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "late": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "links": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "mixed": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "parent": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "semantic": {
+          "both": 1,
+          "recall2": 1.0
+        }
+      }
+    },
+    {
+      "id": "5a8cd291554299441c6b9f14",
+      "kind": "bridge",
+      "metrics": {
+        "hybrid": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "late": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "links": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "mixed": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "parent": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "semantic": {
+          "both": 1,
+          "recall2": 1.0
+        }
+      }
+    },
+    {
+      "id": "5a8c7703554299585d9e36b9",
+      "kind": "bridge",
+      "metrics": {
+        "hybrid": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "late": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "links": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "mixed": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "parent": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "semantic": {
+          "both": 0,
+          "recall2": 0.5
+        }
+      }
+    },
+    {
+      "id": "5adfa22655429942ec259ac4",
+      "kind": "bridge",
+      "metrics": {
+        "hybrid": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "late": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "links": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "mixed": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "parent": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "semantic": {
+          "both": 1,
+          "recall2": 1.0
+        }
+      }
+    },
+    {
+      "id": "5a900b575542995b44242099",
+      "kind": "comparison",
+      "metrics": {
+        "hybrid": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "late": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "links": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "mixed": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "parent": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "semantic": {
+          "both": 1,
+          "recall2": 1.0
+        }
+      }
+    },
+    {
+      "id": "5ae4843455429970de88d997",
+      "kind": "bridge",
+      "metrics": {
+        "hybrid": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "late": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "links": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "mixed": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "parent": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "semantic": {
+          "both": 1,
+          "recall2": 1.0
+        }
+      }
+    },
+    {
+      "id": "5ae358c05542990afbd1e10f",
+      "kind": "bridge",
+      "metrics": {
+        "hybrid": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "late": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "links": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "mixed": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "parent": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "semantic": {
+          "both": 1,
+          "recall2": 1.0
+        }
+      }
+    },
+    {
+      "id": "5ae680cc5542996d980e7ba5",
+      "kind": "bridge",
+      "metrics": {
+        "hybrid": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "late": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "links": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "mixed": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "parent": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "semantic": {
+          "both": 1,
+          "recall2": 1.0
+        }
+      }
+    },
+    {
+      "id": "5ae172c155429920d52343de",
+      "kind": "bridge",
+      "metrics": {
+        "hybrid": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "late": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "links": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "mixed": {
+          "both": 1,
+          "recall2": 1.0
+        },
+        "parent": {
+          "both": 0,
+          "recall2": 0.5
+        },
+        "semantic": {
+          "both": 1,
+          "recall2": 1.0
+        }
+      }
+    }
+  ],
+  "summary": {
+    "all": {
+      "hybrid": {
+        "both": 0.6354166666666666,
+        "recall2": 0.8125
+      },
+      "late": {
+        "both": 0.65625,
+        "recall2": 0.828125
+      },
+      "links": {
+        "both": 0.8020833333333334,
+        "recall2": 0.8802083333333334
+      },
+      "mixed": {
+        "both": 0.7916666666666666,
+        "recall2": 0.8854166666666666
+      },
+      "parent": {
+        "both": 0.6354166666666666,
+        "recall2": 0.8177083333333334
+      },
+      "semantic": {
+        "both": 0.65625,
+        "recall2": 0.8229166666666666
+      }
+    },
+    "bridge": {
+      "hybrid": {
+        "both": 0.5633802816901409,
+        "recall2": 0.7746478873239436
+      },
+      "late": {
+        "both": 0.6056338028169014,
+        "recall2": 0.8028169014084507
+      },
+      "links": {
+        "both": 0.7605633802816901,
+        "recall2": 0.852112676056338
+      },
+      "mixed": {
+        "both": 0.7605633802816901,
+        "recall2": 0.8661971830985915
+      },
+      "parent": {
+        "both": 0.5492957746478874,
+        "recall2": 0.7746478873239436
+      },
+      "semantic": {
+        "both": 0.6056338028169014,
+        "recall2": 0.795774647887324
+      }
+    },
+    "comparison": {
+      "hybrid": {
+        "both": 0.84,
+        "recall2": 0.92
+      },
+      "late": {
+        "both": 0.8,
+        "recall2": 0.9
+      },
+      "links": {
+        "both": 0.92,
+        "recall2": 0.96
+      },
+      "mixed": {
+        "both": 0.88,
+        "recall2": 0.94
+      },
+      "parent": {
+        "both": 0.88,
+        "recall2": 0.94
+      },
+      "semantic": {
+        "both": 0.8,
+        "recall2": 0.9
+      }
+    }
+  }
+}

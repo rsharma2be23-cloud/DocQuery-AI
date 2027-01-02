@@ -41,3 +41,9 @@ def test_listwise_curves():
         for arm in ("ranknet","lambda","listnet","approx"):
             assert len(fold[arm]["curve"])==32
             assert len(fold[arm]["weights"])==11
+
+def test_two_hop_panel():
+    rows=read(OUT/"F.json")["runs"]
+    assert len({r["id"] for r in rows})==96
+    assert {r["kind"] for r in rows}=={"bridge","comparison"}
+    assert all(v["both"]<=v["recall2"]<=1 for r in rows for v in r["metrics"].values())

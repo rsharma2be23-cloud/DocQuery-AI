@@ -1,0 +1,10 @@
+{
+  "files": {
+    "config.json": "9f355b9ad53dd4a461c905ee61c1a7eb2eb29673",
+    "model.safetensors": "39955cbf5f636762a2ef642b718c8c6e172d153c94a13de40b37efd00822cd80",
+    "tokenizer.json": "75801df688e89a96f642b98cbdd97288f5207518",
+    "tokenizer_config.json": "aac38a7e77d26ab014535f08e19d6b98023a7c71"
+  },
+  "repo": "deepset/tinyroberta-squad2",
+  "revision": "12b287c9df677e28b07f0a023850dba68c997dbf"
+}
